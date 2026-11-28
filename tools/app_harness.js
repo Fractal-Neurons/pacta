@@ -589,6 +589,7 @@ async function beaconScenario() {
     ["/pricing/", "/pricing/"], ["/about/", "/about/"], ["/for-protocols/", "/for-protocols/"], ["/integrations/", "/integrations/"],
     ["/integrations/vault-factories/", "/integrations/vault-factories/"], ["/mcp/", "/mcp/"], ["/demos/", "/demos/"],
     ["/demos/swapio-x402/", "/demos/swapio-x402/"], ["/privacy/", "/privacy/"], ["/terms/", "/terms/"],
+    ["/kinds/", "/kinds/"], ["/kinds/lending/", "/kinds/lending/"], ["/kinds/other/", "/kinds/other/"], ["/kinds/evil/", "/other"],
     ["/scan/x", "/other"], ["/demos/x", "/other"], ["/evil/", "/other"]].every(([path, want]) => ev0({ path }).p === want);
   res.b_v5_campaign_fields = same(ev0({ search: "?utm_source=x&utm_medium=paid&utm_campaign=Launch_Q4" }), { v: 1, e: "page_load", p: "/", u: "x", m: "paid", c: "launch_q4", h: "wtf" })
     && same(ev0({ path: "/scan/", search: "?utm_source=hypelab&utm_medium=cpc&utm_campaign=hl1_explorers_scanseal" }),
