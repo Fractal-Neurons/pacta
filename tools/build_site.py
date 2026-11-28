@@ -6323,7 +6323,7 @@ PRIVACY_WALLET_MEMORY_PARAGRAPHS = (
      "as well. They stay until those copies are removed, and we give no date for that. A search form of the item (numbers, not "
      "its words) can stay in an older file there and in later copies until that file is replaced. What stays with no date of "
      "removal: on that server, a record of each save and erase, and of each check our service makes when a save was slow to "
-     "confirm; in our own records at Cloudflare, a record of an erase of everything. These hold the label and the id of your "
+     "confirm or its answer did not arrive whole; in our own records at Cloudflare, a record of an erase of everything. These hold the label and the id of your "
      "store, the ids of your items, the times and technical figures, not your wallet address and not what you saved. Your "
      "recalls are answered from our own store and never reach that server. Until you erase everything, our own store keeps that "
      "label beside your wallet address. When you erase everything, the link between your wallet and its label is erased with "
