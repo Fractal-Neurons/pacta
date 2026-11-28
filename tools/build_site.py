@@ -6311,10 +6311,11 @@ PRIVACY_WALLET_MEMORY_PARAGRAPHS = (
      "the key together. We give no date on which these copies are removed."),
     ("To make the reduced copy searchable its text, with the rest of your note as you wrote it, is sent to an embedding "
      "provider, Voyage AI (part of MongoDB), which turns it into a numeric fingerprint. Voyage AI's published terms allow it to "
-     "use this text to train and improve its models, and they name no time after which it is deleted."),
+     "use this text to train and improve its models, and they name no time after which it is deleted. When our service checks "
+     "whether a save arrived, it asks that server with the same text, and the text can be sent to that provider again."),
     ("The forget tool erases one item or everything saved under your wallet, in both places: at Cloudflare at once, and the "
      "reduced copy right after. If that server cannot be reached, the erase is repeated until it is done. There is one "
-     "exception, for a single item. If that server's answer to a save is missing, cut short or delayed, including when you "
+     "exception, for a single item. If a save was slow to confirm, its answer was missing or incomplete, or an error left the save's result unclear, including when you "
      "erase while the save is still awaiting an answer, a copy of the item can remain on that server after a single-item erase. "
      "It remains there until an erase of everything saved under your wallet is completed on that server. After an erase "
      "nothing you saved can be recalled through our tools. After an erase, a backup copy on that server made before the erase "
@@ -6381,9 +6382,13 @@ def privacy_page(idx):
          '(<code>b.js</code>): zero cookies, zero identifiers in browser storage, zero raw IP addresses stored, and nothing is sent by '
          '<code>b.js</code> when your browser sends Do Not Track (<code>navigator.doNotTrack = &quot;1&quot;</code>). A page view records '
          'only a closed-set page path, the referring site&#x27;s public host name, allowlisted campaign tags '
-         '(<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>) and which Pacta domain served it. '
+         '(<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>), which Pacta domain served it, '
+         'whether the request sent that domain&#x27;s Origin header, and a reader-family label selected from a fixed list using the '
+         'software identification sent with the request; this is a reported family, not a verified identity, and the full identification '
+         'text is not retained in analytics. '
          'The script also counts how far a page was scrolled, when a missing page was hit, when a protocol page was viewed, and when the '
-         'live checker, a copy button or a main button on a page was used. Each is recorded with the page path and, where they apply, '
+         'live checker, a copy button or a main button on a page was used. Each is recorded with the page path, whether the request sent '
+         'our site&#x27;s Origin header, that reader-family label and, where they apply, '
          'the same arrival details as a page view. Nothing that was typed or copied is recorded. These counts are kept with no date of removal.</p>'
          f'<p data-privacy-repeat-callers>{E(PRIVACY_REPEAT_CALLERS, quote=False)}</p>'
          f'<p data-privacy-provider-analytics>{E(PRIVACY_PROVIDER_ANALYTICS, quote=False)}</p>'),
