@@ -6362,10 +6362,11 @@ PRIVACY_PROVIDER_ANALYTICS = (
     "For analytics, we send an analytics provider a record of each API and agent call, also the ones we turn away and "
     "requests by crawlers for our public files, each payment, and each page visit, scroll and button use: what was used "
     "(tool or page, chain, listed protocol, kind of request), which of our addresses was asked, the outcome and how long "
-    "it took, the kind of client, the kind of site or campaign a visit came from, the amount of a payment, and the time. "
+    "it took, the kind of client, the kind of site or campaign a visit came from, the daily code of a page view, the amount of a payment, and the time. "
     "We also send that a wallet used wallet memory for the first time or came back after a day, without its address. "
-    "Calls from one caller or session are grouped for one day only. These analytics records carry no wallet address, no IP "
-    "address and nothing you type or save, and are kept with no date of removal."
+    "Calls from one caller or session are grouped for one day only. These analytics records carry no wallet address, no raw "
+    "network address and nothing you type or save; a page-view record carries the daily code described above, which is made "
+    "from the network address. They are kept with no date of removal."
 )
 
 
@@ -6378,18 +6379,24 @@ def privacy_page(idx):
          '(Twitter) conversion measurement tag (<code>static.ads-twitter.com/uwt.js</code>, pixel <code>rjbqn</code>), which sets '
          'advertising attribution cookies unless blocked by your browser or content blocker.</p>'),
         ("analytics", "First-party page telemetry",
-         '<p>Pages count anonymous, first-party aggregate page views through a small script on pacta.wtf '
-         '(<code>b.js</code>): zero cookies, zero identifiers in browser storage, zero raw IP addresses stored, and nothing is sent by '
+         '<p>We record first-party page-view events to measure use of the site, through a small script on pacta.wtf '
+         '(<code>b.js</code>). This adds no cookies or identifiers in browser storage, and nothing is sent by '
          '<code>b.js</code> when your browser sends Do Not Track (<code>navigator.doNotTrack = &quot;1&quot;</code>). A page view records '
          'only a closed-set page path, the referring site&#x27;s public host name, allowlisted campaign tags '
          '(<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>), which Pacta domain served it, '
-         'whether the request&#x27;s Origin header matches one of our site addresses, and a reader-family label selected from a fixed list using the '
-         'software identification sent with the request; this is a reported family, not a verified identity, and the full identification '
-         'text is not retained in analytics. '
+         'whether the request&#x27;s Origin header matches one of our site addresses, a reader-family label selected from a fixed list using the '
+         'software identification sent with the request, and the short daily code described below; the label is a reported family, not a verified identity. '
+         'To estimate different network-address and software-identification combinations within a UTC day, our service adds a short daily code to each page-view record. '
+         'It makes the code from the request&#x27;s network address and software identification using a key that changes each day. '
+         'Matching codes group page views across our two site addresses within that day. '
+         'Different readers can share a code, and one reader can produce several codes. '
+         'Raw network addresses and the full software-identification text are not kept in these analytics records. '
+         'Visit codes and call codes use separate keys. '
          'The script also counts how far a page was scrolled, when a missing page was hit, when a protocol page was viewed, and when the '
          'live checker, a copy button or a main button on a page was used. Each is recorded with the page path, whether the request&#x27;s '
          'Origin header matches one of our site addresses, that reader-family label and, where they apply, '
-         'the same arrival details as a page view. Nothing that was typed or copied is recorded. These counts are kept with no date of removal.</p>'
+         'the same arrival details as a page view. These other records do not carry the daily code. Nothing that was typed or copied is recorded. '
+         'These records, including their codes, have no deletion date.</p>'
          f'<p data-privacy-repeat-callers>{E(PRIVACY_REPEAT_CALLERS, quote=False)}</p>'
          f'<p data-privacy-provider-analytics>{E(PRIVACY_PROVIDER_ANALYTICS, quote=False)}</p>'),
         ("x-pixel", "X (Twitter) Ads conversion measurement",
