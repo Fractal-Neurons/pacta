@@ -1,5 +1,5 @@
-"""Pages for assistants (tools/fact_pages.py): the lists by one checked fact, the chain pages, the use pages, /listed/ and the links
-block on every record page. Every count comes from the records at build time, a count in a page's first lines equals the rows
+"""Pages for assistants (tools/fact_pages.py): the lists by one checked fact, the chain pages, the use pages, /listed/, the pages by
+kind of protocol and the links block on every record page. Every count comes from the records at build time, a count in a page's first lines equals the rows
 under it (and a changed count fails the check), a fact that is not determined keeps a protocol off a list, and the new text
 carries no grade or judgement word.
 
@@ -122,7 +122,7 @@ class Lists(unittest.TestCase):
         cls.n = len(BS.site_protocols(cls.idx))
 
     def test_pages(self):
-        self.assertEqual(list(self.w["out"]), FP.PAGES)
+        self.assertEqual(list(self.w["out"]), FP.PAGES + FP.KIND_RELS)
         self.assertNotIn("control/immutable/", FP.PAGES)
         self.assertFalse(os.path.exists(os.path.join(ROOT, "docs", "control", "immutable")))
         for rel, t in self.w["out"].items():
@@ -159,7 +159,7 @@ class Lists(unittest.TestCase):
         self.assertTrue(all(cards[p["slug"]]["grade"] == "delta" for p in L["docs-vs-chain/"]["rows"]))
 
     def test_rule_a_check_catches_a_changed_count(self):
-        self.assertEqual(len(self.w["check"]), 5 + len(FP.CHAIN_PAGES))
+        self.assertEqual(len(self.w["check"]), 5 + len(FP.CHAIN_PAGES) + 2 * len(FP.KIND_PAGES) + 2)
         self.assertTrue(all(line.endswith(": OK") for line in self.w["check"]))
         out = dict(self.w["out"])
         t = out["control/timelock/"]
@@ -548,10 +548,10 @@ class Lists(unittest.TestCase):
     def test_linked_from_home_footer_and_mcp(self):
         """W8: the home page block, the footer's Guides and lists column on every page with a footer, /mcp/ (the three use pages);
         no link to /learn/ itself"""
-        rels = [g[0] for g in FP.GUIDES]
+        rels = [g[0] for g in FP.FOOTER_GUIDES]
         home = read("docs", "index.html")
         blk = re.search(r'<nav class="home-guides" aria-label="Guides and lists" data-home-guides>(.*?)</nav>', home, re.S).group(1)
-        self.assertEqual(re.findall(r'href="([^"]*)"', blk), rels)
+        self.assertEqual(re.findall(r'href="([^"]*)"', blk), [g[0] for g in FP.GUIDES] + FP.KIND_RELS)
         mcp = re.search(r"<p data-mcp-guides>(.*?)</p>", read("docs", "mcp", "index.html"), re.S).group(1)
         self.assertEqual(re.findall(r'href="([^"]*)"', mcp), ["../" + g[0] for g in FP.GUIDE_USE])
         self.assertEqual(re.findall(r'">([^<]+)</a>', mcp), [BS.E(FP.TITLES[g[0]]) for g in FP.GUIDE_USE])
@@ -569,7 +569,7 @@ class Lists(unittest.TestCase):
                 self.assertTrue(col, os.path.join(dp, fn))
                 hs = re.findall(r'href="([^"]*)"', col.group(1))
                 self.assertEqual([h[len(h) - len(r):] for h, r in zip(hs, rels)], rels, os.path.join(dp, fn))
-                self.assertEqual(re.findall(r'">([^<]+)</a>', col.group(1)), [BS.E(g[1]) for g in FP.GUIDES])
+                self.assertEqual(re.findall(r'">([^<]+)</a>', col.group(1)), [BS.E(g[1]) for g in FP.FOOTER_GUIDES])
         self.assertGreater(n, 300)
 
 
@@ -593,17 +593,222 @@ class RecordLinks(unittest.TestCase):
             self.assertEqual('href="../../docs-vs-chain/"' in nav, p["docs"]["kind"] == "listed", slug)
             self.assertIn('href="../../learn/who-can-upgrade/">How to check this yourself</a>', nav)
             self.assertEqual(FP.banned(nav), [], slug)
+            # its kind page, and its second kind's page when it has one
+            self.assertEqual(re.findall(r'<a href="\.\./\.\./(kinds/[^"]+)">(Kind|Second kind): ', nav),
+                             [(FP.kind_href(p["kind"]), "Kind")] + ([(FP.kind_href(p["kind2"]), "Second kind")] if p["kind2"] else []), slug)
 
     def test_others_like_this(self):
         for slug, p in self.F.items():
             for c in p["chains"]:
-                b, os_ = FP.others(self.F, slug, c)
+                k, os_ = FP.others(self.F, slug, c)
                 self.assertLessEqual(len(os_), 5)
                 self.assertNotIn(slug, [q["slug"] for q in os_])
                 self.assertTrue(all(c in q["chains"] for q in os_))
-                if b:
-                    self.assertTrue(all(q["baskets"][:1] == [b] for q in os_), slug)
+                self.assertEqual(k, p["kind"])
+                self.assertTrue(all(q["kind"] == p["kind"] for q in os_), slug)           # the same FIRST kind, never a second kind
+                same = [q for q in self.F.values() if c in q["chains"] and q["kind"] == p["kind"] and q["slug"] != slug]
+                self.assertEqual(len(os_), min(5, len(same)), slug)                     # fewer than five only when there are no more
         self.assertEqual(len(FP.others(self.F, "stader-labs-ethx", "ethereum")[1]), 5)
+
+class Kinds(unittest.TestCase):
+    """The pages by kind: the table decides each record's kind (a broken table fails the build), every count in a page's first
+    lines is its printed rows, and each record page links its kind page or pages."""
+    @classmethod
+    def setUpClass(cls):
+        cls.w, cls.idx, _ = built()
+        cls.F, cls.L, cls.out = cls.w["F"], cls.w["L"], cls.w["out"]
+        cls.raw = open(os.path.join(ROOT, *FP.KINDS_SRC), "rb").read()
+
+    def test_the_table_is_pinned_and_decides(self):
+        import hashlib
+        self.assertEqual(hashlib.sha256(self.raw).hexdigest(), FP.KINDS_PIN[1])
+        kinds, bad = FP.read_kinds(self.raw, set(self.F))
+        self.assertEqual(bad, [])
+        self.assertEqual({s: (p["kind"], p["kind2"]) for s, p in self.F.items()}, kinds)
+        self.assertEqual(sum(len(self.L[f"kinds/{pg}/"]["rows"]) for pg in FP.KIND_PAGES), len(self.F) + sum(1 for p in self.F.values() if p["kind2"]))
+
+    def test_a_changed_table_fails_until_its_pin_is_set(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, FP.KINDS_SRC[0]))
+            with open(os.path.join(d, *FP.KINDS_SRC), "wb") as fh:
+                fh.write(self.raw.replace(b"\tLending\t", b"\tExchanges\t", 1))
+            with self.assertRaisesRegex(AssertionError, "changed; set KINDS_PIN"):
+                FP.load_kinds(d, set(self.F))
+        self.assertEqual(FP.load_kinds(ROOT, set(self.F))[0], {s: (p["kind"], p["kind2"]) for s, p in self.F.items()})
+
+    def test_a_broken_table_fails(self):
+        lines = self.raw.decode("utf-8").split("\n")
+        slugs = set(self.F)
+        row = lines[1].split("\t")
+
+        def with_row(i, cells):
+            ls = list(lines)
+            ls[i] = "\t".join(cells)
+            return "\n".join(ls).encode("utf-8")
+        self.assertEqual(lines[0].split("\t"), list(FP.KINDS_HEAD))
+        cases = [
+            ("a published record with no row", "\n".join(lines[:1] + lines[2:]).encode("utf-8")),
+            ("is no published record", with_row(1, ["no-such-record"] + row[1:])),
+            ("outside the closed list", with_row(1, row[:2] + ["Lending protocols"] + row[3:])),
+            ("the same first and second kind", with_row(1, row[:3] + [row[2]] + row[4:])),
+            ("3 columns", with_row(1, row[:3])),
+            ("5 columns", with_row(1, row + ["a note"])),
+            ("CR line ends", self.raw.replace(b"\n", b"\r\n")),
+            ("header", with_row(0, ["slug", "name", "kind", "kind 2"])),
+            ("header", with_row(0, list(FP.KINDS_HEAD) + ["a note"])),
+            ("a second time", "\n".join(lines[:2] + lines[1:]).encode("utf-8")),
+        ]
+        for want, raw in cases:
+            _, bad = FP.read_kinds(raw, slugs)
+            self.assertTrue([b for b in bad if want in b], (want, bad[:3]))
+        self.assertTrue([b for b in FP.read_kinds(self.raw, slugs | {"one-more"})[1] if "first kinds sum to" in b])
+
+    def test_pages_and_columns(self):
+        for pg in FP.KIND_PAGES:
+            t = self.out[f"kinds/{pg}/"]
+            heads = [re.findall(r'<th scope="col">([^<]+)</th>', h) for h in re.findall(r"<thead>(.*?)</thead>", t)]
+            want = FP.KIND_COLS[:1] + ["Kind"] + FP.KIND_COLS[1:] if pg == FP.KIND_OTHER else FP.KIND_COLS
+            self.assertEqual(heads, [want] * len(FP.KINDS_ON[pg]), pg)
+            self.assertEqual(t.count(f'<p class="s" data-kind-note>{BS.E(FP.KIND_NOTE)}</p>'), 1, pg)
+            self.assertEqual(FP.banned(t.split('<article class="memo"', 1)[1].split("</article>", 1)[0]), [], pg)
+            self.assertIn('href="../../kinds/"', t)
+            for rel in ["control/timelock/", "control/multisig/", "docs-vs-chain/", "chains/ethereum/", "chains/base/"] + [
+                    f"kinds/{q}/" for q in FP.KIND_PAGES if q != pg]:
+                self.assertIn(f'href="../../{rel}"', t, (pg, rel))
+        self.assertEqual(self.out["kinds/"].count(f'<p class="s" data-kind-note>{BS.E(FP.KIND_NOTE)}</p>'), 1)
+        # a row here by its second kind says so and links its first kind; a row here by its first kind does not
+        for pg in FP.KIND_PAGES:
+            for r in self.L[f"kinds/{pg}/"]["rows"]:
+                self.assertEqual(r["by"] == "second", r["p"]["kind"] not in FP.KINDS_ON[pg], r["p"]["slug"])
+        rows = FP._list_rows(self.out["kinds/lending/"])
+        sec = [c for _, c in rows if "data-by-second" in c["Protocol"]]
+        self.assertTrue(sec and all("Listed here by its second kind. First kind: " in FP._txt(c["Protocol"]) for c in sec))
+
+    def test_titles(self):
+        # a title names protocols: four kinds get "protocols" added in the title alone; the kind's name stays as it is elsewhere
+        want = {"kinds/": "DeFi protocols by kind: who can change them, and how fast",
+                "kinds/yield-strategies/": "Yield strategies and products: who can change them, and how fast",
+                "kinds/bridges-rollups/": "Bridges, rollups and cross-chain messaging: who can change them, and how fast",
+                "kinds/staking/": "Staking, liquid staking and restaking protocols: who can change them, and how fast",
+                "kinds/stablecoins/": "Stablecoins and synthetic dollars: who can change them, and how fast",
+                "kinds/lending/": "Lending protocols: who can change them, and how fast",
+                "kinds/curated-vaults/": "Curated and managed vaults: who can change them, and how fast",
+                "kinds/exchanges/": "Exchanges: who can change them, and how fast",
+                "kinds/derivatives/": "Derivatives and leverage protocols: who can change them, and how fast",
+                "kinds/real-world-assets/": "Real-world asset protocols: who can change them, and how fast",
+                "kinds/other/": "Other kinds of protocol: who can change them, and how fast"}
+        self.assertEqual({r: FP.TITLES[r] for r in FP.KIND_RELS}, want)
+        for rel, title in want.items():
+            t, e = self.out[rel], BS.E(title)
+            self.assertEqual(re.findall(r"<title>([^<]*)</title>", t), [e], rel)
+            self.assertEqual(re.findall(r"<h1>([^<]*)</h1>", t), [e], rel)
+            self.assertEqual(re.findall(r'<meta (?:property="og:title"|name="twitter:title") content="([^"]*)">', t), [e, e], rel)
+            ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', t, re.S).group(1).replace("<\\/", "</"))
+            self.assertEqual([i["name"] for i in ld["itemListElement"]][-1], title, rel)
+        for pg in FP.KIND_PAGES:
+            if pg != FP.KIND_OTHER:
+                self.assertIn(f"whose kind is “{BS.E(FP.KINDS_ON[pg][0])}”", self.out[f"kinds/{pg}/"], pg)
+
+    def test_rule_a_on_the_kind_pages(self):
+        lines = [l for l in self.w["check"] if l.startswith("/kinds/") or l.startswith("kinds table")]
+        self.assertEqual(len(lines), 2 * len(FP.KIND_PAGES) + 2)
+        self.assertTrue(all(l.endswith(": OK") for l in lines), lines)
+        rel = "kinds/lending/"
+        n = len(self.L[rel]["rows"])
+        for old, new in ((f'<span data-n="rows">{n:,}</span>', f'<span data-n="rows">{n + 1:,}</span>'),          # a changed count
+                         ('<span data-n="second">', '<span data-n="first">'),                                     # one count marked twice
+                         ('<br><span class="s" data-by-second>', '<br><span class="s">'),                          # a lost second-kind mark
+                         ('(their shortest delays run from ', '(their shortest delays run from 2 days to 9 days, not ')):
+            o = dict(self.out)
+            o[rel] = self.out[rel].replace(old, new, 1)
+            self.assertNotEqual(o[rel], self.out[rel], old)
+            with self.assertRaises(AssertionError, msg=old):
+                FP.check(o, self.L, self.w["nums"])
+        o = dict(self.out)                                                          # a group count on /kinds/other/
+        t = o["kinds/other/"]
+        g = len(self.L["kinds/other/"]["groups"]["Privacy"])
+        o["kinds/other/"] = t.replace(f'<span data-group-n="privacy">{g}</span>', f'<span data-group-n="privacy">{g + 1}</span>', 1)
+        with self.assertRaises(AssertionError):
+            FP.check(o, self.L, self.w["nums"])
+        o = dict(self.out)                          # one count moved from one hub line to another: the totals still add up
+        t = o["kinds/"]
+        m = len(self.L["kinds/exchanges/"]["rows"])
+        o["kinds/"] = t.replace(f'<a href="lending/">Lending</a>: <span data-n="rows">{n:,}</span>', f'<a href="lending/">Lending</a>: <span data-n="rows">{n - 1:,}</span>', 1) \
+            .replace(f'<a href="exchanges/">Exchanges</a>: <span data-n="rows">{m:,}</span>', f'<a href="exchanges/">Exchanges</a>: <span data-n="rows">{m + 1:,}</span>', 1)
+        self.assertEqual(o["kinds/"].count(f'<span data-n="rows">{n - 1:,}</span>') + o["kinds/"].count(f'<span data-n="rows">{m + 1:,}</span>'), 2)
+        with self.assertRaises(AssertionError):
+            FP.check(o, self.L, self.w["nums"])
+        o = dict(self.out)                                                          # a Timelock delay cell that loses the upgrade path's delay
+        rows = [(a, c) for a, c in FP._list_rows(self.out["kinds/yield-strategies/"]) if "on the upgrade path" in c["Timelock delay"]]
+        self.assertTrue(rows)
+        cell = rows[0][1]["Timelock delay"]
+        o["kinds/yield-strategies/"] = self.out["kinds/yield-strategies/"].replace(
+            f'<td data-label="Timelock delay">{cell}</td>', f'<td data-label="Timelock delay">{cell.split(";", 1)[0]}</td>', 1)
+        self.assertNotEqual(o["kinds/yield-strategies/"], self.out["kinds/yield-strategies/"])
+        with self.assertRaises(AssertionError):
+            FP.check(o, self.L, self.w["nums"])
+
+    def test_a_stricter_chain_on_the_kind_pages(self):
+        # the kind tables print the chain pages' cells: a protocol graded protective reads "chain stricter than documented" on every
+        # page that lists it, the first lines count it apart from "agree", and a moved count fails the build check
+        seven = {s for s, p in self.F.items() if p["docs"]["kind"] == "stricter"}
+        self.assertEqual(len(seven), 7)
+        seen = []
+        for pg in FP.KIND_PAGES:
+            rel = f"kinds/{pg}/"
+            for _, c in FP._list_rows(self.out[rel]):
+                slug = re.match(r'<a href="\.\./\.\./protocols/([a-z0-9-]+)/">', c["Protocol"]).group(1)
+                self.assertEqual(c["Documents and chain"] == "chain stricter than documented", slug in seven, (rel, slug))
+                seen += [slug] if slug in seven else []
+            k = sum(r["p"]["slug"] in seven for r in self.L[rel]["rows"])
+            part = f'; for <span data-n="stricter">{k:,}</span> the chain is stricter than documented'
+            self.assertEqual(self.out[rel].count(part), 1 if k else 0, rel)
+            self.assertEqual('data-n="stricter"' in self.out[rel], bool(k), rel)
+        self.assertEqual(set(seen), seven)
+        self.assertEqual(len(seen), sum(1 + bool(self.F[s]["kind2"]) for s in seven))
+        rel = next(f"kinds/{pg}/" for pg in FP.KIND_PAGES if 'data-n="stricter"' in self.out[f"kinds/{pg}/"])
+        k = re.search(r'<span data-n="stricter">(\d+)</span>', self.out[rel]).group(1)
+        for old, new in ((f'<span data-n="stricter">{k}</span>', f'<span data-n="stricter">{int(k) + 1}</span>'),
+                         ("<td data-label=\"Documents and chain\">chain stricter than documented</td>", "<td data-label=\"Documents and chain\">agree</td>")):
+            o = dict(self.out)
+            o[rel] = self.out[rel].replace(old, new, 1)
+            self.assertNotEqual(o[rel], self.out[rel], old)
+            with self.assertRaises(AssertionError, msg=old):
+                FP.check(o, self.L, self.w["nums"])
+
+    def test_dates_and_headings_style(self):
+        # the pages by kind and their hub carry one page-local <style>: a date stays on one line, a heading's lines are balanced;
+        # no other page carries it and docs/styles.css is not edited for it
+        self.assertEqual(FP.KIND_CSS, "<style>.memo time{white-space:nowrap}.memo h1,.memo h2,.memo h3{text-wrap:balance}</style>")
+        for rel in FP.KIND_RELS:
+            head = self.out[rel].split("</head>", 1)[0]
+            self.assertEqual(head.count("<style"), 1, rel)
+            self.assertIn(FP.KIND_CSS, head, rel)
+            body = self.out[rel].split("<main", 1)[1].split("</main>", 1)[0]
+            self.assertTrue(re.findall(r"\d{4}-\d\d-\d\d", body), rel)
+            self.assertEqual(len(re.findall(r"\d{4}-\d\d-\d\d", re.sub(r"<[^>]+>", " ", body))),
+                             len(re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)" data-(?:reading|change)-date>\1</time>', body)), rel)
+        for rel in FP.PAGES:
+            self.assertNotIn(FP.KIND_CSS, self.out[rel], rel)
+        self.assertNotIn("text-wrap", read("docs", "styles.css"))
+
+    def test_order_and_sitemap(self):
+        first = self.L["kinds/"]["first"]
+        main = [FP.KINDS_ON[pg][0] for pg in FP.KIND_PAGES if pg != FP.KIND_OTHER]
+        self.assertEqual(main, sorted(main, key=lambda k: (-first[k], k.lower())))
+        self.assertEqual(FP.KIND_PAGES[-1], FP.KIND_OTHER)
+        sm = read("docs", "sitemap.xml")
+        for rel in FP.KIND_RELS:
+            day = re.findall(r'<time datetime="([\d-]+)" data-change-date>', self.out[rel])
+            self.assertEqual(len(day), 1, rel)
+            self.assertEqual(sm.count(f"<url><loc>{BS.BASE_URL}/{rel}</loc><lastmod>{day[0]}</lastmod></url>"), 1, rel)
+            self.assertGreaterEqual(day[0], FP.KINDS_PIN[0])
+        for rel in FP.PAGES:   # the pages for assistants are in it too, each once with the change date of its first lines
+            day = re.findall(r'<time datetime="([\d-]+)" data-change-date>', self.out[rel])
+            self.assertTrue(day, rel)
+            self.assertEqual(sm.count(f"<url><loc>{BS.BASE_URL}/{rel}</loc><lastmod>{day[0]}</lastmod></url>"), 1, rel)
+        self.assertEqual(sm.count("<url><loc>"), 391 + len(FP.KIND_RELS))
 
 
 if __name__ == "__main__":

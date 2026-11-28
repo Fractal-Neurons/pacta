@@ -982,11 +982,11 @@ class Scorecard87(unittest.TestCase):
     @staticmethod
     def _unlinked(b):
         """a record page without what the pages for assistants add to it: the links block under its lede (tools/fact_pages.py
-        record_links) and the footer's Guides and lists column (build_site.footer from fact_pages.GUIDES; its grid class with it),
+        record_links) and the footer's Guides and lists column (build_site.footer from fact_pages.FOOTER_GUIDES; its grid class with it),
         each exactly once"""
         b, k = re.subn(rb'\n<nav class="fact-links" aria-label="Lists this record is on" data-fact-links>.*?</nav>(?=</header>)', b"", b, count=1)
         b, n = re.subn(rb'<div class="ftr-grid ftr-cols5">', b'<div class="ftr-grid">', b)
-        b, m = re.subn(rb'<div><h2>Guides and lists</h2><ul>(?:<li><a href="[^"]*">[^<]*</a></li>){9}</ul></div>(?=<div><h2>Company</h2>)', b"", b)
+        b, m = re.subn(rb'<div><h2>Guides and lists</h2><ul>(?:<li><a href="[^"]*">[^<]*</a></li>){10}</ul></div>(?=<div><h2>Company</h2>)', b"", b)
         assert (k, n, m) == (1, 1, 1), (k, n, m)
         return b
 

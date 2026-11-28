@@ -96,7 +96,7 @@ def no_watch_24h(t):
     return WATCH_24H_RE.sub("", t)
 
 
-NON_PROTOCOL_PAGES = 54                                                  # docs/**/*.html pages that are not /protocols/<slug>/ (40: + /curators/ /scan/ /webhook/ /seal/ /miniapp/, + the Cap, Compound V3 and Lista Lending briefs; 43: + /sponsor/; 44: + /check/; 45: + /proof/moonwell-cbeth/; 54: + the 9 pages for assistants of tools/fact_pages.py)
+NON_PROTOCOL_PAGES = 65                                                  # docs/**/*.html pages that are not /protocols/<slug>/ (40: + /curators/ /scan/ /webhook/ /seal/ /miniapp/, + the Cap, Compound V3 and Lista Lending briefs; 43: + /sponsor/; 44: + /check/; 45: + /proof/moonwell-cbeth/; 54: + the 9 pages for assistants of tools/fact_pages.py; 65: + its 11 pages by kind)
 
 
 def check(name, ok, detail=""):
@@ -1161,7 +1161,7 @@ def main(argv=None):
     cc_files = sorted(glob.glob(os.path.join(DOCS, "**", "*.html"), recursive=True)) + [os.path.join(ROOT, f) for f in ("docs/llms.txt", "docs/llms-full.txt", "docs/SKILL.md", "README.md")]
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     import fact_pages as FP_
-    fp_own = {os.path.join(DOCS, r_, "index.html") for r_ in FP_.PAGES}
+    fp_own = {os.path.join(DOCS, r_, "index.html") for r_ in FP_.PAGES + FP_.KIND_RELS}
 
     def own_counts(f, t_):
         return set(FP_.first_lines_counts(t_)[0].values()) if f in fp_own else ()
@@ -1296,6 +1296,9 @@ def main(argv=None):
         sys.path.insert(0, os.path.join(ROOT, "tools"))
         sys.dont_write_bytecode = True
         import build_site as BSF
+        # the pages for assistants (tools/fact_pages.py PAGES) carry their first lines' data-change-date; the pages by kind (KIND_RELS)
+        # their own change date, also from pinned data: the later of the kinds table's pinned day (KINDS_PIN) and the page's newest
+        # reading (checked with the pages by kind below)
         import fact_pages as FPSM
         sm_pairs = [(u.find("{http://www.sitemaps.org/schemas/sitemap/0.9}loc").text,
                      u.find("{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod").text)
@@ -1304,11 +1307,13 @@ def main(argv=None):
                                  json.loads(read("docs/api/v1/onboarding.json")) if os.path.exists(os.path.join(DOCS, "api", "v1", "onboarding.json")) else None)
         fp_want = {f"{base}/{r_}": re.search(r'<time datetime="(\d{4}-\d\d-\d\d)" data-change-date>',
                                              read(f"docs/{r_}index.html")).group(1) for r_ in FPSM.PAGES}
-        sm_bad = [(loc_, lm_) for loc_, lm_ in sm_pairs if lm_ != fp_want.get(loc_, want_day)]
-        wall = [f for f in ("tools/build_site.py", "tools/build_b2a_feeds.py", "tools/build_lookup.py")
+        kind_locs = {f"{base}/{r_}" for r_ in FPSM.KIND_RELS}
+        sm_bad = [(loc_, lm_) for loc_, lm_ in sm_pairs if loc_ not in kind_locs and lm_ != fp_want.get(loc_, want_day)]
+        wall = [f for f in ("tools/build_site.py", "tools/build_b2a_feeds.py", "tools/build_lookup.py", "tools/fact_pages.py")
                 if re.search(r"date\.today\(|datetime\.now\(|datetime\.utcnow\(|time\.time\(|time\.gmtime\(\)|time\.localtime\(", read(f))]
-        check("sitemap <lastmod> is deterministic: every entry = pinned-data date (or Wave 1 data-change-date), 391 total entries, "
-              "no wall-clock call in the build scripts (Codex F3)", not sm_bad and len(sm_pairs) == 391 and fp_want.keys() <= locs and not wall,
+        check("sitemap <lastmod> is deterministic: every entry = pinned-data date (or Wave 1 data-change-date; the pages by kind their own "
+              "pinned change date, checked with them below), 391 total entries + the pages by kind, no wall-clock call in the build scripts (Codex F3)",
+              not sm_bad and len(sm_pairs) == 391 + len(kind_locs) and fp_want.keys() <= locs and kind_locs <= locs and not wall,
               f"bad {sm_bad[:5]} count {len(sm_pairs)} want {want_day}; wall-clock in {wall}")
     except ET.ParseError as e:
         check("sitemap.xml parses", False, str(e))
@@ -1999,20 +2004,23 @@ def main(argv=None):
     # /mcp/ (the three use pages); W9: llms.txt and llms-full.txt carry one Guides and lists section each, the GUIDES lines in order,
     # with no figure; nothing links to /learn/ itself (no page of its own)
     g_rels = [g_[0] for g_ in FP_.GUIDES]
+    f_rels = [g_[0] for g_ in FP_.FOOTER_GUIDES]                     # the footer column: GUIDES with the hub of the pages by kind
+    l_rels = [g_[0] for g_ in FP_.LLMS_GUIDES]                       # llms.txt / llms-full.txt: GUIDES with the hub and every kind page
     hrefs_ = lambda t_: re.findall(r'href="([^"]*)"', t_)
     pre_ok = lambda h_, rel_: h_.endswith(rel_) and re.fullmatch(r"(?:\.\./)*|/", h_[:-len(rel_)]) is not None
     ftr_cols = {r_: re.search(r'<div class="ftr-grid ftr-cols5">.*?<div><h2>Guides and lists</h2><ul>(.*?)</ul></div><div><h2>Company</h2>', t_, re.S)
                 for r_, t_ in pages.items() if 'class="ftr"' in t_}
-    ftr_bad = [r_ for r_, m_ in ftr_cols.items() if not m_ or len(hrefs_(m_.group(1))) != len(g_rels)
-               or not all(pre_ok(h_, g_) for h_, g_ in zip(hrefs_(m_.group(1)), g_rels))]
+    ftr_bad = [r_ for r_, m_ in ftr_cols.items() if not m_ or len(hrefs_(m_.group(1))) != len(f_rels)
+               or not all(pre_ok(h_, g_) for h_, g_ in zip(hrefs_(m_.group(1)), f_rels))]
     home_g = re.search(r'<nav class="home-guides" aria-label="Guides and lists" data-home-guides>(.*?)</nav>', read("docs/index.html"), re.S)
     mcp_g = re.search(r"<p data-mcp-guides>(.*?)</p>", read("docs/mcp/index.html"), re.S)
     learn_bare = [r_ for r_, t_ in pages.items() if re.search(r'href="(?:(?:\.\./)*|/|https://pacta\.wtf/)learn/"', t_)]
     llms_t_, llmsf_t_ = read("docs/llms.txt"), read("docs/llms-full.txt")
     llms_sec_ok = ("\n".join(FP_.llms_lines(BS.BASE_URL, md=True)) + "\n\n" in llms_t_ and "\n".join(FP_.llms_lines(B2A.BASE, md=False)) + "\n\n" in llmsf_t_
-                   and all(sum(f"{BS.BASE_URL}/{r_}" in l_ for l_ in t_.split("\n")) == 1 for t_ in (llms_t_, llmsf_t_) for r_ in g_rels)
+                   and all(sum(bool(re.search(re.escape(f"{BS.BASE_URL}/{r_}") + r"(?=[):\s]|$)", l_)) for l_ in t_.split("\n")) == 1
+                           for t_ in (llms_t_, llmsf_t_) for r_ in l_rels)
                    and llms_t_.count("## Guides and lists") == llmsf_t_.count("## Guides and lists") == 1
-                   and not [g_ for g_ in FP_.GUIDES if re.search(r"\d", re.sub(r"\bx402\b|\b1 of 1\b", "", g_[2]))]
+                   and not [g_ for g_ in FP_.LLMS_GUIDES if re.search(r"\d", re.sub(r"\bx402\b|\b1 of 1\b", "", g_[2]))]
                    and not re.search(r"pacta\.wtf/learn/(?:[)\s:]|$)", llms_t_ + llmsf_t_, re.M))
     # W10: the count a list or chain page's description leads with is the number of its rows
     desc_n = {r_: {re.match(r"(\d+) DeFi protocols ", html.unescape(c_)).group(1) if re.match(r"(\d+) DeFi protocols ", html.unescape(c_)) else None
@@ -2084,10 +2092,11 @@ def main(argv=None):
             and all(f"<url><loc>{BS.BASE_URL}/{r_}</loc><lastmod>"
                     + re.search(r'<time datetime="(\d{4}-\d\d-\d\d)" data-change-date>', fp[r_]).group(1) + "</lastmod></url>"
                     in read("docs/sitemap.xml") for r_ in FP_.PAGES),
-        "W9: one Guides and lists section in llms.txt and llms-full.txt (each page once, in order, no figure)": llms_sec_ok,
-        "W8: linked from the home page block, every footer's Guides and lists column and /mcp/ (the three use pages); 0 links to /learn/":
+        "W9: one Guides and lists section in llms.txt and llms-full.txt (each page once, the pages by kind with them, in order, no figure)": llms_sec_ok,
+        "W8: linked from the home page block (and the pages by kind), every footer's Guides and lists column (and the hub of the pages "
+        "by kind) and /mcp/ (the three use pages); 0 links to /learn/":
             sorted(set(FP_.PAGES)) == sorted(g_rels) and bool(ftr_cols) and not ftr_bad and not learn_bare
-            and bool(home_g) and [h_ for h_ in hrefs_(home_g.group(1))] == g_rels
+            and bool(home_g) and [h_ for h_ in hrefs_(home_g.group(1))] == g_rels + FP_.KIND_RELS
             and bool(mcp_g) and hrefs_(mcp_g.group(1)) == ["../" + g_[0] for g_ in FP_.GUIDE_USE],
         "W10: each list and chain page's description leads with its row count": all(v_ == {str(fp_n[r_][1])} for r_, v_ in desc_n.items()),
     }
@@ -2095,6 +2104,93 @@ def main(argv=None):
           "/chains/ethereum/ + /chains/base/, 3 use pages, /listed/; first-line counts = rows (rule a); no grade words; use-page limits, prices, "
           "routes and tools from the site's own lists, page:button copy markers; the links block on every record page; in no sitemap, feed or llms file",
           all(fp_ok.values()), str([k_ for k_, v_ in fp_ok.items() if not v_]))
+
+    # Pages by kind (tools/fact_pages.py KINDS): the hub /kinds/ and one page per kind, the kind of each record read from the hand-made
+    # table data/protocol-kinds.tsv (its SHA-256 pinned in KINDS_PIN). Recomputed here from the built HTML and the table alone: each
+    # count in a page's first lines is its printed rows, the rows are the table's (by first or second kind as marked), each record page
+    # links its kind page or pages and five or fewer others of its first kind, and each page is in sitemap.xml with its own change date.
+    def kind_pages_check():
+        import hashlib as hl_
+        kraw_ = open(os.path.join(ROOT, *FP_.KINDS_SRC), "rb").read()
+        rec_slugs_ = {os.path.basename(os.path.dirname(f_)) for f_ in rec_pages}
+        ktab_, kbad_ = FP_.read_kinds(kraw_, rec_slugs_)
+        kp_ = {r_: read(f"docs/{r_}index.html") for r_ in FP_.KIND_RELS}
+        kart_ = {r_: t_.split('<article class="memo" data-page=', 1)[-1].split("</article>", 1)[0] for r_, t_ in kp_.items()}
+        sm_ = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>", read("docs/sitemap.xml")))
+        k_ok = {"the table: SHA-256 = KINDS_PIN, no problem against the published records": hl_.sha256(kraw_).hexdigest() == FP_.KINDS_PIN[1]
+                and not kbad_ and len(ktab_) == n_all == len(rec_slugs_)}
+        on_page_ = {pg_: [(s_, "first" if k1_ in FP_.KINDS_ON[pg_] else "second") for s_, (k1_, k2_) in sorted(ktab_.items())
+                          if k1_ in FP_.KINDS_ON[pg_] or k2_ in FP_.KINDS_ON[pg_]] for pg_ in FP_.KIND_PAGES}
+        kn_, rule_, rows_ok_, cells_ok_ = {}, [], [], []
+        for pg_ in FP_.KIND_PAGES:
+            r_ = f"kinds/{pg_}/"
+            ns_ = FP_.first_lines_counts(kp_[r_])[0]
+            lr_ = FP_._list_rows(kp_[r_])
+            got_ = FP_.kind_counts_html([c_ for _, c_ in lr_])
+            kn_[pg_] = got_
+            rule_.append({k_: ns_.get(k_, 0) for k_ in FP_.KIND_KEYS} == {k_: got_[k_] for k_ in FP_.KIND_KEYS}
+                         and got_["first"] + got_["second"] == got_["timelock"] + got_["zero"] + got_["tlnd"]
+                         == got_["multisig"] + got_["governor"] + got_["qnd"] == got_["docs"] + got_["agree"] + got_["stricter"] + got_["uncompared"] + got_["docsnd"] == got_["rows"]
+                         and {re.match(r"(\d+) DeFi protocols ", html.unescape(c_)).group(1) if re.match(r"(\d+) DeFi protocols ", html.unescape(c_)) else None
+                              for c_ in re.findall(r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"', kp_[r_])}
+                         == {str(got_["rows"])})
+            printed_ = sorted((re.match(r'<a href="\.\./\.\./protocols/([a-z0-9-]+)/">', c_["Protocol"]).group(1),
+                               "second" if "data-by-second" in c_["Protocol"] else "first") for _, c_ in lr_)
+            rows_ok_.append(printed_ == on_page_[pg_] and (pg_ == FP_.KIND_OTHER) == all("Kind" in c_ for _, c_ in lr_))
+            cells_ok_.append(not [c_ for _, c_ in lr_ if FP_.cells_disagree(FP_._txt(c_["Upgradeability"]), FP_._txt(c_["Timelock delay"]))])
+        khub_ = re.findall(r'<li data-kind-line="([a-z-]+)"><a href="([a-z-]+)/">.*?<span data-n="rows">([\d,]+)</span>.*?<span data-n="first">([\d,]+)</span>',
+                          kp_["kinds/"], re.S)
+        khub_n_ = FP_.first_lines_counts(kp_["kinds/"])[0]
+        cdays_ = {r_: re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)" data-change-date>', t_) for r_, t_ in kp_.items()}
+        rdays_ = {r_: re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)" data-reading-date>', t_) for r_, t_ in kp_.items()}
+        # the record pages: "Kind:" and "Second kind:" links as the table says; the others line names records of the same first kind
+        kl_bad_, oth_bad_ = [], []
+        for f_, m_ in zip(rec_pages, rec_links):
+            s_ = os.path.basename(os.path.dirname(f_))
+            k1_, k2_ = ktab_.get(s_, (None, None))
+            got_k_ = re.findall(r'<a href="\.\./\.\./(kinds/[^"]+)">(Kind|Second kind): ([^<]+)</a>', m_.group(1)) if m_ else []
+            want_k_ = [(FP_.kind_href(k1_), "Kind", html.escape(k1_, quote=True))] + ([(FP_.kind_href(k2_), "Second kind", html.escape(k2_, quote=True))] if k2_ else [])
+            if got_k_ != want_k_:
+                kl_bad_.append(s_)
+            for line_ in re.findall(r"<p class=\"s\" data-others>(.*?)</p>", m_.group(1) if m_ else ""):
+                os_ = re.findall(r'<a href="\.\./([a-z0-9-]+)/">', line_)
+                if not 0 < len(os_) <= 5 or s_ in os_ or any(ktab_[o_][0] != k1_ for o_ in os_) or f"of the same kind ({html.escape(k1_, quote=True)}):" not in line_:
+                    oth_bad_.append(s_)
+        k_ok.update({
+            "11 pages, one h1 each = the title tag; robots as every page": all(
+                re.findall(r"<title>([^<]*)</title>", t_) == re.findall(r"<h1>([^<]*)</h1>", t_) == [html.escape(FP_.TITLES[r_], quote=True)]
+                and re.findall(r'<meta name="robots" content="([^"]*)">', t_) == [BS.ROBOTS_META] for r_, t_ in kp_.items()),
+            "rule a: every count in the first lines is the printed rows; each fact's parts add up to the rows; description = rows": all(rule_),
+            "the rows are the table's, each marked by first or second kind; a Kind column on /kinds/other/ only": all(rows_ok_),
+            "/kinds/other/: each group's count (first lines and heading) is its table's rows": sorted(
+                (a_, int(v_)) for a_, v_ in re.findall(r'<span data-group-n="([a-z-]+)">(\d+)</span>', kp_[f"kinds/{FP_.KIND_OTHER}/"]))
+                == sorted([(FP_.KIND_OF[k_][1], sum(1 for k1_, k2_ in ktab_.values() if k_ in (k1_, k2_))) for k_ in FP_.KINDS_ON[FP_.KIND_OTHER]] * 2),
+            "the hub: one line per page in page order, each its page's rows and first-kind count; first kinds add up to every record":
+                [h_[0] for h_ in khub_] == [h_[1] for h_ in khub_] == FP_.KIND_PAGES
+                and all((int(h_[2]), int(h_[3])) == (kn_[h_[0]]["rows"], kn_[h_[0]]["first"]) for h_ in khub_)
+                and sum(int(h_[3]) for h_ in khub_) == khub_n_.get("total") == n_all
+                and sum(int(h_[2]) for h_ in khub_) == n_all + khub_n_.get("second", -1) == n_all + sum(1 for _, k2_ in ktab_.values() if k2_),
+            "the Upgradeability and Timelock delay cells of every row agree (cells_disagree)": all(cells_ok_),
+            "the kind sentence once on every page; no grade or judgement word": all(
+                t_.count(f'<p class="s" data-kind-note>{html.escape(FP_.KIND_NOTE, quote=True)}</p>') == 1 for t_ in kp_.values())
+                and not [h_ for a_ in kart_.values() for h_ in FP_.banned(a_)],
+            "change date: one per page, the later of KINDS_PIN's day and the page's newest reading (the hub: its newest page); in sitemap.xml "
+            "once each with that date": all(len(d_) == 1 for d_ in cdays_.values())
+                and all(cdays_[r_][0] == max(FP_.KINDS_PIN[0], *rdays_[r_]) and len(rdays_[r_]) == 1 for r_ in FP_.KIND_RELS[1:])
+                and cdays_["kinds/"][0] == max(cdays_[r_][0] for r_ in FP_.KIND_RELS[1:])
+                and all(read("docs/sitemap.xml").count(f"<loc>{BS.BASE_URL}/{r_}</loc>") == 1 and sm_.get(f"{BS.BASE_URL}/{r_}") == cdays_[r_][0]
+                        for r_ in FP_.KIND_RELS),
+            "not in feed.xml or feed.json": not [f_ for f_ in ("feed.xml", "api/v1/feed.json") for r_ in FP_.KIND_RELS if f"{BS.BASE_URL}/{r_}" in read("docs/" + f_)],
+            "every record page links its kind page or pages as the table says": not kl_bad_ and len(rec_links) == n_all,
+            "others: 1 to 5 records of the same first kind, never the record itself": not oth_bad_,
+        })
+        krows_ = ", ".join(f"{pg_} {kn_[pg_]['rows']}" for pg_ in FP_.KIND_PAGES)
+        check(f"pages by kind: /kinds/ and {len(FP_.KIND_PAGES)} kind pages ({krows_}); "
+              "the table data/protocol-kinds.tsv pinned and checked; first-line counts = printed rows (rule a); rows = the table; the two cells agree; "
+              "the kind sentence; record pages link their kinds; in sitemap.xml with each page's change date",
+              all(k_ok.values()), str([k_ for k_, v_ in k_ok.items() if not v_]) + f" kind links {kl_bad_[:5]} others {oth_bad_[:5]}")
+
+    kind_pages_check()
 
     glama = json.loads(read("glama.json"))
     smith = read("smithery.yaml")

@@ -1,5 +1,5 @@
-"""Pages for assistants: lists by one checked fact, a page per chain, three use pages, /listed/, and the links block on every
-/protocols/<slug>/ page.
+"""Pages for assistants: lists by one checked fact, a page per chain, three use pages, /listed/, the pages by kind of protocol, and
+the links block on every /protocols/<slug>/ page.
 
 Every number on these pages is computed at build time from the published records (docs/api/v1/index.json and rpc-pinned.json),
 through the five control facts build_site.scorecards() derives from them: the same facts each record page shows. A fact the
@@ -15,10 +15,14 @@ The pages:
                            from the site's own price and tool lists (tools/build_b2a_feeds.py, checked against docs/api/v1/
                            openapi.json at build time); every example answer generated from a record, with its block and date
   /listed/                 the listings Pacta is on (LISTINGS: each one checked over HTTP on 28 Nov 2026)
+  /kinds/, /kinds/<kind>/  the hub and one page per kind of protocol (nine kinds, and /kinds/other/ for the six smaller ones), each
+                           with the chain page's table and a Chain column; the kind of each record is read from the hand-made table
+                           data/protocol-kinds.tsv (KINDS_PIN), never from a word rule
 No list of protocols "with no upgrade path": no record field says a protocol has no proxy and no admin who can replace the code
 (the upgrade fact only says a sampled contract is not a proxy), so that page is not built.
 
-The pages carry no grade and no score; sitemap.xml, feed.xml and llms.txt do not list them (their entries are added separately).
+The pages carry no grade and no score. llms.txt and llms-full.txt list them all (LLMS_GUIDES); sitemap.xml lists them all, each
+with its own change date; feed.xml lists none.
 """
 import datetime as dt
 import glob
@@ -78,17 +82,83 @@ GUIDES = (
     ("listed/", "Where Pacta is listed", DESC["listed/"]))
 GUIDE_USE = [g for g in GUIDES if g[0].startswith("learn/")]
 
+# ---- pages by kind of protocol: /kinds/ (the hub) and one page per kind. The kind of each record comes from ONE hand-made table,
+# data/protocol-kinds.tsv (four columns: slug, name, kind, second kind; LF, tab-separated), never from a word rule at build time.
+# Each record has one first kind and at most one second kind, both from the closed list KINDS, and is listed on the page of each.
+# The six smaller kinds share /kinds/other/, grouped by kind, each group with its anchor there. KINDS_PIN holds the day the table
+# last changed with its SHA-256: a changed table fails the build until the pin is set again, and that day is part of each kind
+# page's change date (the later of it and the page's newest reading).
+KINDS_SRC = ("data", "protocol-kinds.tsv")
+KINDS_PIN = ("2026-11-28", "2e36ad12c53e6ce38ba4ca2c99de3d9b6712e0d5d4cf78e32b7b8ca18eaac641")
+KINDS_HEAD = ("slug", "name", "kind", "second kind")        # the header, exactly; the columns are read by position
+KIND_OTHER = "other"
+# (kind, its page under /kinds/, its anchor on /kinds/other/, its link label on the home page), in page order: the pages by how many
+# records have the kind as their first kind, most first (then by name), the smaller kinds on one page, last, in the same order there.
+# build() fails when the table's counts no longer give this order.
+KINDS = (
+    ("Yield strategies and products", "yield-strategies", None, "Yield strategies"),
+    ("Bridges, rollups and cross-chain messaging", "bridges-rollups", None, "Bridges and rollups"),
+    ("Staking, liquid staking and restaking", "staking", None, "Staking"),
+    ("Stablecoins and synthetic dollars", "stablecoins", None, "Stablecoins"),
+    ("Lending", "lending", None, "Lending"),
+    ("Curated and managed vaults", "curated-vaults", None, "Curated vaults"),
+    ("Exchanges", "exchanges", None, "Exchanges"),
+    ("Derivatives and leverage", "derivatives", None, "Derivatives"),
+    ("Real-world assets", "real-world-assets", None, "Real-world assets"),
+    ("Infrastructure and other", KIND_OTHER, "infrastructure", None),
+    ("Launchpads, funding and token locks", KIND_OTHER, "launchpads", None),
+    ("NFT and social", KIND_OTHER, "nft-social", None),
+    ("Prediction and betting", KIND_OTHER, "prediction", None),
+    ("Cover and insurance", KIND_OTHER, "cover-insurance", None),
+    ("Privacy", KIND_OTHER, "privacy", None),
+)
+KIND_OF = {k: (pg, a) for k, pg, a, _ in KINDS}
+KIND_PAGES = list(dict.fromkeys(pg for _, pg, _, _ in KINDS))
+KIND_RELS = ["kinds/"] + [f"kinds/{pg}/" for pg in KIND_PAGES]
+KINDS_ON = {pg: [k for k, p_, _, _ in KINDS if p_ == pg] for pg in KIND_PAGES}
+OTHER_LABEL = "Other kinds"
+KIND_LABEL = {**{pg: lbl for _, pg, _, lbl in KINDS if lbl}, KIND_OTHER: OTHER_LABEL}
+KIND_NOTE = "The kind is Pacta's own reading of what the protocol is, from its record. It is a label for finding, not a judgement."
+NUM_WORDS = ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+# a page title names the protocols; where the kind's name alone is not a plural thing, the title adds "protocols" to it ("Lending"
+# has nothing for "them" to point at). The kind's name stays as it is everywhere else (first lines, links, notes, assistants' files).
+KIND_TITLE = {"staking": "Staking, liquid staking and restaking protocols", "lending": "Lending protocols",
+              "derivatives": "Derivatives and leverage protocols", "real-world-assets": "Real-world asset protocols"}
+TITLES.update({"kinds/": "DeFi protocols by kind: who can change them, and how fast",
+               **{f"kinds/{pg}/": f"{KIND_TITLE.get(pg, k)}: who can change them, and how fast" for k, pg, _, _ in KINDS if pg != KIND_OTHER},
+               f"kinds/{KIND_OTHER}/": "Other kinds of protocol: who can change them, and how fast"})
+_READ = "how each can be upgraded, the timelock delay and the fewest signers needed, read from the chain"
+KIND_HUB = ("kinds/", "Protocols by kind",
+            "The DeFi protocols Pacta has checked, one page per kind of protocol (lending, staking, bridges, stablecoins and more), "
+            "each page with " + _READ.replace("each can", "every protocol on it can") + ". The kind is Pacta's own reading of each record.")
+KIND_GUIDES = tuple((f"kinds/{pg}/", KIND_LABEL[pg],
+                     f"Every DeFi protocol Pacta has checked whose kind is {KINDS_ON[pg][0]}: {_READ}." if pg != KIND_OTHER else
+                     f"Every DeFi protocol Pacta has checked of the {NUM_WORDS[len(KINDS_ON[pg])]} smaller kinds, grouped by kind "
+                     f"({'; '.join(KINDS_ON[pg])}): {_READ}.") for pg in KIND_PAGES)
+# the footer column gets the hub after the chain pages; llms.txt and llms-full.txt get the hub and every kind page there
+_AT = [g[0] for g in GUIDES].index("listed/")
+FOOTER_GUIDES = GUIDES[:_AT] + (KIND_HUB,) + GUIDES[_AT:]
+LLMS_GUIDES = GUIDES[:_AT] + (KIND_HUB,) + KIND_GUIDES + GUIDES[_AT:]
+
+
+def kind_href(kind):
+    """the page of a kind, relative to the site root: kinds/<page>/, or kinds/other/#<anchor> for a smaller kind"""
+    pg, a = KIND_OF[kind]
+    return f"kinds/{pg}/" + (f"#{a}" if a else "")
+
 
 def guide_links(H, pre, guides=GUIDES):
     return [f'<a href="{pre}{rel}">{H.E(label)}</a>' for rel, label, _ in guides]
 
 
 def home_guides(H, pre=""):
-    """the block on the home page: the three use pages, then the lists and /listed/"""
+    """the block on the home page: the three use pages, then the lists and /listed/, then the hub and the kind pages"""
     lists = [g for g in GUIDES if g not in GUIDE_USE]
+    kinds = [("kinds/", "All kinds", None)] + list(KIND_GUIDES)
     return ('<nav class="home-guides" aria-label="Guides and lists" data-home-guides>'
             f'<p class="s" style="margin-top:24px"><b>How to use Pacta:</b> {H.SEP.join(guide_links(H, pre, GUIDE_USE))}</p>'
-            f'<p class="s" style="margin-top:8px"><b>Lists from the records:</b> {H.SEP.join(guide_links(H, pre, lists))}</p></nav>')
+            f'<p class="s" style="margin-top:8px"><b>Lists from the records:</b> {H.SEP.join(guide_links(H, pre, lists))}</p>'
+            f'<p class="s" style="margin-top:8px"><b>Protocols by kind:</b> {H.SEP.join(guide_links(H, pre, kinds))}</p></nav>')
 
 
 def mcp_guides(H, pre="../"):
@@ -99,14 +169,16 @@ def mcp_guides(H, pre="../"):
 
 def llms_lines(base, md):
     """the "Guides and lists" section of llms.txt (md: markdown links) and llms-full.txt (plain addresses)"""
-    return ["## Guides and lists"] + [f"- [{base}/{rel}]({base}/{rel}): {line}" if md else f"- {base}/{rel}: {line}" for rel, _, line in GUIDES]
+    return ["## Guides and lists"] + [f"- [{base}/{rel}]({base}/{rel}): {line}" if md else f"- {base}/{rel}: {line}" for rel, _, line in LLMS_GUIDES]
 
 
 # the use pages' copy buttons: which page and which button, never what was copied (the counting is not switched on here)
 COPY_MARKERS = ("who-can-upgrade:call", "who-can-upgrade:connect", "check-before-deposit:call", "connect-mcp-agent:claude-code",
                 "connect-mcp-agent:cursor")
 assert sorted(g[0] for g in GUIDES) == sorted(PAGES) and len({g[1] for g in GUIDES}) == len(GUIDES)
-assert not [g for g in GUIDES if re.search(r"\d", re.sub(r"\bx402\b|\b1 of 1\b", "", g[2]))], "a figure in an llms line"
+assert sorted(g[0] for g in LLMS_GUIDES) == sorted(PAGES + KIND_RELS) and len({g[1] for g in LLMS_GUIDES}) == len(LLMS_GUIDES)
+assert not [g for g in LLMS_GUIDES if re.search(r"\d", re.sub(r"\bx402\b|\b1 of 1\b", "", g[2]))], "a figure in an llms line"
+assert len(KIND_OF) == len(KINDS) and all(re.fullmatch(r"[a-z-]+", pg) and (a is None) == (pg != KIND_OTHER) for _, pg, a, _ in KINDS)
 BANNED = re.compile(r"\b(?:grade[sd]?|scores?|scored|safe|unsafe|safer|safest|risky|riskier|best|worst)\b", re.I)
 
 
@@ -284,7 +356,6 @@ def protocol_facts(H, idx, sp, cards):
              "category": es[0].get("category", ""), "newest": {}}
         for e in es:
             p["newest"][H.chain_of(e)] = max(int(e["block_number"]), p["newest"].get(H.chain_of(e), 0))
-        p["baskets"] = [k for k in H.baskets_of(p["category"], p["chains"]) if k != "base"]
         up = _factor(card, "upgrade")
         p["upgrade"] = {"state": up["state"], "text": up["value"], "seconds": upgrade_delay(up["value"])}
         # timelock floor
@@ -440,23 +511,94 @@ def lists(F):
                             "one": [p for p in ps if sum(c_ in p["chains"] for c_ in CHAIN_PAGES) == 1],
                             "neither": [p for p in ps if not any(c_ in p["chains"] for c_ in CHAIN_PAGES)],
                             "other_chains": [p for p in ps if set(p["chains"]) - set(CHAIN_PAGES)]} for c in CHAIN_PAGES},
+        **kind_lists(ps),
     }
 
 
-def basket_label(H, k):
-    return next(lbl for key, lbl, _, _ in H.BASKETS if key == k)
+def read_kinds(raw, slugs):
+    """The kinds table (bytes of data/protocol-kinds.tsv) against the published records' slugs: ({slug: (first kind, second kind or
+    None)}, the problems). A problem fails the build: a published record with no row, a row whose slug is no published record (or
+    a slug twice), a kind or second kind outside the closed list KINDS, the same first and second kind, a row without its four
+    columns, a header that is not slug / name / kind / second kind, CR line ends, and first kinds that do not sum to the number of
+    records."""
+    bad = []
+    t = raw.decode("utf-8")
+    if "\r" in t:
+        bad.append("CR line ends (the table is LF)")
+    lines = t.split("\n")
+    if lines and lines[-1] == "":
+        lines = lines[:-1]
+    head = lines[0].split("\t") if lines else []
+    if tuple(head) != KINDS_HEAD:
+        bad.append(f"header {head} ({len(head)} columns)")
+    out, seen = {}, set()
+    for n, line in enumerate(lines[1:], 2):
+        c = line.split("\t")
+        if len(c) != len(KINDS_HEAD):
+            bad.append(f"line {n}: {len(c)} columns")
+            continue
+        slug, k1, k2 = c[0], c[2], c[3] or None
+        if slug in seen:
+            bad.append(f"line {n}: {slug} a second time")
+        seen.add(slug)
+        if slug not in slugs:
+            bad.append(f"line {n}: {slug} is no published record")
+        for k in (k1, k2):
+            if k is not None and k not in KIND_OF:
+                bad.append(f"line {n}: {slug}: kind {k!r} is outside the closed list")
+        if k1 == k2:
+            bad.append(f"line {n}: {slug}: the same first and second kind")
+        out[slug] = (k1, k2)
+    bad += [f"{s}: a published record with no row" for s in sorted(set(slugs) - set(out))]
+    firsts = {}
+    for k1, _ in out.values():
+        firsts[k1] = firsts.get(k1, 0) + 1
+    if sum(firsts.values()) != len(slugs):
+        bad.append(f"first kinds sum to {sum(firsts.values())}, not {len(slugs)} records")
+    return out, bad
+
+
+def load_kinds(root, slugs):
+    """read_kinds() of the table in the repository, its SHA-256 checked against KINDS_PIN; the build fails on any problem.
+    Returns ({slug: (kind, second kind)}, the report line)."""
+    with open(os.path.join(root, *KINDS_SRC), "rb") as fh:
+        raw = fh.read()
+    sha = hashlib.sha256(raw).hexdigest()
+    assert sha == KINDS_PIN[1], f"{'/'.join(KINDS_SRC)} changed; set KINDS_PIN = (<the day of the change>, {sha!r})"
+    kinds, bad = read_kinds(raw, slugs)
+    assert not bad, f"{'/'.join(KINDS_SRC)}: " + "; ".join(bad)
+    n2 = sum(1 for _, k2 in kinds.values() if k2)
+    return kinds, (f"{'/'.join(KINDS_SRC)} (sha256 {sha}, pinned {KINDS_PIN[0]}): {len(kinds)} rows = {len(slugs)} published records; "
+                   f"0 records with no row, 0 rows for no published record, 0 kinds outside the closed list of {len(KINDS)}, 0 rows with "
+                   f"the same first and second kind; first kinds sum to {len(slugs)}; {n2} rows carry a second kind: OK")
+
+
+def kind_lists(ps):
+    """The rows of each kind page: every protocol whose first or second kind is on the page, with the kind and whether it is here
+    by its first or second kind; by kind (the page's order), then by name, A to Z. Fails when the first-kind counts no longer give
+    the page order of KINDS (most first, then by name)."""
+    first = {k: sum(p["kind"] == k for p in ps) for k in KIND_OF}
+    main = [KINDS_ON[pg][0] for pg in KIND_PAGES if pg != KIND_OTHER]
+    for ks in (main, KINDS_ON[KIND_OTHER]):
+        assert ks == sorted(ks, key=lambda k: (-first[k], k.lower())), ("reorder KINDS: the first-kind counts give another order",
+                                                                         [(k, first[k]) for k in ks])
+    out = {}
+    for pg in KIND_PAGES:
+        rows = [{"p": p, "kind": k, "by": "first" if p["kind"] == k else "second"}
+                for k in KINDS_ON[pg] for p in ps if k in (p["kind"], p["kind2"])]
+        out[f"kinds/{pg}/"] = {"rows": rows, "kinds": KINDS_ON[pg], "total": len(ps),
+                               "groups": {k: [r for r in rows if r["kind"] == k] for k in KINDS_ON[pg]}}
+    out["kinds/"] = {"total": len(ps), "second": sum(1 for p in ps if p["kind2"]), "first": first}
+    return out
 
 
 def others(F, slug, chain):
-    """Up to five protocols on the same chain in the same basket (its first basket in the site's basket order), by name, the ones
-    after it in name order (wrapping); a protocol with no basket gets five others on its chain."""
+    """Up to five protocols on the same chain with the same first kind, by name, the ones after it in name order (wrapping)."""
     p = F[slug]
-    b = p["baskets"][0] if p["baskets"] else None
-    group = sorted((q for q in F.values() if chain in q["chains"] and (b is None or (q["baskets"] and q["baskets"][0] == b))),
-                   key=lambda q: q["name"].lower())
+    group = sorted((q for q in F.values() if chain in q["chains"] and q["kind"] == p["kind"]), key=lambda q: q["name"].lower())
     i = next(n for n, q in enumerate(group) if q["slug"] == slug)
     rest = group[i + 1:] + group[:i]
-    return b, rest[:5]
+    return p["kind"], rest[:5]
 
 
 # ---- HTML ---------------------------------------------------------------------------------------------------------------------
@@ -483,9 +625,10 @@ def _rec(H, p, prefix, rid=None, text=None):
     return f'<a href="{H.E(href)}">{H.E(text or p["name"])}</a>'
 
 
-def page(H, idx, rel, desc, head_html, sections, crumbs=None, wide=False):
+def page(H, idx, rel, desc, head_html, sections, crumbs=None, wide=False, css=""):
     """The chrome of these pages: the site's top bar and footer, one h1 (= the title tag), the first lines straight under it.
-    wide: the site's wide container (memo-wide, as on /bounties/) for the long tables; the prose keeps its reading width."""
+    wide: the site's wide container (memo-wide, as on /bounties/) for the long tables; the prose keeps its reading width.
+    css: a page-local <style> in the head (KIND_CSS on the pages by kind); docs/styles.css is not edited."""
     depth = rel.count("/")
     pre = "../" * depth
     url = f"{H.BASE_URL}/{rel}"
@@ -507,7 +650,7 @@ def page(H, idx, rel, desc, head_html, sections, crumbs=None, wide=False):
 <script type="application/ld+json">{ld_json}</script>
 </body></html>
 """
-    return H.head(title, desc, url, prefix=pre, og_title=title) + "\n" + body
+    return H.head(title, desc, url, prefix=pre, og_title=title, extra=css) + "\n" + body
 
 
 _SOFT_TOK = re.compile(r"[^\s<>]{17,}")
@@ -599,7 +742,8 @@ def _call(H, chain=None):
 def read_next(H, pre, keys):
     lbl = {"control/timelock/": TITLES["control/timelock/"], "control/multisig/": TITLES["control/multisig/"],
            "docs-vs-chain/": TITLES["docs-vs-chain/"], "chains/ethereum/": "Protocols on Ethereum", "chains/base/": "Protocols on Base",
-           **{f"learn/{k}/": t for k, t in LEARN.items()}, "listed/": TITLES["listed/"]}
+           **{f"learn/{k}/": t for k, t in LEARN.items()}, "listed/": TITLES["listed/"], "kinds/": "DeFi protocols by kind",
+           **{f"kinds/{pg}/": KINDS_ON[pg][0] if pg != KIND_OTHER else OTHER_LABEL for pg in KIND_PAGES}}
     return "<ul>" + "".join(f'<li><a href="{pre}{k}">{H.E(lbl[k])}</a></li>' for k in keys) + "</ul>"
 
 
@@ -751,6 +895,25 @@ def docs_page(H, idx, L, times):
     return page(H, idx, "docs-vs-chain/", desc, head_html, secs, wide=True), {"rows": n, "stated": n, "left_out": {"documents not compared": u, "not determined": k, "agree": ag, "chain stricter than documented": st}, "compared": mc, "total": m, "date": day}
 
 
+def q_cell(p):
+    """the Fewest signers needed cell of a chain or kind page row"""
+    q = p["quorum"]
+    return f'{q["k"]} of {q["n"]}' if q["kind"] == "listed" else "token vote" if q["kind"] == "governor" else "not determined"
+
+
+def docs_cell(p):
+    """the Documents and chain cell of a chain or kind page row"""
+    return {"listed": "differ", "agree": "agree", "stricter": "chain stricter than documented", "uncompared": "not compared",
+            "nd": "not determined"}[p["docs"]["kind"]]
+
+
+HOW_TIMELOCK = ('<p data-how-timelock>How the Timelock delay column picks: a protocol can have more than one timelock. The column gives the '
+                'shortest delay read on any of its sampled controls, the upgrade path included, so one control with no delay makes it '
+                '“none on a sampled control”. Where the upgrade path waits longer, the cell also gives the upgrade path\'s delay. The '
+                'Upgradeability column is the upgrade path alone. “Not determined”: the published records do not settle the shortest '
+                'delay.</p>')
+
+
 def chain_page(H, idx, L, times, chain):
     rel = f"chains/{chain}/"
     rows, pre, cname = L[rel]["rows"], "../../", H.CHAINS[chain][0]
@@ -773,24 +936,150 @@ def chain_page(H, idx, L, times, chain):
                  f'{cover}The list runs by protocol name, A to Z. Newest reading {_date(day)}.</p>')
     trs = []
     for p in rows:
-        tl, q = p["timelock"], p["quorum"]
-        tl_t = H.E(tl_cell(p))
-        q_t = (f'{q["k"]} of {q["n"]}' if q["kind"] == "listed" else "token vote" if q["kind"] == "governor" else "not determined")
-        dv = {"listed": "differ", "agree": "agree", "stricter": "chain stricter than documented", "uncompared": "not compared",
-              "nd": "not determined"}[p["docs"]["kind"]]
-        trs.append([_rec(H, p, pre), H.E(p["upgrade"]["text"]), tl_t, q_t, dv, _blk(H, chain, p["newest"][chain])])
+        trs.append([_rec(H, p, pre), H.E(p["upgrade"]["text"]), H.E(tl_cell(p)), q_cell(p), docs_cell(p), _blk(H, chain, p["newest"][chain])])
     other = [c for c in CHAIN_PAGES if c != chain]
     secs = [("list", f"{n} protocols on {cname}, A to Z",
              _table(H, ["Protocol", "Upgradeability", "Timelock delay", "Fewest signers needed", "Documents and chain", "Newest block"], trs,
                     f"Protocols on {cname}, by name")
-             + '<p data-how-timelock>How the Timelock delay column picks: a protocol can have more than one timelock. The column gives the '
-               'shortest delay read on any of its sampled controls, the upgrade path included, so one control with no delay makes it '
-               '“none on a sampled control”. Where the upgrade path waits longer, the cell also gives the upgrade path\'s delay. The '
-               'Upgradeability column is the upgrade path alone. “Not determined”: the published records do not settle the shortest '
-               'delay.</p>'),
+             + HOW_TIMELOCK),
             ("next", "The lists", read_next(H, pre, ["control/timelock/", "control/multisig/", "docs-vs-chain/"] + [f"chains/{c}/" for c in other]
                                             + ["learn/who-can-upgrade/"]) + _call(H, chain))]
     return page(H, idx, rel, desc, head_html, secs, wide=True), {"rows": n, "stated": n, "timelock": a, "multisig": b, "docs": dn, "both": both, "one": one, "neither": nei, "total": m, "date": day}
+
+
+def _pl(n, one, many):
+    return one if n == 1 else many
+
+
+def kind_counts(rows):
+    """the counts a kind page's first lines give: rows by first and second kind, and each fact's states (they sum to the rows)"""
+    ps = [r["p"] for r in rows]
+    c = {"rows": len(rows), "first": sum(r["by"] == "first" for r in rows), "second": sum(r["by"] == "second" for r in rows)}
+    for key, fact, states in (("timelock", "timelock", {"timelock": "listed", "zero": "zero", "tlnd": "nd"}),
+                              ("quorum", "quorum", {"multisig": "listed", "governor": "governor", "qnd": "nd"}),
+                              ("docs", "docs", {"docs": "listed", "agree": "agree", "stricter": "stricter", "uncompared": "uncompared",
+                                                "docsnd": "nd"})):
+        for k, st in states.items():
+            c[k] = sum(p[fact]["kind"] == st for p in ps)
+    tl = sorted(p["timelock"]["seconds"] for p in ps if p["timelock"]["kind"] == "listed")
+    c["lo"], c["hi"] = (tl[0], tl[-1]) if tl else (None, None)
+    return c
+
+
+def kind_lede(H, c, what, groups, sort_words, day):
+    """A kind page's first lines, every number from kind_counts(): a zero part of a fact is left out of the sentence (its count is
+    then 0 to the check), the three facts themselves are always said."""
+    n, f, s = c["rows"], c["first"], c["second"]
+    rng = ("" if not c["timelock"] else f' (their shortest delays run from {H.E(say_dur(c["lo"]))} to {H.E(say_dur(c["hi"]))})' if c["lo"] < c["hi"]
+           else f' (the shortest delay is {H.E(say_dur(c["lo"]))}' + (" for each" if c["timelock"] > 1 else "") + ")")
+    tl = (f'For {_n(c["timelock"], "timelock")} of them a timelock delay was read{rng}'
+          + (f'; for {_n(c["zero"], "zero")} at least one sampled control has no delay' if c["zero"] else "")
+          + (f'; for {_n(c["tlnd"], "tlnd")} the delay is not determined' if c["tlnd"] else "") + ". ")
+    g = c["governor"]
+    q = (f'For {_n(c["multisig"], "multisig")} a signer threshold was read'
+         + (f'; {_n(g, "governor")} {_pl(g, "is", "are")} controlled by a token vote, not by signers' if g else "")
+         + (f'; for {_n(c["qnd"], "qnd")} it is not determined' if c["qnd"] else "") + ". ")
+    d = (f'For {_n(c["docs"], "docs")} the documents differ from the chain'
+         + (f'; for {_n(c["agree"], "agree")} they agree' if c["agree"] else "")
+         + (f'; for {_n(c["stricter"], "stricter")} the chain is stricter than documented' if c["stricter"] else "")
+         + (f'; for {_n(c["uncompared"], "uncompared")} they were not compared' if c["uncompared"] else "")
+         + (f'; for {_n(c["docsnd"], "docsnd")} a difference is not determined' if c["docsnd"] else "") + ". ")
+    return (f'<p class="lede" data-first-lines>This page lists the {_n(n, "rows")} {_pl(n, "protocol", "protocols")} we have checked {what}: '
+            f'{_n(f, "first")} {_pl(f, "is", "are")} here by {_pl(f, "its", "their")} first kind and {_n(s, "second")} by {_pl(s, "its", "their")} second. '
+            + (f"By kind: {groups}. " if groups else "") + f'{tl}{q}{d}{sort_words} Newest reading {_reading(day)}.</p>')
+
+
+# The pages by kind and their hub: two layout rules in the page's own <style> (style-src allows inline styles), so docs/styles.css
+# and every other page stay byte-identical. A date (each is a <time>) stays on one line at every width; each heading's lines are
+# balanced, so a heading that wraps does not leave one word alone on its last line.
+KIND_CSS = "<style>.memo time{white-space:nowrap}.memo h1,.memo h2,.memo h3{text-wrap:balance}</style>"
+
+
+def kind_note(H, cday):
+    """the sentence every kind page and the hub carry, and the page's change date"""
+    return f'<p class="s" data-kind-note>{H.E(KIND_NOTE)}</p>\n<p class="s">Changed {_date(cday)}.</p>'
+
+
+def kind_row(H, r, pre, with_kind):
+    """one row of a kind page: the chain page's cells plus the chain (and, on /kinds/other/, the kind); a row that is here by its
+    second kind says so under the protocol's name and links its first kind"""
+    p = r["p"]
+    prot = _rec(H, p, pre)
+    if r["by"] == "second":
+        prot += (f'<br><span class="s" data-by-second>Listed here by its second kind. First kind: '
+                 f'<a href="{pre}{kind_href(p["kind"])}">{H.E(p["kind"])}</a>.</span>')
+    return ([prot] + ([H.E(r["kind"])] if with_kind else [])
+            + [H.E(", ".join(H.CHAINS[c][0] for c in p["chains"])), H.E(p["upgrade"]["text"]), H.E(tl_cell(p)), q_cell(p), docs_cell(p),
+               "<br>".join(_blk(H, c, p["newest"][c]) for c in p["chains"])])
+
+
+KIND_COLS = ["Protocol", "Chain", "Upgradeability", "Timelock delay", "Fewest signers needed", "Documents and chain", "Newest block"]
+
+
+def kind_page(H, idx, L, times, pg):
+    rel, pre = f"kinds/{pg}/", "../../"
+    d = L[rel]
+    rows = d["rows"]
+    c = kind_counts(rows)
+    n = c["rows"]
+    day = newest_day([(ch, r["p"]["newest"][ch]) for r in rows for ch in r["p"]["chains"]], times)
+    cday = max(day, KINDS_PIN[0])
+    keys = (["control/timelock/", "control/multisig/", "docs-vs-chain/"] + [f"chains/{ch}/" for ch in CHAIN_PAGES] + ["kinds/"]
+            + [f"kinds/{q}/" for q in KIND_PAGES if q != pg])
+    nxt = ("next", "The lists", read_next(H, pre, keys) + _call(H))
+    if pg != KIND_OTHER:
+        kind = d["kinds"][0]
+        desc = f"{n} DeFi protocols whose kind is {kind}: {_READ}."
+        head = kind_lede(H, c, f"whose kind is “{H.E(kind)}”", None, "The list runs by protocol name, A to Z.", day)
+        trs = [kind_row(H, r, pre, False) for r in rows]
+        secs = [("list", f"{n} {_pl(n, 'protocol', 'protocols')}, A to Z",
+                 _table(H, KIND_COLS, trs, f"Protocols whose kind is {kind}, by name") + HOW_TIMELOCK), nxt]
+    else:
+        ks = d["kinds"]
+        groups = "; ".join(f'{H.E(k)} (<span data-group-n="{KIND_OF[k][1]}">{len(d["groups"][k])}</span>)' for k in ks)
+        desc = f"{n} DeFi protocols of {NUM_WORDS[len(ks)]} smaller kinds, grouped by kind: {_READ}."
+        head = kind_lede(H, c, f"whose kind is one of {NUM_WORDS[len(ks)]} smaller kinds", groups,
+                         "The rows are grouped by kind, in the order above, and run by protocol name, A to Z, within each kind.", day)
+        cols = KIND_COLS[:1] + ["Kind"] + KIND_COLS[1:]
+        body = ""
+        for k in ks:
+            g = d["groups"][k]
+            a, s2 = KIND_OF[k][1], sum(r["by"] == "second" for r in g)
+            body += (f'<h3 id="{a}">{H.E(k)}: <span data-group-n="{a}">{len(g)}</span> {_pl(len(g), "protocol", "protocols")}'
+                     + (f', {s2} by {_pl(s2, "its", "their")} second kind' if s2 else "") + '</h3>\n'
+                     + _table(H, cols, [kind_row(H, r, pre, True) for r in g], f"Protocols whose kind is {k}, by name") + "\n")
+        secs = [("list", f"{n} {_pl(n, 'protocol', 'protocols')} in {NUM_WORDS[len(ks)]} kinds", body + HOW_TIMELOCK), nxt]
+    hub = TITLES["kinds/"]
+    return (page(H, idx, rel, desc, head + "\n" + kind_note(H, cday), secs, crumbs=[(hub, f"{H.BASE_URL}/kinds/")], wide=True, css=KIND_CSS),
+            {**c, "stated": n, "date": cday, "reading": day})
+
+
+def kind_hub(H, idx, L, nums):
+    rel, pre = "kinds/", "../"
+    d = L[rel]
+    lines = []
+    for pg in KIND_PAGES:
+        c = nums[f"kinds/{pg}/"]
+        head = (f'<a href="{pg}/">{H.E(KINDS_ON[pg][0] if pg != KIND_OTHER else OTHER_LABEL)}</a>: {_n(c["rows"], "rows")} '
+                f'{_pl(c["rows"], "protocol", "protocols")}, {_n(c["first"], "first")} of them by their first kind')
+        if pg == KIND_OTHER:
+            ks = KINDS_ON[pg]
+            head += (f', in {NUM_WORDS[len(ks)]} smaller kinds: '
+                     + "; ".join(f'<a href="{pg}/#{KIND_OF[k][1]}">{H.E(k)}</a> <span data-group-n="{KIND_OF[k][1]}">'
+                                 f'{len(L[f"kinds/{pg}/"]["groups"][k])}</span>' for k in ks))
+        lines.append(f'<li data-kind-line="{pg}">{head}</li>')
+    cday = max(nums[f"kinds/{pg}/"]["date"] for pg in KIND_PAGES)
+    n, s = d["total"], d["second"]
+    desc = ("DeFi protocols by kind of protocol (lending, staking, bridges, stablecoins and more), one page per kind: " + _READ + ".")
+    head_html = (f'<p class="lede" data-first-lines>We have checked {_n(n, "total")} protocols and given each one a first kind; {_n(s, "second")} '
+                 f'also {_pl(s, "has", "have")} a second kind and {_pl(s, "is", "are")} listed on the page of each. Each page below lists the '
+                 'protocols of one kind with how each can be upgraded, its timelock delay, the fewest signers needed and whether its '
+                 'documents differ from the chain. The pages run by how many protocols have the kind as their first kind, most first; '
+                 f'the {NUM_WORDS[len(KINDS_ON[KIND_OTHER])]} smaller kinds share one page, last.</p>\n' + kind_note(H, cday))
+    secs = [("pages", "The pages, by kind", '<ul data-kind-pages>' + "".join(lines) + "</ul>"),
+            ("next", "The lists", read_next(H, pre, ["control/timelock/", "control/multisig/", "docs-vs-chain/"]
+                                            + [f"chains/{ch}/" for ch in CHAIN_PAGES]))]
+    return page(H, idx, rel, desc, head_html, secs, css=KIND_CSS), {"total": n, "second": s, "date": cday}
 
 
 def _example(H, F, times):
@@ -1208,10 +1497,13 @@ def changed(rel, html_, newest_input):
 
 
 def record_links(H, F, slug):
-    """The links block straight under a record page's lede: up to its chain page and each list it is on, five others of the same
-    chain and basket, and how to check it yourself."""
+    """The links block straight under a record page's lede: up to its chain page, its kind page or pages and each list it is on,
+    five others of the same chain and first kind, and how to check it yourself."""
     p, pre = F[slug], "../../"
     L = [f'<a href="{pre}chains/{c}/">On {H.E(H.CHAINS[c][0])}</a>' for c in p["chains"] if c in CHAIN_PAGES]
+    L.append(f'<a href="{pre}{kind_href(p["kind"])}">Kind: {H.E(p["kind"])}</a>')
+    if p["kind2"]:
+        L.append(f'<a href="{pre}{kind_href(p["kind2"])}">Second kind: {H.E(p["kind2"])}</a>')
     if p["timelock"]["kind"] == "listed":
         L.append(f'<a href="{pre}control/timelock/">Behind a timelock of {H.E(say_dur(p["timelock"]["seconds"]))}</a>')
     if p["quorum"]["kind"] == "listed":
@@ -1221,10 +1513,10 @@ def record_links(H, F, slug):
     L.append(f'<a href="{pre}learn/who-can-upgrade/">How to check this yourself</a>')
     lines = [f'<p class="s" data-fact-lists>{H.SEP.join(L)}</p>']
     for c in p["chains"]:
-        b, os_ = others(F, slug, c)
+        k, os_ = others(F, slug, c)
         if not os_:
             continue
-        where = f"Others on {H.CHAINS[c][0]}" + (f" in {basket_label(H, b)}" if b else "")
+        where = f"Others on {H.CHAINS[c][0]} of the same kind ({k})"
         lines.append(f'<p class="s" data-others>{H.E(where)}: ' + ", ".join(f'<a href="../{q["slug"]}/">{H.E(q["name"])}</a>' for q in os_) + "</p>")
     return '<nav class="fact-links" aria-label="Lists this record is on" data-fact-links>' + "".join(lines) + "</nav>"
 
@@ -1233,8 +1525,11 @@ def build(H, idx, sp, cards, radar):
     """{relative path: html} for the new pages, the facts, and the per-page numbers for check()."""
     times = block_times(H.ROOT, radar)
     F = protocol_facts(H, idx, sp, cards)
+    kinds, table_line = load_kinds(H.ROOT, set(F))
+    for s, (k1, k2) in kinds.items():
+        F[s]["kind"], F[s]["kind2"] = k1, k2
     L = lists(F)
-    out, nums = {}, {}
+    out, nums = {}, {"table": table_line}
     for rel, fn in (("control/timelock/", timelock_page), ("control/multisig/", multisig_page), ("docs-vs-chain/", docs_page)):
         out[rel], nums[rel] = fn(H, idx, L, times)
     for c in CHAIN_PAGES:
@@ -1245,7 +1540,12 @@ def build(H, idx, sp, cards, radar):
     out["listed/"], nums["listed/"] = listed_page(H, idx)
     for rel in [f"learn/{k}/" for k in LEARN] + ["listed/"]:
         out[rel], nums[rel]["date"] = changed(rel, out[rel], nums[rel].pop("newest_input", None))
-    assert list(out) == PAGES
+    kp = {}
+    for pg in KIND_PAGES:
+        kp[f"kinds/{pg}/"], nums[f"kinds/{pg}/"] = kind_page(H, idx, L, times, pg)
+    out["kinds/"], nums["kinds/"] = kind_hub(H, idx, L, nums)
+    out.update(kp)
+    assert list(out) == PAGES + KIND_RELS
     return out, F, L, nums
 
 
@@ -1316,8 +1616,112 @@ def check(out, L, nums):
                      f'({more} {"gives" if more == 1 else "give"} the upgrade path\'s longer delay): {"OK" if not why else "MISMATCH " + "; ".join(f"{n}: {w}" for n, w in why)}')
         if why:
             bad.append(f"chains/{c}/")
+    kl, kb = check_kinds(out, L, nums)
+    lines += kl
+    bad += kb
     assert not bad, "first-line counts differ from the rows, or two cells of a row disagree: " + "; ".join(lines)
     return lines
+
+
+def _list_rows(html_):
+    """[(the group anchor before the table or None, {column: cell html})] of every list table on a page, in order"""
+    out = []
+    for m in re.finditer(r'(?:<h3 id="([a-z-]+)">.*?</h3>\n)?<div class="tbl-wrap"><table class="stack w2-table" data-list-table>.*?<tbody data-rows>(.*?)</tbody>',
+                         html_, re.S):
+        out += [(m.group(1), dict(re.findall(r'<td data-label="([^"]+)">(.*?)</td>', r))) for r in re.findall(r"<tr>(.*?)</tr>", m.group(2))]
+    return out
+
+
+def kind_counts_html(rows):
+    """kind_counts() recomputed from a kind page's printed cells alone"""
+    tl = [_txt(r["Timelock delay"]) for r in rows]
+    q = [_txt(r["Fewest signers needed"]) for r in rows]
+    dc = [_txt(r["Documents and chain"]) for r in rows]
+    c = {"rows": len(rows), "second": sum("data-by-second" in r["Protocol"] for r in rows),
+         "zero": sum(x.startswith("none on a sampled control") for x in tl), "tlnd": sum(x.startswith("not determined") for x in tl),
+         "multisig": sum(bool(re.fullmatch(r"\d+ of \d+", x)) for x in q), "governor": q.count("token vote"), "qnd": q.count("not determined"),
+         "docs": dc.count("differ"), "agree": dc.count("agree"), "stricter": dc.count("chain stricter than documented"),
+         "uncompared": dc.count("not compared"), "docsnd": dc.count("not determined")}
+    c["first"] = c["rows"] - c["second"]
+    c["timelock"] = c["rows"] - c["zero"] - c["tlnd"]
+    lo = [said_seconds(x.split(";", 1)[0]) for x in tl if not x.startswith(("none on a sampled control", "not determined"))]
+    c["lo"], c["hi"] = (min(lo), max(lo)) if lo else (None, None)
+    return c
+
+
+KIND_KEYS = ("rows", "first", "second", "timelock", "zero", "tlnd", "multisig", "governor", "qnd", "docs", "agree", "stricter", "uncompared",
+             "docsnd")
+
+
+def check_kinds(out, L, nums):
+    """Rule a on the kind pages and the hub: each count in a page's first lines (and each group's count on /kinds/other/) equals the
+    rows under it as printed, each fact's parts add up to the rows, the delay range is the rows' own, the description leads with the
+    row count, the rows are the table's (by first or second kind as marked), and the two cells of every row agree (cells_disagree()).
+    The hub's lines are the pages' counts, and its first-kind counts add up to every published record."""
+    lines, bad = [], []
+    for pg in KIND_PAGES:
+        rel = f"kinds/{pg}/"
+        t, d = out[rel], L[rel]
+        ns, _ = first_lines_counts(t)
+        lede = re.search(r'<p class="lede" data-first-lines>(.*?)</p>', t, re.S).group(1)
+        rows = _list_rows(t)
+        cells = [r for _, r in rows]
+        got = kind_counts_html(cells)
+        said = {k: ns.get(k, 0) for k in KIND_KEYS}
+        ok = said == {k: got[k] for k in KIND_KEYS} == {k: nums[rel][k] for k in KIND_KEYS} and got["rows"] == len(d["rows"]) > 0
+        ok &= (got["first"] + got["second"] == got["timelock"] + got["zero"] + got["tlnd"] == got["multisig"] + got["governor"] + got["qnd"]
+               == got["docs"] + got["agree"] + got["stricter"] + got["uncompared"] + got["docsnd"] == got["rows"])
+        rng = re.search(r"\(their shortest delays run from (.+?) to (.+?)\)|\(the shortest delay is (.+?)(?: for each)?\)", _txt(lede))
+        ok &= (got["timelock"] == 0 and not rng) or bool(rng and ((said_seconds(rng.group(1)), said_seconds(rng.group(2))) if rng.group(1)
+                                                             else (said_seconds(rng.group(3)),) * 2) == (got["lo"], got["hi"]))
+        # the rows are the table's: the protocols and the kind and the first-or-second mark of each, in order
+        slugs = [re.match(r'<a href="\.\./\.\./protocols/([a-z0-9-]+)/">', r["Protocol"]).group(1) for r in cells]
+        ok &= slugs == [r["p"]["slug"] for r in d["rows"]]
+        ok &= [("data-by-second" in r["Protocol"]) for r in cells] == [r["by"] == "second" for r in d["rows"]]
+        ok &= all((r["p"]["kind"] if r["by"] == "first" else r["p"]["kind2"]) == r["kind"] for r in d["rows"])
+        if pg == KIND_OTHER:
+            # each group's count, in the first lines and in its heading, is the rows of its table
+            want = {KIND_OF[k][1]: len(g) for k, g in d["groups"].items()}
+            marks = [(a, int(v)) for a, v in re.findall(r'<span data-group-n="([a-z-]+)">(\d+)</span>', t)]
+            ok &= all(_txt(r["Kind"]) == next(k for k in d["kinds"] if KIND_OF[k][1] == a) for a, r in rows)
+            ok &= [a for a, _ in rows] == [KIND_OF[r["kind"]][1] for r in d["rows"]]
+            ok &= sorted(marks) == sorted(list(want.items()) * 2) and sum(want.values()) == got["rows"]
+            parts = "; groups (first lines and heading) " + ", ".join(f"{a} {'/'.join(str(v) for a_, v in marks if a_ == a)} = {n_} rows" for a, n_ in want.items())
+        else:
+            ok &= "Kind" not in cells[0]
+            parts = ""
+        dn = [int(m.group(1)) if m else None for m in (re.match(r"(\d+) DeFi protocols ", html.unescape(c)) for c in re.findall(
+            r'<meta (?:name|property)="(?:description|og:description|twitter:description)" content="([^"]*)"', t))]
+        ok &= bool(dn) and set(dn) == {got["rows"]}
+        lines.append(f'/{rel}: first lines {said["rows"]} = {got["rows"]} rows ({got["first"]} by first kind + {got["second"]} by second); '
+                     f'timelock {got["timelock"]} + no delay on a sampled control {got["zero"]} + not determined {got["tlnd"]}; '
+                     f'signer threshold {got["multisig"]} + token vote {got["governor"]} + not determined {got["qnd"]}; '
+                     f'documents differ {got["docs"]} + agree {got["agree"]} + chain stricter than documented {got["stricter"]} '
+                     f'+ not compared {got["uncompared"]} + not determined {got["docsnd"]}'
+                     f'{parts}; description {"/".join(str(x) for x in sorted(set(dn), key=str))} = {got["rows"]} rows: {"OK" if ok else "MISMATCH"}')
+        why = [(_txt(r["Protocol"]), w) for r in cells for w in [cells_disagree(_txt(r["Upgradeability"]), _txt(r["Timelock delay"]))] if w]
+        more = sum("on the upgrade path" in _txt(r["Timelock delay"]) for r in cells)
+        lines.append(f'/{rel}: the Upgradeability and Timelock delay cells agree on {len(cells) - len(why)} of {len(cells)} rows '
+                     f'({more} {"gives" if more == 1 else "give"} the upgrade path\'s longer delay): {"OK" if not why else "MISMATCH " + "; ".join(f"{n}: {w}" for n, w in why)}')
+        if not ok or why:
+            bad.append(rel)
+    # the hub: one line per page, in KIND_PAGES order, with the page's own counts; first kinds add up to every published record
+    t, d = out["kinds/"], L["kinds/"]
+    ns, _ = first_lines_counts(t)
+    hub = re.findall(r'<li data-kind-line="([a-z-]+)"><a href="([a-z-]+)/">.*?<span data-n="rows">([\d,]+)</span>.*?<span data-n="first">([\d,]+)</span>(.*?)</li>', t, re.S)
+    ok = [h[0] for h in hub] == [h[1] for h in hub] == KIND_PAGES
+    ok &= all((int(r_), int(f_)) == (nums[f"kinds/{pg}/"]["rows"], nums[f"kinds/{pg}/"]["first"]) for pg, _, r_, f_, _ in hub)
+    og = {a: int(v) for h in hub if h[0] == KIND_OTHER for a, v in re.findall(r'<span data-group-n="([a-z-]+)">(\d+)</span>', h[4])}
+    ok &= og == {KIND_OF[k][1]: len(g) for k, g in L[f"kinds/{KIND_OTHER}/"]["groups"].items()}
+    firsts = sum(int(f_) for *_, f_, _ in hub)
+    listed = sum(int(r_) for _, _, r_, _, _ in hub)
+    ok &= firsts == ns.get("total") == d["total"] == sum(d["first"].values()) and listed == firsts + ns.get("second", -1) and ns["second"] == d["second"]
+    lines.append(f'/kinds/: {len(hub)} page lines, each = its page\'s rows and first-kind count; first kinds {firsts} = {ns.get("total")} protocols '
+                 f'checked; listed {listed} = {firsts} + {ns.get("second")} with a second kind: {"OK" if ok else "MISMATCH"}')
+    if not ok:
+        bad.append("kinds/")
+    lines.append("kinds table: " + nums["table"])
+    return lines, bad
 
 
 def _txt(cell):

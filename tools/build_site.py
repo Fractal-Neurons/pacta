@@ -561,7 +561,8 @@ def catalog_stamp(idx=None):
 
 def footer(count_line, reg, home=""):
     """M9: grouped columns (Product, For agents, Guides and lists, Company, Legal); one count line, the same numbers as the hero (M4).
-    Guides and lists: the use pages, fact lists, chain pages and /listed/ (tools/fact_pages.py GUIDES); five link columns from 1024 px
+    Guides and lists: the use pages, fact lists, chain pages, the pages by kind (their hub) and /listed/ (tools/fact_pages.py
+    FOOTER_GUIDES); five link columns from 1024 px
     (.ftr-grid.ftr-cols5), two below as before."""
     def col(title, links):
         lis = "".join(f'<li><a href="{E(h)}"{" target=" + chr(34) + "_blank" + chr(34) + " rel=" + chr(34) + "noopener" + chr(34) if ext else ""}>{E(l)}</a></li>'
@@ -578,7 +579,7 @@ def footer(count_line, reg, home=""):
                ("Request a dossier", f"{home}request/", 0), ("GitHub", REPO, 1), (f"X ({X_HANDLE})", X_URL, 1), ("Community", COMMUNITY_URL, 1),
                ("Base registry", f"https://basescan.org/address/{reg}", 1)]
     legal = [("Privacy", f"{home}privacy/", 0), ("Terms", f"{home}terms/", 0), ("security.txt", f"{home}.well-known/security.txt", 0)]
-    guides = [(label, f"{home}{rel}", 0) for rel, label, _ in FP.GUIDES]   # the pages for assistants (tools/fact_pages.py GUIDES)
+    guides = [(label, f"{home}{rel}", 0) for rel, label, _ in FP.FOOTER_GUIDES]   # the pages for assistants (tools/fact_pages.py)
     return (f'<footer class="ftr"><div class="wrap"><div class="ftr-grid ftr-cols5">'
             f'<div class="ftr-brand"><a class="brand" href="{home or "./"}"><img class="ftr-logo" src="{home}favicon.svg" alt="" width="24" height="24">PACTA</a>'
             f'<p>Independent control-plane scorecards for DeFi. Pacta, by <a href="https://fractalneurons.com">Fractal Neurons</a> · pacta.base.eth</p>'
@@ -2968,7 +2969,7 @@ _WAVE = {}
 
 
 def wave(idx, radar):
-    """The pages for assistants (tools/fact_pages.py: fact lists, chain pages, use pages, /listed/) and every record page's links
+    """The pages for assistants (tools/fact_pages.py: fact lists, chain pages, use pages, /listed/, the pages by kind) and every record page's links
     block, computed once per build from the published records through their scorecard facts; FP.check() fails the build when a
     count in a page's first lines is not the number of rows under it."""
     if not _WAVE:
@@ -6976,7 +6977,7 @@ def build_all():
     for name, v in sp.items():
         w(f"protocols/{v['slug']}/index.html", protocol_page(name, v["entries"], idx, radar, digest, v["slug"]))
     w("protocols/index.html", protocols_index_page(idx, sp))
-    wv = wave(idx, radar)                         # pages for assistants: not in sitemap.xml, feed.xml or llms.txt (entries added separately)
+    wv = wave(idx, radar)                         # pages for assistants and the pages by kind: all in sitemap.xml, each with its change date (below)
     for rel_, html_ in wv["out"].items():
         w(rel_ + "index.html", html_)
     for line_ in wv["check"]:
@@ -7023,9 +7024,10 @@ def build_all():
          "/demos/swapio-x402/", "/bounties/", "/leaderboard/", "/mcp/", "/protocols/", "/feed.xml", "/api/v1/feed.json",
          "/scorecards/", "/radar/", "/about/", "/methodology/", "/privacy/", "/terms/"] + [f"/protocols/{v['slug']}/" for v in sp.values()]
     fp_sm = [(f"/{rel_}", re.search(r'<time datetime="(\d{4}-\d\d-\d\d)" data-change-date>', wv["out"][rel_]).group(1)) for rel_ in FP.PAGES]
+    kind_dates = [(f"/{rel}", wv["nums"][rel]["date"]) for rel in FP.KIND_RELS]   # the pages by kind, each with its own change date
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{BASE_URL}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
-      + "".join(f"  <url><loc>{BASE_URL}{u}</loc><lastmod>{d_}</lastmod></url>\n" for u, d_ in fp_sm) + "</urlset>\n")
+      + "".join(f"  <url><loc>{BASE_URL}{u}</loc><lastmod>{d_}</lastmod></url>\n" for u, d_ in fp_sm + kind_dates) + "</urlset>\n")
     w(INDEXNOW_KEY + ".txt", INDEXNOW_KEY)
     w("google9232d852c0706689.html", "google-site-verification: google9232d852c0706689.html")
     w("BingSiteAuth.xml", '<?xml version="1.0"?>\n<users>\n\t<user>E636BB57E9F39AD391DCAC0C3B6BEAB7</user>\n</users>\n')

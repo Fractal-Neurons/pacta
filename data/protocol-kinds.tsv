@@ -1,0 +1,325 @@
+slug	name	kind	second kind
+3f	3F	Yield strategies and products	Real-world assets
+3jane-lending	3Jane Lending	Lending	
+40-acres-base	40 Acres (Base)	Lending	
+aave-v3-base	Aave V3 (Base)	Lending	
+aave-v3-gho	Aave V3 / GHO	Lending	Stablecoins and synthetic dollars
+abracadabra-spell	Abracadabra Spell	Lending	Stablecoins and synthetic dollars
+across-protocol-hubpool	Across Protocol (HubPool)	Bridges, rollups and cross-chain messaging	
+adi-bridge	ADI Bridge	Bridges, rollups and cross-chain messaging	
+aegis-yusd	Aegis YUSD	Stablecoins and synthetic dollars	
+aera-v3	Aera V3	Curated and managed vaults	
+aerodrome-finance-base	Aerodrome Finance (Base)	Exchanges	
+aerodrome-slipstream-base	Aerodrome Slipstream (Base)	Exchanges	
+alchemix-v3	Alchemix V3	Lending	
+anemoy-capital	Anemoy Capital	Real-world assets	
+angle	Angle	Stablecoins and synthetic dollars	
+angstrom	Angstrom	Exchanges	
+ankr	Ankr	Staking, liquid staking and restaking	Infrastructure and other
+anvil	Anvil	Lending	
+ao-bridge	AO Bridge	Bridges, rollups and cross-chain messaging	
+apex-pro	ApeX Pro	Derivatives and leverage	
+apy-finance	APY Finance	Yield strategies and products	
+arbitrum-canonical-bridge	Arbitrum Canonical Bridge	Bridges, rollups and cross-chain messaging	
+arkis	Arkis	Lending	
+arrakis-modular	Arrakis Modular	Yield strategies and products	
+aster-bridge	Aster Bridge	Bridges, rollups and cross-chain messaging	Derivatives and leverage
+asymmetry-finance	Asymmetry Finance	Staking, liquid staking and restaking	
+augur	Augur	Prediction and betting	
+aura	Aura	Yield strategies and products	
+autofinance	AUTOfinance	Yield strategies and products	
+avalon-superearn	Avalon Superearn	Yield strategies and products	
+avant-aveth	Avant avETH	Yield strategies and products	
+axelar-network	Axelar Network	Bridges, rollups and cross-chain messaging	
+badger-dao	Badger DAO	Yield strategies and products	
+balancer-v2-vault-timelock	Balancer V2 Vault & TimelockAuthorizer	Exchanges	
+bancor-v3	Bancor V3	Exchanges	
+base-bridge	Base Bridge	Bridges, rollups and cross-chain messaging	
+baseline-protocol	Baseline Protocol	Exchanges	
+bedrock-unibtc	Bedrock (uniBTC)	Staking, liquid staking and restaking	
+bedrock-unieth	Bedrock (uniETH)	Staking, liquid staking and restaking	
+beefy-finance-base	Beefy Finance (Base)	Yield strategies and products	
+benddao-ape-staking	BendDAO APE Staking	Staking, liquid staking and restaking	Yield strategies and products
+bio-protocol	Bio Protocol	Launchpads, funding and token locks	
+bitfi-basis	BitFi Basis	Yield strategies and products	
+blast-pre-launch-farm	Blast pre-launch Farm	Bridges, rollups and cross-chain messaging	
+blur-bids	Blur Bids	NFT and social	
+bmx-freestyle	BMX Freestyle	Derivatives and leverage	
+brickken	Brickken	Real-world assets	
+cap	Cap	Stablecoins and synthetic dollars	Lending
+cbridge	cBridge	Bridges, rollups and cross-chain messaging	
+centrifuge-liquidity-pools-base	Centrifuge V3 Root (Base)	Real-world assets	
+chainlink-ccip	Chainlink CCIP	Bridges, rollups and cross-chain messaging	
+chamber-vaults	Chamber Vaults	Curated and managed vaults	
+cian-yield-layer	CIAN Yield Layer	Yield strategies and products	Derivatives and leverage
+circle-gateway	Circle Gateway	Bridges, rollups and cross-chain messaging	
+circle-usdc	Circle USDC	Stablecoins and synthetic dollars	
+clipper	Clipper	Exchanges	
+coinbase-wrapped-staked-eth	Coinbase Wrapped Staked ETH	Staking, liquid staking and restaking	
+compound-v3-base	Compound V3 (Base)	Lending	
+compound-v3-comet	Compound V3 (Comet)	Lending	
+concentrator	Concentrator	Yield strategies and products	
+concrete	Concrete	Yield strategies and products	
+convergence-fi	Convergence Fi	Yield strategies and products	
+convex-finance	Convex Finance	Yield strategies and products	
+cooler-loans	Cooler Loans	Lending	
+creth2	CRETH2	Staking, liquid staking and restaking	
+cronos-zkevm-bridge	Cronos zkEVM Bridge	Bridges, rollups and cross-chain messaging	
+curve-dex-ethereum	Curve DEX (Ethereum)	Exchanges	
+curve-finance-crvusd	Curve Finance (crvUSD)	Stablecoins and synthetic dollars	Lending
+cvault-finance	cVault Finance	Yield strategies and products	
+d2-finance	D2 Finance	Curated and managed vaults	Derivatives and leverage
+debridge	deBridge	Bridges, rollups and cross-chain messaging	
+decentralized-euro	Decentralized Euro	Stablecoins and synthetic dollars	
+defi-saver	DeFi Saver	Yield strategies and products	
+defil	DeFIL	Lending	Staking, liquid staking and restaking
+delv-yield	DELV Yield	Yield strategies and products	
+derivadex	DerivaDEX	Derivatives and leverage	
+derive-v3-options	Derive V3 Options	Derivatives and leverage	Exchanges
+dexfi-aggregator	DexFi Aggregator	Yield strategies and products	
+diem-relay	DIEM Relay	Yield strategies and products	
+dodo-amm	DODO AMM	Exchanges	
+dolomite	Dolomite	Lending	
+drakewell-usddw	Drakewell USDdw	Yield strategies and products	
+dxsale	DxSale	Launchpads, funding and token locks	
+dydx-v3	dYdX V3	Derivatives and leverage	
+easedefi-org	Easedefi.org	Cover and insurance	
+eclipse-bridge	Eclipse Bridge	Bridges, rollups and cross-chain messaging	
+edgex-bridge	edgeX Bridge	Bridges, rollups and cross-chain messaging	Derivatives and leverage
+eigenlayer-core	EigenLayer Core	Staking, liquid staking and restaking	
+eigenpie	Eigenpie	Staking, liquid staking and restaking	
+ekubo	Ekubo	Exchanges	
+elfomofi	ElfomoFi	Exchanges	
+enzyme-finance	Enzyme Finance	Curated and managed vaults	
+equilibria	Equilibria	Yield strategies and products	
+eth-strategy	ETH Strategy	Derivatives and leverage	
+ethena-usde-susde	Ethena (USDe / sUSDe)	Stablecoins and synthetic dollars	
+ethena-usdtb	Ethena USDtb	Stablecoins and synthetic dollars	Real-world assets
+ether-fi-core-eeth-weeth	ether.fi Core (eETH / weETH)	Staking, liquid staking and restaking	
+ether-fi-liquid-veda-boringvault	ether.fi Liquid / Veda BoringVault	Curated and managed vaults	Staking, liquid staking and restaking
+euler-v2-evk	Euler V2 (EVK)	Lending	
+exactly	Exactly	Lending	
+extra-finance-base	Extra Finance (Base)	Lending	Derivatives and leverage
+f-x-protocol-v2	f(x) Protocol v2	Stablecoins and synthetic dollars	Derivatives and leverage
+fake-world-assets-v2	Fake World Assets V2	NFT and social	
+falcon-finance-usdf-susdf	Falcon Finance (USDf / sUSDf)	Stablecoins and synthetic dollars	
+fermiswap	FermiSwap	Exchanges	
+flaunch	flaunch	Launchpads, funding and token locks	
+flexa	Flexa	Infrastructure and other	
+flokifi-locker	FlokiFi Locker	Launchpads, funding and token locks	
+fluid-instadapp	Fluid / Instadapp	Lending	Exchanges
+flying-tulip-lend	Flying Tulip Lend	Lending	
+frankencoin	Frankencoin	Stablecoins and synthetic dollars	
+frax-ether-sfrxeth	Frax Ether (frxETH / sfrxETH)	Staking, liquid staking and restaking	
+frax-usd-frxusd	Frax USD (frxUSD)	Stablecoins and synthetic dollars	Yield strategies and products
+friend-tech-v1	friend.tech V1	NFT and social	
+gamma	Gamma	Yield strategies and products	
+gauntlet-usdc-prime-base	Gauntlet USDC Prime (Base)	Curated and managed vaults	Lending
+gearbox-v3-v3-1	Gearbox V3 / V3.1	Lending	Derivatives and leverage
+geth	GETH	Staking, liquid staking and restaking	
+glif	GLIF	Staking, liquid staking and restaking	Lending
+goldfinch	Goldfinch	Lending	Real-world assets
+gondi-v3	Gondi V3	Lending	
+gravity-by-galxe-bridge	Gravity by Galxe Bridge	Bridges, rollups and cross-chain messaging	
+gro	Gro	Yield strategies and products	
+grove-finance	Grove Finance	Curated and managed vaults	
+grvt-bridge	Grvt Bridge	Bridges, rollups and cross-chain messaging	Derivatives and leverage
+hakka-finance	Hakka Finance	Derivatives and leverage	
+harvest-finance	Harvest Finance	Yield strategies and products	
+hashport	Hashport	Bridges, rollups and cross-chain messaging	
+hegic	Hegic	Derivatives and leverage	
+hop-protocol	Hop Protocol	Bridges, rollups and cross-chain messaging	
+hyperlane	Hyperlane	Bridges, rollups and cross-chain messaging	
+iaero-protocol	iAero Protocol	Yield strategies and products	
+ichi	ICHI	Yield strategies and products	
+idex-v1	IDEX V1	Exchanges	
+idle	Idle	Yield strategies and products	Lending
+inceptionlrt-isolated-restaking	InceptionLRT (Isolated Restaking)	Staking, liquid staking and restaking	
+index-coop	Index Coop	Yield strategies and products	Derivatives and leverage
+infinifi	infiniFi	Stablecoins and synthetic dollars	
+injective-bridge	Injective Bridge	Bridges, rollups and cross-chain messaging	
+interest-protocol	Interest Protocol	Lending	Stablecoins and synthetic dollars
+inverse-finance-firm	Inverse Finance (FiRM)	Lending	
+ipor-fusion	IPOR Fusion	Curated and managed vaults	
+jpy-defi	JPY DeFi	Stablecoins and synthetic dollars	
+juicebox-v1	Juicebox V1	Launchpads, funding and token locks	
+k3-capital	K3 Capital	Curated and managed vaults	Staking, liquid staking and restaking
+katana	Katana	Bridges, rollups and cross-chain messaging	
+kelp-dao-rseth	Kelp DAO (rsETH)	Staking, liquid staking and restaking	
+kine-finance	Kine Finance	Derivatives and leverage	
+king-protocol	King Protocol	Yield strategies and products	Staking, liquid staking and restaking
+kpk	KPK	Curated and managed vaults	
+kuma-protocol	KUMA Protocol	Real-world assets	
+kyberswap-classic	KyberSwap Classic	Exchanges	
+lagoon	Lagoon	Curated and managed vaults	
+landx-finance	LandX Finance	Real-world assets	
+layerzero-v2	LayerZero V2	Bridges, rollups and cross-chain messaging	
+lazy	Lazy	Yield strategies and products	
+ledgity-yield	Ledgity Yield	Real-world assets	Yield strategies and products
+legion	Legion	Launchpads, funding and token locks	
+lendflare	LendFlare	Lending	
+lido-steth-dual-governance	Lido (stETH / Dual Governance)	Staking, liquid staking and restaking	
+lighter-bridge	Lighter Bridge	Bridges, rollups and cross-chain messaging	Derivatives and leverage
+linea-rollup	Linea Rollup	Bridges, rollups and cross-chain messaging	
+liquid-collective-lseth	Liquid Collective (LsETH)	Staking, liquid staking and restaking	
+liquity-v1-lusd	Liquity V1 (LUSD)	Lending	Stablecoins and synthetic dollars
+liquity-v2-bold	Liquity V2 (BOLD)	Stablecoins and synthetic dollars	
+lista-lending	Lista Lending	Lending	
+lombard-lbtc	Lombard (LBTC)	Staking, liquid staking and restaking	
+lusd-chickenbonds	LUSD ChickenBonds	Infrastructure and other	
+m0-protocol-m	M0 Protocol ($M)	Stablecoins and synthetic dollars	
+makina	Makina	Curated and managed vaults	
+mantle-liquid-staking-meth-cmeth	Mantle Liquid Staking (mETH / cmETH)	Staking, liquid staking and restaking	
+maple-finance-v2-syrup	Maple Finance V2 / Syrup	Lending	Real-world assets
+mcdex	MCDEX	Derivatives and leverage	
+mellow-protocol-lido-earn	Mellow Protocol / Lido Earn	Staking, liquid staking and restaking	Curated and managed vaults
+meta-pool-eth	Meta Pool ETH	Staking, liquid staking and restaking	
+metamorpho-re7-weth-vs-re7-usdt	MetaMorpho (Re7 WETH vs. Re7 USDT)	Curated and managed vaults	Lending
+metis-bridge	Metis Bridge	Bridges, rollups and cross-chain messaging	
+metric-v1	Metric V1	Exchanges	
+metronome-synth	Metronome Synth	Derivatives and leverage	
+mev-capital-weth-metamorpho	MEV Capital wETH (MetaMorpho)	Curated and managed vaults	Lending
+monolith-market	Monolith Market	Stablecoins and synthetic dollars	
+moonwell-lending-base	Moonwell Lending (Base)	Lending	
+morph-bridge	Morph Bridge	Bridges, rollups and cross-chain messaging	
+morpheusai	MorpheusAI	Infrastructure and other	
+morpho-blue-core	Morpho Blue Core	Lending	
+mortgagefi	MortgageFi	Lending	
+multichain	Multichain	Bridges, rollups and cross-chain messaging	
+nami	Nami	Exchanges	
+native-credit-pool	Native Credit Pool	Lending	
+nexus-mutual	Nexus Mutual	Cover and insurance	
+nftx	NFTX	NFT and social	
+nodedao	NodeDAO	Staking, liquid staking and restaking	
+noon	Noon	Stablecoins and synthetic dollars	
+nucleus	Nucleus	Yield strategies and products	
+nuva	NUVA	Real-world assets	Yield strategies and products
+obol-network	Obol Network	Staking, liquid staking and restaking	
+odyssey-finance	Odyssey Finance	Yield strategies and products	
+ondo-finance-ousg-flux-finance	Ondo Finance (OUSG & Flux Finance)	Real-world assets	
+opengdp-shared-security	OpenGDP Shared Security	Staking, liquid staking and restaking	
+orderly-bridge	Orderly Bridge	Bridges, rollups and cross-chain messaging	Exchanges
+origami-finance	Origami Finance	Yield strategies and products	Derivatives and leverage
+origin-superoeth-base	Origin Protocol (SuperOETHb Base)	Staking, liquid staking and restaking	
+outcome-finance	Outcome Finance	Derivatives and leverage	
+overtime	Overtime	Prediction and betting	
+pancakeswap-amm-v3	PancakeSwap AMM V3	Exchanges	
+panoptic-v2	Panoptic V2	Derivatives and leverage	
+paradex-bridge	Paradex Bridge	Bridges, rollups and cross-chain messaging	Derivatives and leverage
+parallel-protocol-v3	Parallel Protocol V3	Stablecoins and synthetic dollars	
+paypal-usd-pyusd	PayPal USD (PYUSD)	Stablecoins and synthetic dollars	
+peapods-finance	Peapods Finance	Yield strategies and products	
+pendle-finance-v2	Pendle Finance V2	Yield strategies and products	Exchanges
+pickle	Pickle	Yield strategies and products	
+piku-finance	Piku Finance	Stablecoins and synthetic dollars	Yield strategies and products
+pirex	Pirex	Yield strategies and products	
+polygon-bridge	Polygon Bridge	Bridges, rollups and cross-chain messaging	
+pooltogether-v3	PoolTogether V3	Yield strategies and products	Prediction and betting
+privacy-pools-v1	Privacy Pools V1	Privacy	
+puffer-finance-pufeth	Puffer Finance (pufETH)	Staking, liquid staking and restaking	
+punks-terminal	Punks Terminal	NFT and social	
+quickswap-v4	Quickswap V4	Exchanges	
+railgun	RAILGUN	Privacy	
+re	Re Protocol (reUSD / reUSDe)	Stablecoins and synthetic dollars	Cover and insurance
+reflexer	Reflexer	Stablecoins and synthetic dollars	
+renzo-protocol-ezeth	Renzo Protocol (ezETH)	Staking, liquid staking and restaking	
+reserve-protocol-rtoken	Reserve Protocol (eUSD RToken)	Stablecoins and synthetic dollars	
+resolv-usr-rlp	Resolv (USR / RLP)	Stablecoins and synthetic dollars	
+resupply	Resupply	Stablecoins and synthetic dollars	Lending
+ribbon	Ribbon	Derivatives and leverage	Yield strategies and products
+ring-few	Ring Few	Infrastructure and other	Exchanges
+rockawayx	RockawayX	Curated and managed vaults	
+rocket-pool-reth	Rocket Pool (rETH)	Staking, liquid staking and restaking	
+royco-v2	Royco V2	Yield strategies and products	
+safe-singleton-core	Safe Smart Account (v1.4.1 Singleton)	Infrastructure and other	
+saffron-vaults	Saffron Vaults	Yield strategies and products	
+sato	SATO	Infrastructure and other	
+saturn	Saturn	Stablecoins and synthetic dollars	
+seamless-protocol-base	Seamless Protocol (Base)	Lending	
+shift-defi	Shift DeFi	Yield strategies and products	
+sierra-protocol	Sierra Protocol	Yield strategies and products	
+smardex-usdn	SMARDEX USDN	Stablecoins and synthetic dollars	
+sofa-org	SOFA.org	Derivatives and leverage	
+solv-protocol-solvbtc	Solv Protocol (SolvBTC)	Infrastructure and other	
+sommelier	Sommelier	Yield strategies and products	
+sonic-gateway	Sonic Gateway	Bridges, rollups and cross-chain messaging	
+sosovalue-basis	SoSoValue Basis	Yield strategies and products	
+spark-sky	Spark / Sky	Lending	
+spark-usdc-vault-base	Spark USDC Vault (Base)	Curated and managed vaults	Lending
+spectra-metavaults	Spectra MetaVaults	Curated and managed vaults	
+sport-fun	Sport.fun	Prediction and betting	
+ssv-network	SSV Network	Staking, liquid staking and restaking	
+stablehodl	StableHodl	Yield strategies and products	
+stader-labs-ethx	Stader Labs (ETHx)	Staking, liquid staking and restaking	
+stafi	Stafi	Staking, liquid staking and restaking	
+stake-dao	Stake DAO	Yield strategies and products	
+stake-link	stake.link	Staking, liquid staking and restaking	
+stakestone-stone	StakeStone STONE	Staking, liquid staking and restaking	
+stakewise-v3-oseth	StakeWise V3 (osETH)	Staking, liquid staking and restaking	
+stargate-v2	Stargate V2	Bridges, rollups and cross-chain messaging	
+starknet-bridge	Starknet Bridge	Bridges, rollups and cross-chain messaging	
+steakhouse-financial-ethereum	Steakhouse Financial (Ethereum)	Curated and managed vaults	Lending
+steakhouse-prime-usdc-base	Steakhouse Prime USDC (Base)	Curated and managed vaults	Lending
+steakhouse-usdc-metamorpho-base	Steakhouse USDC MetaMorpho (Base)	Curated and managed vaults	Lending
+steer-protocol	Steer Protocol	Yield strategies and products	
+strata-markets	Strata Markets	Yield strategies and products	
+sui-canonical-bridge	Sui Canonical Bridge	Bridges, rollups and cross-chain messaging	
+superform-v2-base	Superform Core v2 (Base)	Yield strategies and products	
+supernova-cl	Supernova CL	Exchanges	
+superstate-ustb-uscc	Superstate (USTB / USCC)	Real-world assets	
+sushiswap-v3	SushiSwap V3	Exchanges	
+swell-sweth-rsweth	Swell (swETH / rswETH)	Staking, liquid staking and restaking	
+symbiosis	Symbiosis	Bridges, rollups and cross-chain messaging	Exchanges
+symbiotic-core	Symbiotic Core	Staking, liquid staking and restaking	
+synapse-cross-chain-bridge	Synapse Cross Chain Bridge	Bridges, rollups and cross-chain messaging	Exchanges
+synfutures-v3	SynFutures V3	Derivatives and leverage	
+synthetix-v3-core	Synthetix V3 Core	Derivatives and leverage	
+syntropia	Syntropia	Curated and managed vaults	Lending
+taiko-bridge	Taiko Bridge	Bridges, rollups and cross-chain messaging	
+tangent-finance	Tangent Finance	Stablecoins and synthetic dollars	Lending
+team-finance	Team Finance	Launchpads, funding and token locks	
+tether-usdt	Tether USDT	Stablecoins and synthetic dollars	
+the-idols	The Idols	NFT and social	Staking, liquid staking and restaking
+theo-network-thusd	Theo Network thUSD	Stablecoins and synthetic dollars	Real-world assets
+threshold-network-tbtc	Threshold Network (tBTC)	Bridges, rollups and cross-chain messaging	
+tokenworks	TokenWorks	NFT and social	
+tori-finance	Tori Finance	Stablecoins and synthetic dollars	
+tornado-cash	Tornado Cash	Privacy	
+treehouse-tree-teth	Treehouse (TREE / tETH)	Staking, liquid staking and restaking	
+trueo	Trueo	Prediction and betting	
+ultrayield-vaults	UltraYield Vaults	Curated and managed vaults	
+umia	Umia	Launchpads, funding and token locks	
+uncx-network-v2	UNCX Network V2	Launchpads, funding and token locks	
+unichain-canonical-bridge	Unichain Canonical Bridge	Bridges, rollups and cross-chain messaging	
+uniswap-governance-timelock	Uniswap V3 & Governance Timelock	Exchanges	
+uniswap-v4	Uniswap V4	Exchanges	
+unitus	Unitus	Lending	
+unslashed	Unslashed	Cover and insurance	
+upshift	Upshift	Curated and managed vaults	
+usdt0	USDT0	Bridges, rollups and cross-chain messaging	Stablecoins and synthetic dollars
+usual-money-usd0-usd0	Usual Money (USD0 / USD0++)	Stablecoins and synthetic dollars	Real-world assets
+veda	Veda	Yield strategies and products	
+vesper-v1	Vesper V1	Yield strategies and products	
+vetro	VETRO	Stablecoins and synthetic dollars	
+wan-bridge	Wan Bridge	Bridges, rollups and cross-chain messaging	
+whales-market	Whales Market	Exchanges	
+wildcat-protocol	Wildcat Protocol	Lending	
+wintermute-confidential-wbtc-ethereum	Wintermute Confidential WBTC (Ethereum)	Curated and managed vaults	Lending
+woofi-earn	WOOFi Earn	Yield strategies and products	Lending
+world-chain-bridge	World Chain Bridge	Bridges, rollups and cross-chain messaging	
+wormhole-core-ntt	Wormhole Core (NTT)	Bridges, rollups and cross-chain messaging	
+wrapped-ether-weth-base	Wrapped Ether (Base)	Infrastructure and other	
+wrapped-ether-weth	Wrapped Ether (WETH9)	Infrastructure and other	
+xdai-stake-bridge	xDAI Stake Bridge	Bridges, rollups and cross-chain messaging	
+xsy	XSY	Stablecoins and synthetic dollars	
+yearn-v3	Yearn V3	Yield strategies and products	
+yield-basis	Yield Basis	Exchanges	Derivatives and leverage
+yieldfi	YieldFi	Curated and managed vaults	
+yieldnest	YieldNest	Staking, liquid staking and restaking	
+yo-protocol	YO Protocol	Yield strategies and products	
+yuzu-money	Yuzu Money	Stablecoins and synthetic dollars	
+zama	Zama	Infrastructure and other	
+zerobase-cedefi	ZEROBASE CeDeFi	Yield strategies and products	
+zircuit-staking	Zircuit Staking	Staking, liquid staking and restaking	Bridges, rollups and cross-chain messaging
+zora-bridge	Zora Bridge	Bridges, rollups and cross-chain messaging	
+ztln-p	ZTLN-P	Real-world assets	Staking, liquid staking and restaking
