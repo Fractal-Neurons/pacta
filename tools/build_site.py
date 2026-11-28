@@ -6312,7 +6312,7 @@ PRIVACY_WALLET_MEMORY_PARAGRAPHS = (
     ("To make the reduced copy searchable its text, with the rest of your note as you wrote it, is sent to an embedding "
      "provider, Voyage AI (part of MongoDB), which turns it into a numeric fingerprint. Voyage AI's published terms allow it to "
      "use this text to train and improve its models, and they name no time after which it is deleted. When our service checks "
-     "whether a save arrived, it asks that server with the same text, and the text can be sent to that provider again."),
+     "whether a save arrived, it asks that server with the same text, and repeated checks can send that text to the provider more than once."),
     ("The forget tool erases one item or everything saved under your wallet, in both places: at Cloudflare at once, and the "
      "reduced copy right after. If that server cannot be reached, the erase is repeated until it is done. There is one "
      "exception, for a single item. If a save was slow to confirm, its answer was missing or incomplete, or an error left the save's result unclear, including when you "
