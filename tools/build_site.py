@@ -152,10 +152,10 @@ SPONSOR_POOL_ADDRESS = ""   # empty until dedicated 2-of-N Sponsor Pool Gnosis S
 # One tier family, shown identically on / (#pricing) and /request/ (M4): key -> (title, price, unit, summary, GitHub dropdown option).
 # The keys are the closed tier= enum /request/?tier=… prefills; the option strings match .github/ISSUE_TEMPLATE/request-scan.yml.
 TRACKS = {
-    "community": ("Free Doc-Update & Post-Fix Queue", "$0", "typically 6–8 weeks",
+    "community": ("Free Doc-Update & Post-Fix Queue", "$0", "unscheduled",
                   "Every scorecard, record and feed stays free, with live re-check on demand. Doc-update and post-fix notices join the public "
-                  "re-scan queue (unscheduled, typically 6–8 weeks).",
-                  "Free doc-update & post-fix queue (typically 6–8 weeks)"),
+                  "re-scan queue (unscheduled).",
+                  "Free doc-update & post-fix queue (unscheduled)"),
     "clearance": ("Custom Control-Plane Dossier", CLEARANCE_PRICE, "scoped by email",
                   "Pre-launch or multi-contract suite diligence across proxies, Safes, governors and timelocks, reconciled with your docs and attested on "
                   "Base. Scope and quote are agreed by email. The classification follows verified onchain and documentation evidence; payment never changes it.",
@@ -1958,7 +1958,7 @@ def scan_page(idx):
     )
     foot_note = (f'<section class="sec pd-how" id="how"><div class="wrap">'
                  f'<p class="note">{E(EDITORIAL_FIREWALL)} {E(EDITORIAL_SHORT)} Merged a public docs or on-chain fix? '
-                 f'<a href="../request/?tier=community">Free doc-update queue (typically 6–8 weeks){ARR}</a></p></div></section>')
+                 f'<a href="../request/?tier=community">Free doc-update & post-fix queue (unscheduled){ARR}</a></p></div></section>')
     main_inner = (
         f'<section class="sec pd-sec pd-sec-scan" id="checkout"><div class="wrap">{crumbs}'
         f'<div class="pd-funnel">{hero_scan}'
@@ -5618,7 +5618,7 @@ def llms(idx, radar):
     ] + [f"- Multi-attest tx, batches {r_}: `{tx}`" for r_, tx in c["multi_txs"].items()] + [
         "- Per-batch attestation UIDs: `onchain_anchoring.sprint_eas_attestations` in /api/v1/index.json; each record's `base_eas_uid`.", "",
         "## Engagements (editorial firewall: payment never changes a classification)",
-        f"- Free doc-update queue: free, unscheduled (typically 6–8 weeks) ({BASE_URL}/request/?tier=community).",
+        f"- Free doc-update & post-fix queue: free, unscheduled ({BASE_URL}/request/?tier=community).",
         f"- Custom Control-Plane Dossier: by arrangement. Archive-RPC control-plane verification, upstream GitBook / docs reconciliation PR and Curator Diligence Dossier (PDF + JSON) for Morpho, Euler, Aave and Sky forum proposals. Request: {BASE_URL}/request/?tier=clearance",
         f"- Full Wallet & Safe Exposure Report: $9 USDC, one-time, on Base ({BASE_URL}/scan/#checkout), delivered with a SHA-256 digest of the report.",
         f"- Pacta Watch ($0): pick the protocols to watch (up to 10) at {BASE_URL}/watch/ (POST {REQUEST_API}); when a timelock or admin role changes, a person at Pacta emails you, normally within 24 hours. The same page takes pool pledges from 25 USDC toward an independent check (nothing is paid online; scope agreed by email). The RSS / Atom feed ({BASE_URL}/feed.xml) and the radar ({BASE_URL}/radar/) stay free.",
@@ -5739,7 +5739,7 @@ PRICING = [
     ("community", "$0", "No key, no wallet", [
         "All {n} protocol scorecards and Base EAS proofs, free, with live re-check on demand",
         "100% free full Wallet & Safe exposure scan across Ethereum and Base",
-        "Doc-update and post-fix notices join the free public re-scan queue (typically 6–8 weeks)"], "Submit updated docs", False),
+        "Doc-update and post-fix notices join the free public re-scan queue (unscheduled)"], "Submit updated docs", False),
     ("clearance", "By arrangement", "Custom Control-Plane Dossier", [
         "Pre-launch or multi-contract suite diligence across proxies, Safes and timelocks",
         "Scope and quote agreed by email (pacta@dri.network); no fixed turnaround promised",
@@ -6052,7 +6052,7 @@ SELF_SERVE_PLANS = [   # key, title, price, note, bullets, (cta, href, kind), ba
     ("free", "Free scorecards, API & MCP", "$0", "No key, no wallet", [
         "All {n} scorecards and Base EAS proofs, free, with live re-check on demand",
         "Preflight: Free, up to 50/day (keyless); verdict, dossier, wallet-exposure: Free, up to 100/day (keyless) each; x402 only above the allowance",
-        "Free doc-update queue, typically 6–8 weeks"], ("Browse scorecards", "scorecards/", "pricing_free"), None),
+        "Free doc-update and post-fix re-scan queue (unscheduled)"], ("Browse scorecards", "scorecards/", "pricing_free"), None),
     ("wallet-report-9", "Full Wallet & Safe Exposure Report", "$9", "USDC · one-time", [
         "Read-only Multicall3 scan across Ethereum & Base holdings",
         "Cross-position signer overlap, Safe exit-window check & all held gaps",
@@ -6064,7 +6064,7 @@ SELF_SERVE_PLANS = [   # key, title, price, note, bullets, (cta, href, kind), ba
     ("reverify", RECHECK_HEAD, None, "", RECHECK_TEXT, ("Request a re-check", "request/?tier=community", "pricing_reverify"), None),
 ]
 X402_STRIP = [(p, u, t) for (p, u, _), t in zip(B2A.X402_ENDPOINTS, ("Fast safety verdict", "Control-plane dossier", "Wallet exposure graph", "Calldata sim", "Deep scan + Base EAS"))]
-ENTERPRISE_STRIP = [("clearance", "Custom Control-Plane Dossier", "By arrangement"), ("community", "Free doc-update queue (typically 6–8 weeks)", "$0"),
+ENTERPRISE_STRIP = [("clearance", "Custom Control-Plane Dossier", "By arrangement"), ("community", "Free doc-update & post-fix queue (unscheduled)", "$0"),
                     ("api_sla", "API SLA", "custom")]
 
 

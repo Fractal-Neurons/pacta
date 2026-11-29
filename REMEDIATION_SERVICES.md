@@ -20,7 +20,7 @@ For **protocol teams and collateral issuers** onboarding a new asset to Morpho, 
 
 | Tier | Price | Scope |
 | --- | --- | --- |
-| Free doc-update queue | `$0` (typically 6–8 weeks) | Free, unscheduled: merged public docs or on-chain fixes join the public re-scan queue (typically 6–8 weeks). |
+| Free doc-update & post-fix queue | `$0` | Free, unscheduled: merged public docs or on-chain fixes join the public re-scan queue. |
 | Re-check after a fix | Free | Anyone can ask after a protocol changes its contracts or its documents. We read the chain and the documents again and publish what we find, whatever it says (`pacta.wtf/request/?tier=community`). |
 | Custom Control-Plane Dossier | By arrangement | Pre-launch or multi-contract suite diligence across proxies, Safes and timelocks, reconciled with your docs and attested on Base; scope and quote agreed by email (pacta@dri.network). |
 
@@ -40,7 +40,7 @@ Delivered within **24 hours** of confirmed scope and settlement. The classificat
 
 **High-throughput API (more than 60 requests / minute or a dedicated SLA):** x402 metered endpoints, or an Enterprise API key priced on scope at [`pacta.wtf/request/?tier=api_sla`](https://pacta.wtf/request/?tier=api_sla).
 
-**Free doc-update queue:** free, unscheduled (typically 6–8 weeks) (`pacta.wtf/request/?tier=community`).
+**Free doc-update & post-fix queue:** free, unscheduled (`pacta.wtf/request/?tier=community`).
 
 ---
 

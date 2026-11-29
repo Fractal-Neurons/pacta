@@ -200,7 +200,7 @@ const FORUM = "https://forum.example.invalid/t/harness-listing/1";
 const OPT = {
   clearance: "Custom Control-Plane Dossier (by arrangement)",
   api_sla: "Enterprise / High-Throughput API SLA (priced on scope)",
-  community: "Free doc-update & post-fix queue (typically 6–8 weeks)"
+  community: "Free doc-update & post-fix queue (unscheduled)"
 };
 const SET = { invoice: "Option A: formal commercial invoice (PDF) and counterparty settlement", direct: "Option B: direct on-chain USDC settlement" };
 function ghParams(doc) {

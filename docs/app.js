@@ -1186,7 +1186,7 @@ apply();
 var REQ_TO = "pacta@dri.network";
 var SPONSOR_POOL_ADDRESS = "";
 var TRACK = {
-community: ["Free doc-update & post-fix queue (typically 6–8 weeks)", "Free doc-update & post-fix queue (typically 6–8 weeks)",
+community: ["Free doc-update & post-fix queue (unscheduled)", "Free doc-update & post-fix queue (unscheduled)",
 "Pacta free doc-update queue request", ""],
 clearance: ["Custom Control-Plane Dossier (by arrangement)",
 "Custom Control-Plane Dossier (by arrangement)",

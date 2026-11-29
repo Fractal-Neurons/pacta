@@ -1051,14 +1051,14 @@ def main(argv=None):
     # M4 / M5 (v4): one tier family, byte-identical pricing cards on / and /request/ (only the relative link prefix differs)
     offer = ("Free scorecards, API &amp; MCP", "$0", "Full Wallet &amp; Safe Exposure Report", "$9", "Timelock &amp; Signer Watchlist", "sign-up by email",
              "Re-check after a fix", "By arrangement", "Custom Control-Plane Dossier",
-             "Free doc-update queue (typically 6–8 weeks)", "API SLA", "data-enterprise-strip")
+             "Free doc-update &amp; post-fix queue (unscheduled)", "API SLA", "data-enterprise-strip")
     def plans_of(t):
         a = t.find('<div class="plans" data-pricing>')
         b = t.find('<p class="note">', a)
         return t[a:b] if 0 <= a < b else ""
     plans_h, plans_r = plans_of(page), plans_of(req_page).replace('href="../', 'href="')
     check("homepage #pricing and /request/ carry the same self-serve grid ($0 free / $9 report / $0 timelock watchlist / free re-check after a fix) and the "
-          "enterprise strip (Custom Control-Plane Dossier / free doc-update queue, typically 6–8 weeks / API SLA; 0 alert offers, 0 7-day promise), identical; vulnerabilities routed to Immunefi / Cantina",
+          "enterprise strip (Custom Control-Plane Dossier / free doc-update & post-fix queue, unscheduled / API SLA; 0 alert offers, 0 7-day promise), identical; vulnerabilities routed to Immunefi / Cantina",
           all(t in plans_h for t in offer) and plans_h == plans_r and plans_h.count('data-plan="') == 4
           and not re.search(r"webhook alerts|tier=continuous|7-day|within 7 days", plans_h, re.I)
           and not any(x in plans_h for x in ("$49", "$99", "$500", "$1,500", "$2,500", "$5,000", "$50+", "$150", "wholesale", "sponsor-pool"))
@@ -1084,7 +1084,7 @@ def main(argv=None):
     check("GitHub dropdown prefill strings match the issue template exactly (3 tracks incl. the free doc-update queue, no alerts / wholesale track + 2 settlement options)",
           sorted(opts) == sorted(js_opts) and len(opts) == 3
           and not any("Wholesale" in o or "webhook" in o.lower() for o in opts)
-          and "Free doc-update & post-fix queue (typically 6–8 weeks)" in opts
+          and "Free doc-update & post-fix queue (unscheduled)" in opts
           and sorted(set_opts) == sorted(js_set) and len(set_opts) == 2
           and all(f'id: {k}' in tmpl for k in ("forum_proposal_url", "payment_tx_hash", "settlement_preference")),
           f"template {opts} {set_opts} app.js {js_opts} {js_set}")
@@ -1743,10 +1743,12 @@ def main(argv=None):
     rv_bad_re = re.compile(r"re-?verification[^.;<\n]{0,60}by arrangement|by arrangement[^.;<\n]{0,30}re-?verification|priority re-?verification"
                            r"|Ask (?:about|for) (?:a )?re-?verification|paid re-?check|re-?check[^.;<\n]{0,40}by arrangement", re.I)
     rv_files = ("README.md", "REMEDIATION_SERVICES.md", "docs/llms.txt", "docs/llms-full.txt", "docs/SKILL.md", "packages/mcp-server/SKILL.md",
-                "packages/mcp-server/src/lookup.mjs", "docs/openapi.json", "docs/api/v1/openapi.json")
+                "packages/mcp-server/src/lookup.mjs", "docs/openapi.json", "docs/api/v1/openapi.json", "docs/app.js",
+                ".github/ISSUE_TEMPLATE/request-scan.yml")
+    queue_time_re = re.compile(r"\d+\s*[–-]\s*\d+\s*weeks|typically \d+\s*weeks", re.I)   # the free queue is unscheduled: no time figure
     rv_hits, rv_links = [], []
     for rel_, t_ in list(pages.items()) + [(f_, read(f_)) for f_ in rv_files]:
-        m_ = rv_bad_re.search(t_)
+        m_ = rv_bad_re.search(t_) or queue_time_re.search(t_)
         if m_:
             rv_hits.append(f"{rel_}: {m_.group(0)}")
         for a_ in re.finditer(r"<a\b([^>]*)>(.*?)</a>", t_, re.S):
@@ -1759,7 +1761,8 @@ def main(argv=None):
                                                                           "docs/api/v1/openapi.json", "packages/mcp-server/src/lookup.mjs")}
     rv_footer = "free re-check after a fix, open to anyone: https://pacta.wtf/request/?tier=community&protocol=" in read("packages/mcp-server/src/lookup.mjs")
     check("P2-GT123-01/02: every post-fix re-check offer is the free one, with no exemption: its request links open tier=community, and no page, README, "
-          "REMEDIATION_SERVICES, llms.txt, llms-full.txt, SKILL.md, OpenAPI or MCP lookup module offers re-verification by arrangement, priority or paid; "
+          "REMEDIATION_SERVICES, llms.txt, llms-full.txt, SKILL.md, OpenAPI, MCP lookup module, app.js or issue template offers re-verification by arrangement, "
+          "priority or paid, or puts a time figure on the free queue (it is unscheduled); "
           "'by arrangement' stays with the custom dossier (the urgency_track notes say so; the MCP footer links the free re-check)",
           not rv_hits and not rv_links and all(rv_notes.values()) and rv_footer, f"{rv_hits[:4]} {rv_links[:4]} notes {rv_notes} footer {rv_footer}")
 
@@ -3181,7 +3184,7 @@ def main(argv=None):
         "G-P2-8: /request/ description 150-160 characters, /terms/ about 115":
             150 <= len(desc45(req43)) <= 160 and 105 <= len(desc45(terms45)) <= 125,
         "G-P2-9: README and REMEDIATION_SERVICES carry the site's tiers and counts":
-            all(x in readme45 and x in remed45 for x in ("typically 6–8 weeks", "Re-check after a fix")) and not any(x in readme45 + remed45 for x in ("$150", "$50", "Wholesale", "Verification Pool"))
+            all(x in readme45 and x in remed45 for x in ("free, unscheduled", "Re-check after a fix")) and not any(x in readme45 + remed45 for x in ("$150", "$50", "Wholesale", "Verification Pool"))
             and "?tier=community" in readme45 and "?tier=community" in remed45 and not re.search(r"Re-Verification", readme45 + remed45)
             and "Custom Control-Plane Dossier" in readme45 and "Custom Control-Plane Dossier" in remed45
             and not re.search(r"custom webhook alerts|re-verification within 7 days", readme45 + remed45, re.I)

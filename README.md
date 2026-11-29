@@ -172,7 +172,7 @@ pacta.wtf loads one first-party beacon script, [`docs/b.js`](docs/b.js) (under 1
 ## Access, Engagements & Contact
 
 - **Free and real-time for everyone:** every indexed record, the timelock radar, pre-execution briefs, full read-only Wallet & Safe exposure scans (`/scan/`), `/api/v1/*.json` and `llms.txt` are open to vault curators, allocators and AI risk agents with no key, delay or paywall.
-- **Free doc-update queue:** free, unscheduled (typically 6–8 weeks) (`pacta.wtf/request/?tier=community`).
+- **Free doc-update & post-fix queue:** free, unscheduled (`pacta.wtf/request/?tier=community`).
 - **Self-serve report:** the **Full Wallet & Safe Exposure Report** is `$9` USDC, one-time, at [`pacta.wtf/scan/#checkout`](https://pacta.wtf/scan/#checkout).
 - **Re-check after a fix: free** ([`pacta.wtf/request/?tier=community`](https://pacta.wtf/request/?tier=community)). We read the chain and the documents again and publish what we find, whatever it says.
 - **Paid scope, by arrangement** (the result follows the evidence; payment never changes a classification): **Custom Control-Plane Dossier** for a pre-launch or multi-contract suite (scope and quote by email; [`?tier=clearance`](https://pacta.wtf/request/?tier=clearance)). Automated alert delivery is not available yet. Settle direct commercial engagements by formal commercial invoice (PDF; Option A, no upfront transfer to open intake) or directly in USDC on Base or Ethereum to the Pacta treasury (direct settlement EOA) `0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14` (Option B; the same address on both chains). Request at [`pacta.wtf/request/`](https://pacta.wtf/request/). See [`REMEDIATION_SERVICES.md`](REMEDIATION_SERVICES.md).
