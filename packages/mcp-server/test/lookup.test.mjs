@@ -133,10 +133,11 @@ test("catalog parity with docs/api/v1 (index.json, rpc-pinned.json, onboarding.j
 });
 
 // ---- 0.1.5 citation + clearance footer (protocolCitationFooter, shared with the worker's LOOKUP block)
-const CLEAR = "Issuer paths (payment never alters a classification; it strictly follows verified on-chain and documentation state): free doc-update queue ($0, typically 6–8 weeks) or re-verification by arrangement: https://pacta.wtf/request/?tier=clearance&protocol=";
+const CLEAR = "Issuer paths (payment never alters a classification; it strictly follows verified on-chain and documentation state): free re-check after a fix, open to anyone: https://pacta.wtf/request/?tier=community&protocol=";
+const DOSSIER = " · custom control-plane dossier for a pre-launch or multi-contract suite, scoped by arrangement: https://pacta.wtf/request/?tier=clearance&protocol=";
 const TAIL = " · protocol overview: https://pacta.wtf/for-protocols/ (contact: pacta@dri.network)";
-const easFooter = (slug, uid) => `Citation: https://pacta.wtf/protocols/${slug}/ (Base Mainnet EAS: ${uid})\n${CLEAR}${slug}${TAIL}`;
-const rpcFooter = (slug) => `Citation: https://pacta.wtf/protocols/${slug}/ (RPC-observed baseline; Base Mainnet EAS: not_attested)\n${CLEAR}${slug}${TAIL}`;
+const easFooter = (slug, uid) => `Citation: https://pacta.wtf/protocols/${slug}/ (Base Mainnet EAS: ${uid})\n${CLEAR}${slug}${DOSSIER}${slug}${TAIL}`;
+const rpcFooter = (slug) => `Citation: https://pacta.wtf/protocols/${slug}/ (RPC-observed baseline; Base Mainnet EAS: not_attested)\n${CLEAR}${slug}${DOSSIER}${slug}${TAIL}`;
 
 test("0.1.5 footer: EAS-attested lookups (concrete, ethena) carry the exact 2-line citation in results, the result, content[0] JSON and content[1]", async () => {
   const srv = new PactaMcpServer({ x402Url: "", fetchImpl: rec(() => { throw new Error("no network"); }) });

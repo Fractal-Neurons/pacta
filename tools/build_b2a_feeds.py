@@ -91,7 +91,7 @@ LEADERBOARD_DOC = ("Hunter leaderboard & verified researcher credentials: verifi
                    "per hunter and agent framework, and permanent shareable credentials at /leaderboard/#<hunter> + /badges/hunters/<handle>.svg: " + LEADERBOARD_URL)
 UA_DOC = ('HTTP clients: curl and python-requests work with their default User-Agent. For the Python standard library, send any '
           'User-Agent header (urllib.request.Request(url, headers={"User-Agent": "my-agent/1.0"})) or read the static JSON on pacta.wtf.')
-URGENCY_DOC = "community_queue_free | active_due_diligence | issuer_urgent_review (issuer re-verification, by arrangement) | api_high_volume_sla"
+URGENCY_DOC = "community_queue_free (also takes a re-check after a fix) | active_due_diligence | issuer_urgent_review (custom control-plane dossier, scoped by arrangement) | api_high_volume_sla"
 REQUEST_DOC_FMT = ("Opt-in demand intake: when a result carries coverage_gap_hint (lookup miss, unindexed or unclassified pre-flight target, unsupported chain), "
                    "ask the user, then call pacta_submit_request (or POST " + REQUESTS_URL + ") with request_type "
                    "(missing_protocol | unsupported_chain | missing_check_surface | doc_or_data_discrepancy | mcp_or_api_feature), target_subject, "
@@ -111,8 +111,8 @@ def package_urgency_doc():
         m = re.search(r"^export const URGENCY_TRACKS = Object\.freeze\((\[[^\]\n]*\])\);$", fh.read(), re.M)
     if not m:
         raise SystemExit("build_b2a_feeds: URGENCY_TRACKS not found in packages/mcp-server/src/lookup.mjs")
-    return " | ".join(t + (" (issuer clearance, by arrangement)" if t.startswith("issuer_") and t != "issuer_urgent_review"
-                           else " (issuer re-verification, by arrangement)" if t == "issuer_urgent_review" else "") for t in json.loads(m.group(1)))
+    return " | ".join(t + (" (custom control-plane dossier, scoped by arrangement)" if t.startswith("issuer_") else " (also takes a re-check after a fix)"
+                           if t == "community_queue_free" else "") for t in json.loads(m.group(1)))
 
 
 # Copy-paste MCP recipes (receipt/1818): Claude Code, OpenAI Agents SDK, LangChain (each <= 10 lines).

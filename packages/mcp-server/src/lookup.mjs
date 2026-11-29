@@ -433,11 +433,14 @@ function lookupRank(e, q) {
 const LOOKUP_MATCH = ["listing", "exact", "prefix", "substring"];
 // ---- citation + clearance footer: a deterministic 2-line text per protocol record. Line 1 cites the record page and names a Base
 // Mainnet EAS UID ONLY for an EAS-attested record (an rpc_observed record says not_attested); line 2 names the issuer paths (the free
-// doc-update queue, or re-verification by arrangement pre-filled for this protocol via ?tier=clearance&protocol=<slug>; the protocol
-// overview and the contact address) under the editorial-independence clause. Nothing on it is sold at a fixed price.
+// re-check after a fix, open to anyone, pre-filled for this protocol via ?tier=community&protocol=<slug>; the custom control-plane
+// dossier for a pre-launch or multi-contract suite, scoped by arrangement, via ?tier=clearance&protocol=<slug>; the protocol overview
+// and the contact address) under the editorial-independence clause. Nothing on it is sold at a fixed price.
 export const CITATION_BASE_URL = "https://pacta.wtf/protocols/";
 export const CLEARANCE_LINE = "Issuer paths (payment never alters a classification; it strictly follows verified on-chain and documentation "
-  + "state): free doc-update queue ($0, typically 6–8 weeks) or re-verification by arrangement: https://pacta.wtf/request/?tier=clearance&protocol=";
+  + "state): free re-check after a fix, open to anyone: https://pacta.wtf/request/?tier=community&protocol=";
+export const CLEARANCE_DOSSIER = " · custom control-plane dossier for a pre-launch or multi-contract suite, scoped by arrangement: "
+  + "https://pacta.wtf/request/?tier=clearance&protocol=";
 export const CLEARANCE_TAIL = " · protocol overview: https://pacta.wtf/for-protocols/ (contact: pacta@dri.network)";
 const CITATION_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const CITATION_UID_RE = /^0x[0-9a-fA-F]{64}$/;
@@ -449,7 +452,7 @@ export function protocolCitationFooter(item) {
   const line1 = uids.length
     ? `Citation: ${CITATION_BASE_URL}${item.slug}/ (Base Mainnet EAS: ${uids[0]})`
     : `Citation: ${CITATION_BASE_URL}${item.slug}/ (RPC-observed baseline; Base Mainnet EAS: not_attested)`;
-  return `${line1}\n${CLEARANCE_LINE}${item.slug}${CLEARANCE_TAIL}`;
+  return `${line1}\n${CLEARANCE_LINE}${item.slug}${CLEARANCE_DOSSIER}${item.slug}${CLEARANCE_TAIL}`;
 }
 /** A copy of v with every "citationFooter" key removed from every plain object at any depth (arrays and objects are walked
  * iteratively: no recursion limit, no stack overflow on deep JSON, a repeated reference becomes null). Keys are defined, never
@@ -575,14 +578,14 @@ export function badgeSvg(slug) {
 // (the worker enforces it; the stdio server also checks locally so a secret never leaves the machine).
 export const REQUEST_TYPES = Object.freeze(["missing_protocol", "unsupported_chain", "missing_check_surface", "doc_or_data_discrepancy", "mcp_or_api_feature"]);
 export const URGENCY_TRACKS = Object.freeze(["community_queue_free", "active_due_diligence", "issuer_24h_clearance_5k", "api_high_volume_sla"]);
-export const COVERAGE_GAP_HINT = "Target is not yet indexed or fully classified. Ask the user if they want you to queue coverage or request this capability via pacta_submit_request (free community queue, or re-verification by arrangement for issuers).";
+export const COVERAGE_GAP_HINT = "Target is not yet indexed or fully classified. Ask the user if they want you to queue coverage or request this capability via pacta_submit_request (free community queue, open to anyone; it also takes a free re-check after a fix: https://pacta.wtf/request/?tier=community). A custom control-plane dossier for a pre-launch or multi-contract suite is scoped by arrangement: https://pacta.wtf/request/?tier=clearance.";
 export const CONTACT_HANDLE_DESCRIPTION = "Optional work email, Telegram @handle, or GitHub handle ONLY if the human user explicitly asks for follow-up or an invoice. NEVER guess or populate without explicit user consent; never pass keys or secrets.";
 /** Request-specific JSON Schema 2020-12 properties (the three caller fields are added by each server). */
 export const REQUEST_SCHEMA_PROPS = Object.freeze({
   request_type: { type: "string", enum: [...REQUEST_TYPES], description: "What is missing: a protocol, a chain, a check surface, a doc/data discrepancy, or an MCP/API feature." },
   target_subject: { type: "string", minLength: 2, maxLength: 120, description: "Protocol / token slug, chain name, or chain:0xAddress the request is about (e.g. 'pendle-v2', 'arbitrum', 'base:0x...')." },
   requested_capability: { type: "string", minLength: 5, maxLength: 280, description: "One sentence: the specific data, check or feature needed. No secrets, keys or personal data." },
-  urgency_track: { type: "string", enum: [...URGENCY_TRACKS], description: "community_queue_free (default, free), active_due_diligence, issuer_24h_clearance_5k (paid issuer clearance), api_high_volume_sla." },
+  urgency_track: { type: "string", enum: [...URGENCY_TRACKS], description: "community_queue_free (default, free; also takes a re-check after a fix), active_due_diligence, issuer_24h_clearance_5k (custom control-plane dossier, scoped by arrangement), api_high_volume_sla." },
   forum_proposal_url: { type: "string", format: "uri", maxLength: 200, pattern: "^https://", description: "Optional https:// link to the governance forum proposal this request concerns." },
   contact_handle: { type: "string", maxLength: 120, description: CONTACT_HANDLE_DESCRIPTION },
 });

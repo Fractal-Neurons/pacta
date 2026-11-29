@@ -1737,15 +1737,16 @@ def main(argv=None):
           "only all-aligned_baseline EAS-attested pages get the quiet custom-dossier-by-arrangement callout (the result can still be Delta; no $1,500 / month tag) and never a delta-remediation pitch",
           len(sp_) == X["protocols"] and not proto_bad and every_delta and n_al + n_cl == X["protocols"] and n_al == X["badge_tiers"]["aligned"], f"aligned {n_al}, clearance {n_cl}; bad {proto_bad[:5]}")
 
-    # ---- P2-GT123-01: one post-fix offer site-wide. A re-check after a fix is free (tier=community, no time promise); "by arrangement"
-    # stays with the custom dossier for a pre-launch or multi-contract suite. The one exception is the API's own urgency_track enum note
-    # in llms*.txt, which mirrors the Worker's request schema (issuer_urgent_review) and changes only with pacta-core.
+    # ---- P2-GT123-01/02: one post-fix offer site-wide, with no exemption. A re-check after a fix is free (tier=community, no time
+    # promise); "by arrangement" stays with the custom dossier for a pre-launch or multi-contract suite. The API's urgency_track notes
+    # (llms*.txt, both SKILL.md, OpenAPI) and the MCP package's lookup footer and coverage hint (lookup.mjs) follow the same rule.
     rv_bad_re = re.compile(r"re-?verification[^.;<\n]{0,60}by arrangement|by arrangement[^.;<\n]{0,30}re-?verification|priority re-?verification"
                            r"|Ask (?:about|for) (?:a )?re-?verification|paid re-?check|re-?check[^.;<\n]{0,40}by arrangement", re.I)
-    enum_note = "issuer_urgent_review (issuer re-verification, by arrangement)"
+    rv_files = ("README.md", "REMEDIATION_SERVICES.md", "docs/llms.txt", "docs/llms-full.txt", "docs/SKILL.md", "packages/mcp-server/SKILL.md",
+                "packages/mcp-server/src/lookup.mjs", "docs/openapi.json", "docs/api/v1/openapi.json")
     rv_hits, rv_links = [], []
-    for rel_, t_ in list(pages.items()) + [(f_, read(f_)) for f_ in ("README.md", "REMEDIATION_SERVICES.md", "docs/llms.txt", "docs/llms-full.txt", "docs/SKILL.md")]:
-        m_ = rv_bad_re.search(t_.replace(enum_note, ""))
+    for rel_, t_ in list(pages.items()) + [(f_, read(f_)) for f_ in rv_files]:
+        m_ = rv_bad_re.search(t_)
         if m_:
             rv_hits.append(f"{rel_}: {m_.group(0)}")
         for a_ in re.finditer(r"<a\b([^>]*)>(.*?)</a>", t_, re.S):
@@ -1754,9 +1755,13 @@ def main(argv=None):
             if "request/" in h_ and (("tier=clearance" in h_ and re.search(r"re-?verif|re-?check", txt_, re.I))
                                      or (re.search(r"re-?check", txt_, re.I) and "tier=community" not in h_)):
                 rv_links.append(f"{rel_}: {txt_[:40]} -> {h_[:60]}")
-    check("P2-GT123-01: every post-fix re-check offer is the free one: its request links open tier=community, and no page, README, "
-          "REMEDIATION_SERVICES, llms.txt, llms-full.txt or SKILL.md offers re-verification by arrangement, priority or paid; 'by arrangement' stays with the custom dossier",
-          not rv_hits and not rv_links, f"{rv_hits[:4]} {rv_links[:4]}")
+    rv_notes = {f_: read(f_).count("(custom control-plane dossier, scoped by arrangement)") for f_ in ("docs/llms.txt", "docs/llms-full.txt", "docs/SKILL.md", "packages/mcp-server/SKILL.md",
+                                                                          "docs/api/v1/openapi.json", "packages/mcp-server/src/lookup.mjs")}
+    rv_footer = "free re-check after a fix, open to anyone: https://pacta.wtf/request/?tier=community&protocol=" in read("packages/mcp-server/src/lookup.mjs")
+    check("P2-GT123-01/02: every post-fix re-check offer is the free one, with no exemption: its request links open tier=community, and no page, README, "
+          "REMEDIATION_SERVICES, llms.txt, llms-full.txt, SKILL.md, OpenAPI or MCP lookup module offers re-verification by arrangement, priority or paid; "
+          "'by arrangement' stays with the custom dossier (the urgency_track notes say so; the MCP footer links the free re-check)",
+          not rv_hits and not rv_links and all(rv_notes.values()) and rv_footer, f"{rv_hits[:4]} {rv_links[:4]} notes {rv_notes} footer {rv_footer}")
 
     # ---- #req-pay: Option A (invoice) first and default, Option B direct USDC to the treasury EOA, never called a Safe
     pay_ok = {}

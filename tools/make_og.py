@@ -7,7 +7,7 @@ Social cards (X Website cards crop anything that is not 1.91:1 and lay a headlin
   docs/og-preview.png                              sitewide og:image / twitter:image
   docs/cards/x-card-scorecards-1200x628.png        /scorecards/
   docs/cards/x-card-scan19-1200x628.png            /scan/ ($9 USDC wallet & Safe report) and /request/
-  docs/cards/x-card-seal99-1200x628.png            /seal/ (mainnet re-verification by arrangement)
+  docs/cards/x-card-seal99-1200x628.png            /seal/ (the free re-check after a fix; custom dossiers by arrangement)
 Every card keeps >= 96 px clear on the left and right and >= 120 px clear at the bottom: nothing (text, badge or border) is drawn
 there, and render() refuses to write a card that touches a safe zone.
 
@@ -110,14 +110,14 @@ def cards(fonts):
             fonts, "PROTOCOL SCORECARDS", ("Who can upgrade, pause or change", f"{n} DeFi protocols?"),
             "Docs vs. chain for every protocol: proxy admins, Safes, timelocks and roles, block-pinned and attested on Base.",
             "pacta.wtf/scorecards"),
-        # file names kept so the published og:image URLs stay valid; the copy is the $9 report and re-verification by arrangement
+        # file names kept so the published og:image URLs stay valid; the copy is the $9 report and the free re-check after a fix
         "cards/x-card-scan19-1200x628.png": offer(
             fonts, "WALLET & SAFE EXPOSURE REPORT", ("$9 USDC · full wallet & Safe report", "on Ethereum and Base"),
             "Paste any wallet, Safe or contract address: free instant preflight check first, or $9 USDC full multi-position report.",
             "pacta.wtf/scan"),
         "cards/x-card-seal99-1200x628.png": offer(
-            fonts, "MAINNET CONTROL-PLANE RE-VERIFICATION", ("Independent mainnet re-check", "and Base EAS attestation"),
-            "Fixed a flagged gap or need a custom protocol dossier? Scoped and scheduled by arrangement at pacta@dri.network.",
+            fonts, "AFTER A FIX · OPEN TO ANYONE", ("Re-check after a fix", "Free, and anyone can ask."),
+            "We read the chain and the documents again and publish what we find. Custom dossiers for a pre-launch or multi-contract suite: by arrangement.",
             "pacta.wtf/request"),
     }
 

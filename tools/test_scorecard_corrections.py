@@ -1223,6 +1223,14 @@ class Scorecard87(unittest.TestCase):
         redrawn = {i["slug"] for i in feed if i["slug"] not in self.pages and i["slug"] != self.A40
                    and any((r["state"], r["cue"]) != (rb["state"], rb["cue"]) for r, rb in zip(i["rosette"], base_feed[i["feedId"]]["rosette"]))}
         self.assertEqual(redrawn, self.REDRAWN)
+        # the /seal/ social card (make_og.py, 1200 x 628) is redrawn once: its copy now offers the free re-check after a fix and keeps
+        # "by arrangement" for custom dossiers. It is the only social card that moved; every other changed card is a protocol card.
+        social = {s for s in diff if s.startswith("x-card-")}
+        self.assertEqual(social, {"x-card-seal99-1200x628"})
+        for s in social:
+            b = _read(os.path.join(ROOT, "docs", "cards", f"{s}.png"), "rb")
+            self.assertEqual((b[:8], struct.unpack(">II", b[16:24])), (b"\x89PNG\r\n\x1a\n", (1200, 628)), s)
+        diff -= social
         want = moved | texted | redrawn | {self.A40} | QUICK_BATCH_SLUGS
         self.assertEqual(diff, want, sorted(diff ^ want))   # + A40 + the quick batch's 8 new cards
         for s in diff:
