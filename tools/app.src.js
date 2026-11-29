@@ -361,6 +361,7 @@
     }
     var init = { cache: "no-store", headers: { Accept: "application/json" } };
     if (ctl) init.signal = ctl.signal;
+    if (url.indexOf("?") < 0) url += "?caller_agent=" + (isInternalQa() ? "pacta-founder-qa" : "pacta-wtf-radar");
     fetch(url, init)
       .then(function (r) { if (done) return null; return r && r.status === 200 ? r.json() : null; })
       .then(function (j) {
@@ -1940,7 +1941,7 @@
       if (vSum) vSum.textContent = "Reading " + short(a, 6, 4) + " on " + (ch === "base" ? "Base" : "Ethereum") + "…";
       if (typeof window.pactaBeacon === "function") { try { window.pactaBeacon("live_checker_submit"); } catch (e) { /* ignore */ } }
       xTrackLead();
-      var pfUrl = api + "/v1/check/preflight?chain=" + ch + "&address=" + a + "&caller_agent=" + checkerCallerAgent() + "&requester_role=individual_user&caller_purpose=general_research";
+      var pfUrl = api + "/v1/check/preflight?chain=" + ch + "&address=" + a + "&caller_agent=" + checkerCallerAgent();
       Promise.all([
         fetch(pfUrl, { headers: { Accept: "application/json" } }).then(function (r) { return r.json().then(function (b) { return { s: r.status, b: b }; }); }),
         lookupData().catch(function () { return []; })
@@ -3230,8 +3231,8 @@
         ? pfSelectedMeta.name + " (" + short(a, 6, 4) + ")"
         : short(a, 6, 4);
       msg("Checking " + who + " on " + (ch === "base" ? "Base" : "Ethereum") + " at the latest block…", "loading");
-      // optional free-tier attribution (non-personal): the browser demo names itself; no location, no personal data
-      fetch(api + "/v1/check/preflight?chain=" + ch + "&address=" + a + "&caller_agent=" + checkerCallerAgent() + "&requester_role=individual_user&caller_purpose=general_research", opts)
+      // internal house checker tag (non-personal): keeps website demo calls excluded from outside counts; no location, no personal data
+      fetch(api + "/v1/check/preflight?chain=" + ch + "&address=" + a + "&caller_agent=" + checkerCallerAgent(), opts)
         .then(function (res) { return res.json().then(function (b) { return { status: res.status, body: b }; }); })
         .then(function (x) {
           if (my !== seq) return;
@@ -3269,7 +3270,7 @@
           walletExposureRender(out, res);
         });
       }
-      fetch(api + "/v1/check/wallet-exposure?address=" + a + "&chain=all&caller_agent=" + checkerCallerAgent() + "&requester_role=individual_user&caller_purpose=general_research", opts)
+      fetch(api + "/v1/check/wallet-exposure?address=" + a + "&chain=all&caller_agent=" + checkerCallerAgent(), opts)
         .then(function (res) {
           if (res.status === 404 || res.status === 501 || res.status === 502 || res.status === 503) {
             return { fallback: true };
@@ -4014,12 +4015,12 @@
   function submitWatchOrPledge(kind, api, o) {
     if (!REQ_API_RE.test(String(api || "")) || typeof fetch !== "function") return Promise.reject(new Error("unavailable"));
     var body = kind === "pledge" ? {
-      caller_agent: "pacta-web", requester_role: "institutional_allocator", caller_purpose: "collateral_due_diligence",
+      caller_agent: "pacta-web",
       request_type: "missing_check_surface", target_subject: "pledge-" + watchStub(o.target) + "-" + watchNonce(),
       requested_capability: ("PLEDGE pool check " + o.amount + " USDC - " + String(o.target).replace(/watch\s*list/gi, "watch list")).slice(0, 280),
       urgency_track: "active_due_diligence", contact_handle: o.email
     } : {
-      caller_agent: "pacta-web", requester_role: "risk_curator_analyst", caller_purpose: "governance_monitoring",
+      caller_agent: "pacta-web",
       request_type: "mcp_or_api_feature", target_subject: "watch-" + watchStub(o.targets[0]) + "-" + watchNonce(),
       requested_capability: watchCapability(o.targets), urgency_track: "community_queue_free", contact_handle: o.email
     };

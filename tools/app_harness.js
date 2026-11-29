@@ -384,7 +384,7 @@ async function preflightScenario() {
   preset.dispatchEvent(new Event_("click"));
   await flush(); await flush(); await flush();
   const want = box.getAttribute("data-api") + "/v1/check/preflight?chain=" + preset.getAttribute("data-pf-chain") + "&address=" + preset.getAttribute("data-pf-address")
-    + "&caller_agent=pacta-wtf-checker&requester_role=individual_user&caller_purpose=general_research";
+    + "&caller_agent=pacta-wtf-checker";
   res.pf_preset_fetches_once = calls.length === 1 && calls[0] === want;
   const txt = out.textContent;
   res.pf_renders_verdict = txt.includes("MULTISIG_NO_TIMELOCK") && !txt.includes("Heuristic score") && !txt.includes("/100") && txt.includes("Safe multisig (3-of-5)") && txt.includes("pause, upgrade");
@@ -648,7 +648,7 @@ function rescueScenario() {
 // state badges with textContent + class only; failures and malformed payloads keep the static block-pinned state.
 async function liveTimelockScenario() {
   if (!input.timelockBrief) { res.live_error = "no timelock brief page"; return; }
-  const LIVE = "https://api.pacta.wtf/v1/briefs/live-timelocks?caller_agent=pacta-wtf-radar&requester_role=individual_user&caller_purpose=governance_monitoring";
+  const LIVE = "https://api.pacta.wtf/v1/briefs/live-timelocks?caller_agent=pacta-wtf-radar";
   const opsOf = (doc) => (doc.querySelector("#post-eta-status [data-ops]").getAttribute("data-ops") || "").split(/\s+/).filter(Boolean);
   const op = (opId, live, block = 26420000) => ({ protocol: "Ethena", opId, live, block: { number: block, hash: "0x" + "ab".repeat(32), timestamp: 1794700000 } });
   const runWith = async (tree, path, reply) => {
@@ -2107,7 +2107,7 @@ async function walletExposureScenario() {
   const wDone = W.querySelector("[data-w-done]");
   res.scan_inline_watch_wallet = wCopyOk && wRefused && reqCalls.length === 1 && reqCalls[0][0] === "https://api.pacta.wtf/v1/requests"
     && wb.caller_agent === "pacta-web" && wb.request_type === "mcp_or_api_feature" && wb.urgency_track === "community_queue_free"
-    && wb.requester_role === "risk_curator_analyst" && wb.caller_purpose === "governance_monitoring" && wb.contact_handle === "treasury@dao-ops.org"
+    && wb.requester_role === undefined && wb.caller_purpose === undefined && wb.contact_handle === "treasury@dao-ops.org"
     && wb.requested_capability === "WATCH watchlist - " + wTargets.join(", ") && /^watch-[a-z0-9-]+-[0-9a-f]{6}$/.test(wb.target_subject || "")
     && wForm.hidden === true && !!wDone && wDone.hidden === false
     && wDone.textContent.includes("Sign-up received \u2014 nothing charged. A person at Pacta will confirm your watch list by email within 24 hours.")
@@ -2176,7 +2176,7 @@ async function watchScenario() {
   const submit = (f) => { const ev = new Event_("submit"); ev.target = f; f.dispatchEvent(ev); return ev; };
   const watchPage = (search, status, body) => run(input.watch, input.app, { path: "/watch/", search: search || "", fetch: mock(status || 200, body || REPLY) });
   const protos = input.lookupJson.items.filter((x) => x.kind === "protocol");
-  const KEYS = ["caller_agent", "requester_role", "caller_purpose", "request_type", "target_subject", "requested_capability", "urgency_track", "contact_handle"];
+  const KEYS = ["caller_agent", "request_type", "target_subject", "requested_capability", "urgency_track", "contact_handle"];
   const bodyOf = (i) => JSON.parse(calls[i][1].body);
   const keysOk = (b) => JSON.stringify(Object.keys(b).sort()) === JSON.stringify(KEYS.slice().sort());
   const subjOk = (s, pre) => typeof s === "string" && s.length >= 2 && s.length <= 120 && !s.includes(":") && new RegExp("^" + pre + "-[0-9a-f]{6}$").test(s);
@@ -2233,7 +2233,7 @@ async function watchScenario() {
   const doneEl = d.querySelector("[data-watch-done]"), doneMsg = d.querySelector("[data-watch-done-msg]");
   res.watch_free_posts_exact_body = refused && calls.length === 1 && calls[0][0] === API && calls[0][1].method === "POST"
     && form.getAttribute("data-api") === API && keysOk(b1)
-    && b1.caller_agent === "pacta-web" && b1.requester_role === "risk_curator_analyst" && b1.caller_purpose === "governance_monitoring"
+    && b1.caller_agent === "pacta-web" && b1.requester_role === undefined && b1.caller_purpose === undefined
     && b1.request_type === "mcp_or_api_feature" && b1.urgency_track === "community_queue_free" && b1.contact_handle === "risk.desk@fund-ops.co"
     && subjOk(b1.target_subject, "watch-ethena-usde-susde")
     && b1.requested_capability === "WATCH watchlist - ethena-usde-susde, lido-steth-dual-governance"
@@ -2309,7 +2309,7 @@ async function watchScenario() {
   const bP = calls.length === 1 ? bodyOf(0) : {};
   if (calls.length) bodies.push(bP);
   res.watch_pledge_exact_body = shapeOk && pledgeRefused && calls.length === 1 && calls[0][0] === API && keysOk(bP)
-    && bP.caller_agent === "pacta-web" && bP.requester_role === "institutional_allocator" && bP.caller_purpose === "collateral_due_diligence"
+    && bP.caller_agent === "pacta-web" && bP.requester_role === undefined && bP.caller_purpose === undefined
     && bP.request_type === "missing_check_surface" && bP.urgency_track === "active_due_diligence" && bP.contact_handle === "fund@desk.co"
     && subjOk(bP.target_subject, "pledge-aave-v3-gho") && bP.requested_capability === "PLEDGE pool check 25 USDC - Aave V3 / GHO"
     && pf.hidden === true && d.querySelector("[data-pledge-done]").hidden === false

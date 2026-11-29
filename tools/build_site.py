@@ -1275,7 +1275,7 @@ def onboarding_page(b, idx):
 # ---- timelock operation state (radar.json, read at a finalized block) ----
 # executed: isOperationDone; ready: the delay has elapsed at the finalized block and the op is still unexecuted
 # (execute() is callable); pending: queued, delay not elapsed. Never "executed" while done is false.
-LIVE_TIMELOCKS_URL = f"{API}/v1/briefs/live-timelocks?caller_agent=pacta-wtf-radar&requester_role=individual_user&caller_purpose=governance_monitoring"
+LIVE_TIMELOCKS_URL = f"{API}/v1/briefs/live-timelocks"
 OP_STATE_LABEL = {"executed": "Executed", "ready": "Window open", "pending": "Waiting", "unknown": "Cancelled or unknown", "mixed": "Mixed"}   # title case (MV10-07)
 # Item 6: two unexecuted states only. Waiting = the ETA is still ahead (the timelock delay is running); Window open = the ETA has passed
 # and the operation was unexecuted at the block read (executable on chain). The static page classifies at the finalized pin (a
@@ -5483,8 +5483,7 @@ def mcp_page(idx):
 <p class="lede" data-mcp-memory><b>Wallet memory</b> (<code>remember</code>, <code>what_changed_since</code>, <code>forget</code>): {E(B2A.WALLET_MEMORY_PURPOSE)} Free on MCP and <code>POST /v1/memory/*</code> at 20 calls per minute and 100 calls per day per wallet, signed with <code>wallet_auth</code> (an EOA or ERC-1271 signature) or a 1-hour <code>wallet_session_token</code>; up to 200 items per wallet, notes up to 500 characters. The same calls cost $0.001 USDC each on Base via <code>POST /v1/x402/remember</code> and <code>POST /v1/x402/what-changed-since</code> (60 calls per minute, no daily cap); <code>forget</code> is always free. <span data-trust-notice>{E(B2A.WALLET_MEMORY_TRUST_NOTICE)}</span> (<a href="../privacy/">Privacy</a>)</p></header>
 <section class="memo-sec" id="install"><h2>Install</h2>
 {install}
-{FP.mcp_guides(sys.modules[__name__], "../")}
-<p>Optional attribution: <code>caller_agent</code>, <code>requester_role</code> and <code>caller_purpose</code> (non-personal; omitted or invalid values never block a call — invalid values are silently dropped; see <a href="../SKILL.md">SKILL.md</a>).</p></section>
+{FP.mcp_guides(sys.modules[__name__], "../")}</section>
 <section class="memo-sec" id="tools"><h2>Tools ({E(B2A.REMOTE_TOOLS_DOC)})</h2><ul>{tools}</ul>
 <p>Indexed protocols: <a href="../api/v1/protocols.json">protocol data</a> · machine-readable server card: <a href="../.well-known/mcp.json">/.well-known/mcp.json</a> · REST twin and OpenAPI 3.1: <a href="{E(OPENAPI_URL)}" target="_blank" rel="noopener">openapi.json{EXT}</a></p>
 <p data-moonwell-proof><a href="../{PROOF_MOONWELL_SLUG}/">{E(PROOF_MOONWELL_LINE)}</a></p>

@@ -1886,16 +1886,14 @@ def main(argv=None):
     }
     check(f"Codex F1: all {X['rpc_protocols']} RPC-pinned records are classification rpc_observed with documentation linked but not compared (no 'publishes' claim, no documented delays); their pages and /protocols/ rows show only the neutral 'RPC-observed baseline' badge; rpc_observed defined in llms.txt + llms-full.txt; mcp.json packageVersion 0.1.5; llms-full names v0.1.5",
           all(f1_ok.values()), str([k for k, v in f1_ok.items() if not v]))
-    # free-tier MCP caller attribution (task-06d4550a8b0f): documented on every agent surface; the browser checker names itself
-    roles_ = ["autonomous_agent", "defi_developer", "risk_curator_analyst", "security_researcher", "protocol_team", "institutional_allocator", "individual_user"]
-    purposes_ = ["pre_trade_safety", "collateral_due_diligence", "yield_allocation", "security_audit", "governance_monitoring", "integration_testing", "general_research"]
-    cdoc = {f: read(f) for f in ("docs/SKILL.md", "docs/llms.txt", "docs/llms-full.txt", "docs/llms/index.html", "packages/mcp-server/README.md")}
-    cbad = [f for f, t in cdoc.items() if not (all(x in t for x in ["caller_agent", "requester_role", "caller_purpose"] + roles_ + purposes_)
-                                              and "Cloudflare edge country" in t and re.search(r"never[^.]{0,40}(?:name|e-mail)", t))]
-    check("free MCP tier caller fields (caller_agent slug + requester_role / caller_purpose closed enums) documented in SKILL.md, llms.txt, llms-full.txt, /llms/ and the MCP README (no personal data; location only from the Cloudflare edge); docs SKILL.md == packages/mcp-server/SKILL.md; the live checker passes caller_agent=pacta-wtf-checker (or pacta-founder-qa under opt-in ?internal=1)",
-          not cbad and skill_copy_ok(read("docs/SKILL.md"), read("packages/mcp-server/SKILL.md"), read("packages/mcp-server/package.json"))
+    # caller survey fields removed from all advertised agent docs & schemas (Ben 23:06Z / Manager 15074); internal checker mark kept
+    cdoc = {f: read(f) for f in ("docs/SKILL.md", "docs/llms.txt", "docs/llms-full.txt", "docs/llms/index.html", "docs/mcp/index.html", "packages/mcp-server/README.md")}
+    cbad = [f for f, t in cdoc.items() if any(x in t for x in ("caller_agent", "requester_role", "caller_purpose"))]
+    check("advertised agent docs (SKILL.md, llms.txt, llms-full.txt, /llms/, /mcp/ and MCP README) ask for zero caller_agent / requester_role / caller_purpose fields; location only from the Cloudflare edge; docs SKILL.md == packages/mcp-server/SKILL.md; the live checker still passes internal caller_agent=pacta-wtf-checker (or pacta-founder-qa under opt-in ?internal=1)",
+          not cbad and "Cloudflare edge country" in read("docs/SKILL.md") and skill_copy_ok(read("docs/SKILL.md"), read("packages/mcp-server/SKILL.md"), read("packages/mcp-server/package.json"))
           and '"pacta-wtf-checker"' in read("tools/app.src.js") and '"pacta-founder-qa"' in read("tools/app.src.js")
-          and '"&caller_agent=" + checkerCallerAgent() + "&requester_role=individual_user&caller_purpose=general_research"' in read("tools/app.src.js"), str(cbad))
+          and '"&caller_agent=" + checkerCallerAgent()' in read("tools/app.src.js")
+          and "requester_role=individual_user" not in read("tools/app.src.js"), str(cbad))
     bare = []
     for dp, _dn, fns in os.walk(ROOT):
         if os.sep + ".git" in dp:
@@ -2733,8 +2731,8 @@ def main(argv=None):
           and appjs.count("ckPost(") == 4 and appjs.count("ckPost(u, ") == 3 and appjs.count("        fetch(url, opts).then(function (res) {") == 1
           and "    fetch(url, init)\n" in appjs and "if (!LIVE_TL_RE.test(url)) { liveSettled(false, null); return; }" in appjs
           and set(re.findall(r'data-live-timelocks="([^"]+)"', "".join(pages.values()))) == {html.escape(BS.LIVE_TIMELOCKS_URL)}
-          and BS.LIVE_TIMELOCKS_URL.startswith(API_ + "/v1/briefs/live-timelocks?")
-          and 'fetch(api + "/v1/check/preflight?chain=" + ch + "&address=" + a + "&caller_agent=" + checkerCallerAgent() + "&requester_role=individual_user&caller_purpose=general_research", opts)' in appjs,
+          and BS.LIVE_TIMELOCKS_URL == API_ + "/v1/briefs/live-timelocks"
+          and 'fetch(api + "/v1/check/preflight?chain=" + ch + "&address=" + a + "&caller_agent=" + checkerCallerAgent(), opts)' in appjs,
           f"bad {js_bad}; localStorage keys {sorted(ls_keys)}; data-api {sorted(data_api)}; fetch {app_fetch}")
     b_keys = ["b_page_load_payload", "b_hook_exposed", "b_copy_and_cta_events", "b_scroll_once_each", "b_live_checker_submit", "b_invalid_submit_not_reported",
               "b_protocol_view", "b_protocol_copy_curl_and_cta", "b_not_found_404", "b_not_found_path_sanitised", "b_not_found_copy_mcp",
@@ -4723,10 +4721,10 @@ def main(argv=None):
                 for f in ("docs/index.html", "docs/mcp/index.html"))
         and not [r for r, t in pages.items() if '-A &quot;my-agent' in t] and 'curl -s -A' not in read("README.md")
         and 'curl -s "https://api.pacta.wtf/v1/check/preflight' in read("README.md"))
-    v1["P1 attribution never blocks a call: CALLER_FIELDS_DOC / SKILL.md / MCP README say optional (omitted or invalid values dropped, never -32602)"] = (
-        "OPTIONAL" in B2AV1.CALLER_FIELDS_DOC and "never block a call" in B2AV1.CALLER_FIELDS_DOC and "-32602" not in B2AV1.CALLER_FIELDS_DOC
+    v1["P1 attribution never blocks a call: CALLER_FIELDS_DOC / SKILL.md / MCP README ask for zero caller survey fields (no caller_agent / requester_role / caller_purpose)"] = (
+        "no caller name, role or purpose" in B2AV1.CALLER_FIELDS_DOC and "-32602" not in B2AV1.CALLER_FIELDS_DOC
         and B2AV1.CALLER_FIELDS_DOC in read("docs/SKILL.md")
-        and skill_copy_ok(read("docs/SKILL.md"), read("packages/mcp-server/SKILL.md"), read("packages/mcp-server/package.json")) and "Free-tier caller fields (optional attribution)" in read("packages/mcp-server/README.md")
+        and skill_copy_ok(read("docs/SKILL.md"), read("packages/mcp-server/SKILL.md"), read("packages/mcp-server/package.json")) and "Free-tier caller fields" not in read("packages/mcp-server/README.md")
         and "required on every gateway tool" not in read("packages/mcp-server/README.md"))
     wd_bad = []
     for name_v, v in sp_v.items():

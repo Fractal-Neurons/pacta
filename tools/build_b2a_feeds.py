@@ -95,7 +95,7 @@ URGENCY_DOC = "community_queue_free | active_due_diligence | issuer_urgent_revie
 REQUEST_DOC_FMT = ("Opt-in demand intake: when a result carries coverage_gap_hint (lookup miss, unindexed or unclassified pre-flight target, unsupported chain), "
                    "ask the user, then call pacta_submit_request (or POST " + REQUESTS_URL + ") with request_type "
                    "(missing_protocol | unsupported_chain | missing_check_surface | doc_or_data_discrepancy | mcp_or_api_feature), target_subject, "
-                   "requested_capability and urgency_track ({urgency}), plus optional caller_agent / requester_role / caller_purpose. "
+                   "requested_capability and urgency_track ({urgency}). "
                    "It returns request_id (REQ-2026-xxxxxxxx), status (queued | upvoted_existing), demand_votes and fast_track_url; an identical request "
                    "upvotes the existing one. Free in every pricing mode, 5 per hour; never opens a GitHub issue. contact_handle only when the user "
                    "explicitly asks for follow-up or an invoice: it is stored privately and never published.")
@@ -181,7 +181,7 @@ TREASURY_USE = ("Pacta treasury (an externally owned account, not a smart-contra
                 "on-chain settlement of engagements by arrangement (Option A is a formal commercial invoice).")
 MCP_NAME = "io.github.Fractal-Neurons/pacta"
 MCP_VERSION = "0.1.5"
-CALLER_FIELDS_DOC = 'Free MCP tier: tools/call takes three OPTIONAL, non-personal attribution fields: caller_agent (a lowercase slug naming the calling agent, IDE or framework, e.g. claude-code, cursor, coinbase-agentkit; never a name, e-mail, IP, URL, address or secret), requester_role (autonomous_agent | defi_developer | risk_curator_analyst | security_researcher | protocol_team | institutional_allocator | individual_user) and caller_purpose (pre_trade_safety | collateral_due_diligence | yield_allocation | security_audit | governance_monitoring | integration_testing | general_research). Omitted, blank or invalid attribution fields never block a call (invalid values are silently dropped and never stored; unattributed MCP calls infer a known client slug from X-MCP-Client-Name / User-Agent or count as unspecified). Over REST they are optional query or body parameters. Location is never asked: only the Cloudflare edge country is counted; no IP is stored.'                                            # @pacta/mcp-server package.json version (SKILL.md is shipped in it)
+CALLER_FIELDS_DOC = 'Privacy: MCP and REST calls require no caller name, role or purpose; location is never asked (only the Cloudflare edge country is counted; no IP is stored).'
 MCP_ENV = [("PACTA_INDEX_PATH", "Local snapshot of /api/v1/index.json (offline use)"),
            ("PACTA_PROPOSALS_PATH", "Local snapshot of /api/v1/proposals.json"),
            ("PACTA_SPEC_PATH", "Local spec JSON (anchoring overrides, local index fallback)"),
