@@ -1351,6 +1351,8 @@
       lines.push("", "Source: https://pacta.wtf/request/");   // Item 16: canonical, never a staging or local URL
       out.textContent = lines.join("\n");
       if (pay) pay.hidden = !paid;
+      // the free queue (updated docs, a re-check after a fix) asks nothing about the caller: no role, no purpose
+      ["requester_role", "caller_purpose"].forEach(function (n) { var x = form.elements[n], f = x && x.closest(".field"); if (f) f.hidden = !paid; });
       if (sum) sum.textContent = paid ? TRACK[t][0].replace(/ \((.*)\)$/, " · $1") : "";
       if (direct) direct.hidden = !dir;
       if (txField) txField.hidden = !dir;
@@ -1400,6 +1402,7 @@
       var body = { caller_agent: "pacta-web", requester_role: val("requester_role"), caller_purpose: val("caller_purpose"),
         request_type: val("request_type"), target_subject: subj, requested_capability: cap, urgency_track: URGENCY[t] };
       Object.keys(REQ_ENUMS).forEach(function (k) { if (REQ_ENUMS[k].indexOf(body[k]) < 0) body[k] = REQ_ENUMS[k][k === "requester_role" ? 5 : k === "caller_purpose" ? 6 : 0]; });
+      if (t === "community") { delete body.requester_role; delete body.caller_purpose; }   // both optional in the API; the free queue never asks
       if (cleanForumUrl) body.forum_proposal_url = cleanForumUrl;
       if (contact) body.contact_handle = contact;
       return body;

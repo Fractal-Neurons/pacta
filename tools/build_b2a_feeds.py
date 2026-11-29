@@ -138,11 +138,28 @@ MCP_RECIPES = [
         "    print(out[\"messages\"][-1].content)"])),
 ]
 STDIO_FROM_SOURCE = "node packages/mcp-server/bin/pacta-mcp.mjs"  # from a clone of the repository
-FREE_LAUNCH_NOTE = (f"No API key. Paid today: the five /v1/x402/* routes ($0.02 to $9.00 USDC on Base, paid to the Pacta Treasury EOA {PAY_TO}; "
-                    "x402 v1 X-PAYMENT or v2 PAYMENT-SIGNATURE), the two wallet-memory doors /v1/x402/remember and /v1/x402/what-changed-since "
-                    "($0.001 USDC per call) and calls over the free daily tiers. /v1/check/preflight is free for 50 calls per caller per UTC day and "
-                    "/v1/check/wallet-exposure for 100, then $0.01 USDC per call via x402 to the same treasury; who_controls (GET /v1/check) is free "
-                    "for 100 calls a day. Every other route (protocol lookup, control-plane, timelock-op and proposal-diff scans, live-timelocks "
+
+
+# ---- free first, overflow price second: every row with a free daily allowance leads with it, the x402 price after ----------
+def free_first(n, usd=None, per=""):
+    """'Free, up to 100/day (keyless); $0.02 USDC via x402 above daily allowance' (per: ' per wallet'); usd None: no paid overflow"""
+    return f"Free, up to {n}/day{per} (keyless)" + (f"; ${usd} USDC via x402 above daily allowance" if usd else "")
+
+
+def paid_first(usd):
+    """a route that charges from its first call (calldata-sim, deep-scan)"""
+    return f"${usd} USDC via x402 from the first call"
+
+
+# The Worker counts each allowance in memory, per isolate (reserveDaily): an honest best-effort meter, never a promised global cap.
+METER_NOTE = ("Each daily allowance is counted per caller and UTC day in each server isolate separately, so the count is approximate: "
+              "it is not a hard global cap.")
+PAID_FROM_FIRST = "Only /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) charge from the first call."
+FREE_LAUNCH_NOTE = (f"No API key. Free first: who_controls (GET /v1/check): {free_first(100)}; /v1/check/preflight: {free_first(50, '0.01')}; "
+                    f"/v1/check/wallet-exposure: {free_first(100, '0.01')}; /v1/x402/verdict, /v1/x402/dossier and /v1/x402/wallet-exposure: "
+                    f"{free_first(100)} each, then $0.02, $0.05 and $0.05 USDC via x402. {PAID_FROM_FIRST} The two wallet-memory doors "
+                    "/v1/x402/remember and /v1/x402/what-changed-since cost $0.001 USDC per call. Every x402 payment is USDC on Base to the Pacta "
+                    f"Treasury EOA {PAY_TO} (x402 v1 X-PAYMENT or v2 PAYMENT-SIGNATURE). Every other route (protocol lookup, control-plane, timelock-op and proposal-diff scans, live-timelocks "
                     f"briefs, dependency trace, samples and the other remote MCP read tools) is free at $0.00 ({RATE_LIMIT_PER_MIN} requests / minute "
                     "per caller); wallet memory is free at 20 calls / minute and 100 calls / day per wallet, and forget is always free.")
 X402_NETWORK_V2 = "eip155:8453"                                  # CAIP-2 Base mainnet (x402 v2); v1 uses "base"
@@ -396,11 +413,11 @@ def llms_full(idx, radar, prop, onb, pinned=None):
          f"- {LEADERBOARD_DOC}",
          f"- {COMMUNITY_DOC}",
          f"- Vault factories and curators: {BASE}/integrations/vault-factories/ (Control-Plane & Role Map tab from {BASE}/api/v1/protocols.json, status badges {BASE}/badges/<slug>.svg and {X402_URL}/v1/badges/<slug>.svg, and PactaSentinelGuard.sol: refuses cap increases without a healthy Pacta attestation, never blocks a decrease).",
-         f"- Stdio tools ({STDIO_TOOLS_DOC}):"] + [f"  - {n} ({p}): {d}" for n, p, d in MCP_TOOLS] + [
+         f"- Stdio tools ({STDIO_TOOLS_DOC}):"] + [f"  - {n} ({FREE_FIRST_TOOLS.get(n, p)}): {d}" for n, p, d in MCP_TOOLS] + [
          f"- The stdio server's gateway tools are on by default (PACTA_X402_URL unset = PACTA_X402_URL={X402_URL}; PACTA_X402_URL=\"\" keeps it local-only); the client refuses any 402 challenge (v1 body or v2 "
          "PAYMENT-REQUIRED header) whose payTo, asset or network differ from the values below, or whose amount exceeds $1.00 by default. Pay with "
          "xPaymentHeader (x402 v1) or paymentSignatureHeader (x402 v2).", "",
-         "## x402 micropayments (Base USDC: the five /v1/x402/* routes, the two $0.001 wallet-memory doors, verdict / dossier / wallet-exposure over their free 100/day, and preflight / wallet-exposure checks over the free daily tier)",
+         "## x402 micropayments (Base USDC: verdict, dossier and wallet-exposure above their free 100/day, preflight above its free 50/day, calldata-sim and deep-scan from the first call, and the two $0.001 wallet-memory doors)",
          f"- {FREE_X402_DOC}",
          f"- {LLMS_FREE_TIER_DOC}",
          f"- {LLMS_X402_MEMORY_DOC}",
@@ -415,7 +432,7 @@ def llms_full(idx, radar, prop, onb, pinned=None):
          f"- Settlement: {X402_RECEIPT_NOTE}",
          f"- Gateway settlement guard: {X402_GATEWAY_GUARD_NOTE}",
          "- Gateway GET routes (GET query or POST JSON body with the same names):"] + [
-             (f"  - GET {X402_URL}{r}: {FREE_X402_DAILY_QUOTA if r.split('?')[0] == '/v1/check/wallet-exposure' else FREE_DAILY_QUOTA} free calls per caller per UTC day, then {usd} ({atomic} atomic USDC) per call via x402"
+             (f"  - GET {X402_URL}{r}: {free_first(FREE_X402_DAILY_QUOTA if r.split('?')[0] == '/v1/check/wallet-exposure' else FREE_DAILY_QUOTA, usd[1:])} ({atomic} atomic USDC per call)"
               if r.split("?")[0] in METERED_PATHS else f"  - GET {X402_URL}{r}: free ($0.00) today, no wallet or payment ({RATE_LIMIT_PER_MIN} requests / minute per caller)")
              for r, atomic, usd in X402_ROUTES] + [
          "- Free: " + ", ".join(f"GET {X402_URL}{p}" for p in X402_FREE) + " (/.well-known/x402 is the Bazaar discovery manifest, discoverable: true).", "",
@@ -566,15 +583,24 @@ X402_ENDPOINTS = [("/v1/x402/verdict", "0.02", "Fast safety verdict: structural 
                   ("/v1/x402/wallet-exposure", "0.05", "Multi-position wallet & Safe exposure graph: signer breakdown, cross-position contagion & exit matrix"),
                   ("/v1/x402/calldata-sim", "0.25", "Calldata sim: timelock / Safe calls decoded and rated before signing"),
                   ("/v1/x402/deep-scan", "9.00", "Deep scan cross-checked on two RPC operators + Base EAS ticket")]
+FREE_X402_PATHS = ("/v1/x402/verdict", "/v1/x402/dossier", "/v1/x402/wallet-exposure")   # the Worker's FREE_X402_ROUTES
+
+
+def x402_price_words(p, usd):
+    """a /v1/x402/* route's price, free tier first: the three free routes lead with their 100/day, the other two charge from call 1"""
+    return free_first(100, usd) if p in FREE_X402_PATHS else paid_first(usd)
+
+
 FREE_TIER_DOC = ("Free daily tiers, per caller and UTC day (REST and MCP share each tool's quota; X-Meter-Limit / X-Meter-Remaining / X-Meter-Reset "
-                 "headers): 100 calls each for who_controls (GET /v1/check), pacta_verdict, pacta_dossier and pacta_scan_wallet_exposure, and "
-                 f"{FREE_DAILY_QUOTA} for pacta_check_preflight. Above the quota, pre-flight and wallet-exposure checks cost $0.01 per call and "
-                 "verdict / dossier $0.02 / $0.05 over x402 (HTTP 402, USDC on Base; never a dead-end 429); who_controls has no paid overflow. "
-                 "Lookups, scans, live timelocks and trace_dependencies are free. Wallet memory: remember and what_changed_since are free at "
-                 "20 calls / minute and 100 calls / day per wallet; their paid doors cost $0.001 USDC per call (60 calls / minute); forget is "
-                 "always free. Free responses carry an upgrade_x402 object listing the paid routes.")
-X402_DOC = "Pay per call with x402 (USDC on Base, POST JSON, X-PAYMENT v1 or PAYMENT-SIGNATURE v2): " + "; ".join(
-    f"{X402_PUBLIC}{p} ${usd} ({what})" for p, usd, what in X402_ENDPOINTS) + "."
+                 f"headers): who_controls (GET /v1/check): {free_first(100)}, with no paid overflow; pacta_check_preflight: "
+                 f"{free_first(FREE_DAILY_QUOTA, '0.01')}; pacta_scan_wallet_exposure: {free_first(100, '0.01')}; pacta_verdict: "
+                 f"{free_first(100, '0.02')}; pacta_dossier: {free_first(100, '0.05')}. Above an allowance the route answers HTTP 402 with the "
+                 f"x402 price (USDC on Base; never a dead-end 429). {METER_NOTE} Lookups, scans, live timelocks and trace_dependencies are free. "
+                 f"Wallet memory: remember and what_changed_since: {free_first(100, per=' per wallet')}, 20 calls / minute; their paid doors cost "
+                 f"$0.001 USDC per call (60 calls / minute); forget is always free. {PAID_FROM_FIRST} Free responses carry an upgrade_x402 object "
+                 "listing the paid routes.")
+X402_DOC = "x402 routes (USDC on Base, POST JSON, X-PAYMENT v1 or PAYMENT-SIGNATURE v2), free tier first: " + "; ".join(
+    f"{X402_PUBLIC}{p}: {x402_price_words(p, usd)} ({what})" for p, usd, what in X402_ENDPOINTS) + "."
 # The free tier of three x402 routes (the Worker's FREE_X402_ROUTES / FREE_X402_DAILY_QUOTA), as stated by llms.txt, /llms/ and llms-full.txt.
 FREE_X402_DAILY_QUOTA = 100
 FREE_X402_MCP_TOOLS = ["pacta_verdict", "pacta_dossier"]
@@ -611,28 +637,34 @@ WALLET_MEMORY_PURPOSE = ("Save a position, an entry block or a rule under your w
                          "your last check: every control, minter, price source or bridge change under your saved positions or a list of "
                          "contracts, including changes that are queued and have not run yet.")
 LLMS_WALLET_MEMORY_DOC = ("Wallet memory (remember, what_changed_since, forget): " + WALLET_MEMORY_PURPOSE
-                          + f" Free over MCP and POST {X402_URL}/v1/memory/remember, "
-                          "/v1/memory/what-changed-since and /v1/memory/forget at 20 calls / minute and 100 calls / day per wallet; the paid doors "
+                          + f" {free_first(100, per=' per wallet')} over MCP and POST {X402_URL}/v1/memory/remember, "
+                          "/v1/memory/what-changed-since and /v1/memory/forget, 20 calls / minute; the paid doors "
                           f"POST {X402_URL}/v1/x402/remember and /v1/x402/what-changed-since cost $0.001 USDC per call on Base via x402 (60 calls / "
                           "minute, no daily cap); forget is always free. Calls are signed with wallet_auth (an EIP-191 personal_sign from an EOA, or "
                           "ERC-1271 for a contract wallet) or a 1-hour wallet_session_token; what_changed_since with an explicit contracts list needs "
                           "no wallet. Up to 200 items per wallet, notes up to 500 characters (no contact details, keys or secrets). "
                           + WALLET_MEMORY_TRUST_NOTICE)
-LLMS_X402_MEMORY_DOC = (f"Wallet memory paid doors: POST {X402_URL}/v1/x402/remember $0.001 and POST {X402_URL}/v1/x402/what-changed-since $0.001 "
-                        "(USDC on Base, 60 calls / minute; the payer must be the wallet in wallet_auth / wallet_session_token). The free doors are "
-                        "POST /v1/memory/* and MCP; forget is always free.")
+LLMS_X402_MEMORY_DOC = (f"Wallet memory: the free doors POST /v1/memory/* and MCP are {free_first(100, per=' per wallet')}; the paid doors POST "
+                        f"{X402_URL}/v1/x402/remember $0.001 and POST {X402_URL}/v1/x402/what-changed-since $0.001 USDC per call on Base (60 calls / "
+                        "minute, no daily cap; the payer must be the wallet in wallet_auth / wallet_session_token); forget is always free.")
 FREE_X402_DOC = (f"Free x402 tier: {X402_PUBLIC}/v1/x402/verdict, /v1/x402/dossier and /v1/x402/wallet-exposure, and the MCP tools pacta_verdict, pacta_dossier "
-                 f"and pacta_scan_wallet_exposure, are free for {FREE_X402_DAILY_QUOTA} calls per caller per UTC day per tool (no key, no payment; REST and MCP share each "
+                 f"and pacta_scan_wallet_exposure, are {free_first(FREE_X402_DAILY_QUOTA)} each, per caller and UTC day (no key, no payment; REST and MCP share each "
                  "tool's quota; X-Meter-Limit / X-Meter-Remaining / X-Meter-Reset headers and a meter object; free wallet-exposure calls may also "
                  "GET ?address=0x...&chain=ethereum|base|all). Above "
                  f"{FREE_X402_DAILY_QUOTA}/day, x402 payment applies ($0.02 verdict, $0.05 dossier or wallet-exposure, USDC on Base; the route answers HTTP 402 "
                  "with the requirements). /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) stay paid on every call. A request with no input "
                  "(bare GET, empty or {} POST) is the x402 discovery probe and answers 402.")
-LLMS_FREE_TIER_DOC = (f"Free agent tier: {FREE_DAILY_QUOTA} pre-flight checks (REST /v1/check/preflight and MCP pacta_check_preflight together) and "
-                      f"{FREE_X402_DAILY_QUOTA} wallet-exposure checks (REST /v1/check/wallet-exposure, /v1/x402/wallet-exposure and MCP pacta_scan_wallet_exposure "
-                      "together) per caller per UTC day (X-Meter-Limit / X-Meter-Remaining / X-Meter-Reset headers); over the quota, /v1/check/preflight and "
-                      "/v1/check/wallet-exposure cost $0.01 per call over x402 (HTTP 402, USDC on Base; never a dead-end 429). Free responses carry an "
-                      "upgrade_x402 object listing the paid routes.")
+LLMS_FREE_TIER_DOC = (f"Free agent tier, per caller and UTC day (X-Meter-Limit / X-Meter-Remaining / X-Meter-Reset headers): pre-flight checks (REST "
+                      f"/v1/check/preflight and MCP pacta_check_preflight together): {free_first(FREE_DAILY_QUOTA, '0.01')}; wallet-exposure checks "
+                      "(REST /v1/check/wallet-exposure, /v1/x402/wallet-exposure and MCP pacta_scan_wallet_exposure together): "
+                      f"{free_first(FREE_X402_DAILY_QUOTA, '0.01')} on /v1/check/wallet-exposure. Above an allowance the route answers HTTP 402 "
+                      f"(USDC on Base; never a dead-end 429). {METER_NOTE} Free responses carry an upgrade_x402 object listing the paid routes.")
+# The MCP tool list's price words in SKILL.md and llms-full.txt, free tier first (MCP_TOOLS keeps the price field mcp.json reads)
+FREE_FIRST_TOOLS = {"pacta_who_controls_contract": free_first(WHO_CONTROLS_DAILY_QUOTA),
+                    "pacta_check_preflight": free_first(FREE_DAILY_QUOTA, "0.01"),
+                    "pacta_scan_wallet_exposure": free_first(FREE_X402_DAILY_QUOTA, "0.01"),
+                    "pacta_verdict": free_first(FREE_X402_DAILY_QUOTA, "0.02"),
+                    "pacta_dossier": free_first(FREE_X402_DAILY_QUOTA, "0.05")}
 
 
 def skill_md(prop, idx):
@@ -693,18 +725,18 @@ Use EIP-1898 `{{"blockHash": "<hash>", "requireCanonical": true}}` when calling 
 ## MCP server ({MCP_NAME})
 {MCP_STATUS}
 
-""" + "\n".join(f"- `{n}` ({p}): {d}" for n, p, d in MCP_TOOLS) + """
+""" + "\n".join(f"- `{n}` ({FREE_FIRST_TOOLS.get(n, p)}): {d}" for n, p, d in MCP_TOOLS) + """
 
 Environment (all optional, none secret):
 """ + "\n".join(f"- `{n}`: {d}" for n, d in MCP_ENV) + f"""
 
-## x402 (Base USDC; the five /v1/x402/* routes, the two $0.001 wallet-memory doors and calls over the free daily tiers)
+## x402 (Base USDC: calls above the free daily allowances, calldata-sim and deep-scan from the first call, and the two $0.001 wallet-memory doors)
 - Live gateway: `{X402_URL}` (discovery `{X402_URL}/.well-known/x402`; free `/health`, `/v1/sample/control-plane`, `/v1/sample/preflight`).
 - {FREE_LAUNCH_NOTE}
 - The local stdio MCP server's gateway tools are on by default (`PACTA_X402_URL={X402_URL}`); set `PACTA_X402_URL=""` to keep it local-only.
 - Base (8453), scheme `exact`, USDC `{USDC_BASE}`, payTo `{PAY_TO}` (the Pacta Treasury EOA), `maxTimeoutSeconds` {X402_MAX_TIMEOUT_S}. Never sign for any other `payTo`.
 - Gateway routes (GET query or POST JSON body with the same names; default client cap $1.00):
-""" + "\n".join(f"  - `{X402_URL}{r.split('?')[0]}` (" + (f"{FREE_X402_DAILY_QUOTA if r.split('?')[0] == '/v1/check/wallet-exposure' else FREE_DAILY_QUOTA} free calls per caller per UTC day, then {usd} = `{atomic}` atomic USDC via x402"
+""" + "\n".join(f"  - `{X402_URL}{r.split('?')[0]}` (" + (f"{free_first(FREE_X402_DAILY_QUOTA if r.split('?')[0] == '/v1/check/wallet-exposure' else FREE_DAILY_QUOTA, usd[1:])}: `{atomic}` atomic USDC per call"
                                                        if r.split("?")[0] in METERED_PATHS else "free, $0.00 today: no wallet, no payment")
                 + ")" + (f": `?{r.split('?')[1]}`" if "?" in r else "")
                 for r, atomic, usd in X402_ROUTES) + f"""

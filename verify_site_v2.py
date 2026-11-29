@@ -1050,14 +1050,14 @@ def main(argv=None):
     check("no curator / SaaS subscription tracks (one paid offer only)", not bad_s, str(bad_s[:4]))
     # M4 / M5 (v4): one tier family, byte-identical pricing cards on / and /request/ (only the relative link prefix differs)
     offer = ("Free scorecards, API &amp; MCP", "$0", "Full Wallet &amp; Safe Exposure Report", "$9", "Timelock &amp; Signer Watchlist", "sign-up by email",
-             "Re-Verification", "By arrangement", "Custom Control-Plane Dossier",
+             "Re-check after a fix", "By arrangement", "Custom Control-Plane Dossier",
              "Free doc-update queue (typically 6–8 weeks)", "API SLA", "data-enterprise-strip")
     def plans_of(t):
         a = t.find('<div class="plans" data-pricing>')
         b = t.find('<p class="note">', a)
         return t[a:b] if 0 <= a < b else ""
     plans_h, plans_r = plans_of(page), plans_of(req_page).replace('href="../', 'href="')
-    check("homepage #pricing and /request/ carry the same self-serve grid ($0 free / $9 report / $0 timelock watchlist / Re-Verification by arrangement) and the "
+    check("homepage #pricing and /request/ carry the same self-serve grid ($0 free / $9 report / $0 timelock watchlist / free re-check after a fix) and the "
           "enterprise strip (Custom Control-Plane Dossier / free doc-update queue, typically 6–8 weeks / API SLA; 0 alert offers, 0 7-day promise), identical; vulnerabilities routed to Immunefi / Cantina",
           all(t in plans_h for t in offer) and plans_h == plans_r and plans_h.count('data-plan="') == 4
           and not re.search(r"webhook alerts|tier=continuous|7-day|within 7 days", plans_h, re.I)
@@ -1644,12 +1644,12 @@ def main(argv=None):
     pricing_ok = (bool(pr) and not any(x in pr.group(0) for x in BANNED_PRICES)
                   and all(x in pr.group(0) for x in ("$0", "$9", "Free scorecards, API &amp; MCP", "Full Wallet &amp; Safe Exposure Report",
                                                      "Timelock &amp; Signer Watchlist", "By arrangement", "Custom Control-Plane Dossier",
-                                                     "Re-Verification", "API SLA", "data-x402-strip", "$0.02 / call", "$0.05 / call", "$0.25 / call", "$9.00 / call",
+                                                     "Re-check after a fix", "API SLA", "data-x402-strip", "$0.02 / call", "$0.05 / call", "$0.25 / call", "$9.00 / call",
                                                      'href="request/?tier=clearance"',
                                                      html.escape(BS.EDITORIAL_FIREWALL, quote=False)))
                   and not re.search(r"webhook alerts|tier=continuous", pr.group(0), re.I))
-    req_ok = "Every scorecard and public JSON feed is free; pre-flight checks include 50 free calls per day" in req_page and 'id="pricing"' in req_page
-    check("pricing (Section 7): #pricing = Free $0 + x402 per-call table + $9 Wallet & Safe report + $0 timelock watchlist + Re-Verification / Custom Control-Plane Dossier / API SLA by arrangement (each linked to /request/; 0 alert offers); 0 $49 / $99 / $500 / $1,500 / $2,500 / $5,000 / $50+ / $150 / pool / wholesale; /request/ carries the same",
+    req_ok = ("Every scorecard and public JSON feed is free; " + html.escape(BS.FREE_FIRST_LINE, quote=True)) in req_page and 'id="pricing"' in req_page
+    check("pricing (Section 7): #pricing = Free $0 + x402 per-call table + $9 Wallet & Safe report + $0 timelock watchlist + free re-check after a fix + Custom Control-Plane Dossier / API SLA by arrangement (each linked to /request/; 0 alert offers); 0 $49 / $99 / $500 / $1,500 / $2,500 / $5,000 / $50+ / $150 / pool / wholesale; /request/ carries the same",
           pricing_ok and req_ok, f"#pricing {pricing_ok}; /request/ {req_ok}")
     tier_ok = {}
     for rel, t in (("index.html", page), (os.path.join("request", "index.html"), req_page)):
@@ -2182,13 +2182,104 @@ def main(argv=None):
             "every record page links its kind page or pages as the table says": not kl_bad_ and len(rec_links) == n_all,
             "others: 1 to 5 records of the same first kind, never the record itself": not oth_bad_,
         })
+        # documents and chain, side by side: each protocol's bucket re-derived here from the published cards by the printed rule (parity
+        # state u, then n, then the status), each compared row's three links checked against index.json and the built record page
+        sc_ = {c_["slug"]: c_ for c_ in json.loads(read("docs/api/v1/scorecards.json"))["protocols"]}
+        sc_labels_ = json.loads(read("docs/api/v1/scorecards.json"))["deltaSubcategories"]
+        ents_ = {e_["id"]: e_ for e_ in json.loads(read("docs/api/v1/index.json"))["entries"]}
+
+        def rule_(c_):
+            st_ = next(f_ for f_ in c_["factors"] if f_["key"] == "parity")["state"]
+            return ("uncompared" if st_ == "u" else "nd" if st_ == "n" else
+                    {"delta": "differ", "protective": "stricter", "aligned": "agree"}.get(c_["grade"]))
+        cmp_bad_, cmp_links_ = [], 0
+        for pg_ in FP_.KIND_PAGES:
+            r_ = f"kinds/{pg_}/"
+            parsed_ = FP_.cmp_parse(kp_[r_])
+            if not parsed_:
+                cmp_bad_.append((pg_, "no section"))
+                continue
+            s_, got_ = parsed_
+            placed_ = sorted((sl_, b_) for b_, (_, rows_) in got_.items() for sl_, _ in rows_)
+            if placed_ != sorted((s_k, rule_(sc_[s_k])) for s_k, _ in on_page_[pg_]):
+                cmp_bad_.append((pg_, "placement != the rule on scorecards.json"))
+            for b_, _, key_, _ in FP_.CMP_BUCKETS:
+                n_, rows_ = got_[b_]
+                if not n_ == len(rows_) == kn_[pg_][key_]:
+                    cmp_bad_.append((pg_, b_, "count"))
+                for sl_, c_ in rows_ if b_ != "uncompared" else []:
+                    dm_ = re.findall(r'href="\.\./\.\./protocols/([a-z0-9-]+)/#([^"]+)"', c_.get("The documents say", ""))
+                    e_ = ents_.get(dm_[0][1]) if len(dm_) == 1 and dm_[0][0] == sl_ else None
+                    if not e_ or f'id="{e_["id"]}"' not in read(f"docs/protocols/{sl_}/index.html"):
+                        cmp_bad_.append((pg_, sl_, "record link"))
+                        continue
+                    ex_ = BS.EXPLORERS[BS.chain_of(e_)][1]
+                    uid_ = e_.get("base_eas_uid")
+                    ok_ = (re.findall(r'href="(https://[^"]+/address/[^"]+)"', c_.get("The chain shows", "")) == [f"{ex_}/address/{e_['target_contract']}"]
+                           and re.findall(r'href="(https://[^"]+/block/[^"]+)"', c_.get("Read at", "")) == [f"{ex_}/block/{int(e_['block_number'])}"]
+                           and re.findall(r'href="https://base\.easscan\.org/attestation/view/([^"]+)"', c_.get("Read at", "")) == ([uid_] if uid_ else []))
+                    if b_ == "differ":
+                        ok_ &= html.unescape(c_.get("Kind of difference", "")) == sc_labels_.get(sc_[sl_].get("deltaSubcategory"))
+                    if not ok_:
+                        cmp_bad_.append((pg_, sl_, "chain links / kind of difference"))
+                    cmp_links_ += 1
+        zero_ = f"<p data-cmp-zero>{html.escape(FP_.CMP_ZERO, quote=True)}</p>"
+        k_ok.update({
+            f"documents and chain side by side: every protocol in the bucket the printed rule gives on scorecards.json; counts = rows; "
+            f"{cmp_links_} compared rows link their record's anchor, contract, block and Base attestation as index.json says": not cmp_bad_,
+            "the $0 post-fix line once on every page by kind and on the hub; the rule once above the tables":
+                all(t_.count(zero_) == 1 and t_.count("<ol data-cmp-rules>") == 1 for t_ in kp_.values()),
+        })
         krows_ = ", ".join(f"{pg_} {kn_[pg_]['rows']}" for pg_ in FP_.KIND_PAGES)
         check(f"pages by kind: /kinds/ and {len(FP_.KIND_PAGES)} kind pages ({krows_}); "
               "the table data/protocol-kinds.tsv pinned and checked; first-line counts = printed rows (rule a); rows = the table; the two cells agree; "
               "the kind sentence; record pages link their kinds; in sitemap.xml with each page's change date",
-              all(k_ok.values()), str([k_ for k_, v_ in k_ok.items() if not v_]) + f" kind links {kl_bad_[:5]} others {oth_bad_[:5]}")
+              all(k_ok.values()), str([k_ for k_, v_ in k_ok.items() if not v_]) + f" kind links {kl_bad_[:5]} others {oth_bad_[:5]} side by side {cmp_bad_[:5]}")
 
     kind_pages_check()
+
+    def free_first_check():
+        """Free first, OpenCode beside Claude Code and Cursor, the free re-check card."""
+        mcp_, con_, req_, home_ = (read(f"docs/{r_}index.html") for r_ in ("mcp/", "learn/connect-mcp-agent/", "request/", ""))
+        # OpenCode: one paste, the site's MCP address, mcp.servers.pacta of type remote with OAuth off (Pacta needs no sign-in)
+        oc_ = json.loads(BS.OPENCODE_CONFIG)
+        oc_ok_ = (oc_["$schema"] == "https://opencode.ai/config.json" and list(oc_["mcp"]) == ["servers"]
+                  and oc_["mcp"]["servers"] == {"pacta": {"type": "remote", "url": BS.MCP_URL, "oauth": False}}
+                  and all(t_.count(f"<pre>{html.escape(BS.OPENCODE_CONFIG, quote=True)}</pre>") == 1 for t_ in (mcp_, con_))
+                  and 'data-copy-count="connect-mcp-agent:opencode"' in con_)
+        # free first: every free-allowance row leads with its free tier; no row says "$0.02 / $0.05 over x402" first
+        rows_ = re.findall(r"<td data-x402-price>(.*?)</td>", mcp_)
+        ff_ok_ = (len(rows_) == len(B2A.X402_ENDPOINTS) + len(B2A.X402_MEMORY_ENDPOINTS)
+                  and [r_.startswith("Free, up to 100/day") for r_ in rows_] == [p_ in B2A.FREE_X402_PATHS for p_, _, _ in B2A.X402_ENDPOINTS] + [True, True]
+                  and all(x_ not in read(f_) for f_ in ("docs/SKILL.md", "docs/llms.txt", "docs/llms-full.txt", "docs/mcp/index.html")
+                          for x_ in ("verdict / dossier $0.02 / $0.05 over x402", "the five deep", "the five /v1/x402/* routes ($0.02",
+                                     "151 agents hit a paywall"))
+                  and B2A.METER_NOTE in read("docs/llms.txt") and html.escape(B2A.METER_NOTE, quote=False) in mcp_)
+        # the re-check card on / and /request/: the agreed words exactly, free, one link to the free queue; no paid line, no time promise,
+        # no caller self-description field (app.js hides role and purpose on the free track and leaves them out of the request); and no $25
+        # Sponsored Verification surface (the pool stays closed: /sponsor/ as it was)
+        rc_want_ = ("Re-check after a fix — Free. A protocol changed its contracts or its documents after our reading? Ask for a re-check. We read "
+                    "the chain and the documents again and publish what we find, whatever it says. Nobody pays to change what we say about them.")
+        rc_ok_ = BS.RECHECK_CARD == rc_want_
+        for t_, pre_ in ((home_, ""), (req_, "../")):
+            rv_ = re.search(r'<div [^>]*data-plan="reverify">(.*?)</div></div>', t_, re.S)
+            rv_t_ = html.unescape(re.sub(r"<[^>]+>", " ", rv_.group(1))) if rv_ else ""
+            rc_ok_ = rc_ok_ and bool(rv_) and (
+                f'<h3 data-slot="card-title">{html.escape(BS.RECHECK_HEAD)}</h3><p class="s">{html.escape(BS.RECHECK_TEXT)}</p>' in rv_.group(1)
+                and 'class="price"' not in rv_.group(1)
+                and re.findall(r'href="([^"]+)"', rv_.group(1)) == [f"{pre_}request/?tier=community"]
+                and not re.search(r"arrangement|quote|e-?mail|\$|hour|week|\bday|maintainer|<input|<select|<textarea", rv_t_, re.I))
+        app_ = read("tools/app.src.js")
+        rc_ok_ = rc_ok_ and ('["requester_role", "caller_purpose"].forEach(function (n) { var x = form.elements[n], f = x && x.closest(".field"); '
+                             'if (f) f.hidden = !paid; });') in app_ and 'if (t === "community") { delete body.requester_role; delete body.caller_purpose; }' in app_
+        no_sv_ = not any(x_ in t_ for t_ in (req_, home_) for x_ in ("sponsored-verification", "Sponsored Verification", "sponsor-pool"))
+        check(f"Free tier first: free-first rows on /mcp/ (and no price-first summary in SKILL.md / llms / /mcp/); the per-isolate meter note; OpenCode "
+              f"(mcp.servers.pacta, remote, oauth off) on /mcp/ and /learn/connect-mcp-agent/; the free re-check card word for word on / and /request/ "
+              "(no paid line, no time promise); no $25 Sponsored Verification surface",
+              oc_ok_ and ff_ok_ and rc_ok_ and no_sv_,
+              f"opencode {oc_ok_} free-first {ff_ok_} re-check card {rc_ok_} no-sv {no_sv_}")
+
+    free_first_check()
 
     glama = json.loads(read("glama.json"))
     smith = read("smithery.yaml")
@@ -3838,8 +3929,8 @@ def main(argv=None):
                 "and records, and who processes your notes, is in our privacy notice.")
     g2_list = re.search(r'<section class="memo-sec" id="tools"><h2>Tools \(([^)]*)\)</h2><ul>(.*?)</ul>', g2_mcp)
     g2_table = re.search(r'<section class="memo-sec" id="x402">.*?<tbody>(.*?)</tbody>', g2_mcp, re.S)
-    g2_rows = re.findall(r'<tr><td class="nowrap"><code>POST (/v1/x402/[a-z-]+)</code></td><td class="nowrap num">\$([0-9.]+)</td><td>([^<]*)</td></tr>',
-                         g2_table.group(1) if g2_table else "")
+    g2_rows = [(p_, (re.search(r"\$([0-9.]+) USDC via x402", c_) or re.match("()", "")).group(1), w_) for p_, c_, w_ in re.findall(
+        r'<tr><td class="nowrap"><code>POST (/v1/x402/[a-z-]+)</code></td><td data-x402-price>(.*?)</td><td>([^<]*)</td></tr>', g2_table.group(1) if g2_table else "")]
     g2_memory = re.findall(r'<p class="lede" data-mcp-memory>(.*?)</p>', g2_mcp)
 
     def g2_below(text, first, then):   # the bullets right below `first`, in this order
@@ -3871,11 +3962,11 @@ def main(argv=None):
             "<b>Read-only checks and dependency trace (11 tools):</b> <code>pacta_lookup_protocol</code>, the <code>/v1/scan/*</code> tools, "
             "<code>pacta_get_live_timelocks</code> and <code>trace_dependencies</code> (<code>GET /v1/trace-dependencies</code>) are free ($0, <b>no API key and no wallet</b>)",
             "<code>who_controls</code> (<code>GET /v1/check</code>), <code>pacta_verdict</code>, <code>pacta_dossier</code> and <code>pacta_scan_wallet_exposure</code> "
-            "include 100 free calls per caller per UTC day, and <code>pacta_check_preflight</code> includes 50 ($0.01 USDC via x402 on <code>/v1/check/*</code> above the quota)",
-            "the five deep <code>/v1/x402/*</code> routes ($0.02–$9.00 USDC) pay per call on Base",
+            "are <b>Free, up to 100/day (keyless)</b> each and <code>pacta_check_preflight</code> is <b>Free, up to 50/day (keyless)</b>",
+            "only <code>/v1/x402/calldata-sim</code> ($0.25) and <code>/v1/x402/deep-scan</code> ($9.00) charge from the first call",
             f"Rate limit: {html.escape(BS.RATE_LIMIT)}.")),
         "/mcp/ lede: wallet memory + trust notice + /privacy/ link": len(g2_memory) == 1 and all(x_ in g2_memory[0] for x_ in (
-            "Free on MCP and <code>POST /v1/memory/*</code> at 20 calls per minute and 100 calls per day per wallet",
+            "<b>Free, up to 100/day per wallet (keyless)</b> on MCP and <code>POST /v1/memory/*</code> (20 calls per minute)",
             "<code>wallet_auth</code> (an EOA or ERC-1271 signature) or a 1-hour <code>wallet_session_token</code>",
             "up to 200 items per wallet, notes up to 500 characters",
             "$0.001 USDC each on Base via <code>POST /v1/x402/remember</code> and <code>POST /v1/x402/what-changed-since</code> (60 calls per minute, no daily cap)",
@@ -3885,36 +3976,38 @@ def main(argv=None):
             and "<li><code>who_controls</code> (alias <code>pacta_who_controls_contract</code>)</li>" in g2_list.group(2),
         "/mcp/ free tiers + 7 x402 rows (2 paid memory doors, payer == wallet, free doors POST /v1/memory/* and MCP)":
             f"<p>{html.escape(B2AV.FREE_TIER_DOC)}</p>" in g2_mcp and all(x_ in B2AV.FREE_TIER_DOC for x_ in (
-                "100 calls each for who_controls (GET /v1/check), pacta_verdict, pacta_dossier and pacta_scan_wallet_exposure", "50 for pacta_check_preflight",
-                "remember and what_changed_since are free at 20 calls / minute and 100 calls / day per wallet", "$0.001 USDC per call (60 calls / minute)",
-                "forget is always free", "who_controls has no paid overflow"))
+                "who_controls (GET /v1/check): Free, up to 100/day (keyless), with no paid overflow",
+                "pacta_check_preflight: Free, up to 50/day (keyless); $0.01 USDC via x402 above daily allowance",
+                "pacta_scan_wallet_exposure: Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance",
+                "pacta_verdict: Free, up to 100/day (keyless); $0.02 USDC via x402 above daily allowance",
+                "pacta_dossier: Free, up to 100/day (keyless); $0.05 USDC via x402 above daily allowance",
+                "remember and what_changed_since: Free, up to 100/day per wallet (keyless), 20 calls / minute", "$0.001 USDC per call (60 calls / minute)",
+                "forget is always free"))
             and [(p_, u_) for p_, u_, _ in g2_rows] == [("/v1/x402/verdict", "0.02"), ("/v1/x402/dossier", "0.05"), ("/v1/x402/wallet-exposure", "0.05"),
                                                       ("/v1/x402/calldata-sim", "0.25"), ("/v1/x402/deep-scan", "9.00"), ("/v1/x402/remember", "0.001"),
                                                       ("/v1/x402/what-changed-since", "0.001")]
             and all("The payer must be the wallet" in w_ and f"the free doors are POST /v1/memory/{p_.rsplit('/', 1)[1]} and MCP" in w_ for p_, _, w_ in g2_rows[5:]),
         "home: how it works (agents) + AI agents card + free plan + x402 strip (5 routes)": all(x_ in home for x_ in (
-            "16 remote tools: 11 read-only inspection tools (among them <code>who_controls</code>, 100 free calls a day, and <code>trace_dependencies</code>, free)",
-            "+ 3 wallet-memory tools (<code>remember</code>, <code>what_changed_since</code> and <code>forget</code>: free at 20 calls / minute and 100 / day per wallet, "
+            "16 remote tools: 11 read-only inspection tools (among them <code>who_controls</code>, Free, up to 100/day (keyless), and <code>trace_dependencies</code>, free)",
+            "+ 3 wallet-memory tools (<code>remember</code>, <code>what_changed_since</code> and <code>forget</code>: Free, up to 100/day per wallet (keyless), 20 calls / minute, "
             "then $0.001 USDC a call over x402; <code>forget</code> is always free) + 2 opt-in request tools.</p>",
             '<p class="s" style="margin-top:12px" data-agents-mcp>Remote MCP (11 read-only + 3 wallet-memory + 2 request tools) · free daily tiers + wallet memory (20/min, 100/day per wallet)</p>',
-            "<li>50 free preflight and 100 free wallet-exposure checks a day, then $0.01 a call over x402</li>",
-            "<small>50 free preflight and 100 free wallet-exposure checks a day, then $0.01 a call</small>"))
+            "<li>Preflight: Free, up to 50/day (keyless); verdict, dossier, wallet-exposure: Free, up to 100/day (keyless) each; x402 only above the allowance</li>",
+            "<small>Preflight: Free, up to 50/day (keyless), then $0.01 a call; the price applies only above the daily allowance</small>"))
             and home.count('data-x402-route="') == 5 and home.count("data-hiw-mcp>") == 1 and home.count("data-agents-mcp>") == 1,
         "wallet memory leads with its purpose (llms.txt, llms-full.txt, /llms/, /mcp/), then its doors and prices":
             B2AV.WALLET_MEMORY_PURPOSE == g2_purpose
-            and B2AV.LLMS_WALLET_MEMORY_DOC.startswith("Wallet memory (remember, what_changed_since, forget): " + g2_purpose + " Free over MCP and POST ")
+            and B2AV.LLMS_WALLET_MEMORY_DOC.startswith("Wallet memory (remember, what_changed_since, forget): " + g2_purpose + " Free, up to 100/day per wallet (keyless) over MCP and POST ")
             and all(x_.count("- " + B2AV.LLMS_WALLET_MEMORY_DOC + "\n") == 1 for x_ in (g2_llms, g2_full))
             and html.escape(B2AV.LLMS_WALLET_MEMORY_DOC, quote=False) in g2_llms_html
             and len(g2_memory) == 1 and g2_memory[0].startswith('<b>Wallet memory</b> (<code>remember</code>, <code>what_changed_since</code>, '
-                                                              '<code>forget</code>): ' + html.escape(g2_purpose) + " Free on MCP and "),
+                                                              '<code>forget</code>): ' + html.escape(g2_purpose) + " <b>Free, up to 100/day per wallet (keyless)</b> on MCP and "),
         "/about/, /methodology/, /terms/: 50 free pre-flight and 100 free wallet-exposure calls a day; /terms/ wording":
-            all(read(f_).count("pre-flight checks (<code>/v1/check/preflight</code>) include 50 free calls per day and wallet-exposure checks 100 "
-                               "($0.01 USDC via x402 after)") == 1 for f_ in ("docs/about/index.html", "docs/methodology/index.html"))
+            all(read(f_).count(html.escape(BS.FREE_FIRST_LINE, quote=True)) == 1 for f_ in ("docs/about/index.html", "docs/methodology/index.html"))
             and read("docs/terms/index.html").count("public documentation. Every scorecard, public JSON feed and remote MCP read tool stays free; "
-                                                    "pre-flight checks include 50 free calls per day and wallet-exposure checks 100 ($0.01 USDC via "
-                                                    "x402 after)") == 1,
-        "/request/ + 404": "pre-flight checks (<code>/v1/check/preflight</code>) include 50 free calls per day and wallet-exposure checks 100" in req_page
-            and "<li>50 free preflight and 100 free wallet-exposure checks a day, then $0.01 a call over x402</li>" in req_page
+                                                    + html.escape(BS.FREE_FIRST_LINE, quote=True)) == 1,
+        "/request/ + 404": html.escape(BS.FREE_FIRST_LINE, quote=True) in req_page
+            and "<li>Preflight: Free, up to 50/day (keyless); verdict, dossier, wallet-exposure: Free, up to 100/day (keyless) each; x402 only above the allowance</li>" in req_page
             and f"<p>16 MCP tools ({g2_doc}) over Streamable HTTP, zero install" in read("docs/404.html"),
         "llms.txt + llms-full.txt: alias note, trace + memory bullets right below who-controls, paid memory doors in the x402 section":
             all(f"{', '.join(g2_tools)} (who_controls also answers as pacta_who_controls_contract)." in x_
@@ -3936,9 +4029,9 @@ def main(argv=None):
         "mcp.json + agent.json + SKILL.md": all(json.loads(read(f))["transport"]["tools"] == g2_tools and json.loads(read(f))["toolSummary"]["remote"] == g2_doc
                                                 for f in ("docs/mcp.json", "docs/.well-known/mcp.json"))
             and all(json.loads(read(f))["pricing"]["note"] == B2AV.FREE_LAUNCH_NOTE for f in ("docs/agent.json", "docs/.well-known/agent.json"))
-            and "/v1/check/wallet-exposure for 100" in B2AV.FREE_LAUNCH_NOTE and "the two wallet-memory doors /v1/x402/remember and /v1/x402/what-changed-since" in B2AV.FREE_LAUNCH_NOTE
+            and "/v1/check/wallet-exposure: Free, up to 100/day (keyless)" in B2AV.FREE_LAUNCH_NOTE and "wallet-memory doors /v1/x402/remember and /v1/x402/what-changed-since" in B2AV.FREE_LAUNCH_NOTE
             and B2AV.FREE_TIER_DOC in read("docs/SKILL.md") and ", ".join(f"`{n_}`" for n_ in g2_tools) in read("docs/SKILL.md")
-            and "/v1/check/wallet-exposure` (100 free calls per caller per UTC day" in read("docs/SKILL.md"),
+            and "/v1/check/wallet-exposure` (Free, up to 100/day (keyless)" in read("docs/SKILL.md"),
     }
     check("Discovery copy: /, /mcp/, llms.txt, /llms/, llms-full.txt, smithery.yaml (+ SKILL.md, mcp.json, agent.json, /request/, 404) state 16 remote "
           "tools (11 + 3 + 2, tools/list order), 100/day + 50/day free tiers, wallet memory 20/min + 100/day per wallet, 2 x $0.001 paid memory doors, "

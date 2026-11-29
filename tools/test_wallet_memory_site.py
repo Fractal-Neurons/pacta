@@ -42,8 +42,8 @@ TRUST_NOTICE = ("Pacta keeps what your wallet saves (contract addresses, block n
                 "No other wallet can read it. We do not sell, score or trade on it. One call ends every recall of it. What remains in backups "
                 "and records, and who processes your notes, is in our privacy notice.")
 HOME_AGENTS_TAB = ("Remote MCP over Streamable HTTP and a REST API: 60 requests / minute per caller; reads need no API key and no wallet. "
-                   "16 remote tools: 11 read-only inspection tools (among them who_controls, 100 free calls a day, and trace_dependencies, free) "
-                   "+ 3 wallet-memory tools (remember, what_changed_since and forget: free at 20 calls / minute and 100 / day per wallet, then "
+                   "16 remote tools: 11 read-only inspection tools (among them who_controls, Free, up to 100/day (keyless), and trace_dependencies, free) "
+                   "+ 3 wallet-memory tools (remember, what_changed_since and forget: Free, up to 100/day per wallet (keyless), 20 calls / minute, then "
                    "$0.001 USDC a call over x402; forget is always free) + 2 opt-in request tools.")
 HOME_AGENTS_CARD = "Remote MCP (11 read-only + 3 wallet-memory + 2 request tools) · free daily tiers + wallet memory (20/min, 100/day per wallet)"
 STALE = ("7 read-only", "1 opt-in coverage/feature request tool", "8 MCP tools", "Free during the launch", "Free read tools", "50/day live checks",
@@ -53,7 +53,9 @@ STALE = ("7 read-only", "1 opt-in coverage/feature request tool", "8 MCP tools",
 PURPOSE = ("Save a position, an entry block or a rule under your wallet, tied to the contracts it depends on. Since a block or your last check: "
            "every control, minter, price source or bridge change under your saved positions or a list of contracts, including changes that are "
            "queued and have not run yet.")
-TIER_50_100 = "include 50 free calls per day and wallet-exposure checks 100 ($0.01 USDC via x402 after)"
+FREE_FIRST = ("agent checks are free first: pre-flight (/v1/check/preflight), Free, up to 50/day (keyless); verdict, dossier and wallet-exposure, "
+              "Free, up to 100/day (keyless) each; x402 USDC on Base applies only above the daily allowance ($0.01 to $0.05 a call), and only "
+              "calldata simulation ($0.25) and the deep scan ($9.00) charge from the first call")
 GSC = ("google9232d852c0706689.html", b"google-site-verification: google9232d852c0706689.html")
 BING = ("BingSiteAuth.xml", b'<?xml version="1.0"?>\n<users>\n\t<user>E636BB57E9F39AD391DCAC0C3B6BEAB7</user>\n</users>\n')
 
@@ -164,8 +166,15 @@ class DiscoveryCopy(unittest.TestCase):
         m = re.search(r'<section class="memo-sec" id="tools"><h2>([^<]*)</h2><ul>(.*?)</ul>', t)
         self.assertEqual(html.unescape(m.group(1)), f"Tools ({REMOTE_DOC})")
         self.assertEqual(re.findall(r"<li><code>([a-z_]+)</code>", m.group(2)), REMOTE_TOOLS_16)
-        rows = re.findall(r'<tr><td class="nowrap"><code>POST (/v1/x402/[a-z-]+)</code></td><td class="nowrap num">\$([0-9.]+)</td>',
-                          re.search(r'<section class="memo-sec" id="x402">.*?</table>', t, re.S).group(0))
+        cells = re.findall(r'<tr><td class="nowrap"><code>POST (/v1/x402/[a-z-]+)</code></td><td data-x402-price>(.*?)</td>',
+                           re.search(r'<section class="memo-sec" id="x402">.*?</table>', t, re.S).group(0))
+        rows = [(r, re.search(r"\$([0-9.]+) USDC via x402", text_of(c)).group(1)) for r, c in cells]
+        # free tier first, then the price: the free daily tier leads every row that has one
+        self.assertEqual([text_of(c).split(";")[0] for r, c in cells if r not in ("/v1/x402/calldata-sim", "/v1/x402/deep-scan")],
+                         ["Free, up to 100/day (keyless)"] * 3 + ["Free, up to 100/day per wallet (keyless) on POST /v1/memory/remember and MCP",
+                                                                 "Free, up to 100/day per wallet (keyless) on POST /v1/memory/what-changed-since and MCP"])
+        self.assertEqual([text_of(c) for r, c in cells if r in ("/v1/x402/calldata-sim", "/v1/x402/deep-scan")],
+                         ["$0.25 USDC via x402 from the first call", "$9.00 USDC via x402 from the first call"])
         self.assertEqual(rows, [("/v1/x402/verdict", "0.02"), ("/v1/x402/dossier", "0.05"), ("/v1/x402/wallet-exposure", "0.05"), ("/v1/x402/calldata-sim", "0.25"),
                                 ("/v1/x402/deep-scan", "9.00"), ("/v1/x402/remember", "0.001"), ("/v1/x402/what-changed-since", "0.001")])
         memory = re.findall(r'<p class="lede" data-mcp-memory>(.*?)</p>', t)
@@ -173,14 +182,16 @@ class DiscoveryCopy(unittest.TestCase):
         self.assertEqual(re.findall(r"<span data-trust-notice>([^<]*)</span>", memory[0]), [html.escape(TRUST_NOTICE)])
         self.assertIn('<a href="../privacy/">Privacy</a>', memory[0])
         self.assertTrue(text_of(memory[0]).startswith("Wallet memory (remember, what_changed_since, forget): " + PURPOSE
-                                                      + " Free on MCP and POST /v1/memory/* at 20 calls per minute"), text_of(memory[0])[:300])
-        for s in ("20 calls per minute and 100 calls per day per wallet", "$0.001 USDC each on Base", "60 calls per minute, no daily cap", "forget is always free",
+                                                      + " Free, up to 100/day per wallet (keyless) on MCP and POST /v1/memory/* (20 calls per minute)"), text_of(memory[0])[:300])
+        for s in ("$0.001 USDC each on Base", "60 calls per minute, no daily cap", "forget is always free",
                   "up to 200 items per wallet, notes up to 500 characters"):
             self.assertIn(s, text_of(memory[0]))
         lede = text_of(re.search(r'<p class="lede">(.*?)</p>', t).group(1))
-        for s in ("who_controls (GET /v1/check), pacta_verdict, pacta_dossier and pacta_scan_wallet_exposure include 100 free calls per caller per UTC day",
-                  "pacta_check_preflight includes 50", "trace_dependencies (GET /v1/trace-dependencies) are free ($0, no API key and no wallet)",
-                  "the five deep /v1/x402/* routes ($0.02–$9.00 USDC) pay per call on Base"):
+        for s in ("who_controls (GET /v1/check), pacta_verdict, pacta_dossier and pacta_scan_wallet_exposure are Free, up to 100/day (keyless) each",
+                  "pacta_check_preflight is Free, up to 50/day (keyless); above the daily allowance they cost $0.01 to $0.05 USDC via x402 on Base",
+                  "trace_dependencies (GET /v1/trace-dependencies) are free ($0, no API key and no wallet)",
+                  "only /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) charge from the first call",
+                  "counted per caller and UTC day in each server isolate separately, so the count is approximate: it is not a hard global cap"):
             self.assertIn(s, lede)
 
     def test_home_page(self):
@@ -188,7 +199,8 @@ class DiscoveryCopy(unittest.TestCase):
         self.assertEqual([text_of(x) for x in re.findall(r'<p class="s" data-hiw-mcp>(.*?)</p>', t)], [HOME_AGENTS_TAB])
         self.assertEqual([text_of(x) for x in re.findall(r'<p class="s" style="margin-top:12px" data-agents-mcp>(.*?)</p>', t)], [HOME_AGENTS_CARD])
         self.assertEqual(len(re.findall(r'data-x402-route="', t)), 5)   # the x402 strip keeps its 5 routes
-        self.assertIn("<li>50 free preflight and 100 free wallet-exposure checks a day, then $0.01 a call over x402</li>", t)
+        self.assertIn("<li>Preflight: Free, up to 50/day (keyless); verdict, dossier, wallet-exposure: Free, up to 100/day (keyless) each; "
+                      "x402 only above the allowance</li>", t)
 
     def test_llms_texts(self):
         for f in (("docs", "llms.txt"), ("docs", "llms-full.txt")):
@@ -203,7 +215,7 @@ class DiscoveryCopy(unittest.TestCase):
         self.assertTrue(B2A.LLMS_WALLET_MEMORY_DOC.endswith(" " + TRUST_NOTICE))
         self.assertEqual(B2A.WALLET_MEMORY_PURPOSE, PURPOSE)
         self.assertTrue(B2A.LLMS_WALLET_MEMORY_DOC.startswith("Wallet memory (remember, what_changed_since, forget): " + PURPOSE
-                                                              + " Free over MCP and POST https://"))
+                                                              + " Free, up to 100/day per wallet (keyless) over MCP and POST https://"))
         page = html.unescape(read("docs", "llms", "index.html"))
         for x in (B2A.LLMS_TRACE_DEPENDENCIES_DOC, B2A.LLMS_WALLET_MEMORY_DOC, B2A.LLMS_X402_MEMORY_DOC):
             self.assertIn(x, page)
@@ -218,24 +230,23 @@ class DiscoveryCopy(unittest.TestCase):
 
     def test_shared_call_sites(self):
         self.assertIn("<p>16 MCP tools (" + REMOTE_DOC + ") over Streamable HTTP", read("docs", "404.html"))
-        self.assertIn("pre-flight checks (<code>/v1/check/preflight</code>) include 50 free calls per day and wallet-exposure checks 100",
-                      read("docs", "request", "index.html"))
+        self.assertIn(FREE_FIRST, read("docs", "request", "index.html"))
         for f in (("docs", "mcp.json"), ("docs", ".well-known", "mcp.json")):
             doc = json.loads(read(*f))
             self.assertEqual((doc["transport"]["tools"], doc["toolSummary"]["remote"]), (REMOTE_TOOLS_16, REMOTE_DOC), f)
         for f in (("docs", "agent.json"), ("docs", ".well-known", "agent.json")):
             self.assertEqual(json.loads(read(*f))["pricing"]["note"], B2A.FREE_LAUNCH_NOTE, f)
-        self.assertIn("/v1/check/wallet-exposure for 100", B2A.FREE_LAUNCH_NOTE)
+        self.assertIn("/v1/check/wallet-exposure: Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance", B2A.FREE_LAUNCH_NOTE)
         skill = read("docs", "SKILL.md")
         self.assertIn(", ".join(f"`{n}`" for n in REMOTE_TOOLS_16), skill)
-        self.assertIn("/v1/check/wallet-exposure` (100 free calls per caller per UTC day", skill)
+        self.assertIn("/v1/check/wallet-exposure` (Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance", skill)
 
     def test_about_methodology_terms_free_tiers(self):
         for f in (("docs", "about", "index.html"), ("docs", "methodology", "index.html")):
-            self.assertEqual(read(*f).count("pre-flight checks (<code>/v1/check/preflight</code>) " + TIER_50_100), 1, f)
+            self.assertEqual(read(*f).count("every scorecard, public JSON feed and remote MCP read tool stays free; " + FREE_FIRST), 1, f)
         terms = read("docs", "terms", "index.html")
         self.assertEqual(terms.count("public documentation. Every scorecard, public JSON feed and remote MCP read tool stays free; "
-                                     "pre-flight checks " + TIER_50_100), 1)
+                                     + FREE_FIRST), 1)
 
     def test_no_stale_remote_counts(self):
         for f in (("docs", "index.html"), ("docs", "mcp", "index.html"), ("docs", "llms.txt"), ("docs", "llms", "index.html"), ("docs", "llms-full.txt"),

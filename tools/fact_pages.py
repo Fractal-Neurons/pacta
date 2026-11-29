@@ -174,7 +174,7 @@ def llms_lines(base, md):
 
 # the use pages' copy buttons: which page and which button, never what was copied (the counting is not switched on here)
 COPY_MARKERS = ("who-can-upgrade:call", "who-can-upgrade:connect", "check-before-deposit:call", "connect-mcp-agent:claude-code",
-                "connect-mcp-agent:cursor")
+                "connect-mcp-agent:cursor", "connect-mcp-agent:opencode")
 assert sorted(g[0] for g in GUIDES) == sorted(PAGES) and len({g[1] for g in GUIDES}) == len(GUIDES)
 assert sorted(g[0] for g in LLMS_GUIDES) == sorted(PAGES + KIND_RELS) and len({g[1] for g in LLMS_GUIDES}) == len(LLMS_GUIDES)
 assert not [g for g in LLMS_GUIDES if re.search(r"\d", re.sub(r"\bx402\b|\b1 of 1\b", "", g[2]))], "a figure in an llms line"
@@ -184,9 +184,12 @@ BANNED = re.compile(r"\b(?:grade[sd]?|scores?|scored|safe|unsafe|safer|safest|ri
 
 def banned(html_):
     """Judgement words in the visible text of new markup. Not counted: "Safe" with a capital S, the multisig contract ("a 3-of-5
-    Safe"), and "fail-safe", a mechanism named in a record's own surface title ("Fail-safe recovery: bridge declared dead ...")."""
-    txt = re.sub(r"<[^>]+>", " ", html_)
-    return [m.group(0) for m in BANNED.finditer(txt) if m.group(0) != "Safe" and not txt[max(0, m.start() - 5):m.start()].lower() == "fail-"]
+    Safe"), and a word that is only a part of a name: joined by a hyphen, dot, slash or underscore to the characters before it
+    ("fail-safe", a mechanism named in a record's own surface title; a host "docs.parallel.best"), or by a hyphen, underscore or a dot
+    and a letter to the characters after it ("safe-deployments", Safe's registry). A soft break (<wbr>) is not a character."""
+    txt = re.sub(r"<[^>]+>", " ", html_.replace("<wbr>", ""))
+    return [m.group(0) for m in BANNED.finditer(txt) if m.group(0) != "Safe"
+            and not (m.start() and txt[m.start() - 1] in "-./_") and not re.match(r"[-_]|\.\w", txt[m.end():m.end() + 2])]
 
 _DUR = r"(\d+d(?: \d+h)?|\d+(?:\.\d+)?h|\d+s)"
 _TL_ON = re.compile(r"^" + _DUR + r" minimum enforced delay on sampled (?:admin )?timelocked surfaces(?: \(.*\))?$")
@@ -405,7 +408,10 @@ def protocol_facts(H, idx, sp, cards):
         elif card["grade"] == "protective":       # the parity factor reads the same as for aligned; the grade says the chain is stricter
             p["docs"] = {"kind": "stricter"}
         else:
+            assert card["grade"] == "aligned", (slug, card["grade"])   # the side-by-side rule's last line says Aligned, exactly
             p["docs"] = {"kind": "agree"}
+        assert card["grade"] in CMP_STATUS[p["docs"]["kind"]], (slug, p["docs"]["kind"], card["grade"])   # the printed rule's statuses
+        p["cmp"] = cmp_facts(H, card, p["docs"], by_id) if p["docs"]["kind"] != "uncompared" else None
         out[slug] = p
     return out
 
@@ -448,10 +454,11 @@ DOC_WORDS = 360
 _SOURCE = re.compile(r"(?:^|(?<=[\s(:'\"]))(?:[a-z0-9-]+\.)+[a-z]{2,}(?=[/\s)(:;,']|$)|\b[\w.-]+\.(?:md|txt|html)\b")
 
 
-def doc_words(text, limit=DOC_WORDS):
+def doc_words(text, limit=DOC_WORDS, whole=False):
     """The documents' words as the record quotes them (documented_reference): whole, or when longer than limit, cut only between
     two whole parts ("; ", " / " or ". " outside every quotation and bracket), so a shown quote always ends with its own mark and
-    the source that follows it. Returns (text, cut)."""
+    the source that follows it. Returns (text, cut). whole: when no whole part fits, the words whole (never cut inside a quote),
+    up to twice the limit; else that fails."""
     t = re.sub(r"\s+", " ", (text or "").strip())
     if len(t) <= limit:
         return t, False
@@ -465,6 +472,8 @@ def doc_words(text, limit=DOC_WORDS):
             db = max(0, db - 1)
         inside.append(dq or db)
     ends = [m.start() + (1 if m.group(0) == ". " else 0) for m in re.finditer(r"; | / |\. ", t) if m.start() <= limit and not inside[m.start()]]
+    if not ends and whole and len(t) <= 2 * limit:
+        return t, False
     assert ends, ("no whole part of the documents' words fits", t[:120])
     return t[:ends[-1]].rstrip(" ;/"), True
 
@@ -485,6 +494,31 @@ def _excerpt(H, full, short_v):
     if not short_v.endswith("…") and len(short_v) <= 60:
         return short_v
     return H.clean_excerpt(full or short_v)
+
+
+def cmp_facts(H, card, docs, by_id):
+    """The two sides of a compared protocol's row in "Documents and chain, side by side" (the pages by kind), from one record: for
+    a difference, the record the docs-vs-chain list shows (docs["rid"]); else the card's own evidence record. The documents' words as
+    the record quotes them (documented_reference, cut as on /docs-vs-chain/), what the chain shows (onchain_observed, the record
+    page's excerpt), and the contract, block and Base attestation that link the chain side. Every field is the record's."""
+    rid = docs["rid"] if docs["kind"] == "listed" else card["evidence"]["recordId"]
+    assert rid in by_id, (card["slug"], rid)
+    e = by_id[rid]
+    if docs["kind"] == "listed":
+        said, cut, seen = docs["documented"], docs["documented_cut"], docs["observed"]
+    else:
+        said, cut = doc_words(H.plain(e.get("documented_reference", "")), whole=True)
+        seen = H.clean_excerpt(H.plain(e.get("onchain_observed", "")))
+    assert said and seen and quotes_closed(said) and quotes_closed(seen), ("a side-by-side side is empty or a quote is not closed", card["slug"])
+    target = e["target_contract"]
+    assert re.fullmatch(r"0x[0-9a-fA-F]{40}", target), (card["slug"], target)
+    # a quote that uses a judgement word is not reprinted on these pages (banned()): the row links the record that holds it
+    withheld = bool(banned(H.E(said)) or banned(H.E(seen)))
+    sub = card.get("deltaSubcategory") if docs["kind"] == "listed" else None
+    assert (docs["kind"] == "listed") == bool(sub), (card["slug"], "a Delta without its published kind of difference")
+    return {"rid": rid, "chain": H.chain_of(e), "block": int(e["block_number"]), "target": target, "eas": e.get("base_eas_uid") or None,
+            "said": said, "cut": cut, "seen": seen, "quoted": bool(quote_marks(said)), "sourced": bool(_SOURCE.search(said)),
+            "sub": sub, "status": card["grade"], "withheld": withheld}
 
 
 def lists(F):
@@ -687,11 +721,13 @@ def _soft(v):
     return "".join(p if p.startswith("<") else _SOFT_TOK.sub(lambda m: _soft_tok(m.group(0)), p) for p in re.split(r"(<[^>]+>)", v))
 
 
-def _table(H, cols, rows, caption):
+def _table(H, cols, rows, caption, attr="data-list-table", body="data-rows"):
+    """attr / body: the table's and its tbody's marks; a list table (the default) is what the first-lines check counts, the
+    side-by-side tables carry their own marks (data-cmp-table / data-cmp-rows) so they are never counted as the list."""
     th = "".join(f'<th scope="col">{H.E(c)}</th>' for c in cols)
     trs = "".join("<tr>" + "".join(f'<td data-label="{H.E(c)}">{_soft(v)}</td>' for c, v in zip(cols, r)) + "</tr>\n" for r in rows)
-    return (f'<div class="tbl-wrap"><table class="stack w2-table" data-list-table><caption class="sr-only">{H.E(caption)}</caption>'
-            f'<thead><tr>{th}</tr></thead>\n<tbody data-rows>\n{trs}</tbody></table></div>')
+    return (f'<div class="tbl-wrap"><table class="stack w2-table" {attr}><caption class="sr-only">{H.E(caption)}</caption>'
+            f'<thead><tr>{th}</tr></thead>\n<tbody {body}>\n{trs}</tbody></table></div>')
 
 
 CORRECTION_TRACK = "community"                 # /request/?tier=community: the free document-update queue (label FREE_NOTIFY_CTA)
@@ -1016,6 +1052,122 @@ def kind_row(H, r, pre, with_kind):
 KIND_COLS = ["Protocol", "Chain", "Upgradeability", "Timelock delay", "Fewest signers needed", "Documents and chain", "Newest block"]
 
 
+# ---- Documents and chain, side by side (the pages by kind and their hub) -----------------------------------------------------
+# One mechanical rule places every protocol of a kind page in one bucket, from its published card (scorecards.json): the
+# Docs-vs-chain parity state first (u: not compared, n: not determined), then the status (Delta, Protective, Aligned). The rule is
+# printed above the tables as the code applies it (CMP_STATUS pins each bucket to its statuses); a row's two sides are one record's
+# own words and readings, with both sources linked. No row is placed by hand, and nothing is weighed or added up into one number.
+CMP_ID = "docs-chain"
+CMP_TITLE = "Documents and chain, side by side"
+CMP_ZERO = "Maintainer post-fix re-verification is $0 — nobody pays to change what Pacta reports."
+# (bucket, the kind of p["docs"], its count in kind_counts(), the heading)
+CMP_BUCKETS = (("differ", "listed", "docs", "The documents differ from the chain"),
+               ("agree", "agree", "agree", "The documents and the chain agree"),
+               ("stricter", "stricter", "stricter", "The chain is stricter than documented"),
+               ("nd", "nd", "docsnd", "Compared, a difference not determined"),
+               ("uncompared", "uncompared", "uncompared", "Not compared"))
+CMP_STATUS = {"uncompared": {"observed"}, "nd": {"unresolved", "docs_updated", "recent_change"}, "listed": {"delta"},
+              "stricter": {"protective"}, "agree": {"aligned"}}
+CMP_CELL = {"differ": "differ", "agree": "agree", "chain stricter than documented": "stricter", "not determined": "nd",
+            "not compared": "uncompared"}                 # docs_cell()'s words -> the bucket
+CMP_SUBS = ("clear_weaker", "real_difference", "bookkeeping")       # the published kinds of difference, in the rule's order
+CMP_COLS = ["Protocol", "The documents say", "The chain shows", "Read at"]
+CMP_EXTRA = {"differ": "Kind of difference", "nd": "Why not determined"}
+CMP_HUB_COLS = ["Kind", "Protocols", "Documents differ", "Agree", "Chain stricter", "Not determined", "Not compared"]
+
+
+def _status_words(st):
+    """a status as its record page names it, with the published meaning: 'Unresolved: Observed on chain; …'"""
+    lbl, meaning = SC.GRADES[st]
+    return f"{lbl.capitalize()}: {meaning}"
+
+
+def cmp_rule(H, pre):
+    """the rule, printed above the side-by-side tables (and the hub's table), in the order the code applies it"""
+    labels = H.CORR.reviewed()["labels"]
+    assert sorted(labels) == sorted(CMP_SUBS), labels
+    subs = ", ".join(labels[k][0].lower() + labels[k][1:] for k in CMP_SUBS[:-1]) + " or " + labels[CMP_SUBS[-1]].lower()
+    nd = sorted(CMP_STATUS["nd"], key=["unresolved", "docs_updated", "recent_change"].index)
+    nd_w = ", ".join(SC.GRADES[s][0].capitalize() for s in nd[:-1]) + " or " + SC.GRADES[nd[-1]][0].capitalize()
+    return (f'<p data-cmp-rule>How each protocol is placed: by the first of these five rules that its published record meets, read '
+            f'from its card in <a href="{pre}api/v1/scorecards.json">/api/v1/scorecards.json</a> (the Docs-vs-chain parity state and '
+            'the status its record page shows). The build applies the rules the same way on every page: no row is placed by hand, and '
+            'no row is weighed against another or added up into one number.</p>\n<ol data-cmp-rules>'
+            '<li>Parity state u (status Observed): <b>not compared</b>. The documents were not assessed.</li>'
+            f'<li>Parity state n (status {H.E(nd_w)}): <b>compared, a difference not determined</b>. The record does not establish '
+            'one; the row gives the status in the record\'s own words.</li>'
+            f'<li>Status Delta: <b>the documents differ from the chain</b>. The row gives the record\'s kind of difference: {H.E(subs)}.</li>'
+            '<li>Status Protective: <b>the chain is stricter than documented</b>.</li>'
+            '<li>Status Aligned: <b>the documents and the chain agree</b>.</li></ol>\n')
+
+
+def cmp_row(H, p, pre, b):
+    """one compared row: the documents' words with the record that quotes them, what the chain shows with the contract on its
+    explorer, the block it was read at and the Base attestation (when the record has one); a difference adds its published kind, a
+    not determined row its status"""
+    c = p["cmp"]
+    ex, ex_url = H.EXPLORERS[c["chain"]]
+    rec = _rec(H, p, pre, c["rid"], "the record")
+    if c["withheld"]:
+        said = (f'<span data-cmp-withheld>Not reprinted here: the record\'s words use a judgement word these pages do not print. '
+                f'Read both sides on {rec}.</span>')
+        seen_t = "On the record."
+    else:
+        said = (H.E(c["said"]) + (" …" if c["cut"] else "") + '<br><span class="s">'
+                + (f"Quoted on {rec}" if c["quoted"] else f"The summary on {rec}; it quotes no words")
+                + ("; the rest is there" if c["cut"] else "") + ("" if c["sourced"] else "; it gives no web address for them") + ".</span>")
+        seen_t = c["seen"]
+    seen = (H.E(seen_t) + f'<br><span class="s">Contract <a href="{ex_url}/address/{c["target"]}" target="_blank" rel="noopener">'
+            f'{H.E(H.short(c["target"]))} on {ex}{H.EXT}</a></span>')
+    at = (f'<a href="{ex_url}/block/{c["block"]}" target="_blank" rel="noopener">{H.E(H.CHAINS[c["chain"]][0])} '
+          f'<span class="num">#{c["block"]:,}</span>{H.EXT}</a>'
+          + (f'<br><a href="https://base.easscan.org/attestation/view/{H.E(c["eas"])}" target="_blank" rel="noopener">Base EAS '
+             f'{H.E(H.short(c["eas"]))}{H.EXT}</a>' if c["eas"] else '<br><span class="s">No Base attestation on this record</span>'))
+    extra = ([H.E(H.CORR.reviewed()["labels"][c["sub"]])] if b == "differ" else [H.E(_status_words(c["status"]))] if b == "nd" else [])
+    return [_rec(H, p, pre), said, seen, at] + extra
+
+
+def cmp_section(H, rows, pre):
+    """("docs-chain", title, body): the rule, then one bucket each in CMP_BUCKETS order with its count, the compared ones as tables
+    (by name, A to Z), the not compared ones as a line of links; the $0 line below the last, then how a team has a row corrected"""
+    ps = sorted((r["p"] for r in rows), key=lambda p: (p["name"].lower(), p["slug"]))
+    assert len({p["slug"] for p in ps}) == len(ps), "a protocol twice on one kind page"
+    body = cmp_rule(H, pre) + (
+        '<p data-cmp-sources>Each compared row shows the two sides of one record and links both sources: the documents\' words as '
+        'the record quotes them, with a link to that record on the protocol\'s page, and what the chain shows, with the contract on its '
+        'block explorer, the block it was read at and the record\'s Base attestation where it has one. A difference can be an outdated '
+        'document; the row states both sides and takes neither.</p>\n')
+    for b, kind, _, head in CMP_BUCKETS:
+        g = [p for p in ps if p["docs"]["kind"] == kind]
+        body += f'<h3 id="{CMP_ID}-{b}">{H.E(head)}: <span data-cmp-n="{b}">{len(g):,}</span></h3>\n'
+        if not g:
+            body += f'<p class="s" data-cmp-none="{b}">None on this page.</p>\n'
+        elif b == "uncompared":
+            body += (f'<p data-cmp-list="{b}">The documents of these protocols were not assessed; each record gives what the chain '
+                     'shows: ' + ", ".join(_rec(H, p, pre) for p in g) + ".</p>\n")
+        else:
+            cols = CMP_COLS + ([CMP_EXTRA[b]] if b in CMP_EXTRA else [])
+            body += _table(H, cols, [cmp_row(H, p, pre, b) for p in g], f"{head}, by name",
+                           attr=f'data-cmp-table="{b}"', body="data-cmp-rows") + "\n"
+    assert CORRECTION_TRACK in H.TRACKS
+    body += (f'<p data-cmp-zero>{H.E(CMP_ZERO)}</p>\n'
+             f'<p>How a protocol team can have a row corrected: <a href="{pre}request/?tier={CORRECTION_TRACK}">{H.E(H.FREE_NOTIFY_CTA)}</a>, '
+             'the free queue for updated documents.</p>')
+    return CMP_ID, CMP_TITLE, body
+
+
+def cmp_hub(H, nums):
+    """the hub's section: the rule, one row per page by kind with its counts (kind_counts()), the $0 line"""
+    trs = [[f'<a href="{pg}/#{CMP_ID}">{H.E(KINDS_ON[pg][0] if pg != KIND_OTHER else OTHER_LABEL)}</a>']
+           + [f'<span data-cmp-n="{k}">{nums[f"kinds/{pg}/"][k]:,}</span>' for k in ("rows",) + tuple(key for _, _, key, _ in CMP_BUCKETS)]
+           for pg in KIND_PAGES]
+    body = (cmp_rule(H, "../") + '<p data-cmp-hub>Each page by kind gives its protocols\' documents and chain side by side, by this '
+            'rule. A protocol with a second kind is counted on the page of each.</p>\n'
+            + _table(H, CMP_HUB_COLS, trs, "Documents and chain, by kind", attr='data-cmp-table="kinds"', body="data-cmp-rows")
+            + f'\n<p data-cmp-zero>{H.E(CMP_ZERO)}</p>')
+    return CMP_ID, CMP_TITLE, body
+
+
 def kind_page(H, idx, L, times, pg):
     rel, pre = f"kinds/{pg}/", "../../"
     d = L[rel]
@@ -1033,7 +1185,7 @@ def kind_page(H, idx, L, times, pg):
         head = kind_lede(H, c, f"whose kind is “{H.E(kind)}”", None, "The list runs by protocol name, A to Z.", day)
         trs = [kind_row(H, r, pre, False) for r in rows]
         secs = [("list", f"{n} {_pl(n, 'protocol', 'protocols')}, A to Z",
-                 _table(H, KIND_COLS, trs, f"Protocols whose kind is {kind}, by name") + HOW_TIMELOCK), nxt]
+                 _table(H, KIND_COLS, trs, f"Protocols whose kind is {kind}, by name") + HOW_TIMELOCK), cmp_section(H, rows, pre), nxt]
     else:
         ks = d["kinds"]
         groups = "; ".join(f'{H.E(k)} (<span data-group-n="{KIND_OF[k][1]}">{len(d["groups"][k])}</span>)' for k in ks)
@@ -1048,7 +1200,7 @@ def kind_page(H, idx, L, times, pg):
             body += (f'<h3 id="{a}">{H.E(k)}: <span data-group-n="{a}">{len(g)}</span> {_pl(len(g), "protocol", "protocols")}'
                      + (f', {s2} by {_pl(s2, "its", "their")} second kind' if s2 else "") + '</h3>\n'
                      + _table(H, cols, [kind_row(H, r, pre, True) for r in g], f"Protocols whose kind is {k}, by name") + "\n")
-        secs = [("list", f"{n} {_pl(n, 'protocol', 'protocols')} in {NUM_WORDS[len(ks)]} kinds", body + HOW_TIMELOCK), nxt]
+        secs = [("list", f"{n} {_pl(n, 'protocol', 'protocols')} in {NUM_WORDS[len(ks)]} kinds", body + HOW_TIMELOCK), cmp_section(H, rows, pre), nxt]
     hub = TITLES["kinds/"]
     return (page(H, idx, rel, desc, head + "\n" + kind_note(H, cday), secs, crumbs=[(hub, f"{H.BASE_URL}/kinds/")], wide=True, css=KIND_CSS),
             {**c, "stated": n, "date": cday, "reading": day})
@@ -1076,7 +1228,7 @@ def kind_hub(H, idx, L, nums):
                  'protocols of one kind with how each can be upgraded, its timelock delay, the fewest signers needed and whether its '
                  'documents differ from the chain. The pages run by how many protocols have the kind as their first kind, most first; '
                  f'the {NUM_WORDS[len(KINDS_ON[KIND_OTHER])]} smaller kinds share one page, last.</p>\n' + kind_note(H, cday))
-    secs = [("pages", "The pages, by kind", '<ul data-kind-pages>' + "".join(lines) + "</ul>"),
+    secs = [("pages", "The pages, by kind", '<ul data-kind-pages>' + "".join(lines) + "</ul>"), cmp_hub(H, nums),
             ("next", "The lists", read_next(H, pre, ["control/timelock/", "control/multisig/", "docs-vs-chain/"]
                                             + [f"chains/{ch}/" for ch in CHAIN_PAGES]))]
     return page(H, idx, rel, desc, head_html, secs, css=KIND_CSS), {"total": n, "second": s, "date": cday}
@@ -1134,9 +1286,11 @@ def prices(H):
     assert B.PRICING_MODE == "free_read" and B.WHO_CONTROLS_TOOL == "who_controls"
     x = {r: usd for r, usd, _ in B.X402_ENDPOINTS + B.X402_MEMORY_ENDPOINTS}
     met = {r.split("?")[0]: usd for r, _, usd in B.X402_ROUTES if r.split("?")[0] in B.METERED_PATHS}
-    assert f"{B.WALLET_MEMORY_PER_MIN} calls / minute and {B.WALLET_MEMORY_DAILY_QUOTA} calls / day per wallet" in B.FREE_TIER_DOC
-    assert f"({B.X402_MEMORY_PER_MIN} calls / minute)" in B.FREE_TIER_DOC and "who_controls has no paid overflow" in B.FREE_TIER_DOC
-    rl = f"no daily limit ({B.RATE_LIMIT_PER_MIN} a minute)"
+    F_ = B.free_first
+    assert f"{F_(B.WALLET_MEMORY_DAILY_QUOTA, per=' per wallet')}, {B.WALLET_MEMORY_PER_MIN} calls / minute" in B.FREE_TIER_DOC
+    assert f"({B.X402_MEMORY_PER_MIN} calls / minute)" in B.FREE_TIER_DOC and f"who_controls (GET /v1/check): {F_(100)}, with no paid overflow" in B.FREE_TIER_DOC
+    rl = f"Free, no daily limit ({B.RATE_LIMIT_PER_MIN} a minute)"
+    above = "USDC via x402 above daily allowance"
     # the two request routes: each limit as the service's API description gives it
     req, fr = api_paths(H)["/v1/requests"]["post"], api_paths(H)["/v1/feature-request"]["post"]
     per_h = re.search(r"\b(\d+) per hour per caller\b", req["summary"])
@@ -1146,27 +1300,27 @@ def prices(H):
     assert per_d and int(per_d.group(1)) == B.FEATURE_REQUEST_DAILY_LIMIT, "openapi.json and the site's feature-request limit differ"
     assert fr["responses"]["200"]["headers"]["X-Meter-Reset"]["description"].startswith("Unix seconds of the next UTC midnight"), \
         "openapi.json: the feature-request reset is no longer 00:00 UTC"
-    mem_free = f"{B.WALLET_MEMORY_DAILY_QUOTA} a day per wallet ({B.WALLET_MEMORY_PER_MIN} a minute)"
+    mem_free = f"{F_(B.WALLET_MEMORY_DAILY_QUOTA, per=' per wallet')}, {B.WALLET_MEMORY_PER_MIN} a minute"
     R = {"pacta_lookup_protocol": ("GET /v1/protocols/lookup", rl, "$0.00"),
-         "who_controls": ("GET /v1/check", f"{B.WHO_CONTROLS_DAILY_QUOTA} a day", "none: free only, the count resets at 00:00 UTC"),
-         "pacta_check_preflight": ("GET /v1/check/preflight", f"{B.FREE_DAILY_QUOTA} a day", f"{met['/v1/check/preflight']} a call"),
-         "pacta_scan_wallet_exposure": ("GET /v1/check/wallet-exposure", f"{B.FREE_X402_DAILY_QUOTA} a day",
-                                        f"{met['/v1/check/wallet-exposure']} a call (POST /v1/x402/wallet-exposure: ${x['/v1/x402/wallet-exposure']})"),
+         "who_controls": ("GET /v1/check", F_(B.WHO_CONTROLS_DAILY_QUOTA), "none: free only, the count resets at 00:00 UTC"),
+         "pacta_check_preflight": ("GET /v1/check/preflight", F_(B.FREE_DAILY_QUOTA), f"{met['/v1/check/preflight']} {above}"),
+         "pacta_scan_wallet_exposure": ("GET /v1/check/wallet-exposure", F_(B.FREE_X402_DAILY_QUOTA),
+                                        f"{met['/v1/check/wallet-exposure']} {above} (POST /v1/x402/wallet-exposure: ${x['/v1/x402/wallet-exposure']})"),
          "pacta_scan_control_plane": ("GET /v1/scan/control-plane", rl, "$0.00"),
          "pacta_scan_timelock_op": ("GET /v1/scan/timelock-op", rl, "$0.00"),
          "pacta_scan_proposal_diff": ("GET /v1/scan/proposal-diff", rl, "$0.00"),
          "pacta_get_live_timelocks": ("GET /v1/briefs/live-timelocks", rl, "$0.00"),
-         "pacta_verdict": ("POST /v1/x402/verdict", f"{B.FREE_X402_DAILY_QUOTA} a day", f"${x['/v1/x402/verdict']} a call"),
-         "pacta_dossier": ("POST /v1/x402/dossier", f"{B.FREE_X402_DAILY_QUOTA} a day", f"${x['/v1/x402/dossier']} a call"),
+         "pacta_verdict": ("POST /v1/x402/verdict", F_(B.FREE_X402_DAILY_QUOTA), f"${x['/v1/x402/verdict']} {above}"),
+         "pacta_dossier": ("POST /v1/x402/dossier", F_(B.FREE_X402_DAILY_QUOTA), f"${x['/v1/x402/dossier']} {above}"),
          "trace_dependencies": ("GET /v1/trace-dependencies", rl, "$0.00"),
          "remember": ("POST /v1/memory/remember", mem_free,
-                      f"${x['/v1/x402/remember']} a call on POST /v1/x402/remember ({B.X402_MEMORY_PER_MIN} a minute, no daily cap)"),
+                      f"${x['/v1/x402/remember']} USDC via x402 a call on POST /v1/x402/remember ({B.X402_MEMORY_PER_MIN} a minute, no daily cap)"),
          "what_changed_since": ("POST /v1/memory/what-changed-since", mem_free,
-                                f"${x['/v1/x402/what-changed-since']} a call on POST /v1/x402/what-changed-since ({B.X402_MEMORY_PER_MIN} a minute, no daily cap)"),
-         "forget": ("POST /v1/memory/forget", "free", "$0.00, always free"),
-         "pacta_submit_request": ("POST /v1/requests", f"no daily limit ({int(per_h.group(1))} an hour)",
+                                f"${x['/v1/x402/what-changed-since']} USDC via x402 a call on POST /v1/x402/what-changed-since ({B.X402_MEMORY_PER_MIN} a minute, no daily cap)"),
+         "forget": ("POST /v1/memory/forget", "Free, always", "$0.00, always free"),
+         "pacta_submit_request": ("POST /v1/requests", f"Free, no daily limit ({int(per_h.group(1))} an hour)",
                                   "none: free only, a refused call gives the wait in seconds (Retry-After)"),
-         "request_feature": ("POST /v1/feature-request", f"{int(per_d.group(1))} a day", "none: free only, the count resets at 00:00 UTC")}
+         "request_feature": ("POST /v1/feature-request", F_(int(per_d.group(1))), "none: free only, the count resets at 00:00 UTC")}
     assert list(R) == list(B.REMOTE_TOOLS) and list(TOOL_WHAT) == list(B.REMOTE_TOOLS), "the tool list and the price list differ"
     paths = api_paths(H)
     for t, (route, _, after) in R.items():
@@ -1196,14 +1350,14 @@ def _ptable(H, cols, rows, caption, attr, soft=False):
 
 def price_table(H, tools):
     R = prices(H)
-    return _ptable(H, ["Call (MCP tool, HTTP route)", "Free a day, per caller", "Price after the free calls (USDC on Base, x402)"],
+    return _ptable(H, ["Call (MCP tool, HTTP route)", "Free tier first, per caller", "Above the daily allowance (USDC on Base, x402)"],
                    [[f'<code>{H.E(t)}</code> (<code>{H.E(R[t][0])}</code>)', H.E(R[t][1]), H.E(R[t][2])] for t in tools],
                    "What each check costs", "data-price-table")
 
 
 def tool_table(H):
     R = prices(H)
-    return _ptable(H, ["Tool", "What it answers", "Free a day", "Price after (HTTP x402 on Base)"],
+    return _ptable(H, ["Tool", "What it answers", "Free tier first", "Above the daily allowance (HTTP x402 on Base)"],
                    [[f'<code>{H.E(t)}</code>', H.E(TOOL_WHAT[t]), H.E(R[t][1]), H.E(R[t][2])] for t in H.B2A.REMOTE_TOOLS],
                    "The tools of Pacta's MCP server", "data-tool-table")
 
@@ -1259,7 +1413,8 @@ def who_fields(H):
 def mcp_lines(H):
     claude = next(c for lbl, _, c in H.B2A.MCP_RECIPES if lbl == "Claude Code")
     assert H.MCP_URL in claude
-    return claude, json.dumps({"mcpServers": {"pacta": {"url": H.MCP_URL}}}, indent=2)
+    assert H.MCP_URL in H.OPENCODE_CONFIG
+    return claude, json.dumps({"mcpServers": {"pacta": {"url": H.MCP_URL}}}, indent=2), H.OPENCODE_CONFIG
 
 
 def learn_who(H, idx, F, times):
@@ -1274,7 +1429,7 @@ def learn_who(H, idx, F, times):
                  'cannot be read this way, the answer says "not determined" instead of guessing.</p>'
                  f'<p class="s">Changed {CHANGED}. The example on this page was read from the chain; its newest reading is from {_reading(day)}.</p>')
     cname = H.CHAINS[chain][0]
-    claude, _ = mcp_lines(H)
+    claude, *_ = mcp_lines(H)
     secs = [("ask", "Ask it yourself",
              f'<p>One line, no key, {B.WHO_CONTROLS_DAILY_QUOTA} answers a day free:</p>'
              + H.term(f'curl -s "{B.X402_URL}/v1/check?chain={chain}&address={addr}"', "Ask with curl", "Copy the curl line",
@@ -1387,7 +1542,7 @@ def learn_connect(H, idx, F, times):
     rel, pre = "learn/connect-mcp-agent/", "../../"
     B = H.B2A
     p, chain, addr, ex, day = _example(H, F, times)
-    claude, cursor = mcp_lines(H)
+    claude, cursor, opencode = mcp_lines(H)
     assert "Streamable HTTP" in B.MCP_STATUS
     desc = DESC[rel]
     head_html = ('<p class="lede" data-first-lines>Pacta is an MCP server and a web API that tells an agent who can upgrade, pause or change a '
@@ -1398,13 +1553,15 @@ def learn_connect(H, idx, F, times):
     secs = [("add", "Add it",
              H.term(claude, "Claude Code", "Copy the Claude Code line", marker="connect-mcp-agent:claude-code")
              + H.term(cursor, "Cursor (mcp.json)", "Copy the Cursor lines", marker="connect-mcp-agent:cursor")
+             + H.term(opencode, H.OPENCODE_TITLE, "Copy the OpenCode lines", marker="connect-mcp-agent:opencode")
              + f'<p>Any MCP client: the address is <code>{H.E(H.MCP_URL)}</code>, transport Streamable HTTP.</p>'
              f'<p>No MCP: the same over the web API, described at <code>{H.E(H.OPENAPI_URL)}</code>.</p>'),
             ("first", "The first call",
              f'<p>Ask about the {H.E(p["name"])} token: "Who controls {H.E(addr)} on {H.E(H.CHAINS[chain][0])}?" You should get an answer like this one. '
              f'Pacta\'s record holds: {_ex(H, ex)}</p>'),
             ("tools", "The tools", tool_table(H)
-             + "<p>Two paid HTTP routes have no MCP tool: " + " and ".join(f'<code>POST {H.E(r)}</code> (${H.E(usd)} a call)' for r, usd in only) + ".</p>"),
+             + "<p>Two HTTP routes charge from the first call and have no MCP tool: " + " and ".join(f'<code>POST {H.E(r)}</code> (${H.E(usd)} a call)' for r, usd in only)
+             + f". {H.E(B.METER_NOTE)}</p>"),
             ("pay", "How an agent pays",
              '<p>When a call goes over its free daily allowance, or calls a paid-only HTTP route, the API answers HTTP 402 Payment Required '
              f'with the exact USDC price on Base and the receiving address (<code>{H.E(B.PAY_TO)}</code>). An x402-capable agent signs a '
@@ -1475,8 +1632,8 @@ def listed_page(H, idx):
 # its pin is set again. The page shows the later of that day and its newest input (the example's reading, the newest listing).
 CHANGED = "@@CHANGED@@"
 TEXT_PINS = {"learn/who-can-upgrade/": ("2026-11-28", "0b3943c787230351"),
-             "learn/check-before-deposit/": ("2026-11-28", "34466fa5c8614468"),
-             "learn/connect-mcp-agent/": ("2026-11-28", "44fb30a33c4e4f60"),
+             "learn/check-before-deposit/": ("2026-11-29", "0a0b5f984929a95f"),
+             "learn/connect-mcp-agent/": ("2026-11-29", "bf0e8a9eaaa00cae"),
              "listed/": ("2026-11-28", "3f72448b274d13ba")}
 
 
@@ -1721,7 +1878,101 @@ def check_kinds(out, L, nums):
     if not ok:
         bad.append("kinds/")
     lines.append("kinds table: " + nums["table"])
+    cl, cb = check_cmp(out, L, nums)
+    return lines + cl, bad + cb
+
+
+def _pslug(cell):
+    """the protocol slug a row's Protocol cell links (its record page), or None"""
+    m = re.match(r'<a href="\.\./\.\./protocols/([a-z0-9-]+)/">', cell)
+    return m.group(1) if m else None
+
+
+def cmp_parse(html_):
+    """What a page's "Documents and chain, side by side" section prints, from its HTML alone: (the section, {bucket: (the count in its
+    heading, [(protocol slug, {column: cell html})] of its table or its line of links)}); None when the page has no such section."""
+    m = re.search(r'<section class="memo-sec" id="' + CMP_ID + r'"><h2>[^<]*</h2>(.*?)</section>', html_, re.S)
+    if not m:
+        return None
+    s, got = m.group(1), {}
+    for b, *_ in CMP_BUCKETS:
+        hm = re.findall(r'<h3 id="' + CMP_ID + "-" + b + r'">[^<]*: <span data-cmp-n="' + b + r'">([\d,]+)</span></h3>\n(.*?)(?=<h3 |<p data-cmp-zero>)', s, re.S)
+        if len(hm) != 1:
+            got[b] = (None, [])
+            continue
+        n, part = int(hm[0][0].replace(",", "")), hm[0][1]
+        if b == "uncompared":
+            rows = [(sl, {}) for sl in re.findall(r'<a href="\.\./\.\./protocols/([a-z0-9-]+)/">', part)]
+        else:
+            tb = re.findall(r'<table class="stack w2-table" data-cmp-table="' + b + r'">.*?<tbody data-cmp-rows>(.*?)</tbody>', part, re.S)
+            rows = [(_pslug(c.get("Protocol", "")), c)
+                    for c in (dict(re.findall(r'<td data-label="([^"]+)">(.*?)</td>', r)) for r in re.findall(r"<tr>(.*?)</tr>", "".join(tb)))]
+        got[b] = (n, rows)
+    return s, got
+
+
+def check_cmp(out, L, nums):
+    """Rule a on the side-by-side sections: on each page by kind, each bucket's count is the rows printed under it and the page's
+    first-lines count; every protocol of the list is in exactly the bucket its own "Documents and chain" cell names; each bucket runs by
+    name; each compared row links both sources of its record (the record's anchor on its page; the contract and block on its chain's
+    explorer; the Base attestation exactly when the record has one); the rule is above the first bucket and the $0 line below the last,
+    once each. The hub's table gives each page's counts, in page order."""
+    lines, bad = [], []
+    for pg in KIND_PAGES:
+        rel = f"kinds/{pg}/"
+        t = out[rel]
+        parsed = cmp_parse(t)
+        ok = parsed is not None
+        s, got = parsed or ("", {b: (None, []) for b, *_ in CMP_BUCKETS})
+        listed = sorted((_pslug(c["Protocol"]), CMP_CELL[_txt(c["Documents and chain"])]) for _, c in _list_rows(t))
+        placed = sorted((sl, b) for b, (_, rows) in got.items() for sl, _ in rows)
+        ok &= placed == listed
+        facts = {r["p"]["slug"]: r["p"] for r in L[rel]["rows"]}
+        links = 0
+        for b, kind, key, _ in CMP_BUCKETS:
+            n, rows = got[b]
+            ok &= n == len(rows) == nums[rel][key]
+            if not all(sl in facts for sl, _ in rows):      # a row that is not one of the page's protocols (placed != listed above)
+                ok = False
+                continue
+            ok &= [facts[sl]["name"].lower() for sl, _ in rows] == sorted(facts[sl]["name"].lower() for sl, _ in rows)
+            for sl, c in rows:
+                if b == "uncompared":
+                    continue
+                f = facts[sl]["cmp"]
+                ex = BS_EXPLORERS[f["chain"]]
+                doc = f'href="../../protocols/{sl}/#{f["rid"]}"'
+                eas = f'href="https://base.easscan.org/attestation/view/{f["eas"]}"'
+                ok &= (doc in c.get("The documents say", "") and f'href="{ex}/address/{f["target"]}"' in c.get("The chain shows", "")
+                       and f'href="{ex}/block/{f["block"]}"' in c.get("Read at", "")
+                       and (eas in c.get("Read at", "")) == bool(f["eas"]) and ("easscan" in c.get("Read at", "")) == bool(f["eas"]))
+                ok &= (b in CMP_EXTRA) == (CMP_EXTRA.get(b) in c)
+                links += 1
+        rule_at, zero_at = s.find("<p data-cmp-rule>"), s.find("<p data-cmp-zero>")
+        first_h3 = s.find(f'<h3 id="{CMP_ID}-')
+        ok &= (s.count("<p data-cmp-rule>") == s.count("<ol data-cmp-rules>") == 1 and 0 <= rule_at < first_h3
+               and t.count(f"<p data-cmp-zero>{html.escape(CMP_ZERO, quote=True)}</p>") == 1 and zero_at > s.rfind("</table>")
+               and zero_at > s.rfind(f'<h3 id="{CMP_ID}-'))
+        lines.append(f'/{rel}: documents and chain side by side: '
+                     + " + ".join(f"{b} {got[b][0]}" for b, *_ in CMP_BUCKETS) + f" = {len(placed)} of {len(listed)} list rows, each in the "
+                     f"bucket its row names; both sources linked on {links} compared rows; rule above, $0 line below: {'OK' if ok else 'MISMATCH'}")
+        if not ok:
+            bad.append(rel)
+    t = out["kinds/"]
+    parsed = cmp_parse(t)
+    tb = re.findall(r'<table class="stack w2-table" data-cmp-table="kinds">.*?<tbody data-cmp-rows>(.*?)</tbody>', parsed[0] if parsed else "", re.S)
+    hub = [(re.match(r'<a href="([a-z-]+)/#' + CMP_ID + '">', c["Kind"]).group(1), [int(v.replace(",", "")) for v in re.findall(r'<span data-cmp-n="[a-z]+">([\d,]+)</span>', r)])
+           for r in re.findall(r"<tr>(.*?)</tr>", "".join(tb)) for c in [dict(re.findall(r'<td data-label="([^"]+)">(.*?)</td>', r))]]
+    want = [(pg, [nums[f"kinds/{pg}/"][k] for k in ("rows",) + tuple(key for _, _, key, _ in CMP_BUCKETS)]) for pg in KIND_PAGES]
+    ok = parsed is not None and hub == want and all(v[0] == sum(v[1:]) for _, v in hub) \
+        and t.count(f"<p data-cmp-zero>{html.escape(CMP_ZERO, quote=True)}</p>") == 1 and t.count("<ol data-cmp-rules>") == 1
+    lines.append(f"/kinds/: documents and chain by kind: {len(hub)} rows, each its page's counts, each adding up to its page's rows: {'OK' if ok else 'MISMATCH'}")
+    if not ok:
+        bad.append("kinds/")
     return lines, bad
+
+
+BS_EXPLORERS = {"ethereum": "https://etherscan.io", "base": "https://basescan.org"}   # build_site.EXPLORERS' addresses (pinned by a test)
 
 
 def _txt(cell):

@@ -97,6 +97,9 @@ class Parse(unittest.TestCase):
     def test_banned_words(self):
         self.assertEqual(FP.banned("<p>the best and safest; a risky score</p>"), ["best", "safest", "risky", "score"])
         self.assertEqual(FP.banned("<td>ProxyAdmin owned by a 3-of-5 Safe</td><td>Fail-safe recovery</td>"), [])
+        # a word that is only part of a name (a host, Safe's registry) is not counted; a soft break is not a character
+        self.assertEqual(FP.banned("<td>(docs.<wbr>parallel.<wbr>best/<wbr>governance)</td><td>safe-deployments registry</td>"), [])
+        self.assertEqual(FP.banned("<td>for safe upgrade paths</td><td>it is safe.</td>"), ["safe", "safe"])
 
 
 class Times(unittest.TestCase):
@@ -159,7 +162,7 @@ class Lists(unittest.TestCase):
         self.assertTrue(all(cards[p["slug"]]["grade"] == "delta" for p in L["docs-vs-chain/"]["rows"]))
 
     def test_rule_a_check_catches_a_changed_count(self):
-        self.assertEqual(len(self.w["check"]), 5 + len(FP.CHAIN_PAGES) + 2 * len(FP.KIND_PAGES) + 2)
+        self.assertEqual(len(self.w["check"]), 5 + len(FP.CHAIN_PAGES) + 3 * len(FP.KIND_PAGES) + 3)  # + a side-by-side line per kind page and the hub
         self.assertTrue(all(line.endswith(": OK") for line in self.w["check"]))
         out = dict(self.w["out"])
         t = out["control/timelock/"]
@@ -411,9 +414,12 @@ class Lists(unittest.TestCase):
         self.assertIn(f'<meta name="description" content="{want}">', BS.html.unescape(t))
         tb = t.split('data-tool-table>', 1)[1].split("</tbody>", 1)[0]
         self.assertEqual(re.findall(r'<tr><td data-label="Tool"><code>([^<]+)</code>', tb), list(B.REMOTE_TOOLS))
-        self.assertIn(f"{B.WHO_CONTROLS_DAILY_QUOTA} a day", R["who_controls"][1])
-        self.assertEqual(R["pacta_check_preflight"][1:], (f"{B.FREE_DAILY_QUOTA} a day", "$0.01 a call"))
-        self.assertIn(f"${dict((r, u) for r, u, _ in B.X402_ENDPOINTS)['/v1/x402/dossier']} a call", R["pacta_dossier"][2])
+        # free tier first, then the price above the daily allowance
+        self.assertEqual(R["who_controls"][1], f"Free, up to {B.WHO_CONTROLS_DAILY_QUOTA}/day (keyless)")
+        self.assertEqual(R["pacta_check_preflight"][1:], (f"Free, up to {B.FREE_DAILY_QUOTA}/day (keyless)",
+                                                          "$0.01 USDC via x402 above daily allowance"))
+        self.assertEqual(R["pacta_dossier"][1:], (f"Free, up to {B.FREE_X402_DAILY_QUOTA}/day (keyless)",
+                         f"${dict((r, u) for r, u, _ in B.X402_ENDPOINTS)['/v1/x402/dossier']} USDC via x402 above daily allowance"))
         t = out["learn/check-before-deposit/"]
         self.assertIn(B.PAY_TO, t)
         self.assertIn(f"{B.WHO_CONTROLS_TOOL} is free for {B.WHO_CONTROLS_DAILY_QUOTA} calls a day", t)
@@ -455,15 +461,16 @@ class Lists(unittest.TestCase):
         # the two request rows: the limit and what happens past it, from the service's API description (openapi.json)
         req = oa["paths"]["/v1/requests"]["post"]
         per_h = re.search(r"(\d+) per hour per caller", req["summary"]).group(1)
-        self.assertEqual(R["pacta_submit_request"], ("POST /v1/requests", f"no daily limit ({per_h} an hour)",
+        self.assertEqual(R["pacta_submit_request"], ("POST /v1/requests", f"Free, no daily limit ({per_h} an hour)",
                                                      "none: free only, a refused call gives the wait in seconds (Retry-After)"))
-        self.assertEqual(R["request_feature"], ("POST /v1/feature-request", f"{B.FEATURE_REQUEST_DAILY_LIMIT} a day",
+        self.assertEqual(R["request_feature"], ("POST /v1/feature-request", f"Free, up to {B.FEATURE_REQUEST_DAILY_LIMIT}/day (keyless)",
                                                 "none: free only, the count resets at 00:00 UTC"))
         self.assertFalse([t_ for t_, v in R.items() if v[1] == "free, rate-limited"])
         tb = out["learn/connect-mcp-agent/"].split('data-tool-table>', 1)[1].split("</tbody>", 1)[0]
         row = re.search(r'<tr><td data-label="Tool"><code>request_feature</code>.*?</tr>', tb).group(0)
-        self.assertTrue(row.endswith(f'<td data-label="Free a day">{B.FEATURE_REQUEST_DAILY_LIMIT} a day</td><td data-label="Price after '
-                                     '(HTTP x402 on Base)">none: free only, the count resets at 00:00 UTC</td></tr>'), row)
+        self.assertTrue(row.endswith(f'<td data-label="Free tier first">Free, up to {B.FEATURE_REQUEST_DAILY_LIMIT}/day (keyless)</td>'
+                                     '<td data-label="Above the daily allowance (HTTP x402 on Base)">none: free only, the count resets at 00:00 UTC'
+                                     '</td></tr>'), row)
 
         def with_paths(**chg):
             return {**oa, "paths": {**oa["paths"], **{p_: {**oa["paths"][p_], "post": {**oa["paths"][p_]["post"], **v}} for p_, v in chg.items()}}}
@@ -472,7 +479,7 @@ class Lists(unittest.TestCase):
                 "summary": req["summary"].replace(f"{per_h} per hour", "7 per hour"),
                 "responses": {**req["responses"], "429": {**req["responses"]["429"], "description": req["responses"]["429"]["description"]
                                                           .replace(f"More than {per_h} requests", "More than 7 requests")}}}})
-            self.assertEqual(FP.prices(BS)["pacta_submit_request"][1], "no daily limit (7 an hour)")
+            self.assertEqual(FP.prices(BS)["pacta_submit_request"][1], "Free, no daily limit (7 an hour)")
             fr = oa["paths"]["/v1/feature-request"]["post"]
             FP._CACHE[k] = with_paths(**{"/v1/feature-request": {"summary": fr["summary"].replace("5 per caller", "6 per caller")}})
             with self.assertRaises(AssertionError):           # the service's figure and the site's constant differ
@@ -669,7 +676,13 @@ class Kinds(unittest.TestCase):
             t = self.out[f"kinds/{pg}/"]
             heads = [re.findall(r'<th scope="col">([^<]+)</th>', h) for h in re.findall(r"<thead>(.*?)</thead>", t)]
             want = FP.KIND_COLS[:1] + ["Kind"] + FP.KIND_COLS[1:] if pg == FP.KIND_OTHER else FP.KIND_COLS
-            self.assertEqual(heads, [want] * len(FP.KINDS_ON[pg]), pg)
+            lists = t.split(f'id="{FP.CMP_ID}"', 1)[0]
+            self.assertEqual([re.findall(r'<th scope="col">([^<]+)</th>', h) for h in re.findall(r"<thead>(.*?)</thead>", lists)],
+                             [want] * len(FP.KINDS_ON[pg]), pg)
+            # then the side-by-side tables, one per bucket that has rows, in the bucket order
+            side = heads[len(FP.KINDS_ON[pg]):]
+            self.assertTrue(side, pg)
+            self.assertTrue(all(h[:len(FP.CMP_COLS)] == FP.CMP_COLS and len(h) - len(FP.CMP_COLS) in (0, 1) for h in side), (pg, side))
             self.assertEqual(t.count(f'<p class="s" data-kind-note>{BS.E(FP.KIND_NOTE)}</p>'), 1, pg)
             self.assertEqual(FP.banned(t.split('<article class="memo"', 1)[1].split("</article>", 1)[0]), [], pg)
             self.assertIn('href="../../kinds/"', t)
@@ -712,7 +725,7 @@ class Kinds(unittest.TestCase):
 
     def test_rule_a_on_the_kind_pages(self):
         lines = [l for l in self.w["check"] if l.startswith("/kinds/") or l.startswith("kinds table")]
-        self.assertEqual(len(lines), 2 * len(FP.KIND_PAGES) + 2)
+        self.assertEqual(len(lines), 3 * len(FP.KIND_PAGES) + 3)     # two lines a page and the hub's, then the side-by-side lines
         self.assertTrue(all(l.endswith(": OK") for l in lines), lines)
         rel = "kinds/lending/"
         n = len(self.L[rel]["rows"])
@@ -777,6 +790,53 @@ class Kinds(unittest.TestCase):
             with self.assertRaises(AssertionError, msg=old):
                 FP.check(o, self.L, self.w["nums"])
 
+    def test_documents_and_chain_side_by_side(self):
+        # every page by kind places each protocol in the bucket its own list row names, the rule above the tables and the $0 line below;
+        # a changed count, a moved table, a lost source link, a dropped $0 line or a changed hub number fails the build check
+        lines = [l for l in self.w["check"] if "documents and chain" in l]
+        self.assertEqual(len(lines), len(FP.KIND_PAGES) + 1)
+        self.assertTrue(all(l.endswith(": OK") for l in lines), lines)
+        rel = "kinds/lending/"
+        t = self.out[rel]
+        s, got = FP.cmp_parse(t)
+        self.assertEqual({b: n for b, (n, _) in got.items()}, {b: self.w["nums"][rel][k] for b, _, k, _ in FP.CMP_BUCKETS})
+        self.assertLess(t.index("<ol data-cmp-rules>"), t.index('<h3 id="docs-chain-differ">'))
+        zero = "<p data-cmp-zero>Maintainer post-fix re-verification is $0 — nobody pays to change what Pacta reports.</p>"
+        self.assertEqual(t.count(zero), 1)
+        self.assertGreater(t.index(zero), t.rindex('<h3 id="docs-chain-'))
+        self.assertEqual(FP.banned(s), [])
+        sl, c = got["agree"][1][0]
+        rid = self.F[sl]["cmp"]["rid"]
+        n = got["agree"][0]
+        for old, new in ((f'<span data-cmp-n="agree">{n}</span>', f'<span data-cmp-n="agree">{n + 1}</span>'),    # a changed count
+                         ('data-cmp-table="agree"', 'data-cmp-table="stricter"'),                                   # rows in another bucket
+                         (f'href="../../protocols/{sl}/#{rid}"', f'href="../../protocols/{sl}/"'),                  # a lost documents link
+                         (zero, "")):                                                                               # no $0 line
+            o = dict(self.out)
+            o[rel] = t.replace(old, new, 1)
+            self.assertNotEqual(o[rel], t, old)
+            with self.assertRaises(AssertionError, msg=old):
+                FP.check(o, self.L, self.w["nums"])
+        o = dict(self.out)
+        k = self.w["nums"]["kinds/lending/"]["agree"]
+        hub = o["kinds/"]
+        i = hub.index('<a href="lending/#docs-chain">')
+        o["kinds/"] = hub[:i] + hub[i:].replace(f'<span data-cmp-n="agree">{k:,}</span>', f'<span data-cmp-n="agree">{k + 1:,}</span>', 1)
+        self.assertNotEqual(o["kinds/"], hub)
+        with self.assertRaises(AssertionError):
+            FP.check(o, self.L, self.w["nums"])
+
+    def test_side_by_side_rule_matches_the_cards(self):
+        # the printed rule, re-applied to the published cards, gives every protocol's bucket; each compared row is one record's
+        for slug, p in self.F.items():
+            k = p["docs"]["kind"]
+            self.assertEqual(p["cmp"] is None, k == "uncompared", slug)
+            if p["cmp"]:
+                self.assertIn(p["cmp"]["status"], FP.CMP_STATUS[k], slug)
+                self.assertEqual(bool(p["cmp"]["sub"]), k == "listed", slug)
+                self.assertRegex(p["cmp"]["target"], r"^0x[0-9a-fA-F]{40}$")
+        self.assertEqual(sorted(FP.CMP_CELL.values()), sorted(b for b, *_ in FP.CMP_BUCKETS))
+
     def test_dates_and_headings_style(self):
         # the pages by kind and their hub carry one page-local <style>: a date stays on one line, a heading's lines are balanced;
         # no other page carries it and docs/styles.css is not edited for it
@@ -787,6 +847,8 @@ class Kinds(unittest.TestCase):
             self.assertIn(FP.KIND_CSS, head, rel)
             body = self.out[rel].split("<main", 1)[1].split("</main>", 1)[0]
             self.assertTrue(re.findall(r"\d{4}-\d\d-\d\d", body), rel)
+            # the side-by-side table quotes the records' own words, which can name a source with a date in it
+            body = re.sub(r'<td data-label="The documents say">.*?</td>', " ", body)
             self.assertEqual(len(re.findall(r"\d{4}-\d\d-\d\d", re.sub(r"<[^>]+>", " ", body))),
                              len(re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)" data-(?:reading|change)-date>\1</time>', body)), rel)
         for rel in FP.PAGES:

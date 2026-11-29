@@ -1438,7 +1438,7 @@ def radar_section(radar, prefix="", full=False):
 def pricing_section(idx, home=""):
     """#pricing: the same tiers on / and /request/ (M4); Continuous Control-Plane Monitoring never implies a paid status (M5)."""
     return f"""<section class="sec" id="pricing"><div class="wrap">
-<div class="sec-head"><h2>Pricing</h2><p class="aside" data-free-paid>Every scorecard and public JSON feed is free; pre-flight checks include 50 free calls per day ($0.01 USDC via x402 after), and deep x402 API routes ($0.02–$9.00 USDC) pay per call on Base.</p></div>
+<div class="sec-head"><h2>Pricing</h2><p class="aside" data-free-paid>Every scorecard and public JSON feed is free; {E(FREE_FIRST_LINE)}.</p></div>
 {U.alert(EDITORIAL_FIREWALL, E(EDITORIAL_INDEPENDENCE), icon_name="scale", cls="editorial-note", attrs="data-editorial")}
 {pricing_cards(idx, home)}
 <p class="note">{E(VULN_ROUTE)}</p>
@@ -3871,9 +3871,9 @@ def request_page(idx):
 <main id="main">
 <section class="sec" id="request"><div class="wrap">
 <nav class="crumbs breadcrumb" aria-label="Breadcrumb"><a href="../">Pacta</a><span aria-hidden="true">/</span><span>Request a dossier</span></nav>
-<div class="sec-head"><h1>Request a dossier</h1><p class="aside" data-free-paid>Every scorecard and public JSON feed is free; pre-flight checks include 50 free calls per day ($0.01 USDC via x402 after), and deep x402 API routes ($0.02–$9.00 USDC) pay per call on Base. This form is for verification work.</p></div>
+<div class="sec-head"><h1>Request a dossier</h1><p class="aside" data-free-paid>Every scorecard and public JSON feed is free; {E(FREE_FIRST_LINE)}. This form is for verification work.</p></div>
 <nav class="launcher" aria-label="Instant self-serve checks" data-launcher>{launcher_links("../")}</nav>
-<p class="sec-intro">Agents do not need this page: every scorecard, public JSON feed, and <a href="../mcp/">remote MCP</a> read tool (<code>{E(MCP_URL)}</code>) stays free (no key, no wallet); pre-flight checks (<code>/v1/check/preflight</code>) include 50 free calls per day and wallet-exposure checks 100 ($0.01 USDC via x402 after), and deep x402 API routes ($0.02–$9.00 USDC) pay per call on Base. Remote MCP ({E(REMOTE_TOOLS_DOC)}). Pick a track and the protocols in scope; you get a request ID right away. {E(EDITORIAL_FIREWALL)} {E(EDITORIAL_SHORT)}</p>
+<p class="sec-intro">Agents do not need this page: every scorecard, public JSON feed, and <a href="../mcp/">remote MCP</a> read tool (<code>{E(MCP_URL)}</code>) stays free (no key, no wallet); {E(FREE_FIRST_LINE)}. Remote MCP ({E(REMOTE_TOOLS_DOC)}). Pick a track and the protocols in scope; you get a request ID right away. {E(EDITORIAL_FIREWALL)} {E(EDITORIAL_SHORT)}</p>
 {request_builder(idx, "../")}
 </div></section>
 {pricing_section(idx, "../")}
@@ -5457,6 +5457,13 @@ def leaderboard_page(idx, lb, claims, claims3=None):
                 f"{BASE_URL}/leaderboard/", prefix="../", og_title="Pacta hunter leaderboard") + "\n" + body
 
 
+# OpenCode (opencode.ai/docs/mcp-servers, read 29 Nov 2026): a remote server sits under mcp.servers.<name> with type "remote" and its
+# url; "oauth": false skips OpenCode's sign-in flow (Pacta needs no key and no sign-in). One paste into the project's config file.
+OPENCODE_CONFIG = json.dumps({"$schema": "https://opencode.ai/config.json",
+                              "mcp": {"servers": {"pacta": {"type": "remote", "url": MCP_URL, "oauth": False}}}}, indent=2)
+OPENCODE_TITLE = "OpenCode (opencode.json or opencode.jsonc)"
+
+
 def mcp_page(idx):
     """docs/mcp/index.html (pacta.wtf/mcp/): a static landing page for people and tools that open /mcp on the site. The MCP
     endpoint itself is the Streamable-HTTP JSON-RPC server on the Worker (MCP_URL); this page only documents it."""
@@ -5464,12 +5471,18 @@ def mcp_page(idx):
     reg = idx["onchain_anchoring"]["commitment_registry"]
     claude = f"claude mcp add --transport http pacta {MCP_URL}"
     cursor = json.dumps({"mcpServers": {"pacta": {"url": MCP_URL}}}, indent=2)
+    opencode = OPENCODE_CONFIG
     tools = "".join(f"<li><code>{E(t)}</code>" + (f" (alias <code>{E(B2A.WHO_CONTROLS_ALIAS)}</code>)" if t == B2A.WHO_CONTROLS_TOOL else "") + "</li>"
                     for t in B2A.REMOTE_TOOLS)
     starter = "https://github.com/Fractal-Neurons/defi-control-plane-mcp"
-    x402_rows = "".join(f'<tr><td class="nowrap"><code>POST {E(p)}</code></td><td class="nowrap num">${E(u)}</td><td>{E(w)}</td></tr>' for p, u, w in B2A.X402_ENDPOINTS + B2A.X402_MEMORY_ENDPOINTS)
+    mem_free = B2A.free_first(B2A.WALLET_MEMORY_DAILY_QUOTA, per=" per wallet")
+    x402_rows = "".join(f'<tr><td class="nowrap"><code>POST {E(p)}</code></td><td data-x402-price>{E(B2A.x402_price_words(p, u))}</td><td>{E(w)}</td></tr>'
+                        for p, u, w in B2A.X402_ENDPOINTS) + "".join(
+        f'<tr><td class="nowrap"><code>POST {E(p)}</code></td><td data-x402-price>{E(mem_free)} on <code>POST {E(p.replace("/v1/x402/", "/v1/memory/"))}</code> '
+        f'and MCP; this door: ${E(u)} USDC via x402 a call</td><td>{E(w)}</td></tr>' for p, u, w in B2A.X402_MEMORY_ENDPOINTS)
     install = U.tabs("mcpq", [("mcp", "MCP", term(claude, "Claude Code", "Copy the Claude Code MCP install command")
-                               + term(cursor, "Cursor (mcp.json)", "Copy the Cursor MCP configuration")),
+                               + term(cursor, "Cursor (mcp.json)", "Copy the Cursor MCP configuration")
+                               + term(opencode, OPENCODE_TITLE, "Copy the OpenCode MCP configuration")),
                               ("curl", "cURL", term(REST_CURL, "cURL", "Copy the cURL quickstart")),
                               ("python", "Python", term(REST_PY, "Python (requests)", "Copy the Python requests quickstart")
                                + term(STATIC_PY, "Python (standard library, static JSON)", "Copy the Python standard-library quickstart"))], "Install")
@@ -5479,8 +5492,8 @@ def mcp_page(idx):
 <nav class="crumbs breadcrumb" aria-label="Breadcrumb"><a href="../">Pacta</a><span aria-hidden="true">/</span><span>MCP</span></nav>
 <article class="memo">
 <header><span data-slot="badge" data-variant="info" data-mcp-tier>16 MCP tools · free read &amp; wallet memory</span><h1>Pacta MCP server</h1>
-<p class="lede">The live Model Context Protocol endpoint is <code data-mcp-endpoint>{E(MCP_URL)}</code>: Streamable HTTP, JSON-RPC 2.0, stateless (no session). <b>Read-only checks and dependency trace (11 tools):</b> <code>pacta_lookup_protocol</code>, the <code>/v1/scan/*</code> tools, <code>pacta_get_live_timelocks</code> and <code>trace_dependencies</code> (<code>GET /v1/trace-dependencies</code>) are free ($0, <b>no API key and no wallet</b>); <code>who_controls</code> (<code>GET /v1/check</code>), <code>pacta_verdict</code>, <code>pacta_dossier</code> and <code>pacta_scan_wallet_exposure</code> include 100 free calls per caller per UTC day, and <code>pacta_check_preflight</code> includes 50 ($0.01 USDC via x402 on <code>/v1/check/*</code> above the quota); the five deep <code>/v1/x402/*</code> routes ($0.02–$9.00 USDC) pay per call on Base. Rate limit: {E(RATE_LIMIT)}. This page only documents it; point your MCP client at the endpoint above.</p>
-<p class="lede" data-mcp-memory><b>Wallet memory</b> (<code>remember</code>, <code>what_changed_since</code>, <code>forget</code>): {E(B2A.WALLET_MEMORY_PURPOSE)} Free on MCP and <code>POST /v1/memory/*</code> at 20 calls per minute and 100 calls per day per wallet, signed with <code>wallet_auth</code> (an EOA or ERC-1271 signature) or a 1-hour <code>wallet_session_token</code>; up to 200 items per wallet, notes up to 500 characters. The same calls cost $0.001 USDC each on Base via <code>POST /v1/x402/remember</code> and <code>POST /v1/x402/what-changed-since</code> (60 calls per minute, no daily cap); <code>forget</code> is always free. <span data-trust-notice>{E(B2A.WALLET_MEMORY_TRUST_NOTICE)}</span> (<a href="../privacy/">Privacy</a>)</p></header>
+<p class="lede">The live Model Context Protocol endpoint is <code data-mcp-endpoint>{E(MCP_URL)}</code>: Streamable HTTP, JSON-RPC 2.0, stateless (no session). <b>Read-only checks and dependency trace (11 tools):</b> <code>pacta_lookup_protocol</code>, the <code>/v1/scan/*</code> tools, <code>pacta_get_live_timelocks</code> and <code>trace_dependencies</code> (<code>GET /v1/trace-dependencies</code>) are free ($0, <b>no API key and no wallet</b>); <code>who_controls</code> (<code>GET /v1/check</code>), <code>pacta_verdict</code>, <code>pacta_dossier</code> and <code>pacta_scan_wallet_exposure</code> are <b>{E(B2A.free_first(B2A.FREE_X402_DAILY_QUOTA))}</b> each and <code>pacta_check_preflight</code> is <b>{E(B2A.free_first(B2A.FREE_DAILY_QUOTA))}</b>; above the daily allowance they cost $0.01 to $0.05 USDC via x402 on Base (<code>who_controls</code> has no paid overflow), and only <code>/v1/x402/calldata-sim</code> ($0.25) and <code>/v1/x402/deep-scan</code> ($9.00) charge from the first call. {E(B2A.METER_NOTE)} Rate limit: {E(RATE_LIMIT)}. This page only documents it; point your MCP client at the endpoint above.</p>
+<p class="lede" data-mcp-memory><b>Wallet memory</b> (<code>remember</code>, <code>what_changed_since</code>, <code>forget</code>): {E(B2A.WALLET_MEMORY_PURPOSE)} <b>{E(B2A.free_first(B2A.WALLET_MEMORY_DAILY_QUOTA, per=" per wallet"))}</b> on MCP and <code>POST /v1/memory/*</code> (20 calls per minute), signed with <code>wallet_auth</code> (an EOA or ERC-1271 signature) or a 1-hour <code>wallet_session_token</code>; up to 200 items per wallet, notes up to 500 characters. The same calls cost $0.001 USDC each on Base via <code>POST /v1/x402/remember</code> and <code>POST /v1/x402/what-changed-since</code> (60 calls per minute, no daily cap); <code>forget</code> is always free. <span data-trust-notice>{E(B2A.WALLET_MEMORY_TRUST_NOTICE)}</span> (<a href="../privacy/">Privacy</a>)</p></header>
 <section class="memo-sec" id="install"><h2>Install</h2>
 {install}
 {FP.mcp_guides(sys.modules[__name__], "../")}</section>
@@ -5490,8 +5503,8 @@ def mcp_page(idx):
 <p class="s">The live check tool <code>pacta_check_preflight</code> rates the single contract address it is given, not the whole protocol (<a href="../methodology/#live-checker">methodology</a>).</p></section>
 <section class="memo-sec" id="x402"><h2>Free tier &amp; pay per call (x402)</h2>
 <p>{E(B2A.FREE_TIER_DOC)}</p>
-<table class="stack"><thead><tr><th class="nowrap">Route (POST JSON)</th><th class="nowrap">Price</th><th>What it returns</th></tr></thead><tbody>{x402_rows}</tbody></table>
-<p class="s">Origin: <code>{E(B2A.X402_PUBLIC)}</code> · x402 v1 (<code>X-PAYMENT</code>) or v2 (<code>PAYMENT-SIGNATURE</code>), USDC on Base to the Pacta treasury. A request without a payment header answers HTTP 402 with the exact requirements; discovery: <a href="{E(B2A.X402_PUBLIC)}/.well-known/x402">/.well-known/x402</a>. Payment never changes a classification.</p></section>
+<table class="stack"><thead><tr><th class="nowrap">Route (POST JSON)</th><th>Free tier first, then the price</th><th>What it returns</th></tr></thead><tbody>{x402_rows}</tbody></table>
+<p class="s">Origin: <code>{E(B2A.X402_PUBLIC)}</code> · x402 v1 (<code>X-PAYMENT</code>) or v2 (<code>PAYMENT-SIGNATURE</code>), USDC on Base to the Pacta treasury. Within a free daily allowance a call needs no payment header; a bare discovery probe (no input) or a call above the allowance answers HTTP 402 with the exact requirements; discovery: <a href="{E(B2A.X402_PUBLIC)}/.well-known/x402">/.well-known/x402</a>. Payment never changes a classification.</p></section>
 <section class="memo-sec" id="starter"><h2>Starter kit &amp; help</h2>
 <p>Ready-to-copy client configs and stdlib examples: <a href="{E(starter)}" target="_blank" rel="noopener">Fractal-Neurons/defi-control-plane-mcp{EXT}</a>. Questions: <a href="{E(COMMUNITY_QA_URL)}" target="_blank" rel="noopener">Community Q&amp;A (Discussions){EXT}</a>.</p></section>
 </article>
@@ -5575,7 +5588,7 @@ def llms(idx, radar):
         f"- {VULN_ROUTE}",
         f"- {EDITORIAL_FIREWALL} {EDITORIAL_INDEPENDENCE} Independence policy: {BASE_URL}/methodology/#independence", "",
         "## Access",
-        "- Free and real-time for everyone, including vault curators, allocators and AI risk agents: every indexed record, the timelock radar, the briefs, /api/v1/*.json and this file. No key and no paywall on scorecards, radar, briefs, /api/v1/*.json and MCP read tools; preflight checks include 50 and wallet-exposure checks 100 free calls/day ($0.01 USDC via x402 after); /v1/x402/verdict, /v1/x402/dossier and /v1/x402/wallet-exposure (MCP pacta_verdict, pacta_dossier, pacta_scan_wallet_exposure) are free for 100 calls per caller per UTC day each, then x402; calldata-sim and deep-scan stay paid.", "",
+        "- Free and real-time for everyone, including vault curators, allocators and AI risk agents: every indexed record, the timelock radar, the briefs, /api/v1/*.json and this file. No key and no paywall on scorecards, radar, briefs, /api/v1/*.json and MCP read tools; preflight checks: Free, up to 50/day (keyless), then $0.01 USDC via x402; wallet-exposure checks and /v1/x402/verdict, /v1/x402/dossier and /v1/x402/wallet-exposure (MCP pacta_verdict, pacta_dossier, pacta_scan_wallet_exposure): Free, up to 100/day (keyless) each, then x402; only calldata-sim and deep-scan charge from the first call.", "",
         "## On-chain anchoring (Base, chain id 8453)",
         f"- PactaCommitmentRegistry: `{a['commitment_registry']}` (Sourcify verified); attester `pacta.base.eth` (`{a['attester_eoa']}`).",
         f"- EAS schema: `{a['eas_schema_uid']}`. {anchoring_text(c)}",
@@ -5586,14 +5599,14 @@ def llms(idx, radar):
         f"- Custom Control-Plane Dossier: by arrangement. Archive-RPC control-plane verification, upstream GitBook / docs reconciliation PR and Curator Diligence Dossier (PDF + JSON) for Morpho, Euler, Aave and Sky forum proposals. Request: {BASE_URL}/request/?tier=clearance",
         f"- Full Wallet & Safe Exposure Report: $9 USDC, one-time, on Base ({BASE_URL}/scan/#checkout), delivered with a SHA-256 digest of the report.",
         f"- Pacta Watch ($0): pick the protocols to watch (up to 10) at {BASE_URL}/watch/ (POST {REQUEST_API}); when a timelock or admin role changes, a person at Pacta emails you, normally within 24 hours. The same page takes pool pledges from 25 USDC toward an independent check (nothing is paid online; scope agreed by email). The RSS / Atom feed ({BASE_URL}/feed.xml) and the radar ({BASE_URL}/radar/) stay free.",
-        f"- Re-Verification: by arrangement ({BASE_URL}/request/?tier=clearance). Automated alert delivery is not available yet. The result can still be Delta.",
+        f"- {RECHECK_CARD} ({BASE_URL}/request/?tier=community). Automated alert delivery is not available yet. The result can still be Delta.",
         f"- High-throughput API (> 60 requests / minute or a dedicated SLA): x402 metered endpoints, or an Enterprise API key priced on scope: {BASE_URL}/request/?tier=api_sla",
         f"- Settlement, Option A (recommended for protocol treasuries): a formal commercial invoice (PDF) with verified counterparty payment instructions, issued on scope confirmation; no upfront transfer is needed to open intake.",
         f"- Settlement, Option B (direct express): USDC on Base (`{USDC['Base']}`) or Ethereum (`{USDC['Ethereum']}`) to the Pacta treasury (direct settlement EOA) `{a['treasury_admin']}` (an externally owned account; the same address on both chains).",
         f"- Request: {BASE_URL}/request/ (builds a scope brief; opens a pre-filled GitHub intake issue or Gmail compose, or copies the brief). Prefill: `?tier=community|clearance|api_sla&protocol=<slug>&forum=<https URL>&settlement=invoice|direct`.", "",
         "## x402 API (live for AI agents & programmatic callers)",
         "- " + B2A.LLMS_X402_MEMORY_DOC,
-        f"- Free daily quota + pay-per-call x402 overflow: {B2A.FREE_DAILY_QUOTA} free preflight checks (`GET /v1/check/preflight`, MCP `pacta_check_preflight`) and {B2A.FREE_X402_DAILY_QUOTA} free wallet-exposure checks (`GET /v1/check/wallet-exposure`, `POST /v1/x402/wallet-exposure`, MCP `pacta_scan_wallet_exposure`) per caller per UTC day, then $0.01 per call over x402 on the /v1/check/* routes (never a dead-end 429). Dedicated POST JSON x402 agent endpoints on `{API}` (`{B2A.X402_URL}`): `POST /v1/x402/verdict` ($0.02), `POST /v1/x402/dossier` ($0.05), `POST /v1/x402/wallet-exposure` ($0.05), `POST /v1/x402/calldata-sim` ($0.25), `POST /v1/x402/deep-scan` ($9.00); verdict, dossier and wallet-exposure are free for the first {B2A.FREE_X402_DAILY_QUOTA} calls per caller per UTC day per tool (no key, no payment; MCP `pacta_verdict`, `pacta_dossier`, `pacta_scan_wallet_exposure` share the quota), then x402; calldata-sim and deep-scan are paid on every call; metered live check routes ({B2A.FREE_DAILY_QUOTA} free pre-flight / {B2A.FREE_X402_DAILY_QUOTA} free wallet-exposure calls/day per caller, then $0.01 USDC via x402 on Base): `GET /v1/check/preflight`, `GET /v1/check/wallet-exposure`; free live scan routes ($0.00 today: no key, no wallet, {RATE_LIMIT}): `GET /v1/scan/control-plane`, `GET /v1/scan/proposal-diff`, `GET /v1/scan/timelock-op`, `GET /v1/briefs/live-timelocks`; free `/health`, `/.well-known/x402` (Bazaar discovery), `/v1/sample/control-plane`, `/v1/sample/preflight`. Wire: x402Versions [1, 2] (v1 network `base` with `X-PAYMENT` / `X-PAYMENT-RESPONSE`, v2 network `{B2A.X402_NETWORK_V2}` with `PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` / `PAYMENT-RESPONSE`; USDC on Base, payTo `{B2A.PAY_TO}`, maxTimeoutSeconds {B2A.X402_MAX_TIMEOUT_S}).",
+        f"- Free first, then pay-per-call x402 overflow (per caller and UTC day; never a dead-end 429): preflight checks (`GET /v1/check/preflight`, MCP `pacta_check_preflight`): {B2A.free_first(B2A.FREE_DAILY_QUOTA, '0.01')}; wallet-exposure checks (`GET /v1/check/wallet-exposure`, `POST /v1/x402/wallet-exposure`, MCP `pacta_scan_wallet_exposure`): {B2A.free_first(B2A.FREE_X402_DAILY_QUOTA, '0.01')} on the /v1/check/* route. {B2A.METER_NOTE} Dedicated POST JSON x402 agent endpoints on `{API}` (`{B2A.X402_URL}`): " + "; ".join(f"`POST {p_}` ({B2A.x402_price_words(p_, u_)})" for p_, u_, _ in B2A.X402_ENDPOINTS) + f" (MCP `pacta_verdict`, `pacta_dossier`, `pacta_scan_wallet_exposure` share each free quota, no key, no payment); metered live check routes (pre-flight {B2A.free_first(B2A.FREE_DAILY_QUOTA)}, wallet-exposure {B2A.free_first(B2A.FREE_X402_DAILY_QUOTA)}, then $0.01 USDC via x402 on Base): `GET /v1/check/preflight`, `GET /v1/check/wallet-exposure`; free live scan routes ($0.00 today: no key, no wallet, {RATE_LIMIT}): `GET /v1/scan/control-plane`, `GET /v1/scan/proposal-diff`, `GET /v1/scan/timelock-op`, `GET /v1/briefs/live-timelocks`; free `/health`, `/.well-known/x402` (Bazaar discovery), `/v1/sample/control-plane`, `/v1/sample/preflight`. Wire: x402Versions [1, 2] (v1 network `base` with `X-PAYMENT` / `X-PAYMENT-RESPONSE`, v2 network `{B2A.X402_NETWORK_V2}` with `PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE` / `PAYMENT-RESPONSE`; USDC on Base, payTo `{B2A.PAY_TO}`, maxTimeoutSeconds {B2A.X402_MAX_TIMEOUT_S}).",
         f"- Remote MCP: {MCP_URL} (free, no install). Local stdio server (from a clone of the repo): its gateway tools are on by default (`PACTA_X402_URL={B2A.X402_URL}`; `PACTA_X402_URL=\"\"` keeps it local-only); in x402_paid mode pay with `xPaymentHeader` (v1) or `paymentSignatureHeader` (v2). The MCP client does not re-check receipts on-chain (onchainReceiptVerified: false); the gateway does.",
         f"- Gateway settlement guard: {B2A.X402_GATEWAY_GUARD_NOTE}", "",
         "## Contact",
@@ -5939,9 +5952,9 @@ def how_it_works(idx, cards, radar, prefix=""):
                      ("MCP docs", f"{prefix}mcp/")))
     # v4.7.1: two columns from 1024 px (install | verify), so the two panels are close in height
     agents = (f'<p class="s" data-hiw-mcp>Remote MCP over Streamable HTTP and a REST API: {E(RATE_LIMIT)}; reads need no API key and no wallet. '
-              '16 remote tools: 11 read-only inspection tools (among them <code>who_controls</code>, 100 free calls a day, and '
+              '16 remote tools: 11 read-only inspection tools (among them <code>who_controls</code>, Free, up to 100/day (keyless), and '
               '<code>trace_dependencies</code>, free) + 3 wallet-memory tools (<code>remember</code>, <code>what_changed_since</code> and '
-              '<code>forget</code>: free at 20 calls / minute and 100 / day per wallet, then $0.001 USDC a call over x402; <code>forget</code> '
+              '<code>forget</code>: Free, up to 100/day per wallet (keyless), 20 calls / minute, then $0.001 USDC a call over x402; <code>forget</code> '
               'is always free) + 2 opt-in request tools.</p>'
               + f'<div class="hiw-pills">{pills}</div><div class="hiw-agents"><div>'
               + term(f"claude mcp add --transport http pacta {MCP_URL}", "Claude Code", "Copy the Claude Code MCP install command")
@@ -6005,11 +6018,25 @@ RADAR_STATE_ORDER = ("ready", "pending", "mixed", "unknown", "executed")
 RADAR_STATE_WORD = {"ready": "window open", "pending": "waiting", "mixed": "mixed", "unknown": "cancelled or unknown", "executed": "executed"}
 
 
+# Free first, overflow price second: the one sentence every page's pricing summary gives (home #pricing, /request/, /about/, /terms/)
+FREE_FIRST_LINE = (f"agent checks are free first: pre-flight (/v1/check/preflight), {B2A.free_first(B2A.FREE_DAILY_QUOTA)}; verdict, dossier and wallet-exposure, "
+                   f"{B2A.free_first(B2A.FREE_X402_DAILY_QUOTA)} each; x402 USDC on Base applies only above the daily allowance ($0.01 to $0.05 "
+                   "a call), and only calldata simulation ($0.25) and the deep scan ($9.00) charge from the first call")
+
+
+# Re-check after a fix: the plain free card, its words exactly as agreed (open to anyone, no caller self-description field, no time
+# promise, no paid line): the title line "Re-check after a fix — Free." and the text; no separate price line.
+RECHECK_TITLE, RECHECK_PRICE = "Re-check after a fix", "Free"
+RECHECK_TEXT = ("A protocol changed its contracts or its documents after our reading? Ask for a re-check. We read the chain and the documents "
+                "again and publish what we find, whatever it says. Nobody pays to change what we say about them.")
+RECHECK_HEAD = f"{RECHECK_TITLE} — {RECHECK_PRICE}."
+RECHECK_CARD = f"{RECHECK_HEAD} {RECHECK_TEXT}"
+
 # v2 #pricing: four self-serve products in one grid (2 x 2 on tablets, one column on phones), then the enterprise strip
 SELF_SERVE_PLANS = [   # key, title, price, note, bullets, (cta, href, kind), badge
     ("free", "Free scorecards, API & MCP", "$0", "No key, no wallet", [
         "All {n} scorecards and Base EAS proofs, free, with live re-check on demand",
-        "50 free preflight and 100 free wallet-exposure checks a day, then $0.01 a call over x402",
+        "Preflight: Free, up to 50/day (keyless); verdict, dossier, wallet-exposure: Free, up to 100/day (keyless) each; x402 only above the allowance",
         "Free doc-update queue, typically 6–8 weeks"], ("Browse scorecards", "scorecards/", "pricing_free"), None),
     ("wallet-report-9", "Full Wallet & Safe Exposure Report", "$9", "USDC · one-time", [
         "Read-only Multicall3 scan across Ethereum & Base holdings",
@@ -6019,10 +6046,7 @@ SELF_SERVE_PLANS = [   # key, title, price, note, bullets, (cta, href, kind), ba
         "Pick the protocols to watch (up to 10)",
         "A person at Pacta emails you when a timelock or admin role changes, normally within 24 hours",
         "Queued timelock RSS / Atom feed (feed.xml), free"], ("Watch by email", "watch/", "pricing_watch_free"), None),
-    ("reverify", "Re-Verification", "By arrangement", "scope & quote by email", [
-        "Independent re-check of a merged fix",
-        "Safe Transaction Builder JSON and an upstream docs PR",
-        "Base EAS attestation of the observed result"], ("Ask about re-verification", "request/?tier=clearance", "pricing_reverify"), None),
+    ("reverify", RECHECK_HEAD, None, "", RECHECK_TEXT, ("Request a re-check", "request/?tier=community", "pricing_reverify"), None),
 ]
 X402_STRIP = [(p, u, t) for (p, u, _), t in zip(B2A.X402_ENDPOINTS, ("Fast safety verdict", "Control-plane dossier", "Wallet exposure graph", "Calldata sim", "Deep scan + Base EAS"))]
 ENTERPRISE_STRIP = [("clearance", "Custom Control-Plane Dossier", "By arrangement"), ("community", "Free doc-update queue (typically 6–8 weeks)", "$0"),
@@ -6033,19 +6057,23 @@ def pricing_cards(idx, home=""):
     n = site_numbers(idx)["protocols"]
     out = []
     for key, title, price, note, bullets, (cta, href, kind), badge in SELF_SERVE_PLANS:
-        lis = "".join(f"<li>{E(b.format(n=n))}</li>" for b in bullets)
+        # a card's text is its bullets, or one paragraph (the re-check card)
+        body = (f'<p class="s">{E(bullets)}</p>' if isinstance(bullets, str)
+                else "<ul>" + "".join(f"<li>{E(b.format(n=n))}</li>" for b in bullets) + "</ul>")
         extra = (f'<a class="plan-alt" href="{home}mcp/" data-cta="pricing_mcp">MCP docs{ARR}</a>' if key == "free" else "")
         out.append(U.card((U.badge(E(badge), "info") if badge else "") + f'<h3 data-slot="card-title">{E(title)}</h3>'
-                          f'<p class="price">{E(price)}<small>{E(note)}</small></p><ul>{lis}</ul><div class="plan-cta">'
+                          + ((f'<p class="price">{E(price)}' + (f'<small>{E(note)}</small>' if note else "") + '</p>') if price else "")
+                          + f'{body}<div class="plan-cta">'
                           + U.button(E(cta), href=f"{home}{href}", variant="default" if key == "wallet-report-9" else "outline", attrs=f'data-cta="{kind}"')
                           + extra + '</div>', cls="plan" + (" feat" if key == "wallet-report-9" else ""), attrs=f'data-plan="{key}"'))
     strip = "".join(f'<a href="{home}request/?tier={k}" data-tier="{k}" data-cta="pricing_{k.replace("-", "_")}"><b>{E(t)}</b><span>{E(p)}</span></a>'
                     for k, t, p in ENTERPRISE_STRIP)
-    x402 = "".join(f'<a href="{home}mcp/#x402" data-x402-route="{E(p)}" data-cta="pricing_x402_{p.rsplit("/", 1)[1].replace("-", "_")}"><b>{E(t)}</b><span>${E(u)} / call</span></a>'
-                   for p, u, t in X402_STRIP)
+    x402 = "".join(f'<a href="{home}mcp/#x402" data-x402-route="{E(p)}" data-cta="pricing_x402_{p.rsplit("/", 1)[1].replace("-", "_")}"><b>{E(t)}</b>'
+                   + (f'<span>{E(B2A.free_first(B2A.FREE_X402_DAILY_QUOTA))}; then ${E(u)} / call</span>' if p in B2A.FREE_X402_PATHS else f'<span>${E(u)} / call from the first call</span>')
+                   + '</a>' for p, u, t in X402_STRIP)
     return (f'<div class="plans" data-pricing>{"".join(out)}</div>'
-            f'<div class="ent-strip" data-x402-strip><span class="ent-l">Agent &amp; API · pay per call in USDC on Base (x402) '
-            f'<small>{B2A.FREE_DAILY_QUOTA} free preflight and {B2A.FREE_X402_DAILY_QUOTA} free wallet-exposure checks a day, then $0.01 a call</small></span>{x402}</div>'
+            f'<div class="ent-strip" data-x402-strip><span class="ent-l">Agent &amp; API · free first, then x402 USDC on Base '
+            f'<small>Preflight: {E(B2A.free_first(B2A.FREE_DAILY_QUOTA))}, then $0.01 a call; the price applies only above the daily allowance</small></span>{x402}</div>'
             f'<div class="ent-strip" data-enterprise-strip><span class="ent-l">Enterprise &amp; protocol diligence · by arrangement</span>{strip}</div>'
             f'<p class="note">Paid work never changes a result: re-verification and dossiers can still read Delta when docs and chain diverge.</p>')
 
@@ -6177,7 +6205,7 @@ def about_page(idx):
          f'<p class="s">Every transaction from or to the operational accounts above is permanently verifiable on BaseScan and Etherscan alongside Pacta&#x27;s public JSON ledgers at <a href="../api/v1/index.json">/api/v1/index.json</a> and <a href="../leaderboard/">/leaderboard/</a>; Pacta never solicits transfers over direct messages or unverified addresses.</p>'
         ),
         ("independence", "Independence and funding", f'<p>{E(EDITORIAL_FIREWALL)} {E(EDITORIAL_INDEPENDENCE)} Paid verification work for protocol teams funds the '
-         f'engineering; every scorecard, public JSON feed and remote MCP read tool stays free; pre-flight checks (<code>/v1/check/preflight</code>) include 50 free calls per day and wallet-exposure checks 100 ($0.01 USDC via x402 after), and deep x402 API routes ($0.02–$9.00 USDC) pay per call on Base.</p>'),
+         f'engineering; every scorecard, public JSON feed and remote MCP read tool stays free; {E(FREE_FIRST_LINE)}.</p>'),
         ("contact", "Contact", f'<p>{E(CONTACT_NOTE)}. Security issues: see <a href="../.well-known/security.txt">security.txt</a>; exploit-sensitive '
          f'findings go through the affected protocol\'s bug bounty programme.</p>'),
     ]
@@ -6259,7 +6287,7 @@ def methodology_page(idx):
          f'<a href="../api/v1/scorecards.json">scorecards.json</a>, <a href="../api/v1/index.json">index.json</a>, '
          f'<a href="../api/v1/rpc-pinned.json">rpc-pinned.json</a>.</p>'),
         ("independence", "Independence policy", f'<p>{E(EDITORIAL_FIREWALL)} {E(EDITORIAL_INDEPENDENCE)} {E(SELF_CORRECTION)}</p>'
-         '<p>Paid verification work for protocol teams funds the engineering; every scorecard, public JSON feed and remote MCP read tool stays free; pre-flight checks (<code>/v1/check/preflight</code>) include 50 free calls per day and wallet-exposure checks 100 ($0.01 USDC via x402 after), and deep x402 API routes ($0.02–$9.00 USDC) pay per call on Base.</p>'),
+         f'<p>Paid verification work for protocol teams funds the engineering; every scorecard, public JSON feed and remote MCP read tool stays free; {E(FREE_FIRST_LINE)}.</p>'),
         ("corrections", "Corrections Log",
          '<p>Pacta logs parser, schema and record corrections transparently so institutional allocators and protocol teams can audit every change:</p>'
          '<ul class="corr-log" data-corrections-log>'
@@ -6503,7 +6531,7 @@ def proof_moonwell_page(idx):
 def terms_page(idx):
     sections = [
         ("use", "Use of the site and data", f'<p>Pacta publishes read-only analysis of public onchain state and public documentation. '
-         f'Every scorecard, public JSON feed and remote MCP read tool stays free; pre-flight checks include 50 free calls per day and wallet-exposure checks 100 ($0.01 USDC via x402 after), and deep x402 API routes ($0.02–$9.00 USDC) pay per call on Base, within the published rate limit ({E(RATE_LIMIT)}). The code is '
+         f'Every scorecard, public JSON feed and remote MCP read tool stays free; {E(FREE_FIRST_LINE)}, within the published rate limit ({E(RATE_LIMIT)}). The code is '
          f'MIT-licensed at <a href="{REPO}" target="_blank" rel="noopener">GitHub</a>.</p>'),
         ("advice", "Not investment advice", '<p>Nothing on Pacta is investment, legal or security advice. A status describes whether documentation '
          'matches onchain controls at a block; it is not a safety rating. Verify anything that matters with the reproduction commands.</p>'),
