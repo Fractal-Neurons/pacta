@@ -1489,7 +1489,7 @@
     "wallet-report-9": { atomic: 9000000, amount: "9.00", route: "scan", label: "Full Wallet & Safe Exposure Report", needTarget: true, needContact: false }
   };   // mirrors the Worker's ORDER_SKUS: wallet-report-9 is the one product sold (the retired SKUs are refused there)
   // legacy ?tier= links: webhook-49 / wallet-guard-49 forward to /watch/ (the free sign-up by email; no paid webhook is sold), instant-19 to the
-  // $9 report on /scan/, seal-99 to the by-arrangement re-verification page (nothing else is sold)
+  // $9 report on /scan/, seal-99 to /seal/ (the free re-check page; nothing else is sold)
   var CO_TIER = { "wallet-9": "wallet-report-9", "wallet-guard-49": "radar-watch-free", "instant-19": "wallet-report-9", "webhook-49": "radar-watch-free", "seal-99": "seal" };
   // the Worker's order codes (POST /v1/orders/verify, OpenAPI): CO_RETRY are polled with the same frozen order; the rest are final
   var CO_ERR = {
@@ -1785,7 +1785,7 @@
     var bar = $("[data-launcher]"), k = coSkuFrom(location.search); if (!bar || !k) return;
     var p = readPrefill(location.search), qs = p.protocol ? "?protocol=" + encodeURIComponent(p.protocol) : "";
     var a = $('a[data-sku="' + k + '"]', bar);
-    var href = k === "seal" ? "../seal/" + qs   // legacy ?tier=seal-99: the by-arrangement re-verification page
+    var href = k === "seal" ? "../seal/" + qs   // legacy ?tier=seal-99: the free re-check page
       : a ? a.getAttribute("href") + qs
       : k === "wallet-report-9" ? "../scan/" + qs : "";
     if (!href) return;
@@ -1982,7 +1982,7 @@
       });
     });
 
-    // 3. Deeper diligence: plain links (the $9 report on /scan/, re-verification by arrangement); the mini app sells nothing itself
+    // 3. Deeper diligence: plain links (the $9 report on /scan/, the free re-check after a fix); the mini app sells nothing itself
   }
   // ---- live pre-flight checker (free API; runs only on an explicit submit / preset click) ---------------
   var ADDR_RE = /^0x[0-9a-fA-F]{40}$/;
@@ -2746,9 +2746,7 @@
     if (Number(sum.adverseGapCount || 0) > 0 || Number(sum.observedCount || 0) > 0) {
       var b2b = el("div", { "class": "wl-inline-b2b", "data-wallet-b2b": "" }, [
         el("span", { text: "Curate or maintain one of these vaults? " }),
-        arrowLink({ href: siteUrl("https://pacta.wtf/request/?tier=clearance") }, "Re-verification, by arrangement"),
-        el("span", { text: " \u00b7 " }),
-        arrowLink({ href: siteUrl("https://pacta.wtf/request/?tier=community") }, "Free doc-update queue"),
+        arrowLink({ href: siteUrl("https://pacta.wtf/request/?tier=community") }, "Free re-check after a fix"),
         el("span", { text: " \u00b7 " }),
         arrowLink({ href: siteUrl("https://pacta.wtf/curators/") }, "Curator Exposure Matrix")
       ]);
@@ -4244,8 +4242,8 @@
         : "Target: paste any 0x… wallet, Safe or contract in the scanner above";
     }
     if (sealLink) {
-      // Section 7: re-verification is by arrangement, so the scan bar opens the request track (with the scanned target)
-      sealLink.setAttribute("href", ADDR_RE.test(a) ? "../request/?tier=clearance&chain=" + ch + "&address=" + a : "../request/?tier=clearance");
+      // the re-check after a fix is free: the scan bar opens the free track (with the scanned target)
+      sealLink.setAttribute("href", ADDR_RE.test(a) ? "../request/?tier=community&chain=" + ch + "&address=" + a : "../request/?tier=community");
     }
     if (guardLink) {
       guardLink.setAttribute("href", ADDR_RE.test(a) ? "../watch/?chain=" + ch + "&address=" + a : "../watch/");

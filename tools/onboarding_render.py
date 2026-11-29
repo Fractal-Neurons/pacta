@@ -299,7 +299,7 @@ def content(b, term_html, price="$5,000 USDC"):
 
 <h2>{5 if roles else 4}. Scope</h2>
 <div class="card"><ul><li>Observations of on-chain state only. They do not assess code correctness, reserves, legal structure or off-chain key custody, and they are not investment advice.</li>
-<li>Issuers can clear or document these findings with a <a href="../../request/?tier=clearance">collateral onboarding &amp; Delta re-verification (by arrangement)</a>: block-pinned audit, docs / config reconciliation PR, Base EAS <i>Aligned</i> attestation and a Curator Diligence Dossier for the forum thread.</li></ul></div>
+<li>After a fix, issuers can ask for a <a href="../../request/?tier=community">free re-check</a>. Collateral onboarding diligence is a <a href="../../request/?tier=clearance">Custom Control-Plane Dossier (by arrangement)</a>: block-pinned audit, docs / config reconciliation PR and a Curator Diligence Dossier for the forum thread.</li></ul></div>
 """
 
 

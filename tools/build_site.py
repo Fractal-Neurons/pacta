@@ -75,12 +75,21 @@ CURL = "curl -s"
 EDITORIAL_INDEPENDENCE = ("Payment never alters a Pacta classification. A status changes when onchain contract state or public "
                           "documentation changes and is verified at a new finalized block — or immediately and free of charge whenever "
                           "Pacta corrects an overstatement or scoping error in its own comparison.")
-SELF_CORRECTION = ("Pacta corrects its own errors immediately and for free, without requiring any protocol change or paid re-check.")
+SELF_CORRECTION = ("Pacta corrects its own errors immediately and for free, without requiring any protocol change or re-check request.")
 # the issuer callout's statement of the same rule (clearance_body): self-correction first, otherwise a verified Delta moves only with
 # the chain or the documentation at a new finalized block
 CLEARANCE_SELF_CORRECTION = ("Pacta corrects its own scoping errors or overstatements immediately and free of charge, without requiring any "
-                             "protocol change or paid re-check; otherwise a verified Delta changes only when the onchain state or the public "
+                             "protocol change or re-check request; otherwise a verified Delta changes only when the onchain state or the public "
                              "documentation changes and aligns at a new finalized block.")
+# Re-check after a fix: the plain free card, its words exactly as agreed (open to anyone, no caller self-description field, no time
+# promise, no paid line): the title line "Re-check after a fix — Free." and the text; no separate price line.
+RECHECK_TITLE, RECHECK_PRICE = "Re-check after a fix", "Free"
+RECHECK_TEXT = ("A protocol changed its contracts or its documents after our reading? Ask for a re-check. We read the chain and the documents "
+                "again and publish what we find, whatever it says. Nobody pays to change what we say about them.")
+RECHECK_HEAD = f"{RECHECK_TITLE} — {RECHECK_PRICE}."
+RECHECK_CARD = f"{RECHECK_HEAD} {RECHECK_TEXT}"
+# every post-fix re-check offer on the site uses this button and the free track; "by arrangement" stays with the custom dossier only
+RECHECK_CTA, RECHECK_TIER = "Request a re-check", "community"
 HERO_EXAMPLE = ("stader-labs-ethx", "ethereum", "0xA35b1B31Ce002FBF2058D22F30f95D405200A15b")   # (record slug, chain, ETHx token)
 # Live checker presets: (label, chain, address). Public contracts; the ETHx token is an indexed record (Stader, sprint 12).
 PREFLIGHT_PRESETS = [("USDC on Base", "base", "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"),
@@ -193,7 +202,7 @@ CHECKOUT = {   # sku -> product page; "tier" is the /request/?tier= alias that f
         "title": "Free Wallet, Safe & Protocol Control-Plane Exposure Scanner · Pacta", "card": "x-card-scan19-1200x628.png",
         "desc": "Paste any Ethereum or Base wallet, Gnosis Safe, or protocol to scan live DeFi control-plane exposure in 3 seconds — free, read-only, no wallet or signup."},
     "reverify-seal-99": {
-        "live": False,   # Section 7: no $99 self-serve checkout; /seal/ is the by-arrangement re-verification page
+        "live": False,   # Section 7: no $99 self-serve checkout; /seal/ is the free re-check page (custom dossiers by arrangement)
         "tier": "seal-99", "route": "seal", "amount": "99.00", "atomic": 99_000_000, "price": "$99 USDC", "unit": "vs $500 regular · Base mainnet",
         "badge": "For DeFi Protocols, Vault Curators & Institutional LPs",
         "h1": "Prove your smart contract matches your security docs — attested on Base Mainnet EAS within 24h.",
@@ -1055,7 +1064,7 @@ def what_differs_html(entries, compact=False, seal_cta=False):
     unres = corr.get("status") == "unresolved"
     recent = corr.get("status") == "recent_change"
     docs_up = corr.get("status") == "docs_updated"
-    wd_cta = (f'<p class="wd-cta">Protocol maintainer and merged a fix? <a href="#seal-cta" data-cta="seal_wd">Submit it to the free doc-update queue (typically 6–8 weeks){ARR}</a></p>'
+    wd_cta = (f'<p class="wd-cta">Protocol maintainer and merged a fix? <a href="#seal-cta" data-cta="seal_wd">Ask for a free re-check{ARR}</a></p>'
               if seal_cta and not protective and not unres and not recent and not docs_up else "")
     if corr.get("headline") or corr.get("explanatorySentence"):
         # a declarative correction (tools/scorecard_corrections.json): its headline and pinned block lead, its scope sentence follows,
@@ -1560,12 +1569,12 @@ def watch_pilot_box(prefix="", default_target="", heading=None, sub=None, id_att
 
 def launcher_links(home):
     """/request/: the three self-serve doors above the dossier builder (?tier=wallet-9 | webhook-49 | seal-99 forwards there; webhook-49
-    and wallet-guard-49 land on /watch/ (the free sign-up by email); re-verification is by arrangement, so its door carries
-    data-sku="clearance", never a retired SKU id)."""
+    and wallet-guard-49 land on /watch/ (the free sign-up by email); the re-check after a fix is free, so its door opens the free
+    track (data-sku="community"), never a retired SKU id)."""
     doors = (("wallet-report-9", "scan", "Instant scan", "$9", "multi-position"),
              ("radar-watch-free", "watch", "Watch by email", "$0", "free sign-up"),
-             ("clearance", "seal", "Re-Verification", "By arrangement", "scope by email"))
-    return "".join(f'<a class="launch" href="{home + "request/?tier=clearance" if k == "clearance" else f"{home}{route}/"}" data-sku="{k}" data-cta="launch_{route}"><span class="l-n">{name}{ARR}</span>'
+             (RECHECK_TIER, "seal", RECHECK_TITLE, RECHECK_PRICE, "open to anyone"))
+    return "".join(f'<a class="launch" href="{home + "request/?tier=" + k if k == RECHECK_TIER else f"{home}{route}/"}" data-sku="{k}" data-cta="launch_{route}"><span class="l-n">{name}{ARR}</span>'
                    f'<span class="l-p"><b>{price}</b><small>{sub}</small></span></a>' for k, route, name, price, sub in doors)
 
 
@@ -1973,7 +1982,7 @@ def scan_page(idx):
 
 
 def seal_page(idx):
-    """/seal/: kept 200 OK (zero broken links), reframed cleanly around the free doc-update &amp; post-fix queue (typically 6–8 weeks) and re-verification / pre-launch suite scope by arrangement (zero $99 or $500 flagged-protocol speed-up pitches)."""
+    """/seal/: kept 200 OK (zero broken links): the free re-check after a fix (no time promise, the free track) and, separately, the custom dossier for a pre-launch or multi-contract suite by arrangement (zero $99 or $500 flagged-protocol speed-up pitches)."""
     lk = lookup_items()
     count_line = coverage_line(idx)
     n_proto = len(site_protocols(idx))
@@ -1984,11 +1993,11 @@ def seal_page(idx):
     hero_seal = (
         f'<div class="pd-head pd-hero-explain"><span data-slot="badge" data-variant="info">For DeFi Protocols, Vault Curators &amp; Institutional LPs</span>'
         f'<h1 id="co-title">Reconcile your smart contract and security docs — attested on Base Mainnet EAS.</h1>'
-        f'<p class="pd-lede">Merged a public docs or on-chain fix? Submit it to the free public re-scan queue (unscheduled, typically 6–8 weeks), or request priority re-verification by arrangement. '
-        f'Pre-launch teams can commission full multi-contract suite dossiers and re-verification, <a href="../request/?tier=clearance" data-cta="seal_arrangement">by arrangement</a>.</p>'
+        f'<p class="pd-lede">{E(RECHECK_TEXT)} The re-check is free, and anyone can ask. '
+        f'A pre-launch or multi-contract suite can get a Custom Control-Plane Dossier, <a href="../request/?tier=clearance" data-cta="seal_arrangement">by arrangement</a>.</p>'
         f'<ul class="pd-proof" aria-label="Attestation guarantees">'
         f'<li><b>{n_proto} protocols indexed · {n_eas} Base-EAS verified</b></li>'
-        f'<li><b>Free Doc-Update &amp; Post-Fix Queue</b></li>'
+        f'<li><b>{E(RECHECK_TITLE)} · {E(RECHECK_PRICE)}</b></li>'
         f'<li><b>Dual-RPC + Independent Verifier</b></li></ul>'
         f'<div class="seal-precheck-bar"><span>Want to run a free 3-second authority check on your contract or Safe first?</span>'
         + U.button("Scan Contract Free", href="../scan/", variant="outline", size="sm", attrs='data-seal-free-first data-cta="seal_scan_free"')
@@ -1998,10 +2007,11 @@ def seal_page(idx):
         '<section class="seal-paths" id="seal-paths" data-seal-paths>'
         '<div class="wl-ladder">'
         '<article class="wl-tier wl-tier-primary" data-seal-path="free-7d">'
-        '<div class="wl-tier-top"><span class="wl-tier-k mono">MERGED A FIX · FREE</span><b class="wl-tier-p">$0 · Typically 6–8 weeks</b></div>'
-        '<h3>Free Post-Fix Factual Re-Verification</h3>'
-        '<p>Merged a public docs or on-chain fix? It joins the free public re-scan queue (unscheduled, typically 6–8 weeks). Your Base-EAS badge updates automatically once verified at a finalized block.</p>'
-        + U.button("Submit Updated Docs", href="../request/?tier=community", variant="default", size="lg",
+        '<div class="wl-tier-top"><span class="wl-tier-k mono">AFTER A FIX · OPEN TO ANYONE</span>'
+        f'<b class="wl-tier-p">{E(RECHECK_PRICE)}</b></div>'
+        f'<h3>{E(RECHECK_TITLE)}</h3>'
+        f'<p>{E(RECHECK_TEXT)}</p>'
+        + U.button(RECHECK_CTA, href=f"../request/?tier={RECHECK_TIER}", variant="default", size="lg",
                    attrs='id="seal-free-btn" data-seal-community-link data-cta="seal_free_7d"')
         + '</article>'
 
@@ -2029,7 +2039,7 @@ def seal_page(idx):
 </body></html>
 """
     title = "Base-EAS Attestation & Re-Verification · Pacta"
-    desc = "Reconcile your Ethereum or Base smart contract and security docs: the free doc-update and post-fix queue (typically 6–8 weeks), or re-verification and pre-launch suite dossiers by arrangement."
+    desc = "Reconcile your Ethereum or Base smart contract and security docs: a free re-check after a fix, or a custom dossier for a pre-launch or multi-contract suite, by arrangement."
     img = f"{BASE_URL}/cards/x-card-seal99-1200x628.png"
     return head(title, desc, f"{BASE_URL}/seal/", prefix="../", og_title="Base-EAS Attestation & Re-Verification",
                 image=img, image_size=SOCIAL_SIZE) + "\n" + body
@@ -2115,8 +2125,8 @@ def product_page(idx, sku):
             f'<button class="copy" data-slot="button" data-variant="ghost" data-size="sm" type="button" data-copy-from="scan-x402-cmd" aria-label="Copy x402 wallet-exposure curl snippet">{U.icon("copy")}<span>Copy</span></button></div>'
             f'</article></div>'
             f'<div class="wl-b2b-bar" data-b2b-bar>'
-            f'<span>Manage one of these protocols or vaults? Ask about re-verification, <a href="../request/?tier=clearance">by arrangement</a>, or view the <a href="../curators/">Curator Exposure Matrix</a>.</span>'
-            + U.button(f"Ask about re-verification{ARR}", href="../request/?tier=clearance", variant="outline", size="sm",
+            f'<span>Manage one of these protocols or vaults? A <a href="../request/?tier={RECHECK_TIER}">re-check after a fix</a> is free, or view the <a href="../curators/">Curator Exposure Matrix</a>.</span>'
+            + U.button(f"{RECHECK_CTA}{ARR}", href=f"../request/?tier={RECHECK_TIER}", variant="outline", size="sm",
                        attrs='id="scan-to-seal" data-scan-to-seal data-cta="scan_reverify"')
             + '</div>'
             f'<aside class="pd-preview" aria-label="What the payment unlocks">{preview}</aside>'
@@ -2676,9 +2686,9 @@ def miniapp_page(idx):
         <span class="ma-buy-t">Full Wallet &amp; Safe Exposure Report ($9 USDC)</span>
         <span class="ma-buy-s">Free wallet and Safe scan on the scan page; the full report is a one-time $9 USDC payment on Base there</span>
       </a>
-      <a class="ma-buy-btn ma-buy-secondary" id="ma-buy-seal" href="../request/?tier=clearance">
-        <span class="ma-buy-t">Priority re-verification &amp; Base EAS re-attestation</span>
-        <span class="ma-buy-s">By arrangement via the request form or pacta@dri.network; the free doc-update queue stays $0</span>
+      <a class="ma-buy-btn ma-buy-secondary" id="ma-buy-seal" href="../request/?tier={RECHECK_TIER}">
+        <span class="ma-buy-t">{E(RECHECK_TITLE)} ({E(RECHECK_PRICE.lower())})</span>
+        <span class="ma-buy-s">We read the chain and the documents again and publish what we find, whatever it says</span>
       </a>
     </div>
   </section>
@@ -2702,14 +2712,14 @@ def miniapp_page(idx):
 
 
 def maintainer_card(name, slug, forum=None, home="../../"):
-    """Delta / Observed protocol pages: one maintainer & allocator card, after the editorial firewall. Left: ask for re-verification by
-    arrangement (the card's one solid button) or run a free wallet scan; right: the free doc-update queue (typically 6–8 weeks) and pre-launch dossier."""
+    """Delta / Observed protocol pages: one maintainer & allocator card, after the editorial firewall. Left: the free re-check after a fix
+    (the card's one solid button, the free track) or a free wallet scan; right: the custom dossier for a pre-launch or multi-contract suite."""
     return (f'<section class="memo-sec convert maint" id="seal-cta"><span class="label">For maintainers, curators &amp; allocators</span>'
-            f'<div class="maint-grid"><div class="maint-paid"><h2>Ask for re-verification or scan exposure</h2>'
-            f'<p>Ask for a re-verification of {E(name)} by arrangement, or scan any wallet holding {E(name)}. {E(SEAL_GUARANTEE)}</p><div class="convert-cta">'
-            + U.button("Ask about re-verification", href=f"{home}request/?tier=clearance&protocol={slug}", variant="default", attrs='data-cta="reverify_request"')
+            f'<div class="maint-grid"><div class="maint-paid"><h2>Re-check after a fix, or scan exposure</h2>'
+            f'<p>{E(RECHECK_CARD)} You can also scan any wallet holding {E(name)}.</p><div class="convert-cta">'
+            + U.button(RECHECK_CTA, href=f"{home}request/?tier={RECHECK_TIER}&protocol={slug}", variant="default", attrs='data-cta="reverify_request"')
             + U.button("Scan Free", href=f"{home}scan/", variant="outline", attrs='data-cta="scan_free"')
-            + '</div></div><div class="maint-free" id="issuer-clearance">' + clearance_body(name, slug, forum, home, dossier="outline")
+            + '</div></div><div class="maint-free" id="issuer-clearance">' + clearance_body(name, slug, forum, home, dossier="outline", recheck=False)
             + '</div></div></section>\n')
 
 
@@ -2917,18 +2927,21 @@ def is_aligned_page(entries):
 
 
 DOSSIER_CTA = "Request a dossier"
-FREE_NOTIFY_CTA = "Submit updated docs"
+FREE_NOTIFY_CTA = RECHECK_CTA
 
 
-def clearance_body(name, slug, forum=None, home="../../", dossier="default"):
-    """The issuer path: the free doc-update queue (typically 6–8 weeks) for a merged fix with equal standing next to the pre-launch/suite dossier,
-    which buys verification work, never an outcome. U7: two- to three-word CTAs."""
+def clearance_body(name, slug, forum=None, home="../../", dossier="default", recheck=True):
+    """The issuer path: the free re-check after a fix (no time promise) with equal standing next to the pre-launch/suite dossier, which
+    buys verification work, never an outcome. The maintainer card shows the re-check on its left, so its right half (recheck=False) is
+    the dossier alone. U7: two- to three-word CTAs."""
+    free = ("Two paths, both public. After a fix, anyone can ask for a free re-check: we read the chain and the documents again and "
+            "publish what we find, whatever it says. ") if recheck else ""
     return (f'<h2>Maintaining {E(name)}? Verify and reconcile the record</h2>'
-            f'<p>Two paths, both public. Merged public docs or on-chain fixes join the free re-scan queue (unscheduled, typically 6–8 weeks); '
-            f'anyone can submit it. A Custom Control-Plane Dossier (by arrangement) covers pre-launch or multi-contract suite diligence '
+            f'<p>{free}A Custom Control-Plane Dossier (by arrangement) covers pre-launch or multi-contract suite diligence '
             f'across proxies, Safes and timelocks and prepares an upstream docs reconciliation PR. {E(CLEARANCE_SELF_CORRECTION)}</p>'
             f'<div class="convert-cta">'
-            + U.button(E(FREE_NOTIFY_CTA), href=request_href("community", slug, forum, home=home), variant="outline", attrs='data-cta="free_notify"')
+            + (U.button(E(FREE_NOTIFY_CTA), href=request_href(RECHECK_TIER, slug, forum, home=home), variant="outline", attrs='data-cta="free_notify"')
+               if recheck else "")
             + U.button(E(DOSSIER_CTA), href=request_href("clearance", slug, forum, home=home), variant=dossier, attrs='data-cta="clearance"')
             + f'</div><p class="s">Need procurement paperwork? <a href="{E(request_href("clearance", slug, forum, "invoice", home))}" '
               f'data-cta="clearance_invoice">Request a commercial invoice (PDF)</a>.</p>')
@@ -2941,11 +2954,14 @@ def clearance_callout(name, slug, forum=None, home="../../"):
 
 
 def maintenance_callout(name, slug, home="../../"):
-    """Aligned pages (M5; Business 11 points: no alert offer): a custom dossier by arrangement; it never buys or preserves a status."""
+    """Aligned pages (M5; Business 11 points: no alert offer): a custom dossier for a pre-launch or multi-contract suite, by arrangement,
+    and the free re-check after a change; neither buys or preserves a status."""
     return (f'<section class="memo-sec convert quiet" id="issuer-dossier">'
             f'<h2>Operating {E(name)}? Custom control-plane dossier, by arrangement</h2>'
-            f'<p>A custom control-plane dossier (by arrangement, pacta@dri.network) re-reads your control plane after governance proposals, signer rotations '
-            f'and timelock upgrades. A dossier never buys a status: the result can still be Delta whenever docs and chain diverge.</p>'
+            f'<p>A custom control-plane dossier (by arrangement, pacta@dri.network) covers a pre-launch or multi-contract suite: proxies, Safes, '
+            f'governors and timelocks, reconciled with your docs. Changed your contracts or documents after our reading? '
+            f'<a href="{E(request_href(RECHECK_TIER, slug, home=home))}" data-cta="dossier_recheck">A re-check is free</a>. '
+            f'A dossier never buys a status: the result can still be Delta whenever docs and chain diverge.</p>'
             f'<div class="convert-cta">' + U.button(DOSSIER_CTA, href=request_href("clearance", slug, home=home), variant="outline",
                                                     attrs='data-cta="dossier_request"')
             + f'<a href="{E(request_href("clearance", slug, settlement="invoice", home=home))}" data-cta="dossier_invoice">Invoice option</a></div></section>\n')
@@ -3423,7 +3439,7 @@ def not_found_page(idx, sp=None):
 <dl class="deflist">
 <div><dt><a href="/protocols/">Protocol safety records{ARR}</a></dt><dd>Block-pinned control-plane records for {n_protocols} DeFi protocols, each with a <code>cast</code> reproduction.</dd></div>
 <div><dt><a href="/#scorecards">Run a free pre-flight check{ARR}</a></dt><dd>Who can upgrade, pause or change any contract on Ethereum or Base. No key, no wallet.</dd></div>
-<div><dt><a href="/request/">Request a dossier{ARR}</a></dt><dd>Protocol teams &amp; curators: the free doc-update queue (typically 6–8 weeks), custom control-plane dossiers or re-verification (by arrangement).</dd></div>
+<div><dt><a href="/request/">Request a dossier{ARR}</a></dt><dd>Protocol teams &amp; curators: a free re-check after a fix, or a custom control-plane dossier (by arrangement).</dd></div>
 <div><dt>For agents</dt><dd class="links"><a href="/llms.txt">llms.txt</a><a href="/SKILL.md">SKILL.md</a><a href="/.well-known/agent.json">agent.json</a><a href="/api/v1/index.json">/api/v1/index.json</a></dd></div>
 </dl></section>
 <section class="memo-sec"><h2>Remote MCP server (free)</h2>
@@ -3611,7 +3627,7 @@ def scorecards_section(cards, prefix="", full=False, heading="h2"):
     more = (U.button(f"Explore all {n} protocol scorecards{ARR}", href=f"{prefix}scorecards/", variant="default", attrs="data-sc-explore")
             + f'<a href="{prefix}protocols/">Browse all {n} protocol pages{ARR}</a>'
             if not full else
-            f'<a href="{prefix}request/?tier=clearance" data-cta="sc_reverify">Ask about re-verification{ARR}</a>'
+            f'<a href="{prefix}request/?tier={RECHECK_TIER}" data-cta="sc_reverify">{RECHECK_CTA}{ARR}</a>'
             f'<a href="{prefix}protocols/">Browse all {n} protocol pages{ARR}</a><a href="{prefix}api/v1/scorecards.json">scorecards.json</a>')
     head_html = (f'<div class="sec-head"><{heading}>Protocol scorecards</{heading}><p class="aside">Sorted by control-plane severity and capital exposure (DefiLlama TVL) across {n} protocols ({n_eas} Base-EAS verified). Select a row for the evidence.</p></div>' if full else
                  f'<div class="sec-head"><{heading}>Protocol scorecards</{heading}><p class="aside">{len(shown)} of {n} protocols, highest signal '
@@ -3781,13 +3797,18 @@ def check_cases(idx):
         assert all(t in e["onchain_observed"] for t in chain_tok), (rid, chain_tok)
 
 
+# P2-GT123-01: #request holds two cards (the free re-check, the custom dossier), so from 768 px they share the row in two columns.
+# Page-local, so docs/styles.css and every other page stay byte-identical; below 768 px the one-column rule in styles.css applies.
+FP_CTAS_CSS = "<style>@media (min-width:768px){#request .fp-ctas{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>"
+
+
 FOR_PROTOCOLS_FAQ = [
-    ("Does paying for a dossier or a re-verification guarantee an Aligned badge?",
+    ("Does paying for a dossier guarantee an Aligned badge?",
      "No. Payment covers engineering review and the Base EAS attestation only. The status strictly reflects what finalized "
      "on-chain state and the public documentation show."),
     ("We fixed our docs (or rotated signers). Can we notify Pacta for free?",
-     "Yes. Submit the updated docs commit or URL through the community request form at $0: once a public docs or on-chain fix is "
-     "merged, submit it to the free doc-update queue (typically 6–8 weeks), or request priority re-verification by arrangement."),
+     "Yes. Ask for a free re-check on the request form; anyone can ask, and nobody pays. We read the chain and the documents again "
+     "and publish what we find, whatever it says."),
     ("Do we need to share private keys, grant repo access or connect a wallet?",
      "Never. Every scan is read-only against finalized public archive blocks and public documentation; invoices settle by standard "
      "invoice or Base USDC."),
@@ -3817,13 +3838,14 @@ def for_protocols_page(idx):
               f'<label>Protocol <select data-bw-select aria-label="Protocol for the badge preview">{opts}</select></label>'
               f'<p class="badge-preview"><img data-bw-img src="../badges/{slug0}.svg" alt="{E(LK.BADGE_TITLE)} badge for the selected protocol" height="20"></p>'
               f'{badge_embed(cards[slug0]["name"], slug0, tier0)}</div>')
-    faq = "".join(f'<div><dt>{E(q)}</dt><dd>{E(a).replace("by arrangement", "<a href=" + chr(34) + "../request/?tier=clearance" + chr(34) + ">by arrangement</a>")}</dd></div>'
-                  for q, a in FOR_PROTOCOLS_FAQ)   # Section 6: every "by arrangement" line links its request track
+    def link_(t):   # Section 6: every offer line links its request track
+        return (t.replace("a free re-check", f'a <a href="../request/?tier={RECHECK_TIER}">free re-check</a>')
+                 .replace("by arrangement", '<a href="../request/?tier=clearance">by arrangement</a>'))
+    faq = "".join(f'<div><dt>{E(q)}</dt><dd>{link_(E(a))}</dd></div>' for q, a in FOR_PROTOCOLS_FAQ)
     ctas = "".join(
         f'<div><h3>{E(t)}</h3><p>{E(d)}</p>' + U.button(E(cta), href=href, variant="default" if t.startswith("Custom Control-Plane Dossier") else "outline") + '</div>'
         for href, t, d, cta in (
-            ("../request/?tier=community", "Free doc-update queue · $0", "Submit merged public docs or on-chain fixes to the public re-scan queue (unscheduled, typically 6–8 weeks).", "Submit updated docs"),
-            ("../request/?tier=clearance", "Re-Verification · by arrangement", "A resolved gap re-read on two archive RPCs, a new Base EAS attestation and a refreshed badge, scoped by email.", "Ask about re-verification"),
+            (f"../request/?tier={RECHECK_TIER}", f"{RECHECK_TITLE} · {RECHECK_PRICE}", RECHECK_TEXT, RECHECK_CTA),
             ("../request/?tier=clearance", "Custom Control-Plane Dossier · by arrangement", "Every proxy, Safe, governor and timelock across a pre-launch or multi-contract suite, reconciled with your docs and attested on Base.", "Request a dossier")))
     body = f"""<body>
 {topbar("../", "for-protocols/")}
@@ -3849,7 +3871,7 @@ def for_protocols_page(idx):
 <dl class="fp-faq">{faq}</dl>
 </div></section>
 <section class="sec" id="request"><div class="wrap">
-<div class="sec-head"><h2>Work with Pacta</h2><p class="aside">Custom control-plane dossiers, re-verification and API SLAs are by arrangement on the <a href="../request/">request page</a>.</p></div>
+<div class="sec-head"><h2>Work with Pacta</h2><p class="aside">A re-check after a fix is free. Custom control-plane dossiers and API SLAs are by arrangement on the <a href="../request/">request page</a>.</p></div>
 <div class="fp-ctas">{ctas}</div>
 <p class="s" style="margin-top:16px">{E(EDITORIAL_INDEPENDENCE)}</p>
 </div></section>
@@ -3859,13 +3881,14 @@ def for_protocols_page(idx):
 """
     return head("For protocols: control-plane transparency & the Pacta badge · Pacta",
                 "Verify your multisig quorums and timelocks against your docs, reconcile drift and embed a live Base-EAS-attested Pacta badge.",
-                f"{BASE_URL}/for-protocols/", prefix="../", og_title="Turn control-plane transparency into allocator trust") + "\n" + body
+                f"{BASE_URL}/for-protocols/", prefix="../", og_title="Turn control-plane transparency into allocator trust",
+                extra=FP_CTAS_CSS) + "\n" + body
 
 
 def request_page(idx):
     count_line = coverage_line(idx)
     reg = idx["onchain_anchoring"]["commitment_registry"]
-    desc = "Request Pacta verification: the free doc-update queue (typically 6–8 weeks), or re-verification, custom control-plane dossiers and API SLAs by arrangement."
+    desc = "Request Pacta verification: a free re-check after a fix, the free doc-update queue, or custom control-plane dossiers and API SLAs, scoped by arrangement."
     body = f"""<body>
 {topbar("../")}
 <main id="main">
@@ -5915,7 +5938,7 @@ def hero_section(idx, cards, radar):
 </div>
 <div class="home-doors" aria-label="Three ways to use Pacta">
 <a class="home-door" data-slot="card" href="scan/"><span class="hd-k">1 · Free Instant Scan</span><b>Scan any wallet or Safe</b><span class="hd-d">Check held DeFi positions, Deltas &amp; signer overlap in 3 seconds.</span><span class="hd-cta">Scan free{ARR}</span></a>
-<a class="home-door" data-slot="card" href="request/?tier=clearance"><span class="hd-k">2 · For protocol teams</span><b>Re-verification &amp; dossiers</b><span class="hd-d">Re-verification and custom dossiers, by arrangement.</span><span class="hd-cta">Ask by request{ARR}</span></a>
+<a class="home-door" data-slot="card" href="request/?tier={RECHECK_TIER}"><span class="hd-k">2 · For protocol teams</span><b>{E(RECHECK_TITLE)}</b><span class="hd-d">Free for any protocol; custom dossiers by arrangement.</span><span class="hd-cta">{RECHECK_CTA}{ARR}</span></a>
 <a class="home-door" data-slot="card" href="watch/"><span class="hd-k">3 · Watch &amp; pool</span><b>Watch timelocks or fund a check</b><span class="hd-d">A person at Pacta emails you when a protocol you pick changes; or pledge toward a check.</span><span class="hd-cta">Open Pacta Watch{ARR}</span></a>
 </div>
 {stats_cards(idx, cards)}
@@ -6024,14 +6047,6 @@ FREE_FIRST_LINE = (f"agent checks are free first: pre-flight (/v1/check/prefligh
                    "a call), and only calldata simulation ($0.25) and the deep scan ($9.00) charge from the first call")
 
 
-# Re-check after a fix: the plain free card, its words exactly as agreed (open to anyone, no caller self-description field, no time
-# promise, no paid line): the title line "Re-check after a fix — Free." and the text; no separate price line.
-RECHECK_TITLE, RECHECK_PRICE = "Re-check after a fix", "Free"
-RECHECK_TEXT = ("A protocol changed its contracts or its documents after our reading? Ask for a re-check. We read the chain and the documents "
-                "again and publish what we find, whatever it says. Nobody pays to change what we say about them.")
-RECHECK_HEAD = f"{RECHECK_TITLE} — {RECHECK_PRICE}."
-RECHECK_CARD = f"{RECHECK_HEAD} {RECHECK_TEXT}"
-
 # v2 #pricing: four self-serve products in one grid (2 x 2 on tablets, one column on phones), then the enterprise strip
 SELF_SERVE_PLANS = [   # key, title, price, note, bullets, (cta, href, kind), badge
     ("free", "Free scorecards, API & MCP", "$0", "No key, no wallet", [
@@ -6075,7 +6090,7 @@ def pricing_cards(idx, home=""):
             f'<div class="ent-strip" data-x402-strip><span class="ent-l">Agent &amp; API · free first, then x402 USDC on Base '
             f'<small>Preflight: {E(B2A.free_first(B2A.FREE_DAILY_QUOTA))}, then $0.01 a call; the price applies only above the daily allowance</small></span>{x402}</div>'
             f'<div class="ent-strip" data-enterprise-strip><span class="ent-l">Enterprise &amp; protocol diligence · by arrangement</span>{strip}</div>'
-            f'<p class="note">Paid work never changes a result: re-verification and dossiers can still read Delta when docs and chain diverge.</p>')
+            f'<p class="note">Paid work never changes a result: a dossier can still read Delta when docs and chain diverge.</p>')
 
 
 HEX40 = re.compile(r"0x[0-9a-fA-F]{40}")
@@ -6613,7 +6628,7 @@ def webhook_redirect_page():
 
 def pricing_redirect_page():
     """T5: /pricing/ lands on the pricing section of the homepage (static meta refresh; a link for no-refresh clients)."""
-    t, d, img = "Pricing · Pacta", "Pacta pricing: free data and API, a $9 wallet & Safe report, a free timelock watchlist; re-verification and dossiers by arrangement.", f"{BASE_URL}/og-preview.png"
+    t, d, img = "Pricing · Pacta", "Pacta pricing: free data and API, a $9 wallet & Safe report, a free timelock watchlist, a free re-check after a fix; dossiers by arrangement.", f"{BASE_URL}/og-preview.png"
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{E(t)}</title><meta name="description" content="{E(d)}">'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Pacta by Fractal Neurons">'
@@ -6891,7 +6906,7 @@ def curators_page(idx):
         f'BoringVault, ERC-4626, and treasury wrappers compare against their downstream RWA, LST, and lending collateral markets.</p>'
         f'<div class="cur-hero-ctas">'
         + U.button("Scan Any Safe", href="../scan/", variant="default", size="lg", attrs='data-cta="curators_scan"')
-        + U.button("Ask about re-verification", href="../request/?tier=clearance", variant="outline", size="lg", attrs='data-cta="curators_reverify"')
+        + U.button(RECHECK_CTA, href=f"../request/?tier={RECHECK_TIER}", variant="outline", size="lg", attrs='data-cta="curators_reverify"')
         + '</div></div>'
         f'<div class="cur-stats" aria-label="Curator matrix totals">'
         f'<div class="cur-stat"><b>{len(curators)}</b><span>Curator &amp; Allocator Stacks</span></div>'
@@ -6924,10 +6939,10 @@ def curators_page(idx):
         f'<section class="sec" id="curator-seal"><div class="wrap">'
         f'<div class="cur-seal-box">'
         f'<div><span class="step-k mono">FOR VAULT CURATORS, RISK ADVISORS &amp; PROTOCOL TEAMS</span>'
-        f'<h2>Free Doc-Update Queue &amp; Custom Dossiers</h2>'
-        f'<p class="s">{E(EDITORIAL_FIREWALL)} {E(SEAL_GUARANTEE)} Merged docs or on-chain fixes join the free re-scan queue (typically 6–8 weeks); custom control-plane dossiers and re-verification are by arrangement.</p></div>'
+        f'<h2>Free Re-Check &amp; Custom Dossiers</h2>'
+        f'<p class="s">{E(EDITORIAL_FIREWALL)} {E(SEAL_GUARANTEE)} After a fix, a re-check is free; custom control-plane dossiers are by arrangement.</p></div>'
         f'<div class="cur-seal-actions">'
-        + U.button("Submit updated docs", href="../request/?tier=community", variant="default", size="lg", attrs='data-cta="curators_btm_free"')
+        + U.button(RECHECK_CTA, href=f"../request/?tier={RECHECK_TIER}", variant="default", size="lg", attrs='data-cta="curators_btm_free"')
         + U.button("Request a dossier", href="../request/?tier=clearance", variant="outline", size="lg", attrs='data-cta="curators_btm_dossier"')
         + '</div></div></div></section>'
     )
@@ -6980,7 +6995,7 @@ def build_all():
     w("llms/index.html", llms_html(idx, llms_text))
     sp = site_protocols(idx, pinned)
     LK.write_all(ROOT, DOCS, sp, onb, radar, BRIEF_PROTOCOL)   # api/v1/lookup.json + packages/mcp-server/src/lookup.mjs catalog
-    for sku_ in CHECKOUT:                          # live self-serve checkouts only: /scan/ ($9 report); /seal/ is by arrangement
+    for sku_ in CHECKOUT:                          # live self-serve checkouts only: /scan/ ($9 report); /seal/ sells nothing (free re-check, dossier by arrangement)
         if CHECKOUT[sku_].get("live", True):
             w(f"{CHECKOUT[sku_]['route']}/index.html", product_page(idx, sku_))
     w("seal/index.html", seal_page(idx))

@@ -21,7 +21,7 @@ For **protocol teams and collateral issuers** onboarding a new asset to Morpho, 
 | Tier | Price | Scope |
 | --- | --- | --- |
 | Free doc-update queue | `$0` (typically 6–8 weeks) | Free, unscheduled: merged public docs or on-chain fixes join the public re-scan queue (typically 6–8 weeks). |
-| Re-Verification | By arrangement | Maintainer and independent verifier re-check of a fix, with a Safe Transaction Builder JSON, an upstream docs PR and a Base EAS attestation of the observed result (`pacta.wtf/request/?tier=clearance`). |
+| Re-check after a fix | Free | Anyone can ask after a protocol changes its contracts or its documents. We read the chain and the documents again and publish what we find, whatever it says (`pacta.wtf/request/?tier=community`). |
 | Custom Control-Plane Dossier | By arrangement | Pre-launch or multi-contract suite diligence across proxies, Safes and timelocks, reconciled with your docs and attested on Base; scope and quote agreed by email (pacta@dri.network). |
 
 The Full Protocol Control-Plane Dossier delivers:

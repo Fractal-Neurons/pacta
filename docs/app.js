@@ -2585,9 +2585,7 @@ scanWatchWallet(out, card, r, pos, (cust.chains && cust.chains.indexOf("base") >
 if (Number(sum.adverseGapCount || 0) > 0 || Number(sum.observedCount || 0) > 0) {
 var b2b = el("div", { "class": "wl-inline-b2b", "data-wallet-b2b": "" }, [
 el("span", { text: "Curate or maintain one of these vaults? " }),
-arrowLink({ href: siteUrl("https://pacta.wtf/request/?tier=clearance") }, "Re-verification, by arrangement"),
-el("span", { text: " \u00b7 " }),
-arrowLink({ href: siteUrl("https://pacta.wtf/request/?tier=community") }, "Free doc-update queue"),
+arrowLink({ href: siteUrl("https://pacta.wtf/request/?tier=community") }, "Free re-check after a fix"),
 el("span", { text: " \u00b7 " }),
 arrowLink({ href: siteUrl("https://pacta.wtf/curators/") }, "Curator Exposure Matrix")
 ]);
@@ -4001,7 +3999,7 @@ pill.textContent = ADDR_RE.test(a)
 : "Target: paste any 0x… wallet, Safe or contract in the scanner above";
 }
 if (sealLink) {
-sealLink.setAttribute("href", ADDR_RE.test(a) ? "../request/?tier=clearance&chain=" + ch + "&address=" + a : "../request/?tier=clearance");
+sealLink.setAttribute("href", ADDR_RE.test(a) ? "../request/?tier=community&chain=" + ch + "&address=" + a : "../request/?tier=community");
 }
 if (guardLink) {
 guardLink.setAttribute("href", ADDR_RE.test(a) ? "../watch/?chain=" + ch + "&address=" + a : "../watch/");

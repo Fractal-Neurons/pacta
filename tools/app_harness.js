@@ -504,11 +504,11 @@ async function beaconScenario() {
       return { kinds: links.map(a => a.getAttribute("data-cta")), events: q.events().slice(n).map(e => e.e) };
     };
     const al = ctaClicks(input.protocol, path);
-    res.b_cta_aligned_maintenance = same(al.kinds, ["watchlist_link", "dossier_request", "dossier_invoice"]) && same(al.events, ["cta_click", "cta_click", "cta_click"]);
+    res.b_cta_aligned_maintenance = same(al.kinds, ["watchlist_link", "dossier_recheck", "dossier_request", "dossier_invoice"]) && same(al.events, ["cta_click", "cta_click", "cta_click", "cta_click"]);
     if (input.clearanceProtocol) {
       const cl = ctaClicks(input.clearanceProtocol, "/protocols/" + input.clearanceSlug + "/");
-      res.b_cta_clearance_protocol = same(cl.kinds, ["watchlist_link", "reverify_request", "scan_free", "free_notify", "clearance", "clearance_invoice"])
-        && same(cl.events, ["cta_click", "cta_click", "cta_click", "cta_click", "cta_click", "cta_click"]);
+      res.b_cta_clearance_protocol = same(cl.kinds, ["watchlist_link", "reverify_request", "scan_free", "clearance", "clearance_invoice"])
+        && same(cl.events, ["cta_click", "cta_click", "cta_click", "cta_click", "cta_click"]);
     }
     if (input.brief) {
       const br = ctaClicks(input.brief, "/briefs/" + input.briefSlug + "/");
@@ -1534,8 +1534,9 @@ async function checkoutScenario() {
   p = page(input.seal, "/seal/", { search: "?protocol=stader-labs-ethx", fetch: lkFetch }); d = p.document;
   for (let i = 0; i < 4; i++) await flush();
   const stx = input.lookupJson.items.find((i) => i.slug === "stader-labs-ethx");
-  // Section 7: /seal/ sells nothing; it explains re-verification by arrangement and links /request/ (no checkout fields to prefill)
-  res.co_seal_protocol_prefill = !!stx && !d.getElementById("co-form") && d.querySelectorAll("a").some((a_) => (a_.getAttribute("href") || "").includes("request/?tier=clearance"));
+  // Section 7: /seal/ sells nothing; it offers the free re-check (tier=community) and the dossier by arrangement (no checkout fields to prefill)
+  res.co_seal_protocol_prefill = !!stx && !d.getElementById("co-form") && d.querySelectorAll("a").some((a_) => (a_.getAttribute("href") || "").includes("request/?tier=clearance"))
+    && d.querySelectorAll("a").some((a_) => a_.getAttribute("href") === "../request/?tier=community&protocol=stader-labs-ethx" && a_.textContent === "Request a re-check");
   // /request/?tier=seal-99 forwards to the seal page (keeping the protocol); an enterprise tier stays on /request/
   const lr = run(input.request, input.app, { path: "/request/", search: "?tier=seal-99&protocol=stader-labs-ethx" });
   const lr2 = run(input.request, input.app, { path: "/request/", search: "?tier=clearance" });
@@ -1588,7 +1589,7 @@ async function checkoutScenario() {
   click(usdcChip); for (let i = 0; i < 5; i++) await flush();
   const revealedAfterCheck = cd.getElementById("scan-upgrade").hidden === false && cd.getElementById("co-card").hidden === true
     && cd.getElementById("co-sync-pill").textContent.includes(chipA.slice(0, 6))
-    && cd.getElementById("scan-to-seal").getAttribute("href") === "../request/?tier=clearance&chain=" + chipCh + "&address=" + chipA;
+    && cd.getElementById("scan-to-seal").getAttribute("href") === "../request/?tier=community&chain=" + chipCh + "&address=" + chipA;
   click(cd.getElementById("scan-open-co"));
   const openedCo = cd.getElementById("co-card").hidden === false && cd.getElementById("scan-open-co").getAttribute("aria-expanded") === "true";
   const manualScan = page(input.scan, "/scan/"); click(manualScan.document.getElementById("scan-reveal-btn"));
@@ -1785,7 +1786,7 @@ async function miniAppScenario() {
   res.ma_upgrade_link_9 = !!upScan && !!upSeal && upScan.tagName === "A"
     && upScan.getAttribute("href") === "../scan/" && upScan.getAttribute("data-sku") === "wallet-report-9"
     && /Full Wallet (&|&amp;) Safe Exposure Report \(\$9 USDC\)/.test(upScan.textContent)
-    && upSeal.tagName === "A" && upSeal.getAttribute("href") === "../request/?tier=clearance"
+    && upSeal.tagName === "A" && upSeal.getAttribute("href") === "../request/?tier=community"
     && !p.document.getElementById("ma-manual") && !p.document.getElementById("ma-receipt") && !p.document.getElementById("ma-tx")
     && wCalls.slice(callsBefore).length === 0 && maOrderPosts === 0;
 }

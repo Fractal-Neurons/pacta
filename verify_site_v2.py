@@ -1675,12 +1675,19 @@ def main(argv=None):
     CLR_H = "Verify and reconcile the record"
     MNT_H = "Custom control-plane dossier, by arrangement"
 
-    def callout_ok(pg, kind, name, slug, forum=None, dossier="default"):
+    def callout_ok(pg, kind, name, slug, forum=None, dossier="default", recheck=True):
         q = f"tier={kind.split('-')[0]}&amp;protocol={slug}" + (f"&amp;forum={_up.quote(forum, safe='')}" if forum else "")
         if kind == "clearance":
             qf = q.replace("tier=clearance", "tier=community")
+            # P2-GT123-01: the free re-check after a fix sits in the callout (briefs, neutral pages) or, on a maintainer card, on the
+            # card's left as its one solid button (tier=community); the card's right half is then the dossier alone
+            rq_ = ((f'<a data-slot="button" data-variant="outline" href="../../request/?{qf}" data-cta="free_notify">{_html.escape(BS.FREE_NOTIFY_CTA)}</a>' in pg
+                    and "Two paths, both public. After a fix, anyone can ask for a free re-check: we read the chain and the documents again and publish what we find, whatever it says." in pg)
+                   if recheck else
+                   ('data-cta="free_notify"' not in pg and _html.escape(BS.RECHECK_CARD, quote=False) in pg
+                    and f'<a data-slot="button" data-variant="default" href="../../request/?tier=community&amp;protocol={slug}" data-cta="reverify_request">{_html.escape(BS.RECHECK_CTA)}</a>' in pg))
             return (f"<h2>Maintaining {_html.escape(name)}? {CLR_H}</h2>" in pg and pg.count('id="issuer-clearance"') == 1
-                    and f'<a data-slot="button" data-variant="outline" href="../../request/?{qf}" data-cta="free_notify">{_html.escape(BS.FREE_NOTIFY_CTA)}</a>' in pg
+                    and rq_
                     and f'<a data-slot="button" data-variant="{dossier}" href="../../request/?{q}" data-cta="clearance">{_html.escape(BS.DOSSIER_CTA)}</a>' in pg
                     and f'<a href="../../request/?{q}&amp;settlement=invoice" data-cta="clearance_invoice">Request a commercial invoice (PDF)</a>' in pg
                     and _html.escape(BS.CLEARANCE_SELF_CORRECTION, quote=False) in pg
@@ -1690,6 +1697,7 @@ def main(argv=None):
                 and f'<a data-slot="button" data-variant="outline" href="../../request/?{q}" data-cta="dossier_request">{_html.escape(BS.DOSSIER_CTA)}</a>' in pg and "$1,500" not in pg and "Continuous Control-Plane Monitoring" not in pg
                 and pg.count('id="issuer-dossier"') == 1 and not re.search(r"custom webhook alerts|tier=continuous", pg, re.I)
                 and "the result can still be Delta" in pg and "Aligned Maintenance" not in pg
+                and f'<a href="../../request/?tier=community&amp;protocol={slug}" data-cta="dossier_recheck">A re-check is free</a>' in pg
                 and f'<a href="../../request/?{q}&amp;settlement=invoice" data-cta="dossier_invoice">Invoice option</a>' in pg)
     brief_bad = []
     radar_items = {it["brief"].rstrip("/").split("/")[-1]: it for it in json.loads(read("docs/api/v1/radar.json"))["items"] if it.get("brief")}
@@ -1701,7 +1709,7 @@ def main(argv=None):
         pg = pages.get(os.path.join("briefs", b["slug"], "index.html"), "")
         if not callout_ok(pg, "clearance", b["asset"], b["slug"], b["forum"]["url"]):
             brief_bad.append(b["slug"])
-    check(f"{X['briefs']} brief pages carry the 'Maintaining <issuer>? Verify and reconcile the record' callout: a free public doc-update notice (tier=community, 'Submit updated docs') with equal weight next to 'Request a dossier' (tier=clearance) + invoice link, all data-cta; no 'within 24 hours' / 'Clear findings' / 'Request 24h Clearance' copy",
+    check(f"{X['briefs']} brief pages carry the 'Maintaining <issuer>? Verify and reconcile the record' callout: the free re-check after a fix (tier=community, 'Request a re-check') with equal weight next to 'Request a dossier' (tier=clearance) + invoice link, all data-cta; no 'within 24 hours' / 'Clear findings' / 'Request 24h Clearance' copy",
           len(BS.BRIEFS) + len(onb["briefs"]) == X["briefs"] and not brief_bad, str(brief_bad))
     sp_ = BS.site_protocols(json.loads(read("docs/api/v1/index.json")))
     proto_bad, n_al, n_cl = [], 0, 0
@@ -1715,7 +1723,9 @@ def main(argv=None):
         else:
             n_cl += 1
             fu = v["entries"][0].get("governance_url") if v["pinned"] else None
-            ok_ = callout_ok(pg, "clearance", name_, v["slug"], fu, dossier="outline") and (bool(cls_ & {"parameter_delta", "rpc_observed", "protective_delta"}))
+            neutral_p = (__import__("scorecard_corrections").status(v["slug"]) or "") in ("unresolved", "recent_change", "docs_updated")
+            ok_ = (callout_ok(pg, "clearance", name_, v["slug"], fu, dossier="outline", recheck=neutral_p)
+                   and (bool(cls_ & {"parameter_delta", "rpc_observed", "protective_delta"})))
             # an Unresolved / Changed recently page (tools/scorecard_corrections.json) never asks "Fixed this gap?" (no gap is established)
             if (__import__("scorecard_corrections").status(v["slug"]) or "") in ("unresolved", "recent_change", "docs_updated"):
                 ok_ = ok_ and 'id="seal-cta"' not in pg and "Fixed this gap?" not in pg and "Book $99 seal" not in pg
@@ -1726,6 +1736,27 @@ def main(argv=None):
     check(f"{X['protocols']} protocol pages: every parameter_delta / rpc_observed page carries the 24h clearance callout (RPC-pinned pages pass their governance URL as &forum=); "
           "only all-aligned_baseline EAS-attested pages get the quiet custom-dossier-by-arrangement callout (the result can still be Delta; no $1,500 / month tag) and never a delta-remediation pitch",
           len(sp_) == X["protocols"] and not proto_bad and every_delta and n_al + n_cl == X["protocols"] and n_al == X["badge_tiers"]["aligned"], f"aligned {n_al}, clearance {n_cl}; bad {proto_bad[:5]}")
+
+    # ---- P2-GT123-01: one post-fix offer site-wide. A re-check after a fix is free (tier=community, no time promise); "by arrangement"
+    # stays with the custom dossier for a pre-launch or multi-contract suite. The one exception is the API's own urgency_track enum note
+    # in llms*.txt, which mirrors the Worker's request schema (issuer_urgent_review) and changes only with pacta-core.
+    rv_bad_re = re.compile(r"re-?verification[^.;<\n]{0,60}by arrangement|by arrangement[^.;<\n]{0,30}re-?verification|priority re-?verification"
+                           r"|Ask (?:about|for) (?:a )?re-?verification|paid re-?check|re-?check[^.;<\n]{0,40}by arrangement", re.I)
+    enum_note = "issuer_urgent_review (issuer re-verification, by arrangement)"
+    rv_hits, rv_links = [], []
+    for rel_, t_ in list(pages.items()) + [(f_, read(f_)) for f_ in ("README.md", "REMEDIATION_SERVICES.md", "docs/llms.txt", "docs/llms-full.txt", "docs/SKILL.md")]:
+        m_ = rv_bad_re.search(t_.replace(enum_note, ""))
+        if m_:
+            rv_hits.append(f"{rel_}: {m_.group(0)}")
+        for a_ in re.finditer(r"<a\b([^>]*)>(.*?)</a>", t_, re.S):
+            h_ = re.search(r'href="([^"]*)"', a_.group(1))
+            h_, txt_ = (h_.group(1) if h_ else ""), re.sub(r"<[^>]+>", "", a_.group(2))
+            if "request/" in h_ and (("tier=clearance" in h_ and re.search(r"re-?verif|re-?check", txt_, re.I))
+                                     or (re.search(r"re-?check", txt_, re.I) and "tier=community" not in h_)):
+                rv_links.append(f"{rel_}: {txt_[:40]} -> {h_[:60]}")
+    check("P2-GT123-01: every post-fix re-check offer is the free one: its request links open tier=community, and no page, README, "
+          "REMEDIATION_SERVICES, llms.txt, llms-full.txt or SKILL.md offers re-verification by arrangement, priority or paid; 'by arrangement' stays with the custom dossier",
+          not rv_hits and not rv_links, f"{rv_hits[:4]} {rv_links[:4]}")
 
     # ---- #req-pay: Option A (invoice) first and default, Option B direct USDC to the treasury EOA, never called a Safe
     pay_ok = {}
@@ -2512,14 +2543,15 @@ def main(argv=None):
     seal_cta_bad = []
     for name_, v in BS.site_protocols(idx).items():
         pg_ = pages.get(os.path.join("protocols", v["slug"], "index.html"), "")
-        has_ = f'href="../../request/?tier=clearance&amp;protocol={v["slug"]}" data-cta="reverify_request"' in pg_
+        has_ = f'href="../../request/?tier=community&amp;protocol={v["slug"]}" data-cta="reverify_request"' in pg_
         neutral_ = (__import__("scorecard_corrections").status(v["slug"]) or "") in ("unresolved", "recent_change", "docs_updated")
         if has_ != ('id="issuer-clearance"' in pg_ and not neutral_):   # v10: neutral statuses carry the issuer callout only
             seal_cta_bad.append(v["slug"])
     req_v2 = read("docs/request/index.html")
     launch_ok = ('<nav class="launcher" aria-label="Instant self-serve checks" data-launcher>' in req_v2 and "<h1>Request a dossier</h1>" in req_v2
                  and all(f'href="../{v_["route"]}/" data-sku="{k_}"' in req_v2 for k_, v_ in BS.CHECKOUT.items() if v_.get("live", True))
-                 and 'href="../request/?tier=clearance" data-sku="clearance"' in req_v2   # Section 6: by arrangement, not a checkout (no retired SKU id)
+                 and 'href="../request/?tier=community" data-sku="community"' in req_v2   # P2-GT123-01: the free re-check, not a checkout (no retired SKU id)
+                 and 'data-sku="clearance"' not in req_v2
                  and req_v2.find("data-launcher") < req_v2.find('id="req-form"'))
     co_src = read("tools/app.src.js")
     co_js = co_src[co_src.find("var CO_TREASURY"):co_src.find("function initLauncher")]
@@ -3144,7 +3176,8 @@ def main(argv=None):
         "G-P2-8: /request/ description 150-160 characters, /terms/ about 115":
             150 <= len(desc45(req43)) <= 160 and 105 <= len(desc45(terms45)) <= 125,
         "G-P2-9: README and REMEDIATION_SERVICES carry the site's tiers and counts":
-            all(x in readme45 and x in remed45 for x in ("typically 6–8 weeks", "Re-Verification")) and not any(x in readme45 + remed45 for x in ("$150", "$50", "Wholesale", "Verification Pool"))
+            all(x in readme45 and x in remed45 for x in ("typically 6–8 weeks", "Re-check after a fix")) and not any(x in readme45 + remed45 for x in ("$150", "$50", "Wholesale", "Verification Pool"))
+            and "?tier=community" in readme45 and "?tier=community" in remed45 and not re.search(r"Re-Verification", readme45 + remed45)
             and "Custom Control-Plane Dossier" in readme45 and "Custom Control-Plane Dossier" in remed45
             and not re.search(r"custom webhook alerts|re-verification within 7 days", readme45 + remed45, re.I)
             and not any(x in readme45 + remed45 for x in ("$2,500–$5,000", "$500–$2,500", "24h SLA"))
@@ -3542,7 +3575,7 @@ def main(argv=None):
           and fc_ma.get("tags") == ["defi", "security", "base", "timelock", "x402"]
           and isinstance(fc_aa, dict) and set(fc_aa.keys()) >= {"header", "payload", "signature"}
           and ma_png_ok and valid_fc_embed(ma_html) and valid_fc_embed(scan_html)
-          and 'id="ma-buy-scan" href="../scan/" data-sku="wallet-report-9"' in ma_html and 'id="ma-buy-seal" href="../request/?tier=clearance"' in ma_html
+          and 'id="ma-buy-scan" href="../scan/" data-sku="wallet-report-9"' in ma_html and 'id="ma-buy-seal" href="../request/?tier=community"' in ma_html
           and "$19" not in ma_html and "instant-scan-19" not in ma_html and 'id="ma-manual"' not in ma_html
           and all(res.get(k_) is True for k_ in ma_keys),
           f"ma_png {ma_png_ok}; embeds {valid_fc_embed(ma_html)}/{valid_fc_embed(scan_html)}; failed {[k_ for k_ in ma_keys if res.get(k_) is not True]}")
@@ -4468,9 +4501,9 @@ def main(argv=None):
     css_p = read("docs/styles.css")
     app_p = read("tools/app.src.js")
     all_pages = {r: t for r, t in pages.items() if not r.startswith("demos" + os.sep)}
-    pp["V06: no 'within 24 hours' / 'Clear findings' / 'Request 24h Clearance' / Aligned-attestation-for-payment copy on any page; every delta / RPC-observed protocol page offers the free notification next to the Verification & Reconciliation Dossier"] = (
+    pp["V06: no 'within 24 hours' / 'Clear findings' / 'Request 24h Clearance' / Aligned-attestation-for-payment copy on any page; every delta / RPC-observed protocol page offers the free re-check (tier=community) next to the dossier"] = (
         not [r for r, t in all_pages.items() if re.search(r"within 24 hours|Clear findings|Request 24h Clearance|Aligned Attestation \+ Curator", no_watch_24h(t))]
-        and all('data-cta="free_notify"' in t and html.escape(BS.DOSSIER_CTA, quote=False) in t
+        and all(re.search(r'href="\.\./\.\./request/\?tier=community&amp;protocol=[^"]+" data-cta="(?:free_notify|reverify_request)"', t) and html.escape(BS.DOSSIER_CTA, quote=False) in t
                 for r, t in all_pages.items() if r.startswith("protocols" + os.sep) and 'id="issuer-clearance"' in t))
     rad_p = json.loads(read("docs/api/v1/radar.json"))
     pp["F03: radar header = pending vs executed counts (executed ops never counted as queued); executed rows badged and de-emphasised (+ harness)"] = (
@@ -4651,13 +4684,16 @@ def main(argv=None):
             ro_bad.append(k_)
     e3[f"every /protocols/<slug>/ page ({X['protocols']}): grade pill, 5-slice rosette whose aria-label names all 5 factors, the 5-factor breakdown; hollow uncompared parity on RPC-observed pages"] = not ro_bad
     fp_ = pages.get(os.path.join("for-protocols", "index.html"), "")
-    e3["/for-protocols/: h1, purpose lede, 4 verified case studies (Usual Money first, Stader, Stake DAO, Moonwell), live badge widget over every protocol, 4-question FAQ, $0 / by-arrangement CTAs (no pool, no sweep, no list price), in the sitemap"] = (
+    e3["/for-protocols/: h1, purpose lede, 4 verified case studies (Usual Money first, Stader, Stake DAO, Moonwell), live badge widget over every protocol, 4-question FAQ, free re-check / by-arrangement dossier CTAs (no pool, no sweep, no list price), in the sitemap"] = (
         "<h1>Turn control-plane transparency into allocator trust.</h1>" in fp_
         and all(f'data-case="{x_}"' in fp_ for x_ in ("stader-labs-ethx", "usual-money-usd0-usd0", "stake-dao", "moonwell-lending-base"))
         and fp_.count("<option value=") == X["protocols"] and "data-badge-widget" in fp_ and fp_.count("<dt>") >= 4
         and all(f'href="../request/?tier={t_}"' in fp_ for t_ in ("community", "clearance"))
         and "sponsor-pool" not in fp_ and not any(x_ in fp_ for x_ in ("$50", "$150", "$99", "$1,500", "$5,000", "wholesale"))
-        and "Free doc-update queue · $0" in fp_ and "Custom Control-Plane Dossier · by arrangement" in fp_
+        and re.findall(r'<div><h3>([^<]*)</h3><p>[^<]*</p><a data-slot="button" data-variant="\w+" href="([^"]+)">([^<]*)</a></div>', fp_)
+            == [(f"{BS.RECHECK_TITLE} · {BS.RECHECK_PRICE}", "../request/?tier=community", BS.RECHECK_CTA),
+                ("Custom Control-Plane Dossier · by arrangement", "../request/?tier=clearance", "Request a dossier")]
+        and f'a <a href="../request/?tier=community">free re-check</a>' in fp_ and "Re-Verification" not in fp_
         and 0 < fp_.find('data-case="usual-money-usd0-usd0"') < fp_.find('data-case="stader-labs-ethx"')
         and "Pacta publishes block-pinned control-plane scorecards so risk curators, DAO delegates and AI agents can check authority and timelocks before they allocate." in fp_ and "$2,500" not in fp_ and f"<loc>{BS.BASE_URL}/for-protocols/</loc>" in read("docs/sitemap.xml"))
     oa_ = json.loads(read("docs/api/v1/openapi.json"))

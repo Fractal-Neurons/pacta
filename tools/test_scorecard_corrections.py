@@ -1011,6 +1011,60 @@ class Scorecard87(unittest.TestCase):
 
     QB_COUNT_MOVE = ("316 protocols (189 Base-EAS attested + 127 Observed)", "324 protocols (189 Base-EAS attested + 135 Observed)")
 
+    # P2-GT123-01 (the free re-check after a fix): the maintainer card's left half is the free re-check (the card's one solid button,
+    # tier=community) and its right half the dossier alone; a neutral page's issuer callout offers the free re-check next to the dossier;
+    # the What differs pointer, the badge's free link and both self-correction sentences name the re-check without any price; an Aligned
+    # page's dossier is scoped to a pre-launch or multi-contract suite and links the free re-check. Each move exactly as often as the
+    # page's own markers say (maintainer card, issuer callout, dossier callout, pointer, badge link). Nothing else on a clean page moved.
+    RC_SELF = ("Pacta corrects its own errors immediately and for free, without requiring any protocol change or paid re-check.",
+               "Pacta corrects its own errors immediately and for free, without requiring any protocol change or re-check request.")
+    RC_CLR_SELF = tuple("Pacta corrects its own scoping errors or overstatements immediately and free of charge, without requiring any "
+                        f"protocol change or {x}; otherwise a verified Delta changes only when the onchain state or the public "
+                        "documentation changes and aligns at a new finalized block." for x in ("paid re-check", "re-check request"))
+    RC_CARD = ("Re-check after a fix — Free. A protocol changed its contracts or its documents after our reading? Ask for a re-check. "
+               "We read the chain and the documents again and publish what we find, whatever it says. Nobody pays to change what we say about them.")
+    RC_TWO_PATHS = ("<p>Two paths, both public. Merged public docs or on-chain fixes join the free re-scan queue (unscheduled, typically 6–8 weeks); "
+                    "anyone can submit it. A Custom Control-Plane Dossier",
+                    "<p>Two paths, both public. After a fix, anyone can ask for a free re-check: we read the chain and the documents again and "
+                    "publish what we find, whatever it says. A Custom Control-Plane Dossier")
+    RC_FREE_BTN = (r'(<a data-slot="button" data-variant="outline" href="\.\./\.\./request/\?tier=community&amp;protocol={slug}(?:&amp;forum=[^"]*)?" '
+                   r'data-cta="free_notify">)Submit updated docs(</a>)')
+
+    def _recheck_page(self, b, slug):
+        """a clean protocol page (bytes, BASE + the moves above) with the P2-GT123-01 re-check moves applied"""
+        t = b.decode("utf-8")
+        maint, dossier, issuer = 'id="seal-cta"' in t, 'id="issuer-dossier"' in t, 'id="issuer-clearance"' in t
+        n = html.escape(CARDS[slug]["name"])
+        self.assertEqual(BS.RECHECK_CARD, self.RC_CARD)
+        self.assertEqual((BS.SELF_CORRECTION, BS.CLEARANCE_SELF_CORRECTION), (self.RC_SELF[1], self.RC_CLR_SELF[1]))
+        for old, new, k in (
+                (f'<h2>Ask for re-verification or scan exposure</h2><p>Ask for a re-verification of {n} by arrangement, or scan any wallet '
+                 f'holding {n}. {html.escape(BS.SEAL_GUARANTEE, quote=False)}</p><div class="convert-cta"><a data-slot="button" data-variant="default" '
+                 f'href="../../request/?tier=clearance&amp;protocol={slug}" data-cta="reverify_request">Ask about re-verification</a>',
+                 f'<h2>Re-check after a fix, or scan exposure</h2><p>{self.RC_CARD} You can also scan any wallet holding {n}.</p><div class="convert-cta">'
+                 f'<a data-slot="button" data-variant="default" href="../../request/?tier=community&amp;protocol={slug}" data-cta="reverify_request">'
+                 'Request a re-check</a>', int(maint)),
+                (self.RC_TWO_PATHS[0], "<p>A Custom Control-Plane Dossier" if maint else self.RC_TWO_PATHS[1], int(issuer)),
+                (re.compile(self.RC_FREE_BTN.replace("{slug}", re.escape(slug))), "" if maint else r"\1Request a re-check\2", int(issuer)),
+                (self.RC_CLR_SELF[0], self.RC_CLR_SELF[1], int(issuer)),
+                (self.RC_SELF[0], self.RC_SELF[1], t.count(self.RC_SELF[0])),
+                ('data-cta="seal_wd">Submit it to the free doc-update queue (typically 6–8 weeks)', 'data-cta="seal_wd">Ask for a free re-check',
+                 t.count('data-cta="seal_wd"')),
+                ('data-cta="badge_free_notify">Submit updated docs <span', 'data-cta="badge_free_notify">Request a re-check <span',
+                 t.count('data-cta="badge_free_notify"')),
+                ("<p>A custom control-plane dossier (by arrangement, pacta@dri.network) re-reads your control plane after governance proposals, signer "
+                 "rotations and timelock upgrades. A dossier",
+                 "<p>A custom control-plane dossier (by arrangement, pacta@dri.network) covers a pre-launch or multi-contract suite: proxies, Safes, "
+                 "governors and timelocks, reconciled with your docs. Changed your contracts or documents after our reading? "
+                 f'<a href="../../request/?tier=community&amp;protocol={slug}" data-cta="dossier_recheck">A re-check is free</a>. A dossier', int(dossier))):
+            if isinstance(old, re.Pattern):
+                t, got = old.subn(new, t)
+            else:
+                got, t = t.count(old), t.replace(old, new)
+            self.assertEqual(got, k, (slug, str(old)[:60]))
+        self.assertNotIn("paid re-check", t, slug)
+        return t.encode("utf-8")
+
     @classmethod
     def setUpClass(cls):
         base = json.loads(cls._git("docs/api/v1/scorecards.json"))["protocols"]
@@ -1107,7 +1161,7 @@ class Scorecard87(unittest.TestCase):
             self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)     # A40: redrawn
         for s in clean:
             p = os.path.join("docs", "protocols", s, "index.html")
-            self.assertEqual(self._unstamp(self._unlinked(_read(os.path.join(ROOT, p), "rb"))), self._unstamp(self._watch_page(self._git(p, binary=True), s)), s)
+            self.assertEqual(self._unstamp(self._unlinked(_read(os.path.join(ROOT, p), "rb"))), self._unstamp(self._recheck_page(self._watch_page(self._git(p, binary=True), s), s)), s)
             c = os.path.join("docs", "cards", f"{s}.png")
             if os.path.exists(os.path.join(ROOT, c)):
                 (self.assertNotEqual if s in self.REDRAWN else self.assertEqual)(_read(os.path.join(ROOT, c), "rb"), self._git(c, binary=True), s)
