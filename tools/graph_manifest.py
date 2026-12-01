@@ -168,7 +168,8 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
     subs = sorted(glob.glob(os.path.join(root, "bounties", "submissions", "*.json")))
     observed_at = epoch(idx["generated_at"])
     records = {e["id"]: e for e in idx["entries"]}
-    pin_records = {e["id"]: e for e in pinned["entries"]}
+    # with the RPC-pinned records of EAS-attested protocols (rpc-pinned.json records_in_attested_protocols, 1 Dec 2026)
+    pin_records = {e["id"]: e for e in pinned["entries"] + list((pinned.get("records_in_attested_protocols") or {}).get("entries") or [])}
     protocols = sorted(prot["protocols"], key=lambda p: p["slug"])
     slugs = [p["slug"] for p in protocols]
     assert len(slugs) == len(set(slugs)), "duplicate protocol slugs"
@@ -419,7 +420,8 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
                 continue
             r = records.get(s["id"]) or pin_records.get(s["id"]) or {}
             text = (f"Control-plane gap {s['id']}: {p['name']} — {prose(s.get('surface'))}. Observed: {prose(r.get('onchain_observed'), 520)} "
-                    f"Documented: {prose(r.get('documented_reference'), 300)} Sprint {s.get('sprint')}, {CHAIN_LABEL[s.get('chain') or p['chain']]} "
+                    f"Documented: {prose(r.get('documented_reference'), 300)} "
+                    f"{'Sprint ' + str(s['sprint']) if s.get('sprint') is not None else 'RPC-pinned, not EAS-attested'}, {CHAIN_LABEL[s.get('chain') or p['chain']]} "
                     f"block {s.get('blockNumber')}.")
             add_node(gap_id(s["id"]), "control_plane_gap", prose(text, MAX_TEXT_CHARS))
     for path in subs:                             # merged bounty fixtures: one gap each
@@ -430,6 +432,7 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
         add_node(gap_id(sid), "control_plane_gap", prose(text, MAX_TEXT_CHARS))
 
     # ---- edges
+    rpc_surface = {s["id"]: s.get("provenance") == "rpc_pinned" for p in protocols for s in p.get("surfaces") or []}
     for p in protocols:
         src, ch = proto_id(p["slug"]), p["chain"]
         addrs = {}
@@ -458,18 +461,22 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
                 "protocol_slug": p["slug"], "chain": ach, "chain_id": p["chainId"] if ach == ch else CHAIN_ID[ach], "contract_hex": a[2:],
                 "address_roles": sorted(info["roles"]), "surface_ids": sorted(set(info["surface_ids"])),
                 "target_labels": sorted(info["labels"]), "controller_kind": p.get("controllerKind") if "controller" in info["roles"] else None,
-                "evidence_basis": p.get("evidenceBasis"), "badge_tier": p["badge"]["tier"],
+                # an address known only from an EAS-attested protocol's RPC-pinned surfaces carries that basis, never eas_attested
+                "evidence_basis": ("rpc_pinned" if info["roles"] == {"surface_target"} and info["surface_ids"]
+                                   and all(rpc_surface.get(i_) for i_ in info["surface_ids"]) else p.get("evidenceBasis")),
+                "badge_tier": p["badge"]["tier"],
                 "observed_controller": observed_controller(ach, a),
                 **({"retired_records": sorted(set(info["retired"]))} if info["retired"] else {})})
         for s in p.get("surfaces") or []:
             if s.get("classification") == "parameter_delta":
-                r = records.get(s["id"]) or {}
+                r = records.get(s["id"]) or pin_records.get(s["id"]) or {}
                 add_edge("exhibits_control_plane_gap", src, gap_id(s["id"]), {
                     "protocol_slug": p["slug"], "surface_id": s["id"], "classification": s["classification"], "sprint": s.get("sprint"),
                     "chain": s.get("chain") or ch, "target_contract_hex": hex0(s["targetContract"]), "block_number": s.get("blockNumber"),
                     "block_hash_hex": hex0(s["blockHash"]) if s.get("blockHash") else None, "surface": prose(s.get("surface"), 300),
                     "observed_delay_seconds": r.get("observed_delay_seconds"), "documented_delay_seconds": r.get("documented_delay_seconds"),
-                    "summary_sha256_hex": hex0(r["summary_sha256"]) if r.get("summary_sha256") else None})
+                    "summary_sha256_hex": hex0(r["summary_sha256"]) if r.get("summary_sha256") else None,
+                    **({"provenance": "rpc_pinned"} if s.get("provenance") == "rpc_pinned" else {})})
         for n in p.get("sprints") or []:
             recs = [e for e in idx["entries"] if e["sprint"] == n and e["protocol"] == p["name"]]
             add_edge("attested_by_base_eas", src, eas_id(n), {

@@ -8582,11 +8582,11 @@
       "check_type": "eth_call",
       "classification": "aligned_baseline",
       "documented_delay_seconds": null,
-      "documented_reference": "Updated by 1 December 2026: '**Some contracts cannot be upgraded**: $ZAMA token, operator staking contracts, pauser contracts' (docs.zama.org/protocol/protocol-apps/governance/governance.md; at Sprint 33 the line read '**Some contracts cannot be upgraded**: $ZAMA token'); 'The `ProtocolStaking` and `OperatorStaking` contracts are upgradeable using the **UUPS (Universal Upgradeable Proxy Standard)** with 2-step ownership transfer. Only the owner can upgrade these contracts.' (docs.zama.org/protocol/protocol-apps/staking.md); '| Zama Token       | [`0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3`]' (docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum.md)",
+      "documented_reference": "'**Some contracts cannot be upgraded**: $ZAMA token' (docs.zama.org/protocol/protocol-apps/governance/governance.md); '| Zama Token       | [`0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3`]' (docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum.md)",
       "id": "zama-token-not-upgradeable-s33",
       "observed_delay_seconds": null,
       "observed_delay_source": null,
-      "onchain_observed": "ZAMA token 0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3 (Ethereum; not a proxy: EIP-1967 implementation, admin and beacon slots all empty; verified source): totalSupply() = 11,391,483,307.90. The runtime code holds no selector of mint(uint256), upgradeTo(address), upgradeToAndCall(address,bytes). This record checks the upgrade claim only: minting is role-gated in the token (documented as staking rewards). This Sprint 33 record, attested on Base EAS, pins the ZAMA token at Ethereum block 26,452,373. Re-checked 1 December 2026 at finalized Ethereum block 26,535,283 (two RPC providers, identical responses): the ZAMA token and the two contracts the addresses page lists under Pausing, 0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C and 0x08940bC8944A17E64AA9F5398046ABc75bB26699, have all three EIP-1967 slots empty and no upgradeTo(address) or upgradeToAndCall(address,bytes) selector. All 18 OperatorStaking contracts the addresses page lists are 170-byte ERC1967 proxies: 17 point to implementation 0x68e20c06F09052949aAee7E454FE5afDC410840f and 1 (Luganodes Coprocessor 0xdD7fA0C796b3ca4fc1654F4eFFea5c4E9fF57a23) to 0x501B0e0463Bd133c877eb242DeeCe1aedaD84F45; both implementations hold upgradeToAndCall(address,bytes), and owner() of every one is the Protocol DAO 0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3, the same as their ProtocolStaking contracts' owner(). The operator staking contracts are upgradeable by their owner, as the staking page states, not as the governance page's updated line states.",
+      "onchain_observed": "ZAMA token 0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3 (Ethereum; not a proxy: EIP-1967 implementation, admin and beacon slots all empty; verified source): totalSupply() = 11,391,483,307.90. The runtime code holds no selector of mint(uint256), upgradeTo(address), upgradeToAndCall(address,bytes). This record checks the upgrade claim only: minting is role-gated in the token (documented as staking rewards).",
       "protocol": "Zama",
       "repro_calldata": "0x18160ddd",
       "rpc_env_var": "$ETH_RPC_URL",
@@ -8595,7 +8595,7 @@
       "summary_doc": "audits/sprint-33/block-26452373-summary.md",
       "summary_sha256": "0x795432ee6da61e4eb4e8efde2a99e00975d206734bc513080fb28a7da559dea4",
       "summary_short": "The ZAMA token cannot be upgraded, as documented",
-      "surface": "ZAMA token: not a proxy, no upgrade function; operator staking contracts re-checked 1 Dec 2026: UUPS proxies",
+      "surface": "ZAMA token: not a proxy, no upgrade function",
       "target_contract": "0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3",
       "target_label": "ZAMA token",
       "verification_status": "scanner_dual_rpc_replayed_base_eas_attested_pending_static_review"
@@ -9598,7 +9598,7 @@
     "seamless-community-guardian-safe-2-of-3-s35": {
       "headline": "Community Guardian Safe: 2-of-3 at the retained Base observation",
       "pinnedBlock": 59847352,
-      "scope": "At Base block 59,847,352, the Community Guardian Safe required 2 of 3 owners and held the short governance timelock cancellation role; a re-check on 1 December 2026 at finalized Base block 64,689,602 reads the same. docs.seamlessprotocol.com now redirects to X; Seamless's public GitHub documentation describes a 3/6 multi-sig, while the governance specification it links describes a 3 of 5 Safe, so the documented threshold is not settled and a current document breach is not established.",
+      "scope": "At Base block 59,847,352, the Community Guardian Safe required 2 of 3 owners and held the short governance timelock cancellation role; a re-check on 1 December 2026 at finalized Base block 64,689,602 reads the same. On 1 December 2026 docs.seamlessprotocol.com redirects to X without serving a documentation site; Seamless's public GitHub documentation (a 3/6 multi-sig) is not linked from a live Seamless docs site as canonical, and the governance specification it links (“will utilize” a 3 of 5 Safe) is a design specification, not a statement of the live deployment. On-chain execution of the Base Safe requires 2 of 3 owners, but which document Seamless currently publishes as canonical is unverified, so a current document breach is not established.",
       "unresolved": true,
       "recentChange": false,
       "docsUpdated": false

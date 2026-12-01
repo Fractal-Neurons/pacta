@@ -492,8 +492,11 @@
       el("td", {}, [el("span", { "class": "pid" }, pidKids), el("span", { "class": "sc-chain", text: subMeta })]), el("td", {}, [gradePill(card)]),
       el("td", {}, ros ? [ros] : [String(SC_GRADE[card.grade] || "")]), el("td", { "class": "sc-find", text: String(card.summary_short || card.finding || "") }),
       el("td", { "class": "sc-chev" }, [el("span", { "class": "chev", "aria-hidden": "true" }, [svgIcon("m6 9 6 6 6-6")])])]);
-    var p = card.probe || {}, n = card.records;
+    // an attested protocol's RPC-pinned records (rpcPinnedRecords) are named apart, never counted as attested checks (sc_drawer())
+    var p = card.probe || {}, nr = card.rpcPinnedRecords || 0, n = card.records - nr;
     var noun = eas ? (n === 1 ? "attested check" : "attested checks") : (n === 1 ? "block-pinned check" : "block-pinned checks");
+    var blk = nr ? card.attestedPinnedBlock : card.pinnedBlock;
+    var rp = nr ? " · plus " + nr + " " + (nr === 1 ? "check" : "checks") + " RPC-pinned at block #" + num(card.rpcPinnedBlock) + " (not EAS-attested)" : "";
     var live = el("div", { "class": "sc-live", "data-probe-chain": String(p.chain || ""), "data-probe-target": String(p.target_contract || ""),
       "data-probe-kind": String(p.check_type || ""), "data-probe-sos": String(p.selector_or_slot || ""), "data-probe-data": String(p.repro_calldata || ""),
       "data-probe-sig": String(p.call_signature || "") });
@@ -501,7 +504,7 @@
     var dr = el("div", { "class": "sc-dr" }, [
       el("div", { "class": "sc-ros" }, [big, el("span", { "class": "sc-meta", text: "Hover or focus a slice" })]),
       el("div", {}, [scEvidence(card), factorList(card)]),
-      el("p", { "class": "sc-meta", text: (eas ? "Base EAS attested" : "Observed, not EAS-attested") + " · " + n + " " + noun + " · pinned block #" + num(card.pinnedBlock) }),
+      el("p", { "class": "sc-meta", text: (eas ? "Base EAS attested" : "Observed, not EAS-attested") + " · " + n + " " + noun + " · pinned block #" + num(blk) + rp }),
       live]);
     if (p.target_contract) dr.appendChild(term(castCmd(p), "Reproduce on any archive node", "Copy the cast reproduction for " + String(card.name)));
     dr.appendChild(el("p", { "class": "links" }, [arrowLink({ href: pre + "protocols/" + slug + "/" }, "Full scorecard for " + String(card.name))]));
@@ -2378,6 +2381,12 @@
   function verdictGradeFromScore(sc) {
     return sc <= 20 ? "A" : sc <= 40 ? "B" : sc <= 60 ? "C" : sc <= 80 ? "D" : "F";
   }
+  // the gap evidence of a protocol whose lead finding is an RPC-pinned record of an EAS-attested protocol (wallet-tokens.json /
+  // the Worker: gapEvidence): its own block, basis RPC-pinned, not EAS-attested; null for a Base-EAS-attested lead finding
+  function wlRpcGapEvidence(x) {
+    var g = x && x.gapEvidence;
+    return g && typeof g === "object" && g.provenance === "rpc_pinned" && g.easAttested === false && /^\d+$/.test(String(g.blockNumber)) ? g : null;
+  }
   function buildWalletExposureResult(wallet, custody, blocks, positions, protosMap, extra) {
     var rank = { DELTA: 0, OBSERVED: 1, PROTECTIVE: 2, ALIGNED: 3 };
     var allPos = positions.slice().sort(function (a, b) {
@@ -2410,8 +2419,10 @@
     var flagged = allPos.filter(function (p) { return p.status === "DELTA" || p.status === "OBSERVED"; });
     var allBreakdowns = flagged.map(function (item) {
       var pr = (protosMap && protosMap[item.slug]) || {};
-      var uid0 = (item.baseEasUids && item.baseEasUids[0]) || null;
-      return {
+      // an RPC-pinned lead finding keeps its own block and no Base EAS receipt (the protocol's UID attests another record)
+      var gev = item.status === "DELTA" ? wlRpcGapEvidence(pr) : null;
+      var uid0 = gev ? null : (item.baseEasUids && item.baseEasUids[0]) || null;
+      var b = {
         slug: item.slug,
         protocolName: item.protocolName,
         status: item.status,
@@ -2419,7 +2430,7 @@
         tokenAddress: item.tokenAddress,
         symbol: item.symbol,
         formattedBalance: item.formattedBalance,
-        pinnedBlock: item.pinnedBlock,
+        pinnedBlock: gev ? gev.blockNumber : item.pinnedBlock,
         documentedDelaySeconds: item.documentedDelaySeconds,
         observedDelaySeconds: item.observedDelaySeconds,
         controllerAddress: pr.controllerAddress || null,
@@ -2430,6 +2441,8 @@
         summaryShort: pr.summary_short || "",
         whatDiffers: pr.whatDiffers || { changed: [], matched: [] }
       };
+      if (gev) b.gapEvidence = gev;
+      return b;
     });
     var deltas = allBreakdowns.filter(function (b) { return b.status === "DELTA"; });
     var topGap = deltas.length > 0 ? deltas[0] : null;
@@ -2696,11 +2709,15 @@
     var tg = r.topAdverseGapPreview;
     if (tg) {
       var gapBox = el("div", { "class": "wl-top-gap", "data-wallet-top-gap": tg.slug });
+      // an RPC-pinned lead finding: its own block and the RPC-pinned / not EAS-attested label, never the protocol's Base EAS receipt
+      var gev = wlRpcGapEvidence(tg), chLbl = function (c) { return c === "base" ? "Base" : "Ethereum"; };
+      var gapBlock = gev ? gev.blockNumber : tg.pinnedBlock;
       var gapHead = el("div", { "class": "wl-gap-head" }, [
         el("span", { "class": "wl-gap-k mono", text: "#1 HIGHEST-URGENCY HELD GAP \u00b7 FREE FULL BREAKDOWN" }),
         el("span", { "class": "wl-gap-links" }, [
-          tg.pinnedBlock ? el("span", { "class": "mono", text: (tg.chain === "base" ? "Base" : "Ethereum") + " #" + num(tg.pinnedBlock) }) : "",
-          tg.easScanUrl ? arrowLink({ href: tg.easScanUrl, target: "_blank", rel: "noopener" }, "Base EAS", "up-right") : "",
+          gapBlock ? el("span", { "class": "mono", text: chLbl(gev ? gev.chain : tg.chain) + " #" + num(gapBlock) }) : "",
+          gev ? el("span", { "class": "pf-st-pill wl-gap-basis", "data-gap-basis": "rpc_pinned", text: "RPC-pinned \u00b7 not EAS-attested" })
+            : tg.easScanUrl ? arrowLink({ href: tg.easScanUrl, target: "_blank", rel: "noopener" }, "Base EAS", "up-right") : "",
           arrowLink({ href: siteUrl(tg.scorecardUrl || ("https://pacta.wtf/protocols/" + tg.slug + "/")) }, "Scorecard")
         ])
       ]);
@@ -2719,6 +2736,13 @@
       }
       if (Array.isArray(wd.matched) && wd.matched.length) {
         gapBox.appendChild(el("p", { "class": "wl-gap-line wl-gap-matched", text: wdLine("Matched", wd.matched[0], wd) }));
+        // the matched Base-EAS-attested record keeps its own block and receipt, on its own line (never the RPC finding's proof)
+        var ar = gev && gev.attestedRecord;
+        if (ar && ar.recordId === wd.matched[0].recordId && /^0x[0-9a-fA-F]{64}$/.test(String(ar.baseEasUid || "")) && /^\d+$/.test(String(ar.blockNumber))) {
+          gapBox.appendChild(el("p", { "class": "wl-gap-line wl-gap-matched wl-gap-ev", "data-gap-matched-record": String(ar.recordId) }, [
+            "Matched record: " + chLbl(ar.chain) + " #" + num(ar.blockNumber) + " \u00b7 ",
+            el("span", { "class": "wl-gap-links" }, [arrowLink({ href: "https://base.easscan.org/attestation/view/" + ar.baseEasUid, target: "_blank", rel: "noopener" }, "Base EAS", "up-right")])]));
+        }
       }
       card.appendChild(gapBox);
     }
@@ -3808,7 +3832,8 @@
     var ev = card.evidence || {}, eas = card.easAttested !== false;
     return el("div", { "class": "sc-ev" }, [
       el("p", { "class": "sc-full" }, [el("b", { text: "Docs say: " }), plainText(ev.documented)]),
-      el("p", { "class": "sc-full" }, [el("b", { text: eas ? "Chain says: " : "Chain (pinned; docs not compared): " }), plainText(ev.observed || card.finding)])]);
+      el("p", { "class": "sc-full" }, [el("b", { text: !eas ? "Chain (pinned; docs not compared): " : ev.provenance === "rpc_pinned"
+        ? "Chain says (RPC-pinned, not EAS-attested): " : "Chain says: " }), plainText(ev.observed || card.finding)])]);
   }
 
   // T1: the radar's state badges stay skeletons until the live re-check settles (success, failure or timeout), then appear once

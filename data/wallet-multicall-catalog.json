@@ -11334,13 +11334,27 @@
       "symbol_hint": "Zama",
       "slug": "zama",
       "protocolName": "Zama",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 26452373,
       "baseEasUids": [
         "0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c"
       ],
-      "summary_short": "The ZAMA token cannot be upgraded, as documented",
+      "gapEvidence": {
+        "recordId": "zama-operator-staking-upgradeable-rpc-20261201",
+        "provenance": "rpc_pinned",
+        "easAttested": false,
+        "chain": "ethereum",
+        "blockNumber": 26535283,
+        "baseEasUid": null,
+        "attestedRecord": {
+          "recordId": "zama-token-not-upgradeable-s33",
+          "chain": "ethereum",
+          "blockNumber": 26452373,
+          "baseEasUid": "0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c"
+        }
+      },
+      "summary_short": "Docs: operator staking contracts cannot be upgraded; chain: 18 UUPS proxies",
       "url": "https://pacta.wtf/protocols/zama/",
       "source": "lookup_primary"
     },

@@ -1,7 +1,8 @@
 {
  "evidence": {
   "eas_attested": "Base-EAS-attested Sprint records: on-chain control plane compared with the protocol's documentation.",
-  "rpc_observed": "RPC-pinned records: on-chain control plane pinned at an archive block; documentation not assessed (documentationComparison: not_assessed); not EAS-attested."
+  "rpc_observed": "RPC-pinned records: on-chain control plane pinned at an archive block; documentation not assessed (documentationComparison: not_assessed); not EAS-attested.",
+  "rpc_pinned_surface": "A surface with provenance rpc_pinned inside an eas_attested protocol: an RPC-pinned record (rpc-pinned.json records_in_attested_protocols) compared with the documentation; not EAS-attested, no sprint and no Base EAS UID, and not in the protocol's sprints or baseEasUids."
  },
  "protocols": [
   {
@@ -17968,10 +17969,10 @@
   },
   {
    "badge": {
-    "label": "Aligned · Base EAS",
+    "label": "Delta",
     "live": "https://api.pacta.wtf/v1/badges/zama.svg",
     "svg": "https://pacta.wtf/badges/zama.svg",
-    "tier": "aligned"
+    "tier": "parameter_delta"
    },
    "baseEasUids": [
     "0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c"
@@ -17979,7 +17980,7 @@
    "category": "Fully Homomorphic Encryption Network Token (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "aligned_baseline",
+   "classification": "mixed",
    "controllerAddress": null,
    "controllerKind": null,
    "documentationComparison": "compared",
@@ -17992,12 +17993,12 @@
    },
    "primaryContract": "0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3",
    "relatedContracts": [
-    "0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C",
-    "0x08940bC8944A17E64AA9F5398046ABc75bB26699",
+    "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
     "0x68e20c06F09052949aAee7E454FE5afDC410840f",
     "0xdD7fA0C796b3ca4fc1654F4eFFea5c4E9fF57a23",
     "0x501B0e0463Bd133c877eb242DeeCe1aedaD84F45",
-    "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+    "0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C",
+    "0x08940bC8944A17E64AA9F5398046ABc75bB26699"
    ],
    "slug": "zama",
    "sprints": [
@@ -18012,9 +18013,23 @@
      "classification": "aligned_baseline",
      "id": "zama-token-not-upgradeable-s33",
      "sprint": 33,
-     "surface": "ZAMA token: not a proxy, no upgrade function; operator staking contracts re-checked 1 Dec 2026: UUPS proxies",
+     "surface": "ZAMA token: not a proxy, no upgrade function",
      "targetContract": "0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3",
      "targetLabel": "ZAMA token"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x93da0de7de3d1f62351c99491aea6725942b0392fa8f4220b57abb45dc8ce821",
+     "blockNumber": 26535283,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "easAttested": false,
+     "id": "zama-operator-staking-upgradeable-rpc-20261201",
+     "provenance": "rpc_pinned",
+     "sprint": null,
+     "surface": "OperatorStaking contracts: 18 ERC1967 UUPS proxies owned by Protocol DAO versus governance page non-upgradeable line; ZAMA token and two pausing contracts have no proxy or upgrade function",
+     "targetContract": "0x8305d7c59886462B04C71Ecc5c5C331520C2a8E4",
+     "targetLabel": "OperatorStaking Zama KMS"
     }
    ],
    "targetLabel": "ZAMA token",
@@ -18225,9 +18240,9 @@
  },
  "totals": {
   "badgeTiers": {
-   "aligned": 126,
+   "aligned": 125,
    "docs_updated": 1,
-   "parameter_delta": 49,
+   "parameter_delta": 50,
    "recent_change": 1,
    "rpc_observed": 135,
    "unresolved": 12
@@ -18235,6 +18250,6 @@
   "easAttested": 189,
   "protocols": 324,
   "rpcObserved": 135,
-  "surfaces": 444
+  "surfaces": 445
  }
 }

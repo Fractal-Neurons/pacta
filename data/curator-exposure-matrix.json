@@ -7,22 +7,22 @@
     "timelock_and_onboarding_briefs": 17,
     "base_eas_attested_protocols": 189,
     "grades_breakdown": {
-      "ALIGNED": 126,
-      "DELTA_adverse_gaps": 42,
+      "ALIGNED": 125,
+      "DELTA_adverse_gaps": 43,
       "CHANGED_RECENTLY": 1,
       "DOCS_UPDATED": 1,
       "UNRESOLVED": 12,
       "PROTECTIVE": 7,
       "OBSERVED_rpc_pinned": 135
     },
-    "graph_nodes": 1016,
-    "graph_edges": 880,
+    "graph_nodes": 1018,
+    "graph_edges": 882,
     "collateral_contagion_upstream_edges": 7,
     "flagged_comparisons_breakdown": {
       "historically_flagged": 56,
-      "reviewed": 56,
-      "delta": 42,
-      "clearWeaker": 15,
+      "reviewed": 57,
+      "delta": 43,
+      "clearWeaker": 16,
       "realDifference": 16,
       "bookkeeping": 11,
       "recentChange": 1,
@@ -6659,6 +6659,30 @@
       "recordId": "yo-protocol-approval-registry-owner-admin-safe-s22"
     },
     {
+      "slug": "zama",
+      "name": "Zama",
+      "grade": "DELTA",
+      "easAttested": true,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26535283,
+      "primaryContract": "0x8305d7c59886462B04C71Ecc5c5C331520C2a8E4",
+      "targetLabel": "OperatorStaking Zama KMS",
+      "tokens": [
+        "Zama"
+      ],
+      "baseEasUids": [
+        "0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c"
+      ],
+      "summary_short": "Docs: operator staking contracts cannot be upgraded; chain: 18 UUPS proxies",
+      "url": "https://pacta.wtf/protocols/zama/",
+      "category": "Fully Homomorphic Encryption Network Token (Ethereum)",
+      "surface": "OperatorStaking contracts: 18 ERC1967 UUPS proxies owned by Protocol DAO versus governance page non-upgradeable line; ZAMA token and two pausing contracts have no proxy or upgrade function",
+      "recordId": "zama-operator-staking-upgradeable-rpc-20261201",
+      "recordProvenance": "rpc_pinned"
+    },
+    {
       "slug": "zircuit-staking",
       "name": "Zircuit Staking",
       "grade": "DELTA",
@@ -7996,6 +8020,30 @@
       "category": "Cross-Chain Yield Optimizer Vaults",
       "surface": "Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock",
       "recordId": "yo-protocol-approval-registry-owner-admin-safe-s22"
+    },
+    {
+      "slug": "zama",
+      "name": "Zama",
+      "grade": "DELTA",
+      "easAttested": true,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26535283,
+      "primaryContract": "0x8305d7c59886462B04C71Ecc5c5C331520C2a8E4",
+      "targetLabel": "OperatorStaking Zama KMS",
+      "tokens": [
+        "Zama"
+      ],
+      "baseEasUids": [
+        "0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c"
+      ],
+      "summary_short": "Docs: operator staking contracts cannot be upgraded; chain: 18 UUPS proxies",
+      "url": "https://pacta.wtf/protocols/zama/",
+      "category": "Fully Homomorphic Encryption Network Token (Ethereum)",
+      "surface": "OperatorStaking contracts: 18 ERC1967 UUPS proxies owned by Protocol DAO versus governance page non-upgradeable line; ZAMA token and two pausing contracts have no proxy or upgrade function",
+      "recordId": "zama-operator-staking-upgradeable-rpc-20261201",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "zircuit-staking",

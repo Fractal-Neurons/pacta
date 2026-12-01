@@ -83,7 +83,7 @@ def recent_change_rule():
 
 
 def reviewed():
-    """The single table of the 56 reviewed findings (tools/scorecard_corrections.json reviewedFindings, from the verifier's rulings):
+    """The single table of the 57 reviewed findings (tools/scorecard_corrections.json reviewedFindings, from the verifier's rulings):
     every count, tab, sentence and feed is computed from it."""
     return data()["reviewedFindings"]
 

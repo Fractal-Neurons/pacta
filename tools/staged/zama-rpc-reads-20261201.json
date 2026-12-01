@@ -1,0 +1,467 @@
+{
+ "schema": "pacta.staged_rpc_reads.v1",
+ "description": "Zama, read on 1 December 2026: the Ethereum reads of the dual-RPC proof (both providers at one finalized block, every read pinned by EIP-1898 {blockHash, requireCanonical: true}, responses identical) and three documentation lines quoted verbatim from snapshots taken the same day. Input of tools/apply_rpc_record_zama_20261201.py.",
+ "proof_sha256": "2aa5d9c6a5d8b82b304086ef1eba0e615ee598be28ec2b776a419fba5e1e01e6",
+ "read_at_utc": "2026-12-01T12:48:28Z",
+ "method": "both providers per chain at one finalized block, every read pinned by EIP-1898 {blockHash, requireCanonical: true}, responses compared byte for byte (identical: true on every read below; any disagreement aborts the run)",
+ "providers": [
+  "https://ethereum-rpc.publicnode.com",
+  "https://eth-mainnet.public.blastapi.io"
+ ],
+ "block": {
+  "chain": "ethereum",
+  "number": 26535283,
+  "hash": "0x93da0de7de3d1f62351c99491aea6725942b0392fa8f4220b57abb45dc8ce821",
+  "timestamp_utc": "2026-12-01T12:32:23Z"
+ },
+ "selectors": {
+  "upgradeTo(address)": "0x3659cfe6",
+  "upgradeToAndCall(address,bytes)": "0x4f1ef286",
+  "owner()": "0x8da5cb5b",
+  "protocolStaking()": "0xd1ed025f"
+ },
+ "non_upgradeable_listed": [
+  {
+   "name": "ZAMA token",
+   "address": "0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3",
+   "code_bytes": 8342,
+   "code_keccak": "0xf172c8c96f8ba07e22f43c9bd9f1d3b96d1dbae326c61b388b4fbd7b517f9123",
+   "eip1967": {
+    "impl": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "eip1967_all_empty": true,
+   "push4_upgradeTo": false,
+   "push4_upgradeToAndCall": false
+  },
+  {
+   "name": "PauserSet",
+   "address": "0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C",
+   "code_bytes": 2330,
+   "code_keccak": "0x4c9ce5e15c992461b17a60cb3dcff8915d44cc528ea66e4a7770d35d11b42e0d",
+   "eip1967": {
+    "impl": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "eip1967_all_empty": true,
+   "push4_upgradeTo": false,
+   "push4_upgradeToAndCall": false
+  },
+  {
+   "name": "PauserSetWrapper",
+   "address": "0x08940bC8944A17E64AA9F5398046ABc75bB26699",
+   "code_bytes": 1508,
+   "code_keccak": "0xf74fa407d769e66590c84d1aacfdb78944941871c72403f1f0cbd3569fe10d96",
+   "eip1967": {
+    "impl": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "eip1967_all_empty": true,
+   "push4_upgradeTo": false,
+   "push4_upgradeToAndCall": false
+  }
+ ],
+ "operator_staking_page_rows": [
+  {
+   "name": "Zama",
+   "role": "KMS",
+   "address": "0x8305d7c59886462B04C71Ecc5c5C331520C2a8E4"
+  },
+  {
+   "name": "Dfns",
+   "role": "KMS",
+   "address": "0xB9689c08A634B076849E61Ea4E42AB44aE2e5e2d"
+  },
+  {
+   "name": "Figment",
+   "role": "KMS",
+   "address": "0x8a3Bb2a9B28dAD4230a6dfE17124C398eA6416BF"
+  },
+  {
+   "name": "Fireblocks",
+   "role": "KMS",
+   "address": "0xF1BA887932d7559B3b00a58fE92F36CA8D7751d3"
+  },
+  {
+   "name": "InfStones",
+   "role": "KMS",
+   "address": "0x80c03b5be1417D18bAe68d5a1F0f2A97457b0C3c"
+  },
+  {
+   "name": "Unit410",
+   "role": "KMS",
+   "address": "0xFCAA267679B8364957560d7420E66Bb012013091"
+  },
+  {
+   "name": "LayerZero",
+   "role": "KMS",
+   "address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF"
+  },
+  {
+   "name": "Ledger",
+   "role": "KMS",
+   "address": "0x78F597F1Dcf5dA536745558368c825654A1A044B"
+  },
+  {
+   "name": "Omakase",
+   "role": "KMS",
+   "address": "0xff54739b16576FA5402F211D0b938469Ab9A5f3F"
+  },
+  {
+   "name": "Stake Capital",
+   "role": "KMS",
+   "address": "0xFf021fB13cA64e5354c62c954b949a88cfDEb25E"
+  },
+  {
+   "name": "OpenZeppelin",
+   "role": "KMS",
+   "address": "0x75355a85c6FB9df5f0C80FF54e8747EEe9a0BF57"
+  },
+  {
+   "name": "Etherscan",
+   "role": "KMS",
+   "address": "0x93c931278A2aad1916783F952f94276eA5111442"
+  },
+  {
+   "name": "Conduit",
+   "role": "KMS",
+   "address": "0x50C271E25Ee953DD21E916311db81E228c9Bdb59"
+  },
+  {
+   "name": "Zama",
+   "role": "Coprocessor",
+   "address": "0x5c9401fdA261fDb97188126e130e001DB38F1310"
+  },
+  {
+   "name": "Blockscape",
+   "role": "Coprocessor",
+   "address": "0x126D6B697aD04228657Ba677c71CfE20A8745b03"
+  },
+  {
+   "name": "P2P",
+   "role": "Coprocessor",
+   "address": "0xdB4FE5977d4f78f251C0F821C18C1F7A16Ad3A5e"
+  },
+  {
+   "name": "Artifact",
+   "role": "Coprocessor",
+   "address": "0xf5A0f502C98Df9dC22A4E4f251eC3c75f2aD8098"
+  },
+  {
+   "name": "Luganodes",
+   "role": "Coprocessor",
+   "address": "0xdD7fA0C796b3ca4fc1654F4eFFea5c4E9fF57a23"
+  }
+ ],
+ "operator_staking": [
+  {
+   "name": "Zama KMS",
+   "address": "0x8305d7c59886462B04C71Ecc5c5C331520C2a8E4",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Dfns KMS",
+   "address": "0xB9689c08A634B076849E61Ea4E42AB44aE2e5e2d",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Figment KMS",
+   "address": "0x8a3Bb2a9B28dAD4230a6dfE17124C398eA6416BF",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Fireblocks KMS",
+   "address": "0xF1BA887932d7559B3b00a58fE92F36CA8D7751d3",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "InfStones KMS",
+   "address": "0x80c03b5be1417D18bAe68d5a1F0f2A97457b0C3c",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Unit410 KMS",
+   "address": "0xFCAA267679B8364957560d7420E66Bb012013091",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "LayerZero KMS",
+   "address": "0x9b5Cd13b8eFbB58Dc25A05CF411D8056058aDFfF",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Ledger KMS",
+   "address": "0x78F597F1Dcf5dA536745558368c825654A1A044B",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Omakase KMS",
+   "address": "0xff54739b16576FA5402F211D0b938469Ab9A5f3F",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Stake Capital KMS",
+   "address": "0xFf021fB13cA64e5354c62c954b949a88cfDEb25E",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "OpenZeppelin KMS",
+   "address": "0x75355a85c6FB9df5f0C80FF54e8747EEe9a0BF57",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Etherscan KMS",
+   "address": "0x93c931278A2aad1916783F952f94276eA5111442",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Conduit KMS",
+   "address": "0x50C271E25Ee953DD21E916311db81E228c9Bdb59",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0xe9b176CCaA8840DC3b3567bb83e2cD2a6c36F4Ab",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Zama Coprocessor",
+   "address": "0x5c9401fdA261fDb97188126e130e001DB38F1310",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Blockscape Coprocessor",
+   "address": "0x126D6B697aD04228657Ba677c71CfE20A8745b03",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "P2P Coprocessor",
+   "address": "0xdB4FE5977d4f78f251C0F821C18C1F7A16Ad3A5e",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Artifact Coprocessor",
+   "address": "0xf5A0f502C98Df9dC22A4E4f251eC3c75f2aD8098",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x00000000000000000000000068e20c06f09052949aaee7e454fe5afdc410840f",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  },
+  {
+   "name": "Luganodes Coprocessor",
+   "address": "0xdD7fA0C796b3ca4fc1654F4eFFea5c4E9fF57a23",
+   "code_bytes": 170,
+   "code_keccak": "0x864cc9ad53b338b82da1f7cab85ab0b3d5c8861acb422b6fec63cf36234f36a6",
+   "eip1967": {
+    "impl": "0x000000000000000000000000501b0e0463bd133c877eb242deece1aedad84f45",
+    "admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "beacon": "0x0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "implementation": "0x501B0e0463Bd133c877eb242DeeCe1aedaD84F45",
+   "owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3",
+   "protocolStaking": "0x7147485b892158f2B875f7aC5Ea48A9937C66AE8",
+   "protocolStaking_owner": "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+  }
+ ],
+ "implementations": [
+  {
+   "address": "0x501B0e0463Bd133c877eb242DeeCe1aedaD84F45",
+   "code_bytes": 24534,
+   "code_keccak": "0x134c924c659900df1a15b2731f948831f670e8ba68fedd57174150fd8805f07f",
+   "push4_upgradeToAndCall": true,
+   "push4_upgradeTo": false
+  },
+  {
+   "address": "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+   "code_bytes": 24220,
+   "code_keccak": "0xb0ab328f77cbe2b925279bbbe0ae78516cdc37580c467867a53e46f39f04f6ae",
+   "push4_upgradeToAndCall": true,
+   "push4_upgradeTo": false
+  }
+ ],
+ "docs": [
+  {
+   "url": "https://docs.zama.org/protocol/protocol-apps/governance/governance.md",
+   "snapshot_sha256": "c72bdf600cd781a39cafa11fe28b92e7c45fb25cb8b912529b51e0d1517cef3d",
+   "line": 118,
+   "text": "**Some contracts cannot be upgraded**: $ZAMA token, operator staking contracts, pauser contracts"
+  },
+  {
+   "url": "https://docs.zama.org/protocol/protocol-apps/staking.md",
+   "snapshot_sha256": "b5b6771c416236bdac1df3ce8c6d1ac37c79549b8be72abd3644ead8d321018e",
+   "line": 881,
+   "text": "The `ProtocolStaking` and `OperatorStaking` contracts are upgradeable using the **UUPS (Universal Upgradeable Proxy Standard)** with 2-step ownership transfer. Only the owner can upgrade these contracts."
+  },
+  {
+   "url": "https://docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum.md",
+   "snapshot_sha256": "bf3ed6cdd6fe0283ce332e200f45ffc5ac02a88973e7cda598130aa4b057ae30",
+   "line": 87,
+   "text": "| Protocol DAO           | [`0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3`](https://eth.blockscout.com/address/0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3) |"
+  }
+ ]
+}

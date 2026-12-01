@@ -14,9 +14,9 @@
  ],
  "sources": {
   "sha256": {
-   "protocols.json": "994fba95e1a96688473562928c3c37c3faad00b6596400dd32bc64f77d867203",
-   "index.json": "791eb7b139f27d7b8f3f1bb5153bfd4bdea8aaf4dd515dd9b64dea48618308a1",
-   "rpc-pinned.json": "ae7c74d3783a44a9ec395a8ceee7cb05491a0e84b7351edddd7eba6c32882836",
+   "protocols.json": "4b0d670bcd0e01d5bab37b655e56ec6573ff62ce7b7237baec073b77aa50ec63",
+   "index.json": "65e902ff5af7aead2af1f0a1a47169a480454d306f308c2d055255b263eb8c2f",
+   "rpc-pinned.json": "eeb0aa890745b1116ba219f5f35c208f60c14dcafc9dfe1426ed1e1f5b677f4c",
    "graph_dependencies.json": "c32f718b692f497f33bd8e50e300b883ae1ce3316215fb5e2d01f2c235bff4fa",
    "graph_controller_facts.json": "2c8f996ca52268e2bb65b65339774b642e5de63153e2f5f90beb69bb0f9b70ff"
   },
@@ -355,17 +355,17 @@
  ],
  "counts": {
   "protocols": 324,
-  "nodes": 1016,
+  "nodes": 1018,
   "nodes_by_kind": {
    "protocol": 324,
-   "controller": 589,
-   "control_plane_gap": 66,
+   "controller": 590,
+   "control_plane_gap": 67,
    "eas_attestation": 37
   },
-  "edges": 880,
+  "edges": 882,
   "edges_by_relation": {
-   "governed_by_controller": 594,
-   "exhibits_control_plane_gap": 66,
+   "governed_by_controller": 595,
+   "exhibits_control_plane_gap": 67,
    "attested_by_base_eas": 213,
    "collateral_contagion_upstream": 7
   },
@@ -1987,6 +1987,11 @@
    "id": "pacta-ctrl-ethereum-8290333c",
    "kind": "controller",
    "text": "Ankr Network 0x8290..EDD4 [Ethereum 1, primary/checked] owner(); documented at www.ankr.com/docs."
+  },
+  {
+   "id": "pacta-ctrl-ethereum-8305d7c5",
+   "kind": "controller",
+   "text": "OperatorStaking Zama KMS 0x8305..a8E4 [Ethereum 1, checked] no direct read."
   },
   {
    "id": "pacta-ctrl-ethereum-8306300f",
@@ -3827,6 +3832,11 @@
    "id": "pacta-gap-yo-protocol-approval-registry-owner-admin-safe-s22",
    "kind": "control_plane_gap",
    "text": "Control-plane gap yo-protocol-approval-registry-owner-admin-safe-s22: YO Protocol — Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock. Observed: YoApprovalRegistry 0xB4b3..7021: owner() = YO Admin Multisig 0x67b6..FCd2 (4-of-6 Safe, v1.4.1, no modules), not the YO Timelock 0x38cE..6F48; pendingOwner() = 0; not a proxy (Sourcify exact match). It is the approvalRegistry() of yoETH 0x3A43..9De7 and yoUSD 0x0000..8a65; the Pool, BridgeRoute, MorphoMarket, SwapPair and ERC4626Vault registries are also owned directly by the Admin Multisig. Documented: docs.yo.xyz (YO V2 Security Framework): 'Approval Registry: Onchain, timelocked caps on how much of each asset a vault may approve to each contract' and 'Every path a dollar can take is written into immutable adapters and timelocked registries' Sprint 22, Base block 58315414."
+  },
+  {
+   "id": "pacta-gap-zama-operator-staking-upgradeable-rpc-20261201",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap zama-operator-staking-upgradeable-rpc-20261201: Zama — OperatorStaking contracts: 18 ERC1967 UUPS proxies owned by Protocol DAO versus governance page non-upgradeable line; ZAMA token and two pausing contracts have no proxy or upgrade function. Observed: All 18 OperatorStaking contracts the addresses page lists are upgradeable ERC1967 proxies owned by the Protocol DAO. Read on 1 December 2026 at finalized Ethereum block 26,535,283 (two RPC providers, identical responses): each is a 170-byte proxy (EIP-1967 implementation slot set, admin and beacon slots empty); 17 point to implementation 0x68e2..840f and 1 (Luganodes Coprocessor 0xdD7f..7a23) to 0x501B..4F45; both implementations hold upgradeToAndCall(address,bytes), and owner() of every one is the Protocol DAO 0x… Documented: '**Some contracts cannot be upgraded**: $ZAMA token, operator staking contracts, pauser contracts' (docs.zama.org/protocol/protocol-apps/governance/governance.md, read on 1 December 2026; at Sprint 33 the line read '**Some contracts cannot be upgraded**: $ZAMA token'); 'The `ProtocolStaking` and `O… RPC-pinned, not EAS-attested, Ethereum block 26535283."
   },
   {
    "id": "pacta-gap-zircuit-staking-safe-threshold-s28",
@@ -15731,6 +15741,41 @@
     "summary_sha256_hex": "a6a933827b5c74a6d1839d747fd3d09b8c6b3ef11c278f7b395ca18aa26da35b"
    },
    "content_hash": "7eee0411e64854b62dec1aca081e53980310294175805c023b9ac0aab396c300"
+  },
+  {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-zama->pacta-gap-zama-operator-staking-upgradeable-rpc-20261201",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-zama",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-zama-operator-staking-upgradeable-rpc-20261201",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-zama->pacta-gap-zama-operator-staking-upgradeable-rpc-20261201",
+    "protocol_slug": "zama",
+    "surface_id": "zama-operator-staking-upgradeable-rpc-20261201",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "8305d7c59886462b04c71ecc5c5c331520c2a8e4",
+    "block_number": 26535283,
+    "block_hash_hex": "93da0de7de3d1f62351c99491aea6725942b0392fa8f4220b57abb45dc8ce821",
+    "surface": "OperatorStaking contracts: 18 ERC1967 UUPS proxies owned by Protocol DAO versus governance page non-upgradeable line; ZAMA token and two pausing contracts have no proxy or upgrade function",
+    "observed_delay_seconds": null,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "9564c678abc998b17bfe7d24026f3d52e698e896fd45c84f52e21fcdb4f602ad"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-zircuit-staking->pacta-gap-zircuit-staking-safe-threshold-s28",
@@ -41515,6 +41560,45 @@
    "content_hash": "da2d1bcfbb6b1de54a188e65ad4e431499d8f62ef7266b2dc1040a195bd697b4"
   },
   {
+   "edge_key": "governed_by_controller:pacta-proto-zama->pacta-ctrl-ethereum-8305d7c5",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-zama",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-8305d7c5",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-zama->pacta-ctrl-ethereum-8305d7c5",
+    "protocol_slug": "zama",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "8305d7c59886462b04c71ecc5c5c331520c2a8e4",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "zama-operator-staking-upgradeable-rpc-20261201"
+    ],
+    "target_labels": [
+     "OperatorStaking Zama KMS"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_pinned",
+    "badge_tier": "parameter_delta",
+    "observed_controller": null
+   },
+   "content_hash": "e9114216ba1d2afd53bf95a43e47e93896d6766f0cd618df3e4d18ea4d6f6e90"
+  },
+  {
    "edge_key": "governed_by_controller:pacta-proto-zama->pacta-ctrl-ethereum-a12cc123",
    "relation": "governed_by_controller",
    "direction": "directed",
@@ -41549,7 +41633,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 8342,
@@ -41559,7 +41643,7 @@
      "zama-control-plane"
     ]
    },
-   "content_hash": "e7173815fc14648a25f95037f92ad4f1411ffffdeed27abe2152045a4afdadc4"
+   "content_hash": "3c0d143cfcd5c71685364000b09cfb85fedc83583ad93ea71dbee843ecfcd58b"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-zerobase-cedefi->pacta-ctrl-ethereum-a14f2013",
@@ -41872,5 +41956,5 @@
    "content_hash": "05ef371295b62fdb44d9ca5283d2bb88c8b04b97efbd3cd97341b187a3797141"
   }
  ],
- "manifest_sha256": "4596356381b5c8320297ed5fbe864f0012256d309603133bdd6e25472057e18e"
+ "manifest_sha256": "2ea433cce8330f404d14711ed29f1978a3d704cfc2083b4a7525e1c0df72d63e"
 }

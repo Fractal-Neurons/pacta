@@ -48,7 +48,8 @@ LEADERBOARD = os.path.join(ROOT, "bounties", "leaderboard.json")
 STAGED = os.path.join(HERE, "staged", f"sprint-{SPRINT}-records.json")
 INDEX = os.path.join(ROOT, "docs", "api", "v1", "index.json")
 PINNED = os.path.join(ROOT, "docs", "api", "v1", "rpc-pinned.json")
-FACTS = os.path.join(HERE, "graph_controller_facts.json")
+IN_ATTESTED = "records_in_attested_protocols"   # rpc-pinned.json: RPC-pinned records of EAS-attested protocols (kept by every Sprint)
+FACTS =os.path.join(HERE, "graph_controller_facts.json")
 HEX32 = re.compile(r"0x[0-9a-f]{64}")
 # radar briefs first published with this Sprint (tools/briefs_decoded.json + build_site.BRIEFS; the radar refresh lists them)
 NEW_BRIEFS = ("lombard-op-0xd07f",)
@@ -342,6 +343,13 @@ def publish_pinned(staged):
         fail("rpc-pinned.json: protocols list and records disagree", 1)
     by = {c: sum(e["chain"] == c for e in p["entries"]) for c in ("ethereum", "base")}
     p["summary"] = {"protocols": len(p["protocols"]), "records": len(p["entries"]), **by}
+    # the RPC-pinned records of EAS-attested protocols (records_in_attested_protocols, 1 Dec 2026) are not this Sprint's RPC-pinned
+    # protocols: their section stays exactly as published (never re-pinned, converted or dropped here) and keeps its summary count
+    if IN_ATTESTED in p:
+        ria = p[IN_ATTESTED]["entries"]
+        if {e["slug"] for e in ria} & ({e["slug"] for e in p["entries"]} | converted):
+            fail(f"rpc-pinned.json: a {IN_ATTESTED} record names an RPC-pinned or converted protocol", 1)
+        p["summary"][IN_ATTESTED] = len(ria)
     p["description"] = sub_once(p["description"], r"observations of \d+ protocols \(\d+ Ethereum, \d+ Base\)",
                                 f"observations of {len(p['protocols'])} protocols ({by['ethereum']} Ethereum, {by['base']} Base)", "rpc-pinned description")
     note = (f" Sprint {SPRINT} published {len(rp['entries'])} further protocols here (bulk harvester v2.0 promotion, documentation not "

@@ -455,8 +455,10 @@ var row = el("tr", { "class": "sc-row", "data-slug": slug, "data-name": String(c
 el("td", {}, [el("span", { "class": "pid" }, pidKids), el("span", { "class": "sc-chain", text: subMeta })]), el("td", {}, [gradePill(card)]),
 el("td", {}, ros ? [ros] : [String(SC_GRADE[card.grade] || "")]), el("td", { "class": "sc-find", text: String(card.summary_short || card.finding || "") }),
 el("td", { "class": "sc-chev" }, [el("span", { "class": "chev", "aria-hidden": "true" }, [svgIcon("m6 9 6 6 6-6")])])]);
-var p = card.probe || {}, n = card.records;
+var p = card.probe || {}, nr = card.rpcPinnedRecords || 0, n = card.records - nr;
 var noun = eas ? (n === 1 ? "attested check" : "attested checks") : (n === 1 ? "block-pinned check" : "block-pinned checks");
+var blk = nr ? card.attestedPinnedBlock : card.pinnedBlock;
+var rp = nr ? " · plus " + nr + " " + (nr === 1 ? "check" : "checks") + " RPC-pinned at block #" + num(card.rpcPinnedBlock) + " (not EAS-attested)" : "";
 var live = el("div", { "class": "sc-live", "data-probe-chain": String(p.chain || ""), "data-probe-target": String(p.target_contract || ""),
 "data-probe-kind": String(p.check_type || ""), "data-probe-sos": String(p.selector_or_slot || ""), "data-probe-data": String(p.repro_calldata || ""),
 "data-probe-sig": String(p.call_signature || "") });
@@ -464,7 +466,7 @@ var big = rosette(card.factors || [], 72, card.name, true);
 var dr = el("div", { "class": "sc-dr" }, [
 el("div", { "class": "sc-ros" }, [big, el("span", { "class": "sc-meta", text: "Hover or focus a slice" })]),
 el("div", {}, [scEvidence(card), factorList(card)]),
-el("p", { "class": "sc-meta", text: (eas ? "Base EAS attested" : "Observed, not EAS-attested") + " · " + n + " " + noun + " · pinned block #" + num(card.pinnedBlock) }),
+el("p", { "class": "sc-meta", text: (eas ? "Base EAS attested" : "Observed, not EAS-attested") + " · " + n + " " + noun + " · pinned block #" + num(blk) + rp }),
 live]);
 if (p.target_contract) dr.appendChild(term(castCmd(p), "Reproduce on any archive node", "Copy the cast reproduction for " + String(card.name)));
 dr.appendChild(el("p", { "class": "links" }, [arrowLink({ href: pre + "protocols/" + slug + "/" }, "Full scorecard for " + String(card.name))]));
@@ -2226,6 +2228,10 @@ return trimmed ? wholeFmt + "." + trimmed : wholeFmt;
 function verdictGradeFromScore(sc) {
 return sc <= 20 ? "A" : sc <= 40 ? "B" : sc <= 60 ? "C" : sc <= 80 ? "D" : "F";
 }
+function wlRpcGapEvidence(x) {
+var g = x && x.gapEvidence;
+return g && typeof g === "object" && g.provenance === "rpc_pinned" && g.easAttested === false && /^\d+$/.test(String(g.blockNumber)) ? g : null;
+}
 function buildWalletExposureResult(wallet, custody, blocks, positions, protosMap, extra) {
 var rank = { DELTA: 0, OBSERVED: 1, PROTECTIVE: 2, ALIGNED: 3 };
 var allPos = positions.slice().sort(function (a, b) {
@@ -2258,8 +2264,9 @@ var head = total === 0
 var flagged = allPos.filter(function (p) { return p.status === "DELTA" || p.status === "OBSERVED"; });
 var allBreakdowns = flagged.map(function (item) {
 var pr = (protosMap && protosMap[item.slug]) || {};
-var uid0 = (item.baseEasUids && item.baseEasUids[0]) || null;
-return {
+var gev = item.status === "DELTA" ? wlRpcGapEvidence(pr) : null;
+var uid0 = gev ? null : (item.baseEasUids && item.baseEasUids[0]) || null;
+var b = {
 slug: item.slug,
 protocolName: item.protocolName,
 status: item.status,
@@ -2267,7 +2274,7 @@ chain: item.chain,
 tokenAddress: item.tokenAddress,
 symbol: item.symbol,
 formattedBalance: item.formattedBalance,
-pinnedBlock: item.pinnedBlock,
+pinnedBlock: gev ? gev.blockNumber : item.pinnedBlock,
 documentedDelaySeconds: item.documentedDelaySeconds,
 observedDelaySeconds: item.observedDelaySeconds,
 controllerAddress: pr.controllerAddress || null,
@@ -2278,6 +2285,8 @@ scorecardUrl: item.scorecardUrl,
 summaryShort: pr.summary_short || "",
 whatDiffers: pr.whatDiffers || { changed: [], matched: [] }
 };
+if (gev) b.gapEvidence = gev;
+return b;
 });
 var deltas = allBreakdowns.filter(function (b) { return b.status === "DELTA"; });
 var topGap = deltas.length > 0 ? deltas[0] : null;
@@ -2539,11 +2548,14 @@ card.appendChild(emptyRow);
 var tg = r.topAdverseGapPreview;
 if (tg) {
 var gapBox = el("div", { "class": "wl-top-gap", "data-wallet-top-gap": tg.slug });
+var gev = wlRpcGapEvidence(tg), chLbl = function (c) { return c === "base" ? "Base" : "Ethereum"; };
+var gapBlock = gev ? gev.blockNumber : tg.pinnedBlock;
 var gapHead = el("div", { "class": "wl-gap-head" }, [
 el("span", { "class": "wl-gap-k mono", text: "#1 HIGHEST-URGENCY HELD GAP \u00b7 FREE FULL BREAKDOWN" }),
 el("span", { "class": "wl-gap-links" }, [
-tg.pinnedBlock ? el("span", { "class": "mono", text: (tg.chain === "base" ? "Base" : "Ethereum") + " #" + num(tg.pinnedBlock) }) : "",
-tg.easScanUrl ? arrowLink({ href: tg.easScanUrl, target: "_blank", rel: "noopener" }, "Base EAS", "up-right") : "",
+gapBlock ? el("span", { "class": "mono", text: chLbl(gev ? gev.chain : tg.chain) + " #" + num(gapBlock) }) : "",
+gev ? el("span", { "class": "pf-st-pill wl-gap-basis", "data-gap-basis": "rpc_pinned", text: "RPC-pinned \u00b7 not EAS-attested" })
+: tg.easScanUrl ? arrowLink({ href: tg.easScanUrl, target: "_blank", rel: "noopener" }, "Base EAS", "up-right") : "",
 arrowLink({ href: siteUrl(tg.scorecardUrl || ("https://pacta.wtf/protocols/" + tg.slug + "/")) }, "Scorecard")
 ])
 ]);
@@ -2562,6 +2574,12 @@ gapBox.appendChild(el("p", { "class": "wl-gap-line wl-gap-changed", text: "Chang
 }
 if (Array.isArray(wd.matched) && wd.matched.length) {
 gapBox.appendChild(el("p", { "class": "wl-gap-line wl-gap-matched", text: wdLine("Matched", wd.matched[0], wd) }));
+var ar = gev && gev.attestedRecord;
+if (ar && ar.recordId === wd.matched[0].recordId && /^0x[0-9a-fA-F]{64}$/.test(String(ar.baseEasUid || "")) && /^\d+$/.test(String(ar.blockNumber))) {
+gapBox.appendChild(el("p", { "class": "wl-gap-line wl-gap-matched wl-gap-ev", "data-gap-matched-record": String(ar.recordId) }, [
+"Matched record: " + chLbl(ar.chain) + " #" + num(ar.blockNumber) + " \u00b7 ",
+el("span", { "class": "wl-gap-links" }, [arrowLink({ href: "https://base.easscan.org/attestation/view/" + ar.baseEasUid, target: "_blank", rel: "noopener" }, "Base EAS", "up-right")])]));
+}
 }
 card.appendChild(gapBox);
 }
@@ -3599,7 +3617,8 @@ function scEvidence(card) {
 var ev = card.evidence || {}, eas = card.easAttested !== false;
 return el("div", { "class": "sc-ev" }, [
 el("p", { "class": "sc-full" }, [el("b", { text: "Docs say: " }), plainText(ev.documented)]),
-el("p", { "class": "sc-full" }, [el("b", { text: eas ? "Chain says: " : "Chain (pinned; docs not compared): " }), plainText(ev.observed || card.finding)])]);
+el("p", { "class": "sc-full" }, [el("b", { text: !eas ? "Chain (pinned; docs not compared): " : ev.provenance === "rpc_pinned"
+? "Chain says (RPC-pinned, not EAS-attested): " : "Chain says: " }), plainText(ev.observed || card.finding)])]);
 }
 function liveSettled(ok, blk) {
 $$("[data-live-pending]").forEach(function (n) { n.removeAttribute("data-live-pending"); });

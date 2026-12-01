@@ -451,7 +451,7 @@
    "pinnedBlock": 59847352,
    "leadRecord": "seamless-community-guardian-safe-2-of-3-s35",
    "headline": "Community Guardian Safe: 2-of-3 at the retained Base observation",
-   "explanatorySentence": "At Base block 59,847,352, the Community Guardian Safe required 2 of 3 owners and held the short governance timelock cancellation role; a re-check on 1 December 2026 at finalized Base block 64,689,602 reads the same. docs.seamlessprotocol.com now redirects to X; Seamless's public GitHub documentation describes a 3/6 multi-sig, while the governance specification it links describes a 3 of 5 Safe, so the documented threshold is not settled and a current document breach is not established.",
+   "explanatorySentence": "At Base block 59,847,352, the Community Guardian Safe required 2 of 3 owners and held the short governance timelock cancellation role; a re-check on 1 December 2026 at finalized Base block 64,689,602 reads the same. On 1 December 2026 docs.seamlessprotocol.com redirects to X without serving a documentation site; Seamless's public GitHub documentation (a 3/6 multi-sig) is not linked from a live Seamless docs site as canonical, and the governance specification it links (“will utilize” a 3 of 5 Safe) is a design specification, not a statement of the live deployment. On-chain execution of the Base Safe requires 2 of 3 owners, but which document Seamless currently publishes as canonical is unverified, so a current document breach is not established.",
    "summaryShort": "Guardian Safe still 2-of-3 on 1 Dec; its docs say 3/6, the linked spec 3 of 5",
    "rulingsSource": "rulings.json",
    "factorOverrides": {
@@ -530,7 +530,7 @@
   "text": "Any finding observed within 48 hours of an on-chain change carries Changed recently (changed on chain recently; documents not yet updated) and is re-checked after 72 hours before it counts as a Delta. When the 72-hour window elapses, the protocol is due for a fresh chain-and-documentation re-read; expiry never reinstates Delta without that re-read."
  },
  "reviewedFindings": {
-  "source": "independent verifier rulings, 21 November 2026 (copied verbatim; sourceSha256 is the rulings file); 25 November 2026 update: 40-acres-base moves from Delta (weaker protection) to Unresolved: the documentation sentence it was compared against is no longer published (prior snapshot last seen 24 November 2026)",
+  "source": "independent verifier rulings, 21 November 2026 (copied verbatim; sourceSha256 is the rulings file); 25 November 2026 update: 40-acres-base moves from Delta (weaker protection) to Unresolved: the documentation sentence it was compared against is no longer published (prior snapshot last seen 24 November 2026); 1 December 2026 update: zama joins as a Delta (weaker protection than documented: its governance page lists the operator staking contracts as contracts that cannot be upgraded, while on chain their owner can upgrade them), by the ruling on the request of 30 November 2026, on an RPC-pinned record of 1 December 2026 (not EAS-attested); the full-catalogue counts move with it (Aligned -1, Delta +1)",
   "sourceSha256": "3af3a50247e1030628f70069f4974c1533f7eb1f4819bfdcc9aa62db15e9df25",
   "partition": {
    "40-acres-base": "unresolved",
@@ -588,6 +588,7 @@
    "yearn-v3": "recent_change",
    "yieldnest": "delta",
    "yo-protocol": "unresolved",
+   "zama": "delta",
    "zircuit-staking": "delta"
   },
   "deltaGroups": {
@@ -606,6 +607,7 @@
     "treehouse-tree-teth",
     "uniswap-governance-timelock",
     "usual-money-usd0-usd0",
+    "zama",
     "zircuit-staking"
    ],
    "real_difference": [
@@ -641,26 +643,26 @@
    ]
   },
   "counts": {
-   "delta": 42,
+   "delta": 43,
    "recent_change": 1,
    "unresolved": 12,
    "docs_updated": 1
   },
   "deltaSubcounts": {
-   "clear_weaker": 15,
+   "clear_weaker": 16,
    "real_difference": 16,
    "bookkeeping": 11
   },
   "fullCatalogueCounts": {
-   "aligned": 126,
+   "aligned": 125,
    "protective": 7,
-   "delta": 42,
+   "delta": 43,
    "recent_change": 1,
    "docs_updated": 1,
    "unresolved": 12,
    "observed": 135
   },
-  "homeRadarSentence": "Of 56 reviewed findings, 42 are Deltas (15 weaker protections, 16 other differences and 11 bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; these statuses use retained chain observations.",
+  "homeRadarSentence": "Of 57 reviewed findings, 43 are Deltas (16 weaker protections, 16 other differences and 11 bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; these statuses use retained chain observations.",
   "labels": {
    "clear_weaker": "Weaker protection than documented",
    "real_difference": "Other difference needing explanation",
@@ -672,11 +674,6 @@
   "recordOverrides": {
    "wormhole-core-ntt-eth-upgrade-governance-s25": {
     "surface": "Upgrades: guardian-signed governance messages only, EIP-1967 admin slot = 0x0 (upgrades governed by 13-of-19 Guardian VAA via submitContractUpgrade)"
-   },
-   "zama-token-not-upgradeable-s33": {
-    "surface": "ZAMA token: not a proxy, no upgrade function; operator staking contracts re-checked 1 Dec 2026: UUPS proxies",
-    "documented_reference": "Updated by 1 December 2026: '**Some contracts cannot be upgraded**: $ZAMA token, operator staking contracts, pauser contracts' (docs.zama.org/protocol/protocol-apps/governance/governance.md; at Sprint 33 the line read '**Some contracts cannot be upgraded**: $ZAMA token'); 'The `ProtocolStaking` and `OperatorStaking` contracts are upgradeable using the **UUPS (Universal Upgradeable Proxy Standard)** with 2-step ownership transfer. Only the owner can upgrade these contracts.' (docs.zama.org/protocol/protocol-apps/staking.md); '| Zama Token       | [`0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3`]' (docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum.md)",
-    "onchain_observed": "ZAMA token 0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3 (Ethereum; not a proxy: EIP-1967 implementation, admin and beacon slots all empty; verified source): totalSupply() = 11,391,483,307.90. The runtime code holds no selector of mint(uint256), upgradeTo(address), upgradeToAndCall(address,bytes). This record checks the upgrade claim only: minting is role-gated in the token (documented as staking rewards). This Sprint 33 record, attested on Base EAS, pins the ZAMA token at Ethereum block 26,452,373. Re-checked 1 December 2026 at finalized Ethereum block 26,535,283 (two RPC providers, identical responses): the ZAMA token and the two contracts the addresses page lists under Pausing, 0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C and 0x08940bC8944A17E64AA9F5398046ABc75bB26699, have all three EIP-1967 slots empty and no upgradeTo(address) or upgradeToAndCall(address,bytes) selector. All 18 OperatorStaking contracts the addresses page lists are 170-byte ERC1967 proxies: 17 point to implementation 0x68e20c06F09052949aAee7E454FE5afDC410840f and 1 (Luganodes Coprocessor 0xdD7fA0C796b3ca4fc1654F4eFFea5c4E9fF57a23) to 0x501B0e0463Bd133c877eb242DeeCe1aedaD84F45; both implementations hold upgradeToAndCall(address,bytes), and owner() of every one is the Protocol DAO 0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3, the same as their ProtocolStaking contracts' owner(). The operator staking contracts are upgradeable by their owner, as the staking page states, not as the governance page's updated line states."
    }
   },
   "factorOverrides": {

@@ -1,7 +1,7 @@
 {
  "schema": "pacta.request_resolutions.v1",
- "updated_at": "2026-12-01T15:22:07Z",
- "note": "Two reports came in from outside on 30 November 2026. The request queue is unscheduled: each entry records what was reported and what Pacta verified, on the dates given.",
+ "updated_at": "2026-12-01T18:30:00Z",
+ "note": "Two reports came in from outside on 30 November 2026. The public request queue is unscheduled: each entry records what was reported and what Pacta checked, on the dates given.",
  "items": [
   {
    "request_id": "REQ-2026-d4da343e",
@@ -13,9 +13,10 @@
    "chain": "ethereum",
    "request_type": "doc_or_data_discrepancy",
    "submitted_claim_summary": "Pacta's Zama upgradeability record no longer matches Zama's current documentation.",
-   "verified_finding": "Zama's governance page now says the ZAMA token, the operator staking contracts and the pauser contracts cannot be upgraded (at Sprint 33 it named the token only), while its staking page says the OperatorStaking contracts are upgradeable (UUPS) by their owner. At finalized Ethereum block 26,535,283 (1 December 2026, two RPC providers with identical responses): the ZAMA token 0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3 and the pausing contracts PauserSet 0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C and PauserSetWrapper 0x08940bC8944A17E64AA9F5398046ABc75bB26699 are not proxies and hold no upgrade function; all 18 listed OperatorStaking contracts are ERC1967 proxies (17 to implementation 0x68e20c06F09052949aAee7E454FE5afDC410840f, 1 to 0x501B0e0463Bd133c877eb242DeeCe1aedaD84F45), both implementations hold upgradeToAndCall, and owner() of each is the Protocol DAO 0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3. The chain matches the staking page, not the governance page's new line.",
-   "status": "verified_updated_in_staged_release",
-   "action_taken": "The Zama record's documented reference and on-chain observation now quote both pages and the 1 December 2026 reading; the Sprint 33 attested record (ZAMA token, Ethereum block 26,452,373) is unchanged."
+   "verified_finding": "Zama's governance page on 1 December 2026 says the ZAMA token, the operator staking contracts and the pauser contracts cannot be upgraded (at Sprint 33 it named the token only), while its staking page says the OperatorStaking contracts are upgradeable (UUPS) by their owner. At finalized Ethereum block 26,535,283 (1 December 2026, two RPC providers with identical responses): the ZAMA token 0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3 and the pausing contracts PauserSet 0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C and PauserSetWrapper 0x08940bC8944A17E64AA9F5398046ABc75bB26699 are not proxies and hold no upgrade function; all 18 listed OperatorStaking contracts are ERC1967 proxies (17 to implementation 0x68e20c06F09052949aAee7E454FE5afDC410840f, 1 to 0x501B0e0463Bd133c877eb242DeeCe1aedaD84F45), both implementations hold upgradeToAndCall, and owner() of each is the Protocol DAO 0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3. The chain matches the staking page, not the governance page's new line.",
+   "status": "checked_record_updated",
+   "status_label": "Checked 1 Dec 2026, record updated",
+   "action_taken": "Zama's status changed from Aligned to Delta: a new RPC-pinned record (not EAS-attested) of the 18 OperatorStaking contracts at finalized Ethereum block 26,535,283 records the difference between the governance page and the chain. The Sprint 33 record attested on Base EAS (ZAMA token, Ethereum block 26,452,373) is unchanged."
   },
   {
    "request_id": "REQ-2026-41721446",
@@ -27,9 +28,10 @@
    "chain": "base",
    "request_type": "doc_or_data_discrepancy",
    "submitted_claim_summary": "Pacta's Seamless guardian record differs from Seamless's documentation.",
-   "verified_finding": "docs.seamlessprotocol.com now redirects to x.com/SeamlessFi and serves no documentation site. Seamless's public GitHub documentation describes the Community Guardian as a 3/6 multi-sig, while the governance specification it links (spec.md, line 47) describes a 3 of 5 Safe. At finalized Base block 64,689,602 (1 December 2026, two RPC providers with identical responses) the Guardian Safe 0xA1b5f2cc9B407177CD8a4ACF1699fa0b99955A22 requires 2 of 3 owners, has no guard and no module, and holds CANCELLER_ROLE on the short governance timelock 0x639d2dD24304aC2e6A691d8c1cFf4a2665925fee.",
-   "status": "verified_updated_in_staged_release",
-   "action_taken": "Seamless stays Unresolved at its pinned Base block 59,847,352; its explanation, one-line summary, documented reference and on-chain observation now record the 1 December 2026 re-check and the two documented thresholds."
+   "verified_finding": "On 1 December 2026 docs.seamlessprotocol.com redirects to x.com/SeamlessFi and serves no documentation site. Seamless's public GitHub documentation, which is not linked from a live Seamless docs site as canonical, describes the Community Guardian as a 3/6 multi-sig, while the governance specification it links (spec.md, line 47) says the multisig “will utilize” a 3 of 5 Safe: a design specification, not a statement of the live deployment. At finalized Base block 64,689,602 (1 December 2026, two RPC providers with identical responses) the Guardian Safe 0xA1b5f2cc9B407177CD8a4ACF1699fa0b99955A22 requires 2 of 3 owners, has no guard and no module, and holds CANCELLER_ROLE on the short governance timelock 0x639d2dD24304aC2e6A691d8c1cFf4a2665925fee. Which document Seamless currently publishes as canonical is unverified.",
+   "status": "checked_unresolved_unverified_docs",
+   "status_label": "Checked 1 Dec 2026, unresolved (canonical docs unverified)",
+   "action_taken": "Seamless stays Unresolved at its pinned Base block 59,847,352; its explanation, one-line summary, documented reference and on-chain observation record the 1 December 2026 re-check, the two documented thresholds and why neither document is verified as canonical."
   }
  ]
 }

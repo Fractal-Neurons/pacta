@@ -2160,6 +2160,107 @@ async function walletExposureScenario() {
 
   res.wl_demo_and_multicall_fallback = demoOk && protoDispatchOk && fallbackOk;
 }
+// (w2) 1 Dec 2026: a wallet gap whose lead finding is an RPC-pinned record of an EAS-attested protocol. An INVENTED fixture
+//      (one protocol, one token): an attested matched token record (its own block and Base EAS UID) and a distinct, unattested
+//      RPC-pinned Delta at a later block. Unknown wallet -> /v1/check/wallet-exposure 503 -> browser Multicall3 fallback (mocked RPC).
+//      The gap shows the Delta's own block and "RPC-pinned · not EAS-attested", never the token's receipt; the token's receipt appears
+//      once, on the separate matched-record line. Control: the same protocol with an attested Delta keeps the Base EAS link.
+async function walletRpcGapScenario() {
+  if (!input.scan || !input.lookupJson) { res.wl_rpc_gap_error = "missing scan / lookupJson"; return; }
+  const TOKEN = "0x00000000000000000000000000000000000F1C5d", WALLET = "0x9999999999999999999999999999999999999999";
+  const UID_TOKEN = "0x" + "a1".repeat(32), UID_DELTA_ATT = "0x" + "b2".repeat(32);
+  const EAS = "https://base.easscan.org/attestation/view/";
+  const proto = (lead) => ({
+    name: "Fixture Mixed Protocol", status: "DELTA", classification: "parameter_delta", easAttested: true, pinnedBlock: 30000200,
+    baseEasUids: lead === "rpc" ? [UID_TOKEN] : [UID_DELTA_ATT, UID_TOKEN], documentedDelaySeconds: null, observedDelaySeconds: null,
+    controllerAddress: null, controllerKind: null, summary_short: "Fixture: docs say not upgradeable; chain: upgradeable proxies",
+    whatDiffers: {
+      changed: [Object.assign({ parameter: "Fixture staking contracts: upgradeable proxies", observed: "upgradeable proxies",
+        documented: "cannot be upgraded", recordId: "fixture-staking-delta", classification: "parameter_delta" },
+        lead === "rpc" ? { provenance: "rpc_pinned", easAttested: false, chain: "ethereum", blockNumber: 30000200 } : {})],
+      matched: [{ parameter: "Fixture token: not a proxy", value: "matches the documentation", recordId: "fixture-token-aligned" }]
+    },
+    ...(lead === "rpc" ? { gapEvidence: { recordId: "fixture-staking-delta", provenance: "rpc_pinned", easAttested: false, chain: "ethereum",
+      blockNumber: 30000200, baseEasUid: null, attestedRecord: { recordId: "fixture-token-aligned", chain: "ethereum", blockNumber: 30000100,
+      baseEasUid: UID_TOKEN } } } : {})
+  });
+  const wtFor = (lead) => ({ schema: "pacta.wallet_tokens.v1", multicall3: "0xcA11bde05977b3631167028862bE2a173976CA11",
+    counts: { ethereum: 1, base: 0, protocols: 1 }, ethereum: [[TOKEN, "fixture-mixed", "FIX"]], base: [],
+    protocols: { "fixture-mixed": proto(lead) }, demos: {} });
+  const w = (h) => String(h).padStart(64, "0");
+  const encStr = (s) => "0x" + w((32).toString(16)) + w(s.length.toString(16)) + Buffer.from(s, "utf8").toString("hex").padEnd(64, "0");
+  const encRes = (items) => {   // aggregate3 return: (bool success, bytes returnData)[]
+    let heads = "", tails = "", off = items.length * 32;
+    for (const it of items) {
+      const d = (it.data || "0x").slice(2), padD = d.length % 64 === 0 ? d : d + "0".repeat(64 - d.length % 64);
+      heads += w(off.toString(16));
+      const t = w(it.ok ? "1" : "0") + w((64).toString(16)) + w((d.length / 2).toString(16)) + padD;
+      tails += t; off += t.length / 2;
+    }
+    return "0x" + w((32).toString(16)) + w(items.length.toString(16)) + heads + tails;
+  };
+  const decAgg3 = (data) => {   // aggregate3((address target, bool allowFailure, bytes callData)[]) -> [{target, sel}]
+    const h = String(data).slice(10), word = (b) => h.slice(2 * b, 2 * b + 64), n = parseInt(word(32), 16), out = [];
+    for (let i = 0; i < n; i++) {
+      const t0 = 64 + parseInt(word(64 + 32 * i), 16), bo = t0 + parseInt(word(t0 + 64), 16);
+      out.push({ target: "0x" + word(t0).slice(24), sel: h.slice(2 * (bo + 32), 2 * (bo + 32) + 8) });
+    }
+    return out;
+  };
+  const runOne = async (lead) => {
+    const wt = wtFor(lead), seen = { we: 0, rpc: 0, other: [] };
+    const mockFetch = (url, opts) => {
+      const u = String(url);
+      if (/api\/v1\/wallet-tokens\.json$/.test(u)) return Promise.resolve({ status: 200, ok: true, json: () => Promise.resolve(wt) });
+      if (/api\/v1\/lookup\.json$/.test(u)) return Promise.resolve({ status: 200, ok: true, json: () => Promise.resolve(input.lookupJson) });
+      if (/api\/v1\/scorecards\.json$/.test(u)) return Promise.resolve({ status: 200, ok: true, json: () => Promise.resolve(input.scorecardsJson) });
+      if (u.includes("/v1/check/wallet-exposure")) { seen.we++; return Promise.resolve({ status: 503, ok: false, json: () => Promise.resolve({ error: "unavailable" }) }); }
+      if (/publicnode\.com|drpc\.org|mainnet\.base\.org/.test(u)) {
+        seen.rpc++;
+        const body = JSON.parse(opts.body), ok = (result) => Promise.resolve({ status: 200, ok: true, json: () => Promise.resolve({ jsonrpc: "2.0", id: 1, result }) });
+        if (body.method === "eth_blockNumber") return ok(u.includes("base") ? "0x3912abc" : "0x1c9c4e8");
+        if (body.method === "eth_call") {
+          return ok(encRes(decAgg3(body.params[0].data).map((c) => {
+            const mine = c.target.toLowerCase() === TOKEN.toLowerCase();
+            if (c.sel === "70a08231") return { ok: true, data: "0x" + w(mine ? (10n ** 18n).toString(16) : "0") };
+            if (c.sel === "95d89b41" && mine) return { ok: true, data: encStr("FIX") };
+            if (c.sel === "313ce567" && mine) return { ok: true, data: "0x" + w((18).toString(16)) };
+            return { ok: false, data: "0x" };
+          })));
+        }
+      }
+      seen.other.push(u);
+      return Promise.reject(new Error("unexpected url: " + u));
+    };
+    const p = run(input.scan, input.app, { path: "/scan/", fetch: mockFetch });
+    const d = p.document;
+    d.getElementById("pf-address").value = WALLET;
+    d.getElementById("pf-form").dispatchEvent(new Event_("submit"));
+    for (let i = 0; i < 16; i++) await flush();
+    const gap = d.querySelector('[data-wallet-top-gap="fixture-mixed"]');
+    const head = gap && gap.querySelector(".wl-gap-head");
+    const links = gap ? gap.querySelectorAll("a").map((a) => [a.getAttribute("href") || "", a.textContent]) : [];
+    const mr = gap && gap.querySelector("[data-gap-matched-record]");
+    return { seen, gap: !!gap, headText: head ? head.textContent : "", links, gapText: gap ? gap.textContent : "",
+      basis: gap && gap.querySelector('[data-gap-basis="rpc_pinned"]') ? gap.querySelector('[data-gap-basis="rpc_pinned"]').textContent : null,
+      matchedRecord: mr ? { id: mr.getAttribute("data-gap-matched-record"), text: mr.textContent,
+        links: mr.querySelectorAll("a").map((a) => a.getAttribute("href")) } : null };
+  };
+  const rpc = await runOne("rpc"), att = await runOne("attested");
+  const tokenLinks = rpc.links.filter(([h]) => h.includes(UID_TOKEN.slice(2)));
+  const rpcOk = rpc.gap && rpc.seen.we === 1 && rpc.seen.rpc >= 4 && rpc.seen.other.length === 0
+    && rpc.headText.includes("Ethereum #30,000,200") && !rpc.headText.includes("30,000,100")
+    && rpc.basis === "RPC-pinned \u00b7 not EAS-attested" && !rpc.headText.includes("Base EAS")
+    && rpc.links.every(([h]) => !h.startsWith(EAS) || h === EAS + UID_TOKEN)
+    && tokenLinks.length === 1 && !!rpc.matchedRecord && rpc.matchedRecord.id === "fixture-token-aligned"
+    && rpc.matchedRecord.links.length === 1 && rpc.matchedRecord.links[0] === EAS + UID_TOKEN
+    && rpc.matchedRecord.text.includes("Matched record: Ethereum #30,000,100 \u00b7 Base EAS")
+    && rpc.gapText.includes("Changed: Fixture staking contracts") && rpc.gapText.includes("Matched: Fixture token: not a proxy");
+  const attOk = att.gap && att.basis === null && att.matchedRecord === null && att.headText.includes("Ethereum #30,000,200")
+    && att.links.filter(([h]) => h.startsWith(EAS)).length === 1 && att.links.some(([h, t]) => h === EAS + UID_DELTA_ATT && t.includes("Base EAS"));
+  res.wl_rpc_gap_provenance = rpcOk && attOk;
+  res.wl_rpc_gap_detail = { rpcOk, attOk, rpc, att };
+}
 // (w) /watch/ (one page, two asks) + /webhook/ redirect: the combobox (ARIA, ArrowDown / ArrowUp / Enter / Escape / Tab / focusout),
 //     quick picks, removable chips, the live "Selected: N / 10" count, 1..10 enforced, ?protocol= / ?address=&chain= prefill, a pasted
 //     0x address, email-only contact, the exact intercepted POST /v1/requests bodies (colon-free subject + 6-hex nonce), the neutral
@@ -2927,6 +3028,7 @@ async function checkScenario() {
   try { await pfComboboxScenario(); } catch (e) { res.harness_error = (res.harness_error || "") + String(e && e.stack || e); }
   try { await internalQaScenario(); } catch (e) { res.harness_error = (res.harness_error || "") + String(e && e.stack || e); }
   try { await walletExposureScenario(); } catch (e) { res.harness_error = (res.harness_error || "") + String(e && e.stack || e); }
+  try { await walletRpcGapScenario(); } catch (e) { res.harness_error = (res.harness_error || "") + String(e && e.stack || e); }
   try { await requestBriefScenario(); } catch (e) { res.harness_error = (res.harness_error || "") + String(e && e.stack || e); }
   try { await requestNotStoredScenario(); } catch (e) { res.harness_error = (res.harness_error || "") + String(e && e.stack || e); }
   try { await liveCardScenario(); } catch (e) { res.harness_error = (res.harness_error || "") + String(e && e.stack || e); }

@@ -676,17 +676,37 @@ def xlink(chain, kind, value, text):
     return f'<a href="{EXPLORERS[chain][1]}/{kind}/{E(str(value))}" target="_blank" rel="noopener">{text}{EXT}</a>'
 
 
+# 1 Dec 2026: an RPC-pinned record may also belong to a protocol that has Base-EAS-attested Sprint records (rpc-pinned.json
+# "records_in_attested_protocols"). The protocol keeps its index.json records, its EAS counts and its slug; the record joins its
+# /protocols/ page, scorecard and lookup item labelled RPC-pinned / not EAS-attested, and is never counted as an attested check or
+# as an RPC-pinned protocol. Unlike "entries", these records compare the documentation (documentation_comparison "compared").
+PINNED_IN_ATTESTED = "records_in_attested_protocols"
+
+
 def load_pinned(path=None):
     p = _json_file(path or PINNED_SRC)
     assert p["schema"] == PINNED_SCHEMA and p["attestation"]["eas_attested"] is False and p["attestation"]["base_eas_uid"] is None
-    for e in p["entries"]:
+    for e in p["entries"] + pinned_in_attested(p):
         assert e["provenance"] == "rpc_pinned" and e["base_eas_uid"] is None and "sprint" not in e and "summary_doc" not in e, e["id"]
         assert e["chain"] in CHAINS and e["rpc_env_var"] == CHAINS[e["chain"]][2], e["id"]
+    for e in pinned_in_attested(p):
+        assert e["documentation_comparison"] == "compared" and e["classification"] in CLASS_LABEL and e["classification"] != "rpc_observed", e["id"]
+    assert p["summary"].get(PINNED_IN_ATTESTED, 0) == len(pinned_in_attested(p))
     return p
+
+
+def pinned_in_attested(p):
+    """The RPC-pinned records of Base-EAS-attested protocols (not in "entries": they add no RPC-pinned protocol)."""
+    return list(((p or {}).get(PINNED_IN_ATTESTED) or {}).get("entries") or [])
 
 
 def is_pinned(e):
     return e.get("provenance") == "rpc_pinned"
+
+
+def n_attested(entries):
+    """A protocol's Base-EAS-attested records (its RPC-pinned records never count as attested checks)."""
+    return sum(1 for e in entries if not is_pinned(e))
 
 
 def site_protocols(idx, pinned=None):
@@ -697,6 +717,10 @@ def site_protocols(idx, pinned=None):
     for e in sorted(pinned["entries"], key=lambda e: e["id"]):
         assert e["protocol"] not in out or out[e["protocol"]]["pinned"], f'{e["protocol"]}: already an index.json protocol'
         out.setdefault(e["protocol"], {"slug": e["slug"], "entries": [], "pinned": True})["entries"].append(e)
+    for e in sorted(pinned_in_attested(pinned), key=lambda e: e["id"]):   # after the protocol's attested records, never alone
+        v = out.get(e["protocol"])
+        assert v is not None and not v["pinned"] and v["slug"] == e["slug"], f'{e["id"]}: not a record of an EAS-attested protocol'
+        v["entries"] = v["entries"] + [e]
     slugs = [v["slug"] for v in out.values()]
     assert len(slugs) == len(set(slugs)) and all(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", x) for x in slugs), "protocol slug collision / shape"
     return dict(sorted(out.items(), key=lambda kv: kv[0].lower()))
@@ -844,7 +868,8 @@ def scorecards(idx, pinned=None, sp=None):
                     "evidence": {"recordId": ev_e["id"], "surface": ev_e["surface"], "documented": ev_e["documented_reference"],
                                  "observed": ev_e["onchain_observed"], "chain": chain_of(ev_e), "block": int(ev_e["block_number"]),
                                  "blockHash": ev_e["block_hash"], "target": ev_e["target_contract"],
-                                 "baseEasUid": ev_e.get("base_eas_uid"), "sprint": ev_e.get("sprint")},
+                                 "baseEasUid": ev_e.get("base_eas_uid"), "sprint": ev_e.get("sprint"),
+                                 **({"provenance": "rpc_pinned"} if eas and is_pinned(ev_e) else {})},
                     "reconciledFrom": [e["reconciledFrom"] for e in recon],
                     "reconciledTo": [{"blockNumber": int(e["block_number"]), "easUid": e.get("base_eas_uid"),
                                       "docsCommit": e.get("docsCommit") or e.get("docs_commit"),
@@ -853,6 +878,10 @@ def scorecards(idx, pinned=None, sp=None):
                     "easAttested": eas, "chains": chains,
                     "category": es[0].get("category", ""), "baskets": sorted({b for c in cats for b in baskets_of(c, chains)}),
                     "records": len(es), "deltas": cls.count("parameter_delta"), "finding": finding,
+                    # an EAS-attested protocol's RPC-pinned records (1 Dec 2026): counted apart, never as attested checks
+                    **({"rpcPinnedRecords": len(es) - n_attested(es),
+                        "attestedPinnedBlock": max(int(e["block_number"]) for e in es if not is_pinned(e)),
+                        "rpcPinnedBlock": max(int(e["block_number"]) for e in es if is_pinned(e))} if eas and n_attested(es) < len(es) else {}),
                     **({"scopeNote": corr["explanatorySentence"]} if corr.get("explanatorySentence") else {}),
                     **({"subPill": corr["subPill"]} if corr.get("subPill") else {}),
                     **({"subtitle": corr["subtitle"]} if corr.get("subtitle") else {}),
@@ -876,7 +905,7 @@ def scorecards_json(cards):
                           "for every RPC-observed protocol. States: g strong, b moderate, a weak, n not determined, u uncompared.",
            "grades": {g: {"label": SC.GRADES[g][0], "meaning": SC.GRADES[g][1], "protocols": totals[g]} for g in SC.GRADES},
            "factors": [{"key": k, "label": lbl} for k, lbl in SC.FACTORS], "factorCoverage": coverage,
-           # the single table of the 56 reviewed findings (tools/scorecard_corrections.json reviewedFindings, from the verifier's
+           # the single table of the 57 reviewed findings (tools/scorecard_corrections.json reviewedFindings, from the verifier's
            # rulings): its counts, the Delta subcategories and the one sentence Home and Radar show; each reviewed Delta's card carries
            # its "deltaSubcategory"
            "findingBreakdown": CORR.breakdown(), "deltaSubcategories": CORR.reviewed()["labels"],
@@ -3085,9 +3114,10 @@ def badge_embed(name, slug, tier):
     return f'{snippet(md, "Markdown", "Copy Markdown")}{snippet(htm, "HTML", "Copy HTML")}'
 
 
-def badge_section(name, slug, tier):
+def badge_section(name, slug, tier, entries=()):
     """Control-plane badge on protocol pages: an embed card when aligned, the amber status + clearance path when a delta.
-    RPC-observed pages carry no badge card (their slate badge exists but makes no documentation claim)."""
+    RPC-observed pages carry no badge card (their slate badge exists but makes no documentation claim). entries: the page's records;
+    a Delta that rests only on RPC-pinned records of an attested protocol says so (its attested records do not differ)."""
     label = LK.BADGE_TIERS[tier][0]
     width = (len(LK.BADGE_TITLE) + len(label)) * 7 + 24
     img = f'<img class="cp-badge" src="../../badges/{slug}.svg" alt="{E(LK.BADGE_TITLE)}: {E(label)}" width="{width}" height="20">'
@@ -3105,7 +3135,7 @@ def badge_section(name, slug, tier):
         href = request_href("clearance", slug, settlement="invoice")
         return (f'<section class="memo-sec badge-card delta" id="badge-status"><h2>Control-plane badge: Delta</h2>'
                 f'<p class="badge-preview">{img}</p>'
-                f'<p>This badge is amber because at least one Base-EAS-attested surface of {E(name)} differs from what the protocol documents. '
+                f'<p>{E(delta_basis(name, entries))} '
                 f'It turns to the neutral <b>Aligned · Base EAS</b> shield only when the on-chain state or the documentation changes and '
                 f'the two match at a new finalized block, whoever requests the re-check. {E(SELF_CORRECTION)}</p>'
                 f'<p><a class="btn" href="{E(request_href("community", slug))}" data-cta="badge_free_notify">{E(FREE_NOTIFY_CTA)} <span class="arr">{ARR}</span></a></p>'
@@ -3182,6 +3212,46 @@ def wave2_credits(slug, lb=None, claims=None):
     return out
 
 
+def read_day(e):
+    """An RPC-pinned record's read day ("1 December 2026"), from its read_at_utc."""
+    d = dt.date.fromisoformat(e["read_at_utc"][:10])
+    return f"{d.day} {d:%B %Y}"
+
+
+def count_word(n):
+    """A small per-page count as a word: a digit right before "RPC-pinned" / "Base-EAS-attested" reads as a site-wide count (verify M4)."""
+    return ("no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")[n] if 0 <= n < 10 else f"{n:,}"
+
+
+def delta_basis(name, entries=()):
+    """Why a protocol's badge is a Delta: a Base-EAS-attested surface differs, or (an attested protocol whose differing records are all
+    RPC-pinned, rpc-pinned.json records_in_attested_protocols) an RPC-pinned surface that is not EAS-attested."""
+    diff_ = [e for e in entries if e.get("classification") == "parameter_delta"]
+    if diff_ and all(is_pinned(e) for e in diff_):
+        days = sorted({read_day(e) for e in diff_})
+        return (f"This badge is amber because at least one surface of {name} differs from what the protocol documents: "
+                f"{'an RPC-pinned record' if len(diff_) == 1 else 'RPC-pinned records'} read on {' and '.join(days)}, not EAS-attested. "
+                f"{name}'s Base-EAS-attested {'record does' if n_attested(entries) == 1 else 'records do'} not differ.")
+    return f"This badge is amber because at least one Base-EAS-attested surface of {name} differs from what the protocol documents."
+
+
+def rpc_in_attested_html(entries):
+    """/protocols/<slug>/ of a Base-EAS-attested protocol that also has RPC-pinned records: what is attested and what is not."""
+    rp = [e for e in entries if is_pinned(e)]
+    na, nr = n_attested(entries), len(rp)
+    links = "; ".join(f'<a href="#{E(e["id"])}">{E(e["surface"])}</a> ({CHAINS[chain_of(e)][0]} block #{int(e["block_number"]):,}, '
+                      f'read {E(read_day(e))})' for e in rp)
+    return (f'<section class="memo-sec" id="rpc-pinned-records"><h2>RPC-pinned {"record" if nr == 1 else "records"}, not EAS-attested</h2>'
+            f'<p>This page has {count_word(na)} Sprint {"record" if na == 1 else "records"} attested on Base EAS and {count_word(nr)} '
+            f'{"record" if nr == 1 else "records"} pinned over RPC: {links}. {"It was" if nr == 1 else "They were"} read over public JSON-RPC on two '
+            f'independent providers at the block shown and compared with the protocol\'s documentation, but {"it is" if nr == 1 else "they are"} '
+            f'<b>not EAS-attested</b>: no sprint number, no summary document and no public attestation receipt, and '
+            f'{"it is" if nr == 1 else "they are"} not counted among Pacta\'s attested checks. The protocol\'s status above includes '
+            f'{"it" if nr == 1 else "them"}. Machine-readable: <a href="../../api/v1/rpc-pinned.json">/api/v1/rpc-pinned.json</a> '
+            f'(<code>{PINNED_IN_ATTESTED}</code>); the attested {"record is" if na == 1 else "records are"} in '
+            f'<a href="../../api/v1/index.json">/api/v1/index.json</a>.</p></section>\n')
+
+
 def research_credit_html(slug, credit, wave2=(), surfaces=None):
     """Provenance section crediting the researchers (EAS-attested pages only; the records stay Pacta's own pinned re-reads): the
     Wave 1 catch (if any), every Wave 2 catch credited to this protocol, and a Wave 4 Documents Changed report (corrections JSON)."""
@@ -3233,17 +3303,20 @@ def protocol_page(name, entries, idx, radar, digest=None, slug=None):
     targets = sorted({e["target_contract"] for e in entries})
     first = entries[0]
     pinned = all(is_pinned(e) for e in entries)
-    assert pinned or not any(is_pinned(e) for e in entries), f"{name}: mixed provenance"
+    mixed = not pinned and any(is_pinned(e) for e in entries)   # an EAS-attested protocol with RPC-pinned records (1 Dec 2026)
     chains = sorted({e.get("chain", "ethereum") for e in entries}, key=list(CHAINS).index)
     chain_txt = " and ".join(CHAINS[ch][0] for ch in chains)
     n = len(entries)
     records = ""
     for e in entries:
         ch = CHAINS[e.get("chain", "ethereum")][0]
-        prov = "RPC-pinned, not EAS-attested" if pinned else "Base EAS attested"
-        ctrl = f'<dt>Controller</dt><dd>{controller_dd(e)}</dd>' if pinned else ""
-        eas_dd = "" if pinned else f'<dt>Attestation</dt><dd>{proof_html(e)}</dd>'   # EAS-attested records link their Base EAS UID
-        doc_lbl = ("Documentation (linked, not compared)." if pinned else
+        pin_e = is_pinned(e)
+        prov = "RPC-pinned, not EAS-attested" if pin_e else "Base EAS attested"
+        ctrl = f'<dt>Controller</dt><dd>{controller_dd(e)}</dd>' if pinned else ""   # an RPC-pinned page's controller (kind as read)
+        # EAS-attested records link their Base EAS UID; an RPC-pinned record of an attested protocol says it has none
+        eas_dd = ("" if pinned else f'<dt>Attestation</dt><dd>{proof_html(e)}</dd>' if not pin_e else
+                  f'<dt>Attestation</dt><dd data-rpc-pinned>None: RPC-pinned record, not EAS-attested (read {E(read_day(e))})</dd>')
+        doc_lbl = ("Documentation (linked, not compared)." if pin_e and e.get("documentation_comparison") != "compared" else
                    CORR.record_display(e["id"]).get("documentedLabel") or "Documented.")
         records += (f'<article class="memo-sec" id="{E(e["id"])}"><h2>{E(e["surface"])}</h2>'
                     f'<dl class="memo-meta"><dt>Status</dt><dd>{record_badge(e)}</dd>'
@@ -3274,6 +3347,8 @@ def protocol_page(name, entries, idx, radar, digest=None, slug=None):
     else:
         provenance = research_credit_html(slug, bounty_credit(slug), wave2_credits(slug),
                                           {e["id"]: f'{e["surface"]} ({CHAINS[chain_of(e)][0]} block #{int(e["block_number"]):,})' for e in entries})
+    if mixed:
+        provenance += rpc_in_attested_html(entries)
     surfaces = f'{n} indexed {"surface" if n == 1 else "surfaces"}'
     data_url = f"{BASE_URL}/api/v1/rpc-pinned.json" if pinned else f"{BASE_URL}/api/v1/index.json"
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": f"{name} control-plane safety record",
@@ -3282,7 +3357,8 @@ def protocol_page(name, entries, idx, radar, digest=None, slug=None):
                             else f"compared with the protocol's documentation. {surfaces}."),
           "url": url, "isAccessibleForFree": True, "keywords": [name, cat, "DeFi", "control plane", "timelock", "proxy admin", "Safe multisig"],
           "creator": {"@type": "Organization", "name": "Pacta by Fractal Neurons", "url": f"{BASE_URL}/"},
-          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": data_url}],
+          "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": u_}
+                           for u_ in [data_url] + ([f"{BASE_URL}/api/v1/rpc-pinned.json"] if mixed else [])],
           "variableMeasured": [e["surface"] for e in entries],
           "spatialCoverage": "; ".join(CHAINS[ch][1] for ch in chains),
           "temporalCoverage": f"block {min(int(e['block_number']) for e in entries)}/{max(int(e['block_number']) for e in entries)}"}
@@ -3309,7 +3385,7 @@ def protocol_page(name, entries, idx, radar, digest=None, slug=None):
             "recent_change" if corr_t.get("status") == "recent_change" else
             "docs_updated" if corr_t.get("status") == "docs_updated" else
             ("aligned" if is_aligned_page(entries) else "parameter_delta"))
-    badge_html = badge_section(name, slug, tier)
+    badge_html = badge_section(name, slug, tier, entries)
     if is_aligned_page(entries):
         callout = maintenance_callout(name, slug)
         foot = f'<a href="{E(request_href("clearance", slug))}">Custom control-plane dossier · by arrangement{ARR}</a>'
@@ -3359,11 +3435,16 @@ def protocols_index_page(idx, sp=None):
     cards = {x["slug"]: x for x in scorecards(idx)}
     n_surf = sum(len(v["entries"]) for v in sp.values())
     n_pin = sum(len(v["entries"]) for v in sp.values() if v["pinned"])
+    n_mix = sum(len(v["entries"]) - n_attested(v["entries"]) for v in sp.values() if not v["pinned"])   # RPC-pinned records of attested protocols
+    mix_names = [n_ for n_, v in sp.items() if not v["pinned"] and n_attested(v["entries"]) < len(v["entries"])]
+    mix_txt = (f', and {"1 further RPC-pinned record belongs" if n_mix == 1 else f"{n_mix} further RPC-pinned records belong"} to '
+               f'{"an attested protocol" if len(mix_names) == 1 else "attested protocols"} ({", ".join(E(x) for x in mix_names)})' if n_mix else "")
 
     def prov(v):
         if v["pinned"]:
             return '<span class="muted">RPC-pinned</span>'
-        ss = sorted({e["sprint"] for e in v["entries"]})
+        if n_attested(v["entries"]) < len(v["entries"]):   # 1 Dec 2026: an attested protocol with an RPC-pinned record
+            return 'Base EAS attested<span class="muted"> + RPC-pinned record</span>'
         return "Base EAS attested"   # Item 19: no internal sprint numbers in public HTML
 
     def attrs(n, v):
@@ -3404,7 +3485,7 @@ def protocols_index_page(idx, sp=None):
 <section class="sec"><div class="wrap">
 <nav class="crumbs breadcrumb" aria-label="Breadcrumb"><a href="../">Pacta</a><span aria-hidden="true">/</span><span>Protocols</span></nav>
 <div class="sec-head"><h1>Protocol safety records</h1>{fresh_pill(idx)}<p class="aside">{len(sp)} protocols · {n_surf} block-pinned surfaces</p></div>
-<p class="sec-intro">Who can upgrade, pause or change each protocol, pinned to canonical Ethereum and Base blocks. The {c["records"]} attested checks are anchored on Base by EAS attestations; the {n_pin} RPC-pinned records are reproducible with <code>cast</code> but not yet attested. Check any other contract live and free with <code>/v1/check/preflight</code>.</p>
+<p class="sec-intro">Who can upgrade, pause or change each protocol, pinned to canonical Ethereum and Base blocks. The {c["records"]} attested checks are anchored on Base by EAS attestations; the {n_pin} RPC-pinned records are reproducible with <code>cast</code> but not yet attested{mix_txt}. Check any other contract live and free with <code>/v1/check/preflight</code>.</p>
 {U.alert("Aligned means the docs are accurate, not that the protocol is low-risk.", "", icon_name="info", cls="aligned-note")}
 {tools}
 <div class="tbl-wrap"><table class="ix" id="proto-table"><caption class="sr-only">Every published protocol: category, chain, number of pinned checks, docs-vs-chain status and provenance.</caption><thead><tr><th scope="col">Protocol</th><th scope="col">Category</th><th scope="col">Chain</th><th scope="col">Checks</th><th scope="col">Docs vs chain</th><th scope="col">Provenance</th></tr></thead><tbody>{rows}</tbody></table></div>
@@ -3535,16 +3616,26 @@ def hero_checker(examples="", prefix="", cap=None, label="Protocol, token or con
             f'{examples}<div class="pf-out" id="pf-out" aria-live="polite">{initial_out}</div></div>')
 
 
+def ev_chain_label(c):
+    """The scorecard drawer's chain-evidence label (mirrors scEvidence() in docs/app.js)."""
+    if not c["easAttested"]:
+        return "Chain (pinned; docs not compared): "
+    return "Chain says (RPC-pinned, not EAS-attested): " if c["evidence"].get("provenance") == "rpc_pinned" else "Chain says: "
+
+
 def sc_drawer(c, prefix=""):
     import scorecard as SC
     p = c["probe"]
-    n = c["records"]
+    nr = c.get("rpcPinnedRecords", 0)
+    n = c["records"] - nr                      # attested checks only; an attested protocol's RPC-pinned records are named apart
     noun = ("attested check" if n == 1 else "attested checks") if c["easAttested"] else ("block-pinned check" if n == 1 else "block-pinned checks")
-    meta = (f'{"Base EAS attested" if c["easAttested"] else "Observed, not EAS-attested"} · {n} {noun} · pinned block #{c["pinnedBlock"]:,}')
+    blk = c["attestedPinnedBlock"] if nr else c["pinnedBlock"]
+    rp = (f' · plus {nr} {"check" if nr == 1 else "checks"} RPC-pinned at block #{c["rpcPinnedBlock"]:,} (not EAS-attested)' if nr else "")
+    meta = (f'{"Base EAS attested" if c["easAttested"] else "Observed, not EAS-attested"} · {n} {noun} · pinned block #{blk:,}{rp}')
     return (f'<tr class="sc-drawer" id="sc-d-{c["slug"]}" hidden><td colspan="5"><div class="sc-dr">'
             f'<div class="sc-ros">{SC.rosette_svg(c["factors"], 72, c["name"], interactive=True)}<span class="sc-meta">Hover or focus a slice</span></div>'
             f'<div><div class="sc-ev"><p class="sc-full"><b>Docs say: </b>{E(plain(c["evidence"]["documented"]))}</p>'
-            f'<p class="sc-full"><b>{"Chain says: " if c["easAttested"] else "Chain (pinned; docs not compared): "}</b>{E(plain(c["evidence"]["observed"]))}</p></div>'
+            f'<p class="sc-full"><b>{ev_chain_label(c)}</b>{E(plain(c["evidence"]["observed"]))}</p></div>'
             f'{factor_list(c)}</div>'
             f'<p class="sc-meta">{meta}</p>'
             f'<div class="sc-live" data-probe-chain="{p["chain"]}" data-probe-target="{p["target_contract"]}" data-probe-kind="{p["check_type"]}" '
@@ -3885,6 +3976,73 @@ def for_protocols_page(idx):
                 extra=FP_CTAS_CSS) + "\n" + body
 
 
+# /request/ Verified resolutions (1 Dec 2026): the outside requests Pacta checked, read from the static docs/api/v1/request-resolutions.json
+# (schema pacta.request_resolutions.v1). Each request ID is the one its sender's receipt carried (hashed from the request type and
+# subject only); no caller data is printed. The table stacks into labelled rows below 900 px (phones and tablets: with its evidence
+# open, the six-column table needs about 810 px) through the page's own <style>, so docs/styles.css and every other page stay as
+# they are.
+REQUEST_RESOLUTIONS_SRC = os.path.join(DOCS, "api", "v1", "request-resolutions.json")
+RR_STATUS = {"checked_record_updated": "neutral", "checked_unresolved_unverified_docs": "outline"}   # status code -> badge variant
+REQ_RES_CSS = ("<style>table.rr-tbl td code,table.rr-tbl time{white-space:nowrap}table.rr-tbl .ev-full{margin-top:6px}"
+               "table.rr-tbl .rr-addr{overflow-wrap:anywhere}"
+               "table.rr-tbl td[data-label=\"Status\"] [data-slot=\"badge\"]{height:auto;min-height:22px;padding:3px 8px;white-space:normal;line-height:1.35}"
+               "@media (min-width:900px){table.rr-tbl td[data-label=\"Status\"]{width:11rem}table.rr-tbl td[data-label=\"Resolution\"]{width:46%}}"
+               "@media (max-width:899px){table.rr-tbl,table.rr-tbl tbody,table.rr-tbl tr,table.rr-tbl td{display:block;width:100%}"
+               "table.rr-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}"
+               "table.rr-tbl tr{padding:12px 0;border-bottom:1px solid var(--border)}table.rr-tbl td{padding:4px 0;border:0}"
+               "table.rr-tbl td[data-label]::before{content:attr(data-label) \": \";color:var(--muted-foreground);font-size:0.75rem}}</style>")
+
+RR_ADDR = re.compile(r"(?<![0-9A-Za-z])0x[0-9a-fA-F]{40}(?![0-9A-Za-z])")
+
+
+def rr_text(text):
+    """Escaped resolution text with every 0x address in <span class="rr-addr">: an address may wrap at any character inside its cell
+    (REQ_RES_CSS), while every other word keeps the page's normal wrapping, so no ordinary word is split and no column of the desktop
+    table shrinks below a word. The span adds no character: the text, a copied selection and the JSON stay the same."""
+    return RR_ADDR.sub(lambda m: f'<span class="rr-addr">{m.group(0)}</span>', E(text))
+
+
+def load_request_resolutions(path=None):
+    d = json.load(open(path or REQUEST_RESOLUTIONS_SRC, encoding="utf-8"))
+    assert d["schema"] == "pacta.request_resolutions.v1" and d["items"]
+    for it in d["items"]:
+        assert re.fullmatch(r"REQ-\d{4}-[0-9a-f]{8}", it["request_id"]) and it["status"] in RR_STATUS, it["request_id"]
+        assert it["protocol_path"] == f'/protocols/{it["protocol_slug"]}/' and it["status_label"].strip(), it["request_id"]
+        assert dt.date.fromisoformat(it["submitted_date"]) <= dt.date.fromisoformat(it["verified_date"]), it["request_id"]
+    return d
+
+
+def day_short(iso):
+    d = dt.date.fromisoformat(iso)
+    return f"{d.day} {d:%b %Y}"
+
+
+def resolutions_section(idx, prefix="../"):
+    d = load_request_resolutions()
+    names = {v["slug"]: n for n, v in site_protocols(idx).items()}
+    cols = ["Request ID", "Protocol", "Submitted", "Checked", "Status", "Resolution"]
+    rows = []
+    for it in d["items"]:
+        assert names.get(it["protocol_slug"]) == it["protocol_name"], it["request_id"]   # a published page, under its own name
+        cells = [f'<code class="mono">{E(it["request_id"])}</code>',
+                 f'<a href="{prefix}protocols/{E(it["protocol_slug"])}/">{E(it["protocol_name"])}</a>',
+                 f'<time datetime="{E(it["submitted_date"])}">{E(day_short(it["submitted_date"]))}</time>',
+                 f'<time datetime="{E(it["verified_date"])}">{E(day_short(it["verified_date"]))}</time>',
+                 U.badge(E(it["status_label"]), RR_STATUS[it["status"]], attrs=f'data-rr-status="{E(it["status"])}"'),
+                 f'{rr_text(it["action_taken"])}<details class="ev-full"><summary>What the check found</summary><p>{rr_text(it["verified_finding"])}</p></details>']
+        rows.append(f'<tr data-rr="{E(it["request_id"])}">' + "".join(f'<td data-label="{E(c)}">{v}</td>' for c, v in zip(cols, cells)) + "</tr>")
+    th = "".join(f'<th scope="col">{E(c)}</th>' for c in cols)
+    return (f'<section class="sec" id="verified-resolutions"><div class="wrap">'
+            f'<div class="sec-head"><h2>Verified resolutions</h2><p class="aside">Requests from outside that Pacta has checked</p></div>'
+            f'<p class="sec-intro" data-queue-unscheduled>The public request queue is unscheduled: requests are checked in no set order and '
+            f'no turnaround time is promised. Each row gives the request ID its sender received, the protocol, the day the request came in, '
+            f'the day Pacta checked it and what the check found. A request ID is derived from the request type and subject only, never '
+            f'from the sender. Machine-readable: <a href="{prefix}api/v1/request-resolutions.json">/api/v1/request-resolutions.json</a>.</p>'
+            f'<div class="tbl-wrap"><table class="tbl rr-tbl" data-request-resolutions><caption class="sr-only">Verified resolutions of outside '
+            f'requests: request ID, protocol, submitted and checked dates, status and resolution.</caption><thead><tr>{th}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div></div></section>\n')
+
+
 def request_page(idx):
     count_line = coverage_line(idx)
     reg = idx["onchain_anchoring"]["commitment_registry"]
@@ -3899,12 +4057,13 @@ def request_page(idx):
 <p class="sec-intro">Agents do not need this page: every scorecard, public JSON feed, and <a href="../mcp/">remote MCP</a> read tool (<code>{E(MCP_URL)}</code>) stays free (no key, no wallet); {E(FREE_FIRST_LINE)}. Remote MCP ({E(REMOTE_TOOLS_DOC)}). Pick a track and the protocols in scope; you get a request ID right away. {E(EDITORIAL_FIREWALL)} {E(EDITORIAL_SHORT)}</p>
 {request_builder(idx, "../")}
 </div></section>
-{pricing_section(idx, "../")}
+{resolutions_section(idx, "../")}{pricing_section(idx, "../")}
 </main>
 {footer(count_line, reg, "../")}
 </body></html>
 """
-    return head("Request a dossier · Pacta", desc, f"{BASE_URL}/request/", prefix="../", og_title="Request a Pacta dossier") + "\n" + body
+    return head("Request a dossier · Pacta", desc, f"{BASE_URL}/request/", prefix="../", og_title="Request a Pacta dossier",
+                extra=REQ_RES_CSS) + "\n" + body
 
 
 DECODED = DB.load()   # v4.6: slug -> decoded brief (tools/briefs_decoded.json, the decoder's output byte-for-byte)
@@ -5550,8 +5709,19 @@ def protocol_status_line(idx):
     return (f"Protocol statuses ({len(cards_)} protocols, {BASE_URL}/api/v1/scorecards.json): {eas_} Base-EAS attested = {g_['aligned']} Aligned + "
             f"{g_['delta']} Deltas ({b_['clearWeaker']} weaker protections, {b_['realDifference']} other differences, {b_['bookkeeping']} bookkeeping) + "
             f"{g_['recent_change']} Changed recently + {g_['docs_updated']} Docs updated + {g_['unresolved']} Unresolved + {g_['protective']} Protective; "
-            f"plus {g_['observed']} Observed. Record level ({m_['records_indexed']} attested check records, index.json summary_metrics): "
+            f"plus {g_['observed']} Observed.{rpc_status_note(cards_)} Record level ({m_['records_indexed']} attested check records, index.json summary_metrics): "
             f"{m_['parameter_deltas']} parameter deltas, {m_['protective_deltas']} protective deltas, {m_['aligned_baselines']} aligned baselines.")
+
+
+def rpc_status_note(cards_):
+    """An EAS-attested protocol whose status cites an RPC-pinned record (rpc-pinned.json records_in_attested_protocols): its status is
+    counted with the attested protocols' statuses above, and this names it so no reader takes that status for an attested finding."""
+    hit = [c_ for c_ in cards_ if c_.get("easAttested") and (c_.get("evidence") or {}).get("provenance") == "rpc_pinned"]
+    if not hit:
+        return ""
+    parts = [f"{c_['name']}'s {c_['gradeLabel'].capitalize()}" for c_ in hit]
+    return (f" {', '.join(parts)} {'rests' if len(hit) == 1 else 'rest'} on an RPC-pinned record that is not EAS-attested "
+            f"({BASE_URL}/api/v1/rpc-pinned.json {PINNED_IN_ATTESTED}).")
 
 def llms(idx, radar):
     c = counts(idx)
@@ -6657,8 +6827,49 @@ def _effective_wallet_status(it, card):
     return "OBSERVED", "rpc_observed"
 
 
-def wallet_tokens_json(cards, lk):
+def wallet_record_evidence(idx, pinned):
+    """{record id: the record's own evidence}: each Base-EAS-attested index.json record (its block and its Sprint's Base EAS UID) and
+    each RPC-pinned record of an EAS-attested protocol (rpc-pinned.json records_in_attested_protocols: its own block, no UID)."""
+    ev = {}
+    for e in idx["entries"]:
+        ev[e["id"]] = {"recordId": e["id"], "provenance": "eas_attested", "easAttested": True, "chain": e.get("chain", "ethereum"),
+                       "blockNumber": int(e["block_number"]), "baseEasUid": e["base_eas_uid"]}
+    for e in pinned_in_attested(pinned):
+        assert e["id"] not in ev and is_pinned(e) and e["base_eas_uid"] is None, e["id"]
+        ev[e["id"]] = {"recordId": e["id"], "provenance": "rpc_pinned", "easAttested": False, "chain": e["chain"],
+                       "blockNumber": int(e["block_number"]), "baseEasUid": None}
+    return ev
+
+
+def wallet_what_differs(wd, ev):
+    """A wallet entry's whatDiffers with each RPC-pinned finding flagged on the finding itself (provenance rpc_pinned, easAttested
+    false, its own chain and block), like the lookup item's surfaces; Base-EAS-attested findings are unchanged."""
+    def flag(c):
+        e = ev.get(c.get("recordId"))
+        return {**c, **{k: e[k] for k in ("provenance", "easAttested", "chain", "blockNumber")}} if e and e["provenance"] == "rpc_pinned" else c
+    return {k: [flag(c) for c in v] if isinstance(v, list) else v for k, v in wd.items()}
+
+
+def wallet_gap_evidence(wd, ev):
+    """The evidence of a wallet gap whose lead finding (whatDiffers.changed[0]) is an RPC-pinned record of an EAS-attested protocol
+    (1 Dec 2026): that record's id, basis and own block, with no Base EAS UID, and apart from it the attested record that the gap's
+    Matched line shows (its own block and UID), so the two receipts are never merged. None when the lead finding is Base-EAS-attested
+    (the gap keeps the protocol's block and UID)."""
+    changed = (wd or {}).get("changed") or []
+    lead = ev.get(changed[0].get("recordId")) if changed else None
+    if not lead or lead["provenance"] != "rpc_pinned":
+        return None
+    m = ((wd.get("matched") or []) + [{}])[0]
+    att = ev.get(m.get("recordId"))
+    return {**lead, "attestedRecord": {k: att[k] for k in ("recordId", "chain", "blockNumber", "baseEasUid")}
+            if att and att["provenance"] == "eas_attested" else None}
+
+
+def wallet_tokens_json(cards, lk, idx=None, pinned=None):
     """Compact deterministic client catalog (/api/v1/wallet-tokens.json) for browser-direct Multicall3.aggregate3 fallback & instant demos."""
+    if idx is None:
+        idx = json.load(open(os.path.join(DOCS, "api", "v1", "index.json")))
+    ev = wallet_record_evidence(idx, load_pinned() if pinned is None else pinned)
     cat = json.load(open(os.path.join(ROOT, "data", "wallet-multicall-catalog.json"), encoding="utf-8"))
     rec = json.load(open(os.path.join(ROOT, "data", "wallet-receipt-tokens.json"), encoding="utf-8"))
     cards_by_slug = {c["slug"]: c for c in cards}
@@ -6729,7 +6940,10 @@ def wallet_tokens_json(cards, lk):
             "summary_short": (card or {}).get("summary_short") or "",
         }
         if st in ("DELTA", "PROTECTIVE") and it.get("whatDiffers"):
-            entry["whatDiffers"] = it["whatDiffers"]
+            entry["whatDiffers"] = wallet_what_differs(it["whatDiffers"], ev)
+            gev = wallet_gap_evidence(it["whatDiffers"], ev)
+            if gev:
+                entry["gapEvidence"] = gev
         protos[slug] = entry
     out = {
         "schema": "pacta.wallet_tokens.v1",
@@ -7064,7 +7278,7 @@ def build_all():
     w("app.js", minify_js(open(APP_SRC, encoding="utf-8").read()))   # readable source: tools/app.src.js
     sc_cards = scorecards(idx, pinned, sp)
     w("api/v1/scorecards.json", scorecards_json(sc_cards))
-    w("api/v1/wallet-tokens.json", wallet_tokens_json(sc_cards, lookup_items()))
+    w("api/v1/wallet-tokens.json", wallet_tokens_json(sc_cards, lookup_items(), idx, pinned))
     w("api/v1/curator-exposure-matrix.json", open(os.path.join(ROOT, "data", "curator-exposure-matrix.json"), encoding="utf-8").read())
     # root discovery copies (byte-identical): agents that probe /agent.json, /mcp.json or /openapi.json get the canonical files
     for root_name, src_rel in (("agent.json", ".well-known/agent.json"), ("mcp.json", ".well-known/mcp.json"), ("openapi.json", "api/v1/openapi.json")):

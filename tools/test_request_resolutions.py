@@ -1,6 +1,7 @@
 """Offline test of docs/api/v1/request-resolutions.json (0 network calls): valid JSON, schema pacta.request_resolutions.v1, exactly
 the allowed keys, and nothing that identifies a caller: no "@" (e-mail or handle), no IPv4 address, no caller software string, no
-time promise.
+time promise. 1 Dec 2026 rulings: each status is a code plus the label /request/ prints (dated by the checked day), no sliding
+"now", no "staged"; the /request/ page prints every item in its Verified resolutions table and says the queue is unscheduled.
 
     python3 -m pytest tools/test_request_resolutions.py   (or: python3 tools/test_request_resolutions.py)
 """
@@ -13,7 +14,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PATH = os.path.join(HERE, "..", "docs", "api", "v1", "request-resolutions.json")
 TOP = {"schema", "updated_at", "note", "items"}
 ITEM = ["request_id", "submitted_date", "verified_date", "protocol_slug", "protocol_name", "protocol_path", "chain", "request_type",
-        "submitted_claim_summary", "verified_finding", "status", "action_taken"]
+        "submitted_claim_summary", "verified_finding", "status", "status_label", "action_taken"]
+STATUS = {"REQ-2026-d4da343e": ("checked_record_updated", "Checked 1 Dec 2026, record updated"),
+          "REQ-2026-41721446": ("checked_unresolved_unverified_docs", "Checked 1 Dec 2026, unresolved (canonical docs unverified)")}
+REQUEST_PAGE = os.path.join(HERE, "..", "docs", "request", "index.html")
+
+
+def addr_spans(text):
+    """the page prints each 0x address of a resolution inside <span class="rr-addr"> (it may wrap at any character)"""
+    return re.sub(r"(?<![0-9A-Za-z])(0x[0-9a-fA-F]{40})(?![0-9A-Za-z])", r'<span class="rr-addr">\1</span>', text)
+
+
 IPV4 = re.compile(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])")
 
 
@@ -48,7 +59,8 @@ class RequestResolutions(unittest.TestCase):
             self.assertRegex(it["verified_date"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertEqual(it["protocol_path"], f'/protocols/{it["protocol_slug"]}/')
             self.assertEqual(it["request_type"], "doc_or_data_discrepancy")
-            self.assertEqual(it["status"], "verified_updated_in_staged_release")
+            self.assertEqual((it["status"], it["status_label"]), STATUS[it["request_id"]])
+            self.assertEqual((it["submitted_date"], it["verified_date"]), ("2026-11-30", "2026-12-01"))
             for k in ITEM:
                 self.assertIsInstance(it[k], str, k)
                 self.assertTrue(it[k].strip(), k)
@@ -72,6 +84,41 @@ class RequestResolutions(unittest.TestCase):
         root = os.path.join(HERE, "..", "docs")
         for it in self.d["items"]:
             self.assertTrue(os.path.isfile(os.path.join(root, it["protocol_path"].strip("/"), "index.html")), it["protocol_path"])
+
+    def test_dated_wording(self):
+        # dated wording: no sliding "now" (a page can change again) and nothing that turns false at release ("staged")
+        for s in strings(self.d):
+            self.assertIsNone(re.search(r"\bnow\b", s, re.I), s[:120])
+            self.assertNotIn("staged", s.lower(), s[:120])
+        for it in self.d["items"]:
+            d = it["verified_date"]
+            day = f'{int(d[8:])} {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(d[5:7]) - 1]} {d[:4]}'
+            self.assertTrue(it["status_label"].startswith(f"Checked {day}, "), it["status_label"])
+
+    def test_seamless_reason_and_zama_outcome(self):
+        se = next(i for i in self.d["items"] if i["protocol_slug"] == "seamless-protocol-base")
+        for part in ("redirects to x.com/SeamlessFi", "not linked from a live Seamless docs site as canonical", "will utilize",
+                     "design specification", "unverified"):
+            self.assertIn(part, se["verified_finding"], part)
+        za = next(i for i in self.d["items"] if i["protocol_slug"] == "zama")
+        for part in ("from Aligned to Delta", "RPC-pinned record (not EAS-attested)", "26,535,283", "26,452,373", "is unchanged"):
+            self.assertIn(part, za["action_taken"], part)
+
+    def test_request_page_table(self):
+        import html
+        with open(REQUEST_PAGE, encoding="utf-8") as f:
+            page = f.read()
+        self.assertEqual(page.count("<table class=\"tbl rr-tbl\" data-request-resolutions>"), 1)
+        self.assertIn("The public request queue is unscheduled: requests are checked in no set order and no turnaround time is promised.", page)
+        for it in self.d["items"]:
+            row = re.search(r'<tr data-rr="' + re.escape(it["request_id"]) + r'">(.*?)</tr>', page, re.S)
+            self.assertIsNotNone(row, it["request_id"])
+            r = row.group(1)
+            for want in (f'<code class="mono">{it["request_id"]}</code>', f'<a href="..{it["protocol_path"]}">{html.escape(it["protocol_name"])}</a>',
+                         f'<time datetime="{it["submitted_date"]}">', f'<time datetime="{it["verified_date"]}">',
+                         f'data-rr-status="{it["status"]}">{html.escape(it["status_label"])}</span>', addr_spans(html.escape(it["action_taken"])),
+                         addr_spans(html.escape(it["verified_finding"]))):
+                self.assertIn(want, r, (it["request_id"], want[:60]))
 
 
 if __name__ == "__main__":

@@ -51,7 +51,7 @@ RESULTS = []
 EXPECT = {
     "sprints": 37, "records": 309, "eas_attestations": 37,              # index.json sprints_completed / records_indexed; Base EAS sprint UIDs
     "protocols": 324, "eas_protocols": 189, "rpc_protocols": 135,          # /protocols/ pages = EAS-attested + RPC-pinned; badges = protocols
-    "briefs": 18, "badge_tiers": {"aligned": 126, "parameter_delta": 49, "rpc_observed": 135, "unresolved": 12, "docs_updated": 1, "recent_change": 1},
+    "briefs": 18, "badge_tiers": {"aligned": 125, "parameter_delta": 50, "rpc_observed": 135, "unresolved": 12, "docs_updated": 1, "recent_change": 1},
     "base_records": 38,                                                  # index.json records with chain "base"
     "rpc_by_chain": {"ethereum": 122, "base": 13},                         # rpc-pinned.json records per chain (sum = rpc_protocols)
     "multi_attest_txs": ["1–12", "13–16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37"],                              # attestation_coverage.eas_multi_attest_txs keys
@@ -83,8 +83,8 @@ EXPECT = {
 X = EXPECT
 # sha256 of docs/api/v1/graph-manifest.json: changes only through a deliberate re-pin (a Sprint stage / stamp rewrites it after the
 # rebuild); a merged Wave 2 claim or any site-only change must leave it as is
-GRAPH_MANIFEST_SHA256 = "19f1fc4cb746d6747a070b6e545f24b1758ccc750f48cadb13e9bd0afae94c1a"   # re-pinned (1 Dec 2026): the requests of 30 Nov 2026 (Zama and Seamless record wording; index.json and protocols.json digests move, no node or edge added)
-# before: f07e4c751c495e16ea1f1a6b2a40fa48e4b3576cc6ee870dd4b8d00f4bc5681b, re-pinned (25 Nov 2026): +8 RPC-pinned protocols (22 minted nodes, 14 edges)
+GRAPH_MANIFEST_SHA256 = "b374bb9b26002d4fc7ff1a29ed42198c920b3586d1d2e995107215540d7bc0cb"   # re-pinned (1 Dec 2026): Zama Aligned to Delta on an RPC-pinned record (2 nodes and 2 edges added, the token edge's badge tier moves; no minted text changed)
+# before: 19f1fc4cb746d6747a070b6e545f24b1758ccc750f48cadb13e9bd0afae94c1a, re-pinned (1 Dec 2026): the requests of 30 Nov 2026 (Zama and Seamless record wording; index.json and protocols.json digests move, no node or edge added)
 R4_REREAD_HEADS = {"ethereum": (26466974, "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd"),   # wording-35 r4 re-read pins
                    "base": (60576992, "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30")}
 # /watch/ (receipt 8741 #1): the one approved 24-hour sentence family (a person at Pacta emailing about a watched protocol, or confirming
@@ -1895,11 +1895,38 @@ def main(argv=None):
         if ("not EAS-attested" not in pt or "/api/v1/rpc-pinned.json" not in pt or "· sprint" in pt or "easscan" in pt
                 or ld0["distribution"][0]["contentUrl"] != f"{BS.BASE_URL}/api/v1/rpc-pinned.json" or f'--rpc-url &quot;{e["rpc_env_var"]}&quot;' not in pt):
             pin_bad.append(f'{e["id"]}: page provenance')
+    # 1 Dec 2026: RPC-pinned records of EAS-attested protocols (records_in_attested_protocols): same provenance rules, documentation
+    # compared, the protocol's page carries them beside its attested records; never an index.json record or an RPC-pinned protocol
+    mixed_ = pinned_.get(BS.PINNED_IN_ATTESTED, {}).get("entries", [])
+    idx_ids = {e["id"] for e in idx_["entries"]}
+    for e in mixed_:
+        if e.get("base_eas_uid") is not None or e.get("provenance") != "rpc_pinned" or any(k in e for k in ("sprint", "summary_doc", "summary_sha256")):
+            pin_bad.append(f'{e["id"]}: attestation fields')
+        if (e["slug"] not in idx_slugs or BS.protocol_slug(e["protocol"]) != e["slug"] or e["id"] in idx_ids
+                or e.get("documentation_comparison") != "compared" or e["classification"] == "rpc_observed"):
+            pin_bad.append(f'{e["id"]}: attested protocol / compared')
+        if not (isinstance(e["block_number"], int) and re.fullmatch(r"0x[0-9a-f]{64}", e["block_hash"]) and e["chain_id"] == {"ethereum": 1, "base": 8453}[e["chain"]]
+                and e["rpc_env_var"] == {"ethereum": "$ETH_RPC_URL", "base": "$BASE_RPC_URL"}[e["chain"]]):
+            pin_bad.append(f'{e["id"]}: block / rpc')
+        if not all(eip55_ok(a) for a in (e["target_contract"], e.get("controller_address"), e.get("upstream_controller"), e.get("paired_contract")) if a):
+            pin_bad.append(f'{e["id"]}: EIP-55')
+        pt = read(f'docs/protocols/{e["slug"]}/index.html')
+        card_ = re.search(rf'<article[^>]*id="{re.escape(e["id"])}".*?</article>', pt, re.S)
+        if (not card_ or "None: RPC-pinned record, not EAS-attested" not in card_.group(0) or "easscan" in card_.group(0)
+                or 'id="rpc-pinned-records"' not in pt or "/api/v1/rpc-pinned.json" not in pt):
+            pin_bad.append(f'{e["id"]}: page provenance (mixed)')
+        # a Delta that rests only on RPC-pinned records never says an attested surface differs
+        if (e["classification"] == "parameter_delta" and not any(r_["classification"] == "parameter_delta" for r_ in idx_["entries"]
+                                                                if BS.protocol_slug(r_["protocol"]) == e["slug"])
+                and ("at least one Base-EAS-attested surface of" in pt or "an RPC-pinned record read on" not in pt)):
+            pin_bad.append(f'{e["id"]}: badge basis')
+    sum_ = dict(pinned_.get("summary", {}))
+    n_mixed_ = sum_.pop(BS.PINNED_IN_ATTESTED, 0)
     check(f"rpc-pinned.json (pacta.rpc_pinned_records.v1): {X['rpc_protocols']} records ({X['rpc_by_chain']['ethereum']} Ethereum + {X['rpc_by_chain']['base']} Base), NOT EAS-attested (attestation.eas_attested false, base_eas_uid null, no sprint / summary fields), every block = the chain's pinned head (number + hash), EIP-55 addresses, selector = keccak(signature), slugs disjoint from index.json; each page says not EAS-attested, links rpc-pinned.json (Dataset distribution too), uses the chain's RPC variable; index.json untouched ({X['records']} records)",
           pinned_.get("schema") == "pacta.rpc_pinned_records.v1" and pinned_.get("attestation", {}).get("eas_attested") is False
-          and pinned_.get("summary") == {"protocols": X["rpc_protocols"], "records": X["rpc_protocols"], **X["rpc_by_chain"]}
+          and sum_ == {"protocols": X["rpc_protocols"], "records": X["rpc_protocols"], **X["rpc_by_chain"]} and n_mixed_ == len(mixed_)
           and len(pinned_.get("entries", [])) == X["rpc_protocols"] == sum(X["rpc_by_chain"].values())
-          and not pin_bad and len(idx_["entries"]) == X["records"], f"bad {pin_bad[:4]}")
+          and not pin_bad and len(idx_["entries"]) == X["records"], f"bad {pin_bad[:4]}; {len(mixed_)} in attested protocols")
 
     pv_ = json.loads(read("docs/api/v1/rpc-pinned.json"))
     w2_pages = {e["slug"]: read(f'docs/protocols/{e["slug"]}/index.html') for e in pv_["entries"]}
@@ -2227,6 +2254,9 @@ def main(argv=None):
         sc_ = {c_["slug"]: c_ for c_ in json.loads(read("docs/api/v1/scorecards.json"))["protocols"]}
         sc_labels_ = json.loads(read("docs/api/v1/scorecards.json"))["deltaSubcategories"]
         ents_ = {e_["id"]: e_ for e_ in json.loads(read("docs/api/v1/index.json"))["entries"]}
+        # an RPC-pinned record of an EAS-attested protocol (rpc-pinned.json records_in_attested_protocols, 1 Dec 2026) can be the
+        # compared record: its row links the record, contract and block and no Base attestation (base_eas_uid null)
+        ents_.update({e_["id"]: e_ for e_ in json.loads(read("docs/api/v1/rpc-pinned.json")).get(BS.PINNED_IN_ATTESTED, {}).get("entries", [])})
 
         def rule_(c_):
             st_ = next(f_ for f_ in c_["factors"] if f_["key"] == "parity")["state"]
@@ -2389,7 +2419,11 @@ def main(argv=None):
     onb_lk, rad_lk = json.loads(read("docs/api/v1/onboarding.json")), json.loads(read("docs/api/v1/radar.json"))
     items_lk = lk_doc.get("items", [])
     by_lk = {x["slug"]: x for x in items_lk}
-    surf_lk = {su["id"]: (x, su) for x in items_lk if x.get("easAttested") for su in x["surfaces"]}
+    surf_lk = {su["id"]: (x, su) for x in items_lk if x.get("easAttested") for su in x["surfaces"] if su.get("provenance") != "rpc_pinned"}
+    # 1 Dec 2026: an attested protocol's RPC-pinned records (rpc-pinned.json records_in_attested_protocols) are surfaces of that
+    # protocol flagged provenance rpc_pinned / easAttested false; they add no Base EAS UID or sprint to it
+    mix_lk = {su["id"]: (x, su) for x in items_lk if x.get("easAttested") for su in x["surfaces"] if su.get("provenance") == "rpc_pinned"}
+    mix_recs = pin_lk.get(BS.PINNED_IN_ATTESTED, {}).get("entries", [])
     lk_ok = {
         "schema + totals (EXPECT)": lk_doc.get("schema") == "pacta.protocol_lookup_catalog.v1"
             and lk_doc.get("totals") == {"protocols": X["protocols"], "briefs": X["briefs"], "easAttestedProtocols": X["eas_protocols"],
@@ -2401,6 +2435,13 @@ def main(argv=None):
             e["id"] in surf_lk and surf_lk[e["id"]][1]["classification"] == __import__("scorecard_corrections").surface_class(e)   # Part 6B: Observed / Uncompared rows
             and surf_lk[e["id"]][1]["targetContract"] == e["target_contract"]
             and e["base_eas_uid"] in surf_lk[e["id"]][0]["baseEasUids"] for e in idx_lk["entries"]),
+        "every RPC-pinned record of an attested protocol -> that protocol, flagged rpc_pinned / not EAS-attested (classification, target, block)":
+            sorted(mix_lk) == sorted(e["id"] for e in mix_recs) and all(
+                mix_lk[e["id"]][0]["slug"] == e["slug"] and mix_lk[e["id"]][1]["easAttested"] is False
+                and mix_lk[e["id"]][1]["classification"] == e["classification"] and mix_lk[e["id"]][1]["targetContract"] == e["target_contract"]
+                and mix_lk[e["id"]][1]["blockNumber"] == e["block_number"]
+                and sorted(mix_lk[e["id"]][0]["baseEasUids"]) == sorted({r["base_eas_uid"] for r in idx_lk["entries"] if BS.protocol_slug(r["protocol"]) == e["slug"]})
+                for e in mix_recs),
         "every rpc-pinned record: rpc_observed, not EAS, not_assessed": all(
             e["slug"] in by_lk and by_lk[e["slug"]]["primaryContract"] == e["target_contract"] and by_lk[e["slug"]]["controllerAddress"] == e["controller_address"]
             and (by_lk[e["slug"]]["classification"], by_lk[e["slug"]]["easAttested"], by_lk[e["slug"]]["documentationComparison"]) == ("rpc_observed", False, "not_assessed")
@@ -2545,6 +2586,14 @@ def main(argv=None):
           and 'data-seal-free-first' in seal_ and res.get("co_progressive_scan_funnel") is True
           and res.get("wl_demo_and_multicall_fallback") is True and cur_ok,
           f"funnel={res.get('co_progressive_scan_funnel')}; wl={res.get('wl_demo_and_multicall_fallback')}; cur_ok={cur_ok}; cold_prices={[p_ for p_ in ('$9','$19','$49','$99','$0.05') if p_ in scan_cold_part]}")
+    # 1 Dec 2026: an invented one-protocol fixture with an attested matched token record and a distinct, unattested RPC-pinned
+    # Delta (tools/app_harness.js walletRpcGapScenario); the control is the same protocol with an attested Delta
+    check("Wallet gap provenance (/scan/, browser Multicall3 fallback): an RPC-pinned lead finding of an EAS-attested protocol shows its own "
+          "block and 'RPC-pinned \u00b7 not EAS-attested', never the protocol's Base EAS receipt; the attested matched record keeps its own "
+          "block and receipt on a separate line; an attested lead finding keeps its Base EAS link (harness, invented fixture)",
+          res.get("wl_rpc_gap_provenance") is True,
+          json.dumps({k: v for k, v in (res.get("wl_rpc_gap_detail") or {}).items() if k in ("rpcOk", "attOk")})
+          + ("" if res.get("wl_rpc_gap_provenance") is True else " " + json.dumps(res.get("wl_rpc_gap_detail") or res.get("wl_rpc_gap_error"))[:900]))
     nav_bad = [r_ for r_, t_ in pages.items() if 'class="topbar"' in t_ and not all(x_ in (re.search(r'<nav data-slot="navigation-menu" class="nav" aria-label="Primary">.*?</nav>', t_, re.S) or re.search("$^", "")).group(0).replace(' aria-current="page"', "")
                                                                                  for x_ in ('curators/">Curators</a>', 'scan/">Scan</a>', 'watch/">Watch</a>', '#pricing">Pricing</a>', 'bounties/">Bounties</a>',
                                                                                             'radar/">Radar</a>', 'scorecards/">Scorecards</a>', 'mcp/">MCP</a>'))]
@@ -3216,7 +3265,7 @@ def main(argv=None):
     al_col = LK451.BADGE_TIERS["aligned"][1]
     rgb451 = [int(al_col[i:i + 2], 16) for i in (1, 3, 5)]
     n451 = BS.site_numbers(json.loads(read("docs/api/v1/index.json")))
-    C451 = __import__("scorecard_corrections")      # v6 C13: the single table of the 56 reviewed findings (verifier rulings)
+    C451 = __import__("scorecard_corrections")      # v6 C13: the single table of the 57 reviewed findings (verifier rulings; zama joined on 1 Dec 2026)
     line451 = f'<p class="delta-line" data-delta-line>{html.escape(C451.breakdown_text(), quote=True)}</p>'
     v451 = {
         "R3-01: every Aligned SVG badge is neutral (no #047857 / green anywhere in the badges; white on the Aligned fill >= 7.5:1)":
@@ -3224,9 +3273,9 @@ def main(argv=None):
             and all(f'fill="{al_col}"' in t for t in aligned451) and cr45("#ffffff", al_col) >= 7.5 and max(rgb451) - min(rgb451) <= 40,
         "R3-02: the demo receipt link is >= 24 px tall (inline-flex, min-height 24px; script unchanged)":
             ".live-receipt a { display:inline-flex; align-items:center; min-height:24px;" in demo_css,
-        "v6 C13: the rulings sentence 'Of 56 reviewed findings, 42 are Deltas (15 weaker protections, 16 other differences and 11 "
+        "v6 C13: the rulings sentence 'Of 57 reviewed findings, 43 are Deltas (16 weaker protections, 16 other differences and 11 "
         "bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; …' (asserted equal to the computed counts) under "
-        "the homepage tiles, on /scorecards/ and on /radar/; the Deltas tile reads 42 with its three subcounts; no 'adverse' tile":
+        "the homepage tiles, on /scorecards/ and on /radar/; the Deltas tile reads 43 with its three subcounts; no 'adverse' tile":
             line451 in home43 and line451 in pages[os.path.join("scorecards", "index.html")]
             and html.escape(C451.breakdown_text(), quote=False) in pages[os.path.join("radar", "index.html")]
             and home43.find('data-proof>') < home43.find(line451)
@@ -3396,12 +3445,18 @@ def main(argv=None):
         if v_["pinned"]:
             if "base.easscan.org/attestation/view/" in pg_:
                 eas_bad.append(v_["slug"])
-        elif not all(f'<dt>Attestation</dt><dd><a href="https://base.easscan.org/attestation/view/{e_["base_eas_uid"]}" target="_blank" rel="noopener">'
-                     f'Base EAS attestation {BS.short(e_["base_eas_uid"])}' in pg_ for e_ in v_["entries"]):
+        elif not all((f'<dt>Attestation</dt><dd><a href="https://base.easscan.org/attestation/view/{e_["base_eas_uid"]}" target="_blank" rel="noopener">'
+                      f'Base EAS attestation {BS.short(e_["base_eas_uid"])}' in pg_) if not BS.is_pinned(e_) else
+                     # 1 Dec 2026: an attested protocol's RPC-pinned record card says it has no attestation and links none
+                     ('<dt>Attestation</dt><dd data-rpc-pinned>None: RPC-pinned record, not EAS-attested' in (card_ := pg_.split(f'<article class="memo-sec" id="{e_["id"]}">', 1)[-1].split("</article>", 1)[0])
+                      and f'<article class="memo-sec" id="{e_["id"]}">' in pg_ and "base.easscan.org" not in card_)
+                     for e_ in v_["entries"]) or pg_.count("base.easscan.org/attestation/view/") < BS.n_attested(v_["entries"]):
             eas_bad.append(v_["slug"])
     n_eas_pages = sum(1 for v_ in sp_eas.values() if not v_["pinned"])
+    n_rpc_in_eas = sum(len(v_["entries"]) - BS.n_attested(v_["entries"]) for v_ in sp_eas.values() if not v_["pinned"])
     check(f"protocol pages: every Base-EAS-attested record card links its attestation ({n_eas_pages} pages, short UID text, full UID in href); "
-          "RPC-pinned pages carry 0 base.easscan.org attestation links", n_eas_pages > 0 and not eas_bad, str(eas_bad[:6]))
+          f"RPC-pinned pages carry 0 base.easscan.org attestation links; the {n_rpc_in_eas} RPC-pinned record card(s) on attested pages say "
+          "'None: RPC-pinned record, not EAS-attested' and link none", n_eas_pages > 0 and not eas_bad, str(eas_bad[:6]))
 
     # /protocols/ basket filters and /scorecards/ basket counts never diverge: every row's data-pbaskets set equals scorecards.json
     sc_bk = {c_["slug"]: set(c_["baskets"]) for c_ in json.loads(read("docs/api/v1/scorecards.json"))["protocols"]}

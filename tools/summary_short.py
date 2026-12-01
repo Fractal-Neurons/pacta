@@ -339,7 +339,7 @@ SUMMARY = {
     "yieldnest": "Docs state a 2-of-3 YNDelegator; the YieldNest Safe is 2-of-4",
     "yo-protocol": "Timelock delay: docs 2 days · chain none",
     "yuzu-money": "Upgradeable proxy controlled by a contract; docs not assessed",
-    "zama": "The ZAMA token cannot be upgraded, as documented",
+    "zama": "Docs: operator staking contracts cannot be upgraded; chain: 18 UUPS proxies",
     "zerobase-cedefi": "Non-proxy contract controlled by a 2-of-3 Safe; docs not assessed",
     "zircuit-staking": "Docs state a 6-of-8 multisig; the Zircuit Staking Safe is 4-of-6",
     "zora-bridge": "Non-proxy contract no readable owner or admin; docs not assessed",

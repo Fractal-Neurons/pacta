@@ -467,6 +467,15 @@ def llms_full(idx, radar, prop, onb, pinned=None):
         for e in sorted(pinned["entries"], key=lambda e: e["id"]):
             L.append(f"- {e['id']} [{e['classification']}] {e['protocol']} — {e['surface']} · {e['chain_label']} block {e['block_number']} "
                      f"({e['block_hash']}) · target {e['target_contract']} · {e['onchain_observed']} · page {BASE}/protocols/{e['slug']}/")
+        mixed = list((pinned.get("records_in_attested_protocols") or {}).get("entries") or [])
+        if mixed:   # 1 Dec 2026: RPC-pinned records of EAS-attested protocols (documentation compared; not EAS-attested)
+            L += ["", "### RPC-pinned records of Base-EAS-attested protocols (rpc-pinned.json records_in_attested_protocols; NOT EAS-attested)",
+                  "Read over public JSON-RPC on two providers at one finalized block and compared with the documentation; no sprint number, "
+                  "summary document or Base EAS UID, and not counted as attested checks. The protocol's status includes them."]
+            for e in sorted(mixed, key=lambda e: e["id"]):
+                L.append(f"- {e['id']} [{e['classification']}] {e['protocol']} — {e['surface']} · {e['chain_label']} block {e['block_number']} "
+                         f"({e['block_hash']}) · read {e['read_at_utc']} · target {e['target_contract']} · {e['onchain_observed']} · "
+                         f"documented: {e['documented_reference']} · page {BASE}/protocols/{e['slug']}/")
     L += ["", "## Scope",
           "- Observations of on-chain state at the stated blocks; not code audits, reserve attestations or investment advice.",
           "- Exploit-sensitive vulnerabilities are never published here; they go through Immunefi or Cantina bounty programmes.",

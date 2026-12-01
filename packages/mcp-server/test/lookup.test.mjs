@@ -118,9 +118,18 @@ test("catalog parity with docs/api/v1 (index.json, rpc-pinned.json, onboarding.j
     assert.deepEqual([x.primaryContract, x.controllerAddress, x.chain, x.classification, x.easAttested], [e.target_contract, e.controller_address, e.chain, "rpc_observed", false], e.slug);
   }
   // every index.json record belongs to exactly one EAS-attested protocol item with its UID and classification
-  const surf = new Map();
-  for (const x of LOOKUP_CATALOG.filter((i) => i.easAttested)) for (const s of x.surfaces) surf.set(s.id, { x, s });
+  const surf = new Map(), rpcIn = new Map();
+  for (const x of LOOKUP_CATALOG.filter((i) => i.easAttested)) for (const s of x.surfaces) (s.provenance === "rpc_pinned" ? rpcIn : surf).set(s.id, { x, s });
   assert.equal(surf.size, idx.entries.length);
+  // 1 Dec 2026: an RPC-pinned record of an EAS-attested protocol is one of its surfaces, flagged rpc_pinned / not EAS-attested, and
+  // adds no Base EAS UID and no sprint to the protocol (rpc-pinned.json records_in_attested_protocols)
+  const mixed = (pin.records_in_attested_protocols || {}).entries || [];
+  assert.equal(rpcIn.size, mixed.length);
+  for (const e of mixed) {
+    const { x, s } = rpcIn.get(e.id);
+    assert.deepEqual([x.slug, s.classification, s.targetContract, s.easAttested, s.blockNumber], [e.slug, e.classification, e.target_contract, false, e.block_number], e.id);
+    assert.ok(x.baseEasUids.length > 0 && !x.baseEasUids.includes(null) && x.sprints.every((n) => Number.isInteger(n)), e.id);
+  }
   for (const e of idx.entries) {
     const { x, s } = surf.get(e.id);
     // an aligned record the site shows as Observed / Uncompared (recordDisplay) is published as observed_uncompared; nothing else is relabelled

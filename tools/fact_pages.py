@@ -274,7 +274,8 @@ def say_dur(s):
 def block_times(root, radar=None):
     """{(chain, block): unix time} from the pinned data in the repository: the controller-fact pins (tools/
     graph_controller_facts.json), the radar's finalized pins, and the header lines of the audit summaries every Base-EAS-attested
-    record names (audits/**/*.md: "Block Timestamp" or "... Mainnet pin ... timestamp ... (`T`)"). Two sources for one block must
+    record names (audits/**/*.md: "Block Timestamp" or "... Mainnet pin ... timestamp ... (`T`)"), and the block_time_utc of each
+    RPC-pinned record of an EAS-attested protocol (rpc-pinned.json records_in_attested_protocols). Two sources for one block must
     agree, and on each chain a later block never has an earlier time."""
     out = {}
 
@@ -290,6 +291,11 @@ def block_times(root, radar=None):
         r = (radar or {}).get(key) or {}
         if r.get("block_number") and r.get("block_timestamp"):
             put(ch, r["block_number"], r["block_timestamp"], "radar " + key)
+    # an RPC-pinned record of an EAS-attested protocol carries its block's time (rpc-pinned.json records_in_attested_protocols)
+    rp = json.load(open(os.path.join(root, "docs", "api", "v1", "rpc-pinned.json"), encoding="utf-8"))
+    for e in ((rp.get("records_in_attested_protocols") or {}).get("entries") or []):
+        t_ = dt.datetime.strptime(e["block_time_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+        put(e["chain"], e["block_number"], int(t_.timestamp()), e["id"])
     for p in sorted(glob.glob(os.path.join(root, "audits", "**", "*.md"), recursive=True)):
         with open(p, encoding="utf-8", errors="replace") as fh:
             top = fh.read(6000)

@@ -13,7 +13,9 @@ packages/x402-edge-worker/worker.mjs (scripts/sync-lookup-catalog.py), so the ho
 
 Scoped truthfulness: index.json protocols are evidenceBasis "eas_attested" (on-chain compared with the documentation,
 Base EAS UIDs); rpc-pinned protocols are evidenceBasis "rpc_observed" with documentationComparison "not_assessed" and
-are never labelled aligned or parameter_delta; briefs are block-pinned verification briefs.
+are never labelled aligned or parameter_delta; briefs are block-pinned verification briefs. An RPC-pinned record of an
+eas_attested protocol (rpc-pinned.json records_in_attested_protocols, 1 Dec 2026) is one of its surfaces, flagged
+provenance "rpc_pinned" / easAttested false; it adds no sprint and no Base EAS UID to the protocol.
 """
 import json
 import os
@@ -242,6 +244,15 @@ ADDRESS_ALIASES = {
 }
 
 
+def _rpc_pinned(e):
+    return e.get("provenance") == "rpc_pinned"
+
+
+def _rpc_flag(e, pinned):
+    """An RPC-pinned surface of an EAS-attested protocol says so on the surface itself (1 Dec 2026); other surfaces are unchanged."""
+    return {"provenance": "rpc_pinned", "easAttested": False} if _rpc_pinned(e) and not pinned else {}
+
+
 def _corrected_status(slug, pinned):
     """{"scorecardStatus": "unresolved" | "recent_change"} for a protocol tools/scorecard_corrections.json marks with a neutral
     status (unresolved: the comparison does not establish a documented breach; recent_change: observed within 48 hours of an
@@ -267,11 +278,12 @@ def _protocol_item(name, v):
         src = first.get("observed_delay_source") or {}
         ctrl = _addr(src.get("contract")) if src.get("contract") else None
         ctrl_kind = "timelock" if ctrl else None
-        uids = sorted({e["base_eas_uid"] for e in es})
-        assert all(u and u.startswith("0x") and len(u) == 66 for u in uids), name
+        att = [e for e in es if not _rpc_pinned(e)]       # an attested protocol's RPC-pinned records add no UID and no sprint
+        uids = sorted({e["base_eas_uid"] for e in att})
+        assert att and all(u and u.startswith("0x") and len(u) == 66 for u in uids), name
         assert "rpc_observed" not in classes, name
         basis = {"classification": classes[0] if len(classes) == 1 else "mixed", "evidenceBasis": "eas_attested", "easAttested": True,
-                 "baseEasUids": uids, "documentationComparison": "compared", "sprints": sorted({int(e["sprint"]) for e in es})}
+                 "baseEasUids": uids, "documentationComparison": "compared", "sprints": sorted({int(e["sprint"]) for e in att})}
     primary, label = _addr(first["target_contract"]), first["target_label"]
     keep = CONVERTED_CONTINUITY.get(v["slug"]) if not pinned else None
     if keep:
@@ -288,7 +300,7 @@ def _protocol_item(name, v):
             **_corrected_status(v["slug"], pinned),
             "surfaces": [{"id": e["id"], "surface": e["surface"], "classification": CORR.surface_class(e),
                           "targetContract": _addr(e["target_contract"]), "targetLabel": e["target_label"], "chain": e.get("chain", "ethereum"),
-                          "blockNumber": int(e["block_number"])} for e in es],
+                          "blockNumber": int(e["block_number"]), **_rpc_flag(e, pinned)} for e in es],
             "pinnedBlock": max(int(e["block_number"]) for e in es),
             "relatedContracts": _related(es, {a.lower() for a in [primary, ctrl] + [e["target_contract"] for e in es] if isinstance(a, str)},
                                          v["slug"]),
@@ -469,7 +481,7 @@ def protocols_json(sp, items):
         for e in v["entries"]:
             surf.append({"id": e["id"], "surface": e["surface"], "classification": CORR.surface_class(e), "targetContract": _addr(e["target_contract"]),
                          "targetLabel": e["target_label"], "chain": e.get("chain", "ethereum"), "blockNumber": int(e["block_number"]),
-                         "blockHash": e["block_hash"], "baseEasUid": e.get("base_eas_uid"), "sprint": e.get("sprint")})
+                         "blockHash": e["block_hash"], "baseEasUid": e.get("base_eas_uid"), "sprint": e.get("sprint"), **_rpc_flag(e, v["pinned"])})
         out.append({"slug": x["slug"], "name": name, "category": x["category"], "chain": x["chain"], "chainId": x["chainId"],
                     "url": x["url"], "evidenceBasis": x["evidenceBasis"], "easAttested": x["easAttested"],
                     "documentationComparison": x["documentationComparison"], "classification": x["classification"],
@@ -487,7 +499,8 @@ def protocols_json(sp, items):
                                                   "rpcObserved": sum(r["evidenceBasis"] == "rpc_observed" for r in out),
                                                   "surfaces": sum(len(r["surfaces"]) for r in out), "badgeTiers": dict(sorted(tiers.items()))},
            "evidence": {"eas_attested": "Base-EAS-attested Sprint records: on-chain control plane compared with the protocol's documentation.",
-                        "rpc_observed": "RPC-pinned records: on-chain control plane pinned at an archive block; documentation not assessed (documentationComparison: not_assessed); not EAS-attested."},
+                        "rpc_observed": "RPC-pinned records: on-chain control plane pinned at an archive block; documentation not assessed (documentationComparison: not_assessed); not EAS-attested.",
+                        "rpc_pinned_surface": "A surface with provenance rpc_pinned inside an eas_attested protocol: an RPC-pinned record (rpc-pinned.json records_in_attested_protocols) compared with the documentation; not EAS-attested, no sprint and no Base EAS UID, and not in the protocol's sprints or baseEasUids."},
            "sentinelGuard": {"package": "packages/sentinel-guard (PactaSentinelGuard.sol)", "registry": REGISTRY, "eas": EAS_BASE, "schemaUid": EAS_SCHEMA_UID,
                              "bind": "bind(collateral, sprintId, easUid) with a Sprint id from `sprints` and its UID from `baseEasUids` (eas_attested protocols only; an unbound collateral can never have its cap increased)",
                              "guide": f"{BASE}/integrations/vault-factories/"},

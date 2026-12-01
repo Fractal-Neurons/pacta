@@ -14,13 +14,13 @@
   "radarBlockBase": 59999187
  },
  "counts": {
-  "adverse_delta": 42,
+  "adverse_delta": 43,
   "recent_change": 1,
   "docs_updated": 1,
   "unresolved_scope": 12,
   "protective_delta": 7,
   "radar_timelock": 3,
-  "aligned_baseline": 126,
+  "aligned_baseline": 125,
   "rpc_observed": 135
  },
  "items": [
@@ -5680,26 +5680,26 @@
    "priority": 94
   },
   {
-   "feedId": "finding:zama:S33:aligned_baseline",
+   "feedId": "finding:zama:S33:adverse_delta",
    "slug": "zama",
    "protocolName": "Zama",
    "xHandle": "@zama",
    "xUrl": "https://x.com/zama",
-   "kind": "aligned_baseline",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26452373,
-   "blockHash": "0x63bfaa16f0019d8b37e757265d351bd135ad41e6ffa46207284198917123c55d",
-   "easUid": "0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c",
-   "sprint": 33,
-   "recordId": "zama-token-not-upgradeable-s33",
-   "summaryShort": "The ZAMA token cannot be upgraded, as documented",
+   "pinnedBlock": 26535283,
+   "blockHash": "0x93da0de7de3d1f62351c99491aea6725942b0392fa8f4220b57abb45dc8ce821",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "zama-operator-staking-upgradeable-rpc-20261201",
+   "summaryShort": "Docs: operator staking contracts cannot be upgraded; chain: 18 UUPS proxies",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
-     "state": "g",
-     "cue": "S",
-     "value": "Not upgradeable: the target contract is not a proxy"
+     "state": "n",
+     "cue": "—",
+     "value": "Upgradeable; the delay gating the upgrade path is not in the published records"
     },
     {
      "key": "timelock",
@@ -5725,18 +5725,18 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "g",
-     "cue": "S",
-     "value": "Chain matches or is stronger than the documentation"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "The ZAMA token cannot be upgraded",
-   "chainSays": "the same, so docs and chain match",
-   "mainPostText": "Zama @zama: docs and chain match. The ZAMA token cannot be upgraded. Checked on-chain at Ethereum block #26,452,373, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/zama/ · Base attestation: https://base.easscan.org/attestation/view/0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c",
+   "docsSay": "the operator staking contracts cannot be upgraded",
+   "chainSays": "all 18 operator staking contracts are proxies their owner can upgrade",
+   "mainPostText": "Zama @zama. Docs say: The operator staking contracts cannot be upgraded. On-chain at Ethereum block #26,535,283: All 18 operator staking contracts are proxies their owner can upgrade. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/zama/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "zama.png",
    "receiptUrl": "https://pacta.wtf/protocols/zama/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c",
+   "attestationUrl": null,
    "priority": 95
   },
   {
