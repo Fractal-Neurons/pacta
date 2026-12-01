@@ -17261,7 +17261,14 @@
     "chain": "ethereum"
    },
    "primaryContract": "0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C",
+    "0x08940bC8944A17E64AA9F5398046ABc75bB26699",
+    "0x68e20c06F09052949aAee7E454FE5afDC410840f",
+    "0xdD7fA0C796b3ca4fc1654F4eFFea5c4E9fF57a23",
+    "0x501B0e0463Bd133c877eb242DeeCe1aedaD84F45",
+    "0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3"
+   ],
    "slug": "zama",
    "sprints": [
     33
@@ -17272,7 +17279,7 @@
      "chain": "ethereum",
      "classification": "aligned_baseline",
      "id": "zama-token-not-upgradeable-s33",
-     "surface": "ZAMA token: not a proxy, no upgrade function",
+     "surface": "ZAMA token: not a proxy, no upgrade function; operator staking contracts re-checked 1 Dec 2026: UUPS proxies",
      "targetContract": "0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3",
      "targetLabel": "ZAMA token"
     }

@@ -451,14 +451,20 @@
    "pinnedBlock": 59847352,
    "leadRecord": "seamless-community-guardian-safe-2-of-3-s35",
    "headline": "Community Guardian Safe: 2-of-3 at the retained Base observation",
-   "explanatorySentence": "At Base block 59,847,352, the Community Guardian Safe required 2 of 3 owners and held the short governance timelock cancellation role; the retained documentation describes 3-of-6, but the current guardian page could not be verified, so a current document breach is not established.",
-   "summaryShort": "Community Guardian Safe is 2-of-3; current guardian page unverified",
+   "explanatorySentence": "At Base block 59,847,352, the Community Guardian Safe required 2 of 3 owners and held the short governance timelock cancellation role; a re-check on 1 December 2026 at finalized Base block 64,689,602 reads the same. docs.seamlessprotocol.com now redirects to X; Seamless's public GitHub documentation describes a 3/6 multi-sig, while the governance specification it links describes a 3 of 5 Safe, so the documented threshold is not settled and a current document breach is not established.",
+   "summaryShort": "Guardian Safe still 2-of-3 on 1 Dec; its docs say 3/6, the linked spec 3 of 5",
    "rulingsSource": "rulings.json",
    "factorOverrides": {
     "emergency": {
      "state": "n",
      "value": "2-of-3 Safe holds timelock CANCELLER_ROLE; pause / freeze binding not in the published records",
      "evidence": "seamless-community-guardian-safe-2-of-3-s35: Guardian 0xA1b5f2cc9B407177CD8a4ACF1699fa0b99955A22 (Base Safe, the address the smart-contracts page lists): getThreshold() = 2 of getOwners() = 3"
+    }
+   },
+   "recordOverrides": {
+    "seamless-community-guardian-safe-2-of-3-s35": {
+     "documented_reference": "'The Community Guardian Multi-Sig currently has ownership over both the Governance Guardian and Protocol Guardian functions.' (raw.githubusercontent.com/seamless-protocol/gitbook/main/governance/seamless-guardians.md); '>0xA1b5f2cc9B407177CD8a4ACF1699fa0b99955A22<' (raw.githubusercontent.com/seamless-protocol/gitbook/main/technical/smart-contracts.md); 'Managed by a 3/6 multi-sig' (raw.githubusercontent.com/seamless-protocol/gitbook/main/governance/seamless-guardians.md, linking the governance specification); 'The community Governance Guardian multisig will utilize GnosisSafe and be a “3 of 5” multisig' (github.com/seamless-protocol/governance/blob/5a133e91e75759b79976607b14f845a7650291b8/spec.md, line 47). On 1 December 2026 docs.seamlessprotocol.com answers with a redirect to x.com/SeamlessFi and serves no documentation site.",
+     "onchain_observed": "Guardian 0xA1b5f2cc9B407177CD8a4ACF1699fa0b99955A22 (Base Safe, the address the smart-contracts page lists): getThreshold() = 2 of getOwners() = 3; guard slot empty; getModulesPaginated() lists no module. It holds CANCELLER_ROLE on the governance timelock the same page lists as Timelock short (0x639d2dD24304aC2e6A691d8c1cFf4a2665925fee; hasRole = true), a Governance Guardian function. The docs state the Community Guardian Multi-Sig is a 3/6 multi-sig; on chain 2 signatures of 3 owners execute. Re-checked 1 December 2026 at finalized Base block 64,689,602 (two RPC providers, identical responses): getThreshold() = 2, getOwners() = 3 owners, guard slot empty, EIP-1967 slots empty, getModulesPaginated() lists no module, and hasRole(CANCELLER_ROLE, Safe) = true on the short timelock 0x639d2dD24304aC2e6A691d8c1cFf4a2665925fee."
     }
    }
   },
@@ -666,6 +672,11 @@
   "recordOverrides": {
    "wormhole-core-ntt-eth-upgrade-governance-s25": {
     "surface": "Upgrades: guardian-signed governance messages only, EIP-1967 admin slot = 0x0 (upgrades governed by 13-of-19 Guardian VAA via submitContractUpgrade)"
+   },
+   "zama-token-not-upgradeable-s33": {
+    "surface": "ZAMA token: not a proxy, no upgrade function; operator staking contracts re-checked 1 Dec 2026: UUPS proxies",
+    "documented_reference": "Updated by 1 December 2026: '**Some contracts cannot be upgraded**: $ZAMA token, operator staking contracts, pauser contracts' (docs.zama.org/protocol/protocol-apps/governance/governance.md; at Sprint 33 the line read '**Some contracts cannot be upgraded**: $ZAMA token'); 'The `ProtocolStaking` and `OperatorStaking` contracts are upgradeable using the **UUPS (Universal Upgradeable Proxy Standard)** with 2-step ownership transfer. Only the owner can upgrade these contracts.' (docs.zama.org/protocol/protocol-apps/staking.md); '| Zama Token       | [`0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3`]' (docs.zama.org/protocol/protocol-apps/addresses/mainnet/ethereum.md)",
+    "onchain_observed": "ZAMA token 0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3 (Ethereum; not a proxy: EIP-1967 implementation, admin and beacon slots all empty; verified source): totalSupply() = 11,391,483,307.90. The runtime code holds no selector of mint(uint256), upgradeTo(address), upgradeToAndCall(address,bytes). This record checks the upgrade claim only: minting is role-gated in the token (documented as staking rewards). This Sprint 33 record, attested on Base EAS, pins the ZAMA token at Ethereum block 26,452,373. Re-checked 1 December 2026 at finalized Ethereum block 26,535,283 (two RPC providers, identical responses): the ZAMA token and the two contracts the addresses page lists under Pausing, 0xbBfE1680b4a63ED05f7F80CE330BED7C992A586C and 0x08940bC8944A17E64AA9F5398046ABc75bB26699, have all three EIP-1967 slots empty and no upgradeTo(address) or upgradeToAndCall(address,bytes) selector. All 18 OperatorStaking contracts the addresses page lists are 170-byte ERC1967 proxies: 17 point to implementation 0x68e20c06F09052949aAee7E454FE5afDC410840f and 1 (Luganodes Coprocessor 0xdD7fA0C796b3ca4fc1654F4eFFea5c4E9fF57a23) to 0x501B0e0463Bd133c877eb242DeeCe1aedaD84F45; both implementations hold upgradeToAndCall(address,bytes), and owner() of every one is the Protocol DAO 0xB6D69D5F334d8B97B194617B53c6aB62f8681Ef3, the same as their ProtocolStaking contracts' owner(). The operator staking contracts are upgradeable by their owner, as the staking page states, not as the governance page's updated line states."
    }
   },
   "factorOverrides": {

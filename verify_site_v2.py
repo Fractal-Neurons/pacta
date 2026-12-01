@@ -83,7 +83,8 @@ EXPECT = {
 X = EXPECT
 # sha256 of docs/api/v1/graph-manifest.json: changes only through a deliberate re-pin (a Sprint stage / stamp rewrites it after the
 # rebuild); a merged Wave 2 claim or any site-only change must leave it as is
-GRAPH_MANIFEST_SHA256 = "f07e4c751c495e16ea1f1a6b2a40fa48e4b3576cc6ee870dd4b8d00f4bc5681b"   # re-pinned (25 Nov 2026): +8 RPC-pinned protocols (22 minted nodes, 14 edges)
+GRAPH_MANIFEST_SHA256 = "19f1fc4cb746d6747a070b6e545f24b1758ccc750f48cadb13e9bd0afae94c1a"   # re-pinned (1 Dec 2026): the requests of 30 Nov 2026 (Zama and Seamless record wording; index.json and protocols.json digests move, no node or edge added)
+# before: f07e4c751c495e16ea1f1a6b2a40fa48e4b3576cc6ee870dd4b8d00f4bc5681b, re-pinned (25 Nov 2026): +8 RPC-pinned protocols (22 minted nodes, 14 edges)
 R4_REREAD_HEADS = {"ethereum": (26466974, "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd"),   # wording-35 r4 re-read pins
                    "base": (60576992, "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30")}
 # /watch/ (receipt 8741 #1): the one approved 24-hour sentence family (a person at Pacta emailing about a watched protocol, or confirming

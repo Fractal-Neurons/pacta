@@ -974,6 +974,17 @@ class Scorecard87(unittest.TestCase):
     A40_FEED = ("finding:40-acres-base:S28:adverse_delta", "finding:40-acres-base:S28:unresolved_scope")
     A40_FEED_FIELDS = {"feedId", "kind", "summaryShort", "rosette", "docsSay", "chainSays", "mainPostText"}
     A40_RECORD, A40_RECORD_FIELDS = "40-acres-base-upgradeability-s28", {"surface", "documented_reference", "summary_short"}
+    # 1 Dec 2026 (requests of 30 November 2026, REQ-2026-d4da343e and REQ-2026-41721446: two reports came in from outside): the
+    # re-check of 1 December 2026 (finalized Ethereum block 26,535,283 and Base block 64,689,602, two RPC providers each) is recorded
+    # in the wording of two records, zama-token-not-upgradeable-s33 (labelOverrides) and seamless-community-guardian-safe-2-of-3-s35
+    # (its Unresolved entry: explanatorySentence, summaryShort, recordOverrides; status and pinnedBlock unchanged). Against BASE that
+    # adds exactly: 1 factor slice (REQ30_SLICES: Zama's upgrade evidence caption, which quotes the record's corrected surface), the
+    # two protocol pages, the corrected wording fields of the two records in index.json (REQ30_RECORDS) and Seamless's scope in its
+    # wording override. No grade, state, value, card or feed item moves.
+    REQ30_SLICES = {"zama:upgrade": {"evidenceCaption"}}
+    REQ30_PAGES = {"zama", "seamless-protocol-base"}
+    REQ30_RECORDS = {"zama-token-not-upgradeable-s33": {"surface", "documented_reference", "onchain_observed"},
+                     "seamless-community-guardian-safe-2-of-3-s35": {"documented_reference", "onchain_observed", "summary_short"}}
 
     @staticmethod
     def _unstamp(b):
@@ -1082,8 +1093,15 @@ class Scorecard87(unittest.TestCase):
     def test_exactly_the_130_slices_change(self):
         self.assertEqual(len(self.N), 1580)
         self.assertEqual(set(self.B), set(self.N))
-        self.assertEqual(self.changed, set(self.EXP) | set(self.A40_SLICES))
-        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1441))
+        self.assertEqual(self.changed, set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES))
+        # 1 Dec 2026 (REQ30): 1441 -> 1440 unchanged slices, Zama's upgrade evidence caption
+        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1440))
+        z = CORR.data()["labelOverrides"]["recordOverrides"]["zama-token-not-upgradeable-s33"]["surface"]
+        for sid, moved in self.REQ30_SLICES.items():
+            s, k = sid.rsplit(":", 1)
+            f, b = self.N[(s, k)], self.B[(s, k)]
+            self.assertEqual({x for x in set(f) | set(b) if f.get(x) != b.get(x)}, moved, sid)
+            self.assertEqual(f["evidenceCaption"], f"{z} — Ethereum block #26,452,373", sid)
         # A40: the parity moves to the standard Unresolved parity; the two captions quote the record's corrected surface
         import scorecard as SC
         surface = CORR.get(self.A40)["recordOverrides"][self.A40_RECORD]["surface"]
@@ -1142,8 +1160,8 @@ class Scorecard87(unittest.TestCase):
         for key, f in raw.items():
             if key[0] in QUICK_BATCH_SLUGS:
                 continue                                       # published after BASE: no BASE slice (test_only_the_quick_batch_protocols_are_new)
-            if f"{key[0]}:{key[1]}" in self.A40_SLICES:
-                self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone
+            if f"{key[0]}:{key[1]}" in self.A40_SLICES or f"{key[0]}:{key[1]}" in self.REQ30_SLICES:
+                self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone; REQ30: the caption
             elif f"{key[0]}:{key[1]}" not in self.EXP:
                 self.assertEqual(f, self.B[key], key)
 
@@ -1155,8 +1173,14 @@ class Scorecard87(unittest.TestCase):
     REDRAWN = {"aave-v3-gho"}
 
     def test_clean_pages_and_cards_byte_identical_and_every_feed_rosette_follows_its_scorecard(self):
-        clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS)
-        self.assertEqual(len(clean), 228)
+        clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS - self.REQ30_PAGES)
+        self.assertEqual(len(clean), 226)                       # 1 Dec 2026: 228 less the two REQ30 pages
+        for s in sorted(self.REQ30_PAGES):                      # REQ30: the page carries the re-check; the card is not redrawn
+            p = os.path.join("docs", "protocols", s, "index.html")
+            self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
+            c = os.path.join("docs", "cards", f"{s}.png")
+            if os.path.exists(os.path.join(ROOT, c)):
+                self.assertEqual(_read(os.path.join(ROOT, c), "rb"), self._git(c, binary=True), c)
         for p in (os.path.join("docs", "protocols", self.A40, "index.html"), os.path.join("docs", "cards", f"{self.A40}.png")):
             self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)     # A40: redrawn
         for s in clean:
@@ -1319,6 +1343,18 @@ class Scorecard87(unittest.TestCase):
         for d in (base_ix, ix):
             d["entries"] = [e for e in d["entries"] if e["id"] != rid]
             del d["scorecard_wording_overrides"][rid]
+        # 1 Dec 2026 (REQ30): the two records' corrected wording fields only; every attested field stays BASE; Seamless's scope follows
+        # its registry explanatorySentence in its wording override
+        for r, fields in self.REQ30_RECORDS.items():
+            b_e, n_e = (next(e for e in d["entries"] if e["id"] == r) for d in (base_ix, ix))
+            self.assertEqual({k for k in set(b_e) | set(n_e) if b_e.get(k) != n_e.get(k)}, fields, r)
+        sr = "seamless-community-guardian-safe-2-of-3-s35"
+        b_w, n_w = base_ix["scorecard_wording_overrides"][sr], ix["scorecard_wording_overrides"][sr]
+        self.assertEqual({k for k in set(b_w) | set(n_w) if b_w.get(k) != n_w.get(k)}, {"scope"})
+        self.assertEqual(n_w["scope"], CORR.get("seamless-protocol-base")["explanatorySentence"])
+        for d in (base_ix, ix):
+            d["entries"] = [e for e in d["entries"] if e["id"] not in self.REQ30_RECORDS]
+            del d["scorecard_wording_overrides"][sr]
         self.assertEqual(ix, base_ix)
         # packages/mcp-server/ equals BASE while the package is still 0.1.5; the 0.1.6 package is its own later push
         if _load(os.path.join(ROOT, "packages", "mcp-server", "package.json"), encoding="utf-8")["version"] == "0.1.5":
