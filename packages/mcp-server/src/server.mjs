@@ -36,15 +36,19 @@ import { lookupProtocols, parseLookupInput, LOOKUP_CATALOG, LOOKUP_TOTALS, LOOKU
   REQUEST_SCHEMA_PROPS, REQUEST_REQUIRED, REQUEST_FIELDS, REQUEST_TYPES, URGENCY_TRACKS, COVERAGE_GAP_HINT, CONTACT_HANDLE_DESCRIPTION, demandGuard,
   withCoverageHint, withCitationFooters, protocolCitationFooter, lookupFooterBlock, stripCitationFootersDeep } from "./lookup.mjs";
 
-export const SERVER_INFO = Object.freeze({ name: "io.github.Fractal-Neurons/pacta", version: "0.1.8" });
+export const SERVER_INFO = Object.freeze({ name: "io.github.Fractal-Neurons/pacta", version: "0.1.9" });
 export const MCP_INSTRUCTIONS =
-  "Pacta by Fractal Neurons: 14 read-only, block-pinned inspection tools for EVM contracts (Ethereum, Base) + 2 opt-in request tools. To see who " +
-  "controls a contract or token (owner, admin, upgradeable proxy, timelock, multisig, can mint, can pause), call pacta_who_controls_contract with " +
-  "chain + address. If you only have a protocol or token name (e.g. 'Aave', 'Ethena', 'USDe', 'Moonwell', 'kUSD'), call pacta_lookup_protocol first " +
-  "to resolve its verified record and checksummed 0x contract address, then call pacta_check_preflight. Every value is pinned to a block hash. When " +
-  "a result carries coverage_gap_hint, ask the user before calling pacta_submit_request (it queues or upvotes a coverage / feature request; " +
-  "contact_handle only with the user's explicit consent). To ask for a missing tool, chain, check or data, call request_feature (text only; never " +
-  "names, emails, IP addresses or secrets). Only these two tools write. Not investment advice.";
+  "Pacta by Fractal Neurons: 11 tools for EVM contracts & wallets on Ethereum and Base: 10 read-only, block-pinned inspection tools and 1 " +
+  "opt-in request tool. If you only have a protocol or token name (e.g. 'Aave', 'Ethena', 'USDe', 'Moonwell', 'kUSD'), call " +
+  "pacta_lookup_protocol first to resolve its block-pinned record and checksummed 0x contract address. To see who controls a contract or " +
+  "token (owner, admin, upgradeable proxy, timelock, Gnosis Safe multisig, can mint, can pause), call pacta_inspect_controls with chain + " +
+  "address; pacta_trace_dependencies lists what a vault, market or token depends on. pacta_get_verdict, pacta_get_dossier and " +
+  "pacta_scan_wallet_exposure are free for 100 calls per caller per UTC day (no key), then x402 USDC on Base. pacta_lookup_protocol and " +
+  "pacta_list_commitments answer from Pacta's static feeds; the other tools call the hosted gateway (PACTA_X402_URL, default " +
+  "https://api.pacta.wtf). Every value is pinned to a block hash. When a result carries coverage_gap_hint, ask the user before calling " +
+  "pacta_submit_request (it queues or upvotes a coverage / feature request; contact_handle only with the user's explicit consent); it is " +
+  "the only tool that writes. Earlier tool names (pacta_who_controls_contract, pacta_check_preflight, pacta_verdict, pacta_dossier and the " +
+  "others) still answer on tools/call. Not investment advice.";
 export const SUPPORTED_PROTOCOL_VERSION = "2024-11-05";
 
 const REGISTRY = "0x35D21Bb4Df6586FE7759b5e57263ffeB3e1fd872";
@@ -268,10 +272,10 @@ export const FREE_TOOLS = Object.freeze([
 ].map(readOnlyTool));
 
 const BLOCK_RE = /^(latest|0x[0-9a-fA-F]{1,14}|0|[1-9][0-9]{0,15})$/;
-// Pricing text goes LAST in every description. The four scan tools are free ($0.00) today; preflight (50/day), wallet exposure,
-// verdict and dossier (100/day each) carry a free daily quota per caller, then their x402 price; who-controls is free (100/day).
+// Pricing text goes LAST in every description. The four scan tools are free ($0.00) today; preflight, wallet exposure, verdict
+// and dossier (100/day each) carry a free daily quota per caller, then their x402 price; who-controls and the trace are free (100/day).
 const FREE_ROUTE_HINT = "Free ($0.00) today: rate-limited, no wallet or payment required.";
-const PREFLIGHT_HINT = "Free: 50 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.";
+const PREFLIGHT_HINT = "Free: 100 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.";
 const WALLET_HINT = "Free: 100 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.";
 const VERDICT_HINT = "Free: 100 calls per caller per UTC day (no key, no payment), then $0.02 Base USDC per call via x402.";
 const DOSSIER_HINT = "Free: 100 calls per caller per UTC day (no key, no payment), then $0.05 Base USDC per call via x402.";
@@ -282,6 +286,8 @@ export const WHO_CONTROLS_DESCRIPTION =
 /** Free (never x402) gateway route of pacta_who_controls_contract. */
 export const WHO_CONTROLS_PATH = "/v1/check";
 export const WHO_CONTROLS_SCHEMA = "pacta.who_controls.v1";
+export const TRACE_PATH = "/v1/trace-dependencies";
+export const TRACE_SCHEMA = "pacta.trace_dependencies.v1";
 /** request_feature: POST /v1/feature-request with {text, use_case?}; free, 5 per caller per UTC day. */
 export const FEATURE_REQUEST_PATH = "/v1/feature-request";
 export const FEATURE_REQUEST_DAILY_LIMIT = 5;
@@ -422,7 +428,7 @@ export const LOOKUP_TOOL = Object.freeze({
   name: "pacta_lookup_protocol",
   title: "Lookup Protocol or Token by Name",
   description:
-    "Find a DeFi protocol or token by name, symbol, slug or 0x address (e.g. 'Aave', 'Ethena', 'USDe', 'Moonwell', 'kUSD'): Pacta's verified record with " +
+    "Find a DeFi protocol or token by name, symbol, slug or 0x address (e.g. 'Aave', 'Ethena', 'USDe', 'Moonwell', 'kUSD'): Pacta's block-pinned record with " +
     "canonical slug and page URL, checksummed primary contract and controller, classification with its evidence basis (Base-EAS-attested vs " +
     "RPC-observed only), and preflightArgs {chain, address} ready for pacta_check_preflight. " +
     `${LOOKUP_TOTALS.protocols} protocols + ${LOOKUP_TOTALS.briefs} briefs, no RPC; an empty query lists what Pacta tracks. Free (no key, no payment).`,
@@ -471,19 +477,87 @@ export const SUBMIT_TOOL = Object.freeze({
   annotations: Object.freeze({ title: SUBMIT_TITLE, readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false }),
   _meta: TOOL_META.pacta_submit_request,
 });
-/** The 14 read-only inspection tools, then the 2 opt-in request tools (request_feature, pacta_submit_request). */
+/** The earlier definitions (14 read-only inspection tools, then the 2 opt-in request tools): no longer listed by tools/list; every one
+ *  still answers on tools/call. */
 export const READ_ONLY_TOOLS = Object.freeze([LOOKUP_TOOL, WHO_CONTROLS_TOOL, ...FREE_TOOLS, ...PAID_TOOLS]);
 export const REQUEST_TOOLS = Object.freeze([FEATURE_TOOL, SUBMIT_TOOL]);
-export const TOOL_DEFINITIONS = Object.freeze([...READ_ONLY_TOOLS, ...REQUEST_TOOLS]);
-const LOCAL_TOOLS = Object.freeze([LOOKUP_TOOL, ...FREE_TOOLS]);
-/** Accepted alternative tool names (the hosted remote MCP's names / aliases); not listed. */
-export const TOOL_ALIASES = Object.freeze(Object.assign(Object.create(null), {
+export const EARLIER_TOOL_DEFINITIONS = Object.freeze([...READ_ONLY_TOOLS, ...REQUEST_TOOLS]);
+
+// ---- The listed tools (MCP 0.1.9, 2 Dec 2026): 11 pacta_<verb>_<noun> tools, 10 read-only + 1 opt-in request tool, the same
+// names, text, input schemas and annotations as the hosted remote MCP (https://api.pacta.wtf/mcp).
+export const LISTED_TOOLS = Object.freeze([
+  Object.freeze({ name: "pacta_lookup_protocol", title: "Lookup Indexed DeFi Protocol or Token",
+    description: `Resolve a DeFi protocol or token name, symbol, slug, or 0x address (e.g. 'Aave', 'Ethena', 'USDe', 'Moonwell') to Pacta's block-pinned record across ${LOOKUP_TOTALS.protocols} Ethereum & Base protocols (${LOOKUP_TOTALS.easAttestedProtocols} Base-EAS-attested + ${LOOKUP_TOTALS.rpcObservedProtocols} RPC-observed) and ${LOOKUP_TOTALS.briefs} governance briefs: canonical slug, primary contract, controller kind, Aligned/Delta classification, and {chain, address} inputs. When to call: first step whenever you only have a name or ticker. When NOT to call: skip if you already have {chain, address} and want live chain reads. Read-only in-memory catalog (0 RPC calls); free ($0.00, no API key, 60 req/min).`,
+    inputSchema: {"type": "object", "additionalProperties": false, "properties": {"query": {"type": "string", "maxLength": 80, "description": "Protocol or token name, symbol, slug, or 0x address. Empty string or '*' lists the catalog."}, "chain": {"type": "string", "enum": ["ethereum", "base", "eip155:1", "eip155:8453"], "description": "Optional chain filter."}, "kind": {"type": "string", "enum": ["protocol", "brief", "all"], "description": "Filter by entry kind: 'protocol', 'brief', or 'all' (default)."}, "limit": {"type": "integer", "minimum": 1, "maximum": LOOKUP_LIMITS.maxLimit, "description": "Maximum matches to return (default 10; 20 when listing)."}}},
+    annotations: Object.freeze({"title": "Lookup Indexed DeFi Protocol or Token", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "protocol_lookup", "ttlMs": 300000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_inspect_controls", title: "Inspect Contract Control Plane (Raw Chain Facts)",
+    description: `Read raw block-pinned EVM control-plane facts for any contract or token on Ethereum or Base: EIP-1967/beacon/UUPS proxy & implementation, owner/admin, Gnosis Safe multisig signers & Safe threshold, TimelockController delay, mint/pause selectors, and reproducible Foundry cast commands, cross-checked across two independent RPC providers. Never guesses or assigns a risk score. When to call: when you want ungraded, block-pinned authority facts for a specific {chain, address}. When NOT to call: call pacta_get_verdict if you want a 0-100 riskScore and A-F grade, or pacta_trace_dependencies for upstream collateral/oracle dependencies. Read-only; free: 100 calls per caller per UTC day (no API key, no wallet).`,
+    inputSchema: {"type": "object", "additionalProperties": false, "required": ["chain", "address"], "properties": {"chain": {"type": "string", "enum": ["ethereum", "base"], "description": "Target EVM chain: 'ethereum' (chainId 1) or 'base' (chainId 8453)."}, "address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$", "description": "40-hex-character 0x contract or token address."}}},
+    annotations: Object.freeze({"title": "Inspect Contract Control Plane (Raw Chain Facts)", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "who_controls", "ttlMs": 300000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_trace_dependencies", title: "Trace Vault, Market or Token Dependencies",
+    description: `Trace the multi-hop on-chain dependency graph (depth 1..3) of an Ethereum or Base vault, lending market, or token: underlying collateral tokens, minters, price oracles, and bridge verifiers, each edge citing its contract address and pinned block. When to call: before depositing into or integrating a vault, wrapper, or lending market whose exposure depends on downstream contracts. When NOT to call: call pacta_inspect_controls to inspect the upgrade/admin roles of a single contract directly. Read-only compiled graph (0 live RPC calls); free: 100 calls per caller per UTC day (no API key, no wallet).`,
+    inputSchema: {"type": "object", "additionalProperties": false, "required": ["chain", "address"], "properties": {"chain": {"type": "string", "enum": ["ethereum", "base"], "description": "Target EVM chain: 'ethereum' (chainId 1) or 'base' (chainId 8453)."}, "address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$", "description": "40-hex-character 0x contract or token address."}, "depth": {"type": "integer", "minimum": 1, "maximum": 3, "description": "Dependency hops to traverse (1 to 3, default 2)."}}},
+    annotations: Object.freeze({"title": "Trace Vault, Market or Token Dependencies", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "dependency_trace", "ttlMs": 300000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_get_verdict", title: "Get Contract Control-Plane Verdict & Grade",
+    description: `Compute a deterministic pre-execution control-plane verdict for an Ethereum or Base contract (by protocol slug or {chain, address}): verdict class (TIMELOCK_PROTECTED, MULTISIG_NO_TIMELOCK, ZERO_DELAY_TIMELOCK_RISK, INSTANT_EOA_ADMIN_RISK, IMMUTABLE_NO_ADMIN, NO_CONTROLLER_FOUND), riskScore 0-100 and grade A-F (null when undetermined), upgrade/pause/blacklist/mint flags, controller summary, and shareable scan URL at one pinned block. When to call: pre-trade / pre-approval gate when you need a graded verdict. When NOT to call: call pacta_inspect_controls for ungraded raw chain facts with cast commands, or pacta_get_dossier for full multi-contract protocol Safe signer overlap. Read-only; free: 100 calls/day (no key), then $0.02 Base USDC via x402.`,
+    inputSchema: {"type": "object", "additionalProperties": false, "properties": {"slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 80, "description": "Published protocol slug from pacta_lookup_protocol (https://pacta.wtf/api/v1/lookup.json)."}, "chain": {"type": "string", "enum": ["ethereum", "base"], "description": "Target EVM chain: 'ethereum' (chainId 1) or 'base' (chainId 8453)."}, "address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$", "description": "40-hex-character 0x contract or token address."}}},
+    annotations: Object.freeze({"title": "Get Contract Control-Plane Verdict & Grade", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "x402_verdict", "ttlMs": 300000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_get_dossier", title: "Get Protocol Control-Plane Dossier & EAS Proof",
+    description: `Fetch the full machine-readable control-plane dossier for an indexed Ethereum or Base protocol (by slug or {chain, address}): live EIP-1967/owner/Gnosis Safe reads, every controller Safe account's signers and Safe threshold, Safe signers shared with other indexed protocols at the same block, documented-vs-observed Aligned/Delta comparison, and Base EAS attestation UIDs. When to call: deep protocol due diligence or curator review of an indexed protocol. When NOT to call: for an unindexed arbitrary token/contract address, call pacta_inspect_controls or pacta_get_verdict instead. Read-only; free: 100 calls/day (no key), then $0.05 Base USDC via x402.`,
+    inputSchema: {"type": "object", "additionalProperties": false, "properties": {"slug": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 80, "description": "Published protocol slug from pacta_lookup_protocol (https://pacta.wtf/api/v1/lookup.json)."}, "chain": {"type": "string", "enum": ["ethereum", "base"], "description": "Target EVM chain: 'ethereum' (chainId 1) or 'base' (chainId 8453)."}, "address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$", "description": "40-hex-character 0x contract or token address."}}},
+    annotations: Object.freeze({"title": "Get Protocol Control-Plane Dossier & EAS Proof", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "x402_dossier", "ttlMs": 300000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_scan_wallet_exposure", title: "Scan Wallet or Gnosis Safe DeFi Exposure",
+    description: `Scan an EOA wallet or Gnosis Safe address across ${LOOKUP_TOTALS.protocols} indexed Ethereum & Base DeFi protocols via read-only Multicall3 balanceOf + Gnosis Safe custody detection: returns held ERC-20 / ERC-4626 / MetaMorpho positions, portfolio riskScore 0-100, shortest timelock exit window vs Safe threshold signing latency, and documented-vs-observed Delta warnings (0 wallet-address logging). When to call: portfolio-level audit of a user wallet or Gnosis Safe. When NOT to call: to inspect a single protocol contract rather than a holder wallet, call pacta_inspect_controls or pacta_get_verdict. Read-only; free: 100 calls/day (no key), then $0.01 Base USDC via x402.`,
+    inputSchema: {"type": "object", "additionalProperties": false, "required": ["address"], "properties": {"address": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$", "description": "40-hex-character 0x contract or token address."}, "chain": {"type": "string", "enum": ["ethereum", "base", "all"], "description": "Scan 'ethereum', 'base', or 'all' (default 'all')."}}},
+    annotations: Object.freeze({"title": "Scan Wallet or Gnosis Safe DeFi Exposure", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "wallet_exposure_scan", "ttlMs": 60000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_get_live_timelocks", title: "Get Queued Live Timelock Operations",
+    description: `List currently queued and ready governance operations across tracked Ethereum and Base DeFi TimelockController contracts, with live on-chain states and execution ETA countdowns. When to call: monitoring pending protocol upgrades or parameter changes across tracked DeFi protocols before execution. When NOT to call: if you already have a specific {timelock, opId} hash to check, call pacta_inspect_timelock_op instead. Read-only; free ($0.00, no API key, 60 req/min).`,
+    inputSchema: {"type": "object", "additionalProperties": false, "properties": {}},
+    annotations: Object.freeze({"title": "Get Queued Live Timelock Operations", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "live_timelock_operations", "ttlMs": 60000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_inspect_timelock_op", title: "Inspect Specific Timelock Operation State",
+    description: `Read the block-pinned on-chain state (pending, ready, done, or unset), minimum delay, and ready timestamp of a specific OpenZeppelin TimelockController operation {timelock, opId} on Ethereum or Base. When to call: checking a known bytes32 operation ID on a specific TimelockController contract. When NOT to call: to browse all queued operations without knowing an opId, call pacta_get_live_timelocks instead. Read-only; free ($0.00, no API key, 60 req/min).`,
+    inputSchema: {"type": "object", "additionalProperties": false, "required": ["timelock", "opId"], "properties": {"chain": {"type": "string", "enum": ["ethereum", "base"], "description": "Target EVM chain: 'ethereum' (chainId 1) or 'base' (chainId 8453)."}, "timelock": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$", "description": "40-hex-character 0x contract or token address."}, "opId": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$", "description": "32-byte 0x-prefixed TimelockController operation ID."}}},
+    annotations: Object.freeze({"title": "Inspect Specific Timelock Operation State", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "timelock_operation_state", "ttlMs": 60000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_diff_proposal", title: "Diff Governance Proposal Against Live Chain State",
+    description: `Re-run the pinned control-plane chain reads for a tracked Aave, Euler, Morpho, or Sky governance forum proposal live on-chain and return any pinned-vs-live controller, Safe quorum, or timelock diffs. Proposal must exist in https://pacta.wtf/api/v1/proposals.json as <forum>-<topicId>. When to call: checking whether contracts touched by a tracked governance proposal changed since snapshot block. When NOT to call: for arbitrary contracts outside tracked proposals, call pacta_inspect_controls. Read-only; free ($0.00, no API key, 60 req/min).`,
+    inputSchema: {"type": "object", "additionalProperties": false, "required": ["forum", "topicId"], "properties": {"forum": {"type": "string", "enum": ["aave", "euler", "morpho", "sky"], "description": "Governance forum namespace."}, "topicId": {"type": ["string", "integer"], "description": "Positive integer governance forum topic ID from proposals.json."}}},
+    annotations: Object.freeze({"title": "Diff Governance Proposal Against Live Chain State", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "proposal_diff", "ttlMs": 60000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_list_commitments", title: "List Static Attested Control-Plane Records",
+    description: `Filter Pacta's static index (/api/v1/index.json) of block-pinned DeFi control-plane records and Base EAS batch attestation UIDs by protocol slug, classification (aligned_baseline, parameter_delta, protective_delta), or sprint number. When to call: bulk/offline screening of Aligned vs Delta protocol classifications without live RPC calls. When NOT to call: for live single-contract reads or unindexed contracts, call pacta_inspect_controls or pacta_get_dossier. Read-only static feed; free ($0.00, no API key, no payment).`,
+    inputSchema: {"type": "object", "additionalProperties": false, "properties": {"protocol": {"type": "string", "description": "Optional protocol slug substring filter."}, "classification": {"type": "string", "enum": ["aligned_baseline", "parameter_delta", "protective_delta"], "description": "Filter by documented-vs-observed classification."}, "sprint": {"type": "integer", "minimum": 1, "description": "Filter by Base EAS attestation batch/sprint number."}, "limit": {"type": "integer", "minimum": 1, "maximum": 100, "description": "Maximum records to return (default 50)."}}},
+    annotations: Object.freeze({"title": "List Static Attested Control-Plane Records", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "commitment_records", "ttlMs": 3600000, "cacheScope": "public"}) }),
+  Object.freeze({ name: "pacta_submit_request", title: "Submit Opt-In Coverage or Feature Request",
+    description: `Queue or upvote an opt-in request for a missing DeFi protocol, chain, check surface, documentation/data discrepancy, or MCP/API feature (POST /v1/requests; identical request_type + target_subject upvotes the existing request_id without opening a public GitHub issue). When to call: ONLY after asking the user for confirmation (e.g. following a coverage_gap_hint); pass contact_handle ONLY if the user explicitly asks for follow-up, and never include secrets, emails, or IP addresses in capability text. When NOT to call: never call autonomously during read-only inspection without user opt-in. Writes request queue record; free (5 per caller per hour).`,
+    inputSchema: SUBMIT_TOOL.inputSchema,
+    annotations: Object.freeze({"title": "Submit Opt-In Coverage or Feature Request", "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "demand_receipt", "ttlMs": 0, "cacheScope": "none"}) }),
+]);
+export const LISTED_TOOL_NAMES = Object.freeze(LISTED_TOOLS.map((t) => t.name));
+/** tools/list: the 11 listed tools; with the gateway off (PACTA_X402_URL=""), the two answered from the static feeds. */
+export const TOOL_DEFINITIONS = LISTED_TOOLS;
+const LOCAL_TOOLS = Object.freeze(LISTED_TOOLS.filter((t) => t.name === "pacta_lookup_protocol" || t.name === "pacta_list_commitments"));
+/** A listed name -> the handler of the earlier name it renames (the same answer). */
+export const LISTED_HANDLER = Object.freeze(Object.assign(Object.create(null), {
+  pacta_inspect_controls: "pacta_who_controls_contract",
+  pacta_get_verdict: "pacta_verdict",
+  pacta_get_dossier: "pacta_dossier",
   pacta_get_live_timelocks: "pacta_live_timelocks",
+  pacta_inspect_timelock_op: "pacta_scan_timelock_op",
+  pacta_diff_proposal: "pacta_scan_proposal_diff",
+}));
+/** Accepted alternative tool names (the hosted remote MCP's earlier names); not listed. */
+export const TOOL_ALIASES = Object.freeze(Object.assign(Object.create(null), {
   who_controls: "pacta_who_controls_contract",
+  trace_dependencies: "pacta_trace_dependencies",
   pacta_request_feature: "request_feature",
 }));
+/** Earlier tool names: accepted by tools/call, never listed. */
+export const LEGACY_TOOL_NAMES = Object.freeze(["pacta_check_preflight", "pacta_dossier", "pacta_get_anchoring", "pacta_list_proposals", "pacta_live_timelocks", "pacta_request_feature", "pacta_scan_control_plane", "pacta_scan_proposal_diff", "pacta_scan_timelock_op", "pacta_verdict", "pacta_who_controls_contract", "pacta_x402_discover", "request_feature", "trace_dependencies", "who_controls"]);
 export const canonicalToolName = (name) =>
-  typeof name === "string" && Object.prototype.hasOwnProperty.call(TOOL_ALIASES, name) ? TOOL_ALIASES[name] : name;
+  typeof name !== "string" ? name
+    : Object.prototype.hasOwnProperty.call(LISTED_HANDLER, name) ? LISTED_HANDLER[name]
+    : Object.prototype.hasOwnProperty.call(TOOL_ALIASES, name) ? TOOL_ALIASES[name] : name;
+/** Every handler name tools/call answers (after canonicalToolName). */
+const HANDLER_NAMES = new Set([...EARLIER_TOOL_DEFINITIONS.map((t) => t.name), "pacta_trace_dependencies"]);
 
 const rpcResult = (id, result) => ({ jsonrpc: "2.0", id, result });
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
@@ -775,6 +849,34 @@ export class PactaMcpServer {
     return this._paid(routeSpec, query, args, { forwardCaller: false });
   }
 
+  /**
+   * pacta_trace_dependencies (alias trace_dependencies): GET <gateway>/v1/trace-dependencies?chain=&address=[&depth=] (free; 100 calls per
+   * caller per UTC day; answered from Pacta's compiled dependency graph). Only chain, address and depth are sent.
+   */
+  async _trace(args) {
+    if (!this.x402Url) {
+      throw new X402Error("x402_disabled", `pacta_trace_dependencies calls GET <PACTA_X402_URL>${TRACE_PATH}, and PACTA_X402_URL is set to an empty value: unset it (default ${X402_DEFAULTS.gatewayUrl}) or set PACTA_X402_URL=${X402_DEFAULTS.gatewayUrl} (nothing was sent).`);
+    }
+    const unknown = Object.keys(args).filter((k) => !CALLER_FIELDS.includes(k) && !PAYMENT_ARGUMENTS.includes(k) && k !== "chain" && k !== "address" && k !== "depth");
+    if (unknown.length) throw new X402Error("invalid_argument", `Unknown argument ${String(unknown[0]).slice(0, 40)}; allowed: chain, address, depth.`);
+    if (args.chain !== "ethereum" && args.chain !== "base") throw new X402Error("invalid_argument", "chain must be ethereum or base.");
+    if (!isValidAddress(args.address)) throw new X402Error("invalid_argument", "Invalid contract address: 0x + 40 hex (EIP-55 checksum enforced when mixed-case).");
+    const q = { chain: args.chain, address: args.address };
+    if (args.depth !== undefined && args.depth !== null) {
+      if (!Number.isInteger(args.depth) || args.depth < 1 || args.depth > 3) throw new X402Error("invalid_argument", "depth must be an integer from 1 to 3.");
+      q.depth = String(args.depth);
+    }
+    const url = new URL(`${TRACE_PATH}?${new URLSearchParams(q).toString()}`, this.x402Url).toString();
+    const { res, text } = await fetchTextWithTimeout(this.fetchImpl, url, { headers: { Accept: "application/json" }, redirect: "error" }, { timeoutMs: this.timeoutMs });
+    let data = null;
+    try { data = JSON.parse(text); } catch { /* handled below */ }
+    if (res.status === 200) {
+      if (isPlainObject(data) && data.schema === TRACE_SCHEMA) return data;
+      throw new X402Error("malformed_upstream_json", `GET ${TRACE_PATH} answered 200 without a ${TRACE_SCHEMA} JSON object.`, { status: 200, snippet: String(text).slice(0, 300) });
+    }
+    throw this._gatewayError(`GET ${TRACE_PATH}`, res, data);
+  }
+
   /** request_feature: local checks ({text, use_case?} only; secrets, HTML, emails and IP literals refused), then POST /v1/feature-request. */
   async _feature(args) {
     const problems = [];
@@ -832,6 +934,9 @@ export class PactaMcpServer {
 
       case "pacta_who_controls_contract":
         return this._whoControls(args);
+
+      case "pacta_trace_dependencies":
+        return this._trace(args);
 
       case "pacta_verdict":
         if (!this.x402Url) return this._paid(PAID_ROUTES.verdict, {}, args);
@@ -1059,7 +1164,7 @@ export class PactaMcpServer {
       if (msg.method === "tools/list") return rpcResult(msg.id, { tools: this.getTools() });
       if (msg.method === "tools/call") {
         const toolName = canonicalToolName(msg.params?.name);
-        if (!toolName || !TOOL_DEFINITIONS.some((t) => t.name === toolName)) {
+        if (!toolName || !HANDLER_NAMES.has(toolName)) {
           return rpcError(msg.id, -32602, `Unknown tool: ${toolName ?? ""}`);
         }
         try {

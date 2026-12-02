@@ -14,7 +14,7 @@ The pages:
   /learn/who-can-upgrade/, /learn/check-before-deposit/, /learn/connect-mcp-agent/   routes, tool names, free limits and prices
                            from the site's own price and tool lists (tools/build_b2a_feeds.py, checked against docs/api/v1/
                            openapi.json at build time); every example answer generated from a record, with its block and date
-  /listed/                 the listings Pacta is on (LISTINGS: each one checked over HTTP on 28 Nov 2026)
+  /listed/                 the listings Pacta is on (LISTINGS, as checked on 2 Dec 2026)
   /kinds/, /kinds/<kind>/  the hub and one page per kind of protocol (nine kinds, and /kinds/other/ for the six smaller ones), each
                            with the chain page's table and a Chain column; the kind of each record is read from the hand-made table
                            data/protocol-kinds.tsv (KINDS_PIN), never from a word rule
@@ -54,9 +54,9 @@ TITLES = {"control/timelock/": "Protocols behind a timelock, by length of delay"
 # protocols ..."), so llms.txt and llms-full.txt name those pages with the line below it in GUIDES, which holds no figure.
 DESC = {"learn/who-can-upgrade/": "Find the proxy, its admin, the timelock and its delay, and the multisig behind a DeFi contract, read from "
                                   "the chain at a named block. One call, free within a daily limit, no key.",
-        "learn/check-before-deposit/": "Three checks an agent can run before it moves funds into a DeFi protocol: who can change the "
-                                       "contract, what it depends on, and what changed since the last look. Free within daily limits; "
-                                       "the page lists what is paid per call.",
+        "learn/check-before-deposit/": "Pre-deposit checks an agent can run before moving funds into a DeFi protocol: who can change the "
+                                       "contract, what collateral and oracles it depends on, and what is queued in its timelock. Free "
+                                       "within daily limits.",
         "learn/connect-mcp-agent/": "Connect an agent to Pacta's MCP server in one line, make a first call, and see what is free and "
                                     "what an agent pays for per call over x402.",
         "listed/": "The directories and registries that list Pacta's MCP server and paid API, with a link to each listing."}
@@ -1264,24 +1264,20 @@ def _ex(H, text):
 # ---- prices, free limits, routes and tools: the site's own lists (tools/build_b2a_feeds.py, the Worker's price list as the site
 # states it everywhere), each route checked against docs/api/v1/openapi.json; a tool missing from either side fails the build.
 
-# what each remote MCP tool answers, one line each (checked against the tool code, 28 Nov 2026); the keys must be B2A.REMOTE_TOOLS
+# what each MCP tool answers, one line each (checked against the tool code, 2 Dec 2026); the keys must be B2A.REMOTE_TOOLS (the 11 listed
+# tools; the earlier names still answer on tools/call and are not listed here)
 TOOL_WHAT = {
     "pacta_lookup_protocol": "Find a protocol, token or contract in Pacta's catalog by name, symbol, slug or 0x address",
-    "who_controls": "Live proxy, admin, Safe signers and threshold, timelock delay, pause and mint facts on any Ethereum or Base contract",
-    "pacta_check_preflight": "Pre-execution control-plane check and docs-vs-chain comparison for one contract",
+    "pacta_inspect_controls": "Live proxy, admin, Safe signers and threshold, timelock delay, pause and mint facts on any Ethereum or Base contract",
+    "pacta_trace_dependencies": "Collateral assets, minters, price sources and bridge verifiers a vault, market or token depends on",
+    "pacta_get_verdict": "Live control-plane scan plus summary fields at the latest block",
+    "pacta_get_dossier": "Full control-plane dossier of a protocol across its controller Safes and timelocks",
     "pacta_scan_wallet_exposure": "DeFi protocol control-plane exposure across the positions held by a wallet or Safe",
-    "pacta_scan_control_plane": "Raw proxy slots, Safe owners and threshold, and timelock reads for a contract",
-    "pacta_scan_timelock_op": "Decode a timelock operation ID or calldata, and when it can run",
-    "pacta_scan_proposal_diff": "Re-run the pinned contract reads of a tracked DAO governance proposal",
     "pacta_get_live_timelocks": "Queued timelock operations waiting now across the indexed protocols",
-    "pacta_verdict": "Live control-plane scan plus summary fields at the latest block",
-    "pacta_dossier": "Full control-plane dossier of a protocol across its controller Safes and timelocks",
-    "trace_dependencies": "Collateral assets, minters, price sources and bridge verifiers a vault, market or token depends on",
-    "remember": "Save a position, an entry block or a note under your wallet (up to 200 items)",
-    "what_changed_since": "Control, minter, price-source, bridge or queued timelock changes since a block or your last check",
-    "forget": "Erase one saved item, or everything saved under your wallet",
-    "pacta_submit_request": "Queue a protocol coverage or document-update request",
-    "request_feature": "Tell Pacta what tool or data your agent needs (read daily)",
+    "pacta_inspect_timelock_op": "Decode a timelock operation ID or calldata, and when it can run",
+    "pacta_diff_proposal": "Re-run the pinned contract reads of a tracked DAO governance proposal",
+    "pacta_list_commitments": "Filter Pacta's indexed records by protocol, classification or batch, from the static feed",
+    "pacta_submit_request": "Queue a protocol coverage, document-update or feature request (read daily)",
 }
 # the tool's own words where the site's API description is not usable as a quote (its preflight text rates contracts)
 PREFLIGHT_WORDS = ("Block-pinned proxy, Safe signer/threshold, timelock delay, and docs-vs-chain comparison for the contract before an agent "
@@ -1291,12 +1287,12 @@ PREFLIGHT_WORDS = ("Block-pinned proxy, Safe signer/threshold, timelock delay, a
 def prices(H):
     """{tool: (method and route, free a day, price after)} from the B2A constants; every route is a path of openapi.json"""
     B = H.B2A
-    assert B.PRICING_MODE == "free_read" and B.WHO_CONTROLS_TOOL == "who_controls"
-    x = {r: usd for r, usd, _ in B.X402_ENDPOINTS + B.X402_MEMORY_ENDPOINTS}
+    assert B.PRICING_MODE == "free_read" and B.WHO_CONTROLS_TOOL == "pacta_inspect_controls"
+    x = {r: usd for r, usd, _ in B.X402_ENDPOINTS}
     met = {r.split("?")[0]: usd for r, _, usd in B.X402_ROUTES if r.split("?")[0] in B.METERED_PATHS}
     F_ = B.free_first
-    assert f"{F_(B.WALLET_MEMORY_DAILY_QUOTA, per=' per wallet')}, {B.WALLET_MEMORY_PER_MIN} calls / minute" in B.FREE_TIER_DOC
-    assert f"({B.X402_MEMORY_PER_MIN} calls / minute)" in B.FREE_TIER_DOC and f"who_controls (GET /v1/check): {F_(100)}, with no paid overflow" in B.FREE_TIER_DOC
+    assert (f"pacta_inspect_controls (GET /v1/check) and pacta_trace_dependencies (GET /v1/trace-dependencies): {F_(B.WHO_CONTROLS_DAILY_QUOTA)} "
+            "each, with no paid overflow") in B.FREE_TIER_DOC and B.TRACE_DAILY_QUOTA == B.WHO_CONTROLS_DAILY_QUOTA
     rl = f"Free, no daily limit ({B.RATE_LIMIT_PER_MIN} a minute)"
     above = "USDC via x402 above daily allowance"
     # the two request routes: each limit as the service's API description gives it
@@ -1308,31 +1304,24 @@ def prices(H):
     assert per_d and int(per_d.group(1)) == B.FEATURE_REQUEST_DAILY_LIMIT, "openapi.json and the site's feature-request limit differ"
     assert fr["responses"]["200"]["headers"]["X-Meter-Reset"]["description"].startswith("Unix seconds of the next UTC midnight"), \
         "openapi.json: the feature-request reset is no longer 00:00 UTC"
-    mem_free = f"{F_(B.WALLET_MEMORY_DAILY_QUOTA, per=' per wallet')}, {B.WALLET_MEMORY_PER_MIN} a minute"
+    daily = "none: free only, the count resets at 00:00 UTC"
     R = {"pacta_lookup_protocol": ("GET /v1/protocols/lookup", rl, "$0.00"),
-         "who_controls": ("GET /v1/check", F_(B.WHO_CONTROLS_DAILY_QUOTA), "none: free only, the count resets at 00:00 UTC"),
-         "pacta_check_preflight": ("GET /v1/check/preflight", F_(B.FREE_DAILY_QUOTA), f"{met['/v1/check/preflight']} {above}"),
+         "pacta_inspect_controls": ("GET /v1/check", F_(B.WHO_CONTROLS_DAILY_QUOTA), daily),
+         "pacta_trace_dependencies": ("GET /v1/trace-dependencies", F_(B.TRACE_DAILY_QUOTA), daily),
+         "pacta_get_verdict": ("GET /v1/check/verdict", F_(B.FREE_X402_DAILY_QUOTA), f"${x['/v1/x402/verdict']} {above} (POST /v1/x402/verdict)"),
+         "pacta_get_dossier": ("GET /v1/check/dossier", F_(B.FREE_X402_DAILY_QUOTA), f"${x['/v1/x402/dossier']} {above} (POST /v1/x402/dossier)"),
          "pacta_scan_wallet_exposure": ("GET /v1/check/wallet-exposure", F_(B.FREE_X402_DAILY_QUOTA),
                                         f"{met['/v1/check/wallet-exposure']} {above} (POST /v1/x402/wallet-exposure: ${x['/v1/x402/wallet-exposure']})"),
-         "pacta_scan_control_plane": ("GET /v1/scan/control-plane", rl, "$0.00"),
-         "pacta_scan_timelock_op": ("GET /v1/scan/timelock-op", rl, "$0.00"),
-         "pacta_scan_proposal_diff": ("GET /v1/scan/proposal-diff", rl, "$0.00"),
          "pacta_get_live_timelocks": ("GET /v1/briefs/live-timelocks", rl, "$0.00"),
-         "pacta_verdict": ("POST /v1/x402/verdict", F_(B.FREE_X402_DAILY_QUOTA), f"${x['/v1/x402/verdict']} {above}"),
-         "pacta_dossier": ("POST /v1/x402/dossier", F_(B.FREE_X402_DAILY_QUOTA), f"${x['/v1/x402/dossier']} {above}"),
-         "trace_dependencies": ("GET /v1/trace-dependencies", rl, "$0.00"),
-         "remember": ("POST /v1/memory/remember", mem_free,
-                      f"${x['/v1/x402/remember']} USDC via x402 a call on POST /v1/x402/remember ({B.X402_MEMORY_PER_MIN} a minute, no daily cap)"),
-         "what_changed_since": ("POST /v1/memory/what-changed-since", mem_free,
-                                f"${x['/v1/x402/what-changed-since']} USDC via x402 a call on POST /v1/x402/what-changed-since ({B.X402_MEMORY_PER_MIN} a minute, no daily cap)"),
-         "forget": ("POST /v1/memory/forget", "Free, always", "$0.00, always free"),
+         "pacta_inspect_timelock_op": ("GET /v1/scan/timelock-op", rl, "$0.00"),
+         "pacta_diff_proposal": ("GET /v1/scan/proposal-diff", rl, "$0.00"),
+         "pacta_list_commitments": ("GET /api/v1/index.json (static feed)", rl, "$0.00"),
          "pacta_submit_request": ("POST /v1/requests", f"Free, no daily limit ({int(per_h.group(1))} an hour)",
-                                  "none: free only, a refused call gives the wait in seconds (Retry-After)"),
-         "request_feature": ("POST /v1/feature-request", F_(int(per_d.group(1))), "none: free only, the count resets at 00:00 UTC")}
+                                  "none: free only, a refused call gives the wait in seconds (Retry-After)")}
     assert list(R) == list(B.REMOTE_TOOLS) and list(TOOL_WHAT) == list(B.REMOTE_TOOLS), "the tool list and the price list differ"
     paths = api_paths(H)
     for t, (route, _, after) in R.items():
-        assert route.split(" ", 1)[1] in paths, (t, route)
+        assert route.split(" ", 1)[1] in paths or route == "GET /api/v1/index.json (static feed)", (t, route)
         for r in re.findall(r"(?:POST|GET) (/v1/[\w/-]+)", after):
             assert r in paths, (t, r)
     return R
@@ -1486,17 +1475,15 @@ def worked_run(H, idx, F, times):
           + (f' The documents say: {dd["documented"]}' if dd["kind"] == "listed" and dd["rid"] == q["rid"] else ""))
     days = [day, qday]
     assert not has_deps and not rereads, "the worked run says the records hold no dependency link and no re-reading: rewrite it"
-    assert rec["block_number"] == q["block"], "call 3 starts at the block of the signer-threshold reading in the first answer"
+    assert rec["block_number"] == q["block"], "call 4 reads the Safe of the signer-threshold reading in the first answer"
     items = [
         (f'<code>{H.E(B.WHO_CONTROLS_TOOL)}</code> on the ETHx token contract <code>{H.E(addr)}</code>, the contract a depositor receives.',
          f'Pacta\'s record holds: {_ex(H, a1)}'),
-        ('<code>trace_dependencies</code> on the same contract.',
+        ('<code>pacta_trace_dependencies</code> on the same contract.',
          'The records on this site hold no dependency link for this contract, so no example answer is shown here.'),
-        (f'<code>what_changed_since</code> on the ETHx contract since block {rec["block_number"]:,}, the block of the signer-threshold '
-         'reading in the first answer.',
-         'The answer depends on what happened on the chain after that block. The records on this site hold no later reading of this '
-         'contract, so no example answer is shown here.'),
-        (f'The one-call version, <code>pacta_check_preflight</code>, on the Stader Manager Safe <code>{H.E(safe)}</code>, because that '
+        ('<code>pacta_get_live_timelocks</code>, the operations queued now in the tracked timelocks.',
+         'The answer depends on what is queued on the chain when the agent calls, so no example answer is shown here.'),
+        (f'The one-call version, <code>pacta_get_verdict</code>, on the Stader Manager Safe <code>{H.E(safe)}</code>, because that '
          'is the contract whose signer threshold Pacta\'s record reads.', f'Pacta\'s record holds: {_ex(H, a2)}')]
     html_ = (f'<p>One protocol, {H.E(p["name"])}, four calls: the three checks and the one-call version. What follows each call is what '
              'Pacta\'s published records hold for it, with its block and date. A live call reads the chain now, so you should get an '
@@ -1511,32 +1498,29 @@ def learn_deposit(H, idx, F, times):
     R = prices(H)
     p, chain, addr, ex, day = _example(H, F, times)
     run, run_day, safe = worked_run(H, idx, F, times)
-    mem = H.B2A.X402_MEMORY_ENDPOINTS[0][1]
     desc = DESC[rel]
     head_html = ('<p class="lede" data-first-lines>Before an agent deposits, it should know three things about the contract it is about to '
-                 'trust: who can change it, what it depends on, and whether anything changed since the agent last looked. Each is one call. '
-                 f'No API key or account is needed: {B.WHO_CONTROLS_TOOL} is free for {B.WHO_CONTROLS_DAILY_QUOTA} calls a day, '
-                 'trace_dependencies is free with no daily limit, preflight is free for '
-                 f'{B.FREE_DAILY_QUOTA} calls a day (then {R["pacta_check_preflight"][2].split(" ")[0]} USDC per call on Base over x402), and '
-                 'wallet memory (remember and what_changed_since) is free on MCP and /v1/memory/* '
-                 f'({B.WALLET_MEMORY_DAILY_QUOTA} calls a day per wallet, or ${mem} USDC per call with no daily cap on /v1/x402/*).</p>'
+                 'trust: who can change it, what it depends on, and what is queued in its timelock. Each is one call. '
+                 f'No API key or account is needed: {B.WHO_CONTROLS_TOOL} and {B.TRACE_TOOL} are free for {B.WHO_CONTROLS_DAILY_QUOTA} calls '
+                 'a day each, pacta_get_live_timelocks is free with no daily limit, and the one-call version pacta_get_verdict is free for '
+                 f'{B.FREE_X402_DAILY_QUOTA} calls a day (then {R["pacta_get_verdict"][2].split(" ")[0]} USDC per call on Base over x402).</p>'
                  f'<p class="s">Changed {CHANGED}. The worked run on this page was read from the chain; its newest reading is from {_reading(run_day)}.</p>')
     u = B.X402_URL
     secs = [("checks", "The three checks, in order",
              f'<ol><li>Who can change it: the MCP tool <code>{H.E(B.WHO_CONTROLS_TOOL)}</code>, or <code>GET {u}/v1/check?chain=ethereum&amp;address=0x…</code>. '
              'Stop here if the answer surprises you.</li>'
-             f'<li>What it depends on: the MCP tool <code>trace_dependencies</code>, or <code>GET {u}/v1/trace-dependencies?chain=ethereum&amp;address=0x…</code>. '
+             f'<li>What it depends on: the MCP tool <code>{H.E(B.TRACE_TOOL)}</code>, or <code>GET {u}/v1/trace-dependencies?chain=ethereum&amp;address=0x…</code>. '
              f'In the API description\'s own words: “{H.E(api_words(H, "/v1/trace-dependencies"))}”</li>'
-             f'<li>What changed since last time: the MCP tool <code>what_changed_since</code>, or <code>POST {u}/v1/memory/what-changed-since</code> '
-             '(given a list of contracts, a chain and a since_block, it needs no wallet), for an agent that saved its positions with '
-             f'<code>remember</code> (the MCP tool, or <code>POST {u}/v1/memory/remember</code>).</li></ol>'
-             f'<p data-one-call>Or one call for the whole picture: the MCP tool <code>pacta_check_preflight</code>, or '
-             f'<code>GET {u}/v1/check/preflight?chain=ethereum&amp;address=0x…</code>. In the tool\'s own words: “{H.E(PREFLIGHT_WORDS)}”</p>'
+             f'<li>What is queued in its timelock: the MCP tool <code>pacta_get_live_timelocks</code>, or <code>GET {u}/v1/briefs/live-timelocks</code> '
+             '(the operations queued now in the tracked timelocks); for one operation the agent already knows, '
+             f'<code>pacta_inspect_timelock_op</code> (or <code>GET {u}/v1/scan/timelock-op</code>).</li></ol>'
+             f'<p data-one-call>Or one call for the whole picture: <code>GET {u}/v1/check/preflight?chain=ethereum&amp;address=0x…</code> '
+             f'(over MCP, <code>pacta_get_verdict</code>). In the route\'s own words: “{H.E(PREFLIGHT_WORDS)}”</p>'
              + H.term(f'curl -s "{u}/v1/check?chain={chain}&address={addr}"', "Check 1 with curl", "Copy the first check",
                       marker="check-before-deposit:call")),
             ("run", "A worked run", run),
             ("cost", "What it costs",
-             price_table(H, ["who_controls", "trace_dependencies", "pacta_check_preflight", "remember", "what_changed_since", "forget"])
+             price_table(H, ["pacta_inspect_controls", "pacta_trace_dependencies", "pacta_get_live_timelocks", "pacta_get_verdict"])
              + f'<p>Where a route charges over x402, payment is per call in USDC on Base to <code>{H.E(B.PAY_TO)}</code>. A call that needs '
              'payment answers HTTP 402 with the price and the payment requirements; the agent signs the Base USDC authorization and repeats '
              'the HTTP call with X-PAYMENT (v1) or PAYMENT-SIGNATURE (v2). No account, no API key.</p>'),
@@ -1580,22 +1564,33 @@ def learn_connect(H, idx, F, times):
     return page(H, idx, rel, desc, head_html, secs), {"example_read": day, "newest_input": day}
 
 
-# The listings, each checked over HTTP on 28 Nov 2026 (00:08 UTC; the x402-list.com entry page at 01:32 UTC, "member since
-# 2026-11-20"): (name, what it lists, link to our entry, note on the link, the day we were listed). Each link is our own entry,
+# The listings, each entry as checked over HTTP on 2 Dec 2026 (the five older entries also on
+# 28 Nov 2026, the x402-list.com entry page "member since 2026-11-20"): (name, what it lists, link to our entry, note on the link,
+# the day we were listed). Each link is our own entry,
 # never a directory's front page (a sponsor row there is not part of the directory). A directory whose entry answered 404 or
 # could not be checked is left out; LISTINGS_LEFT_OUT counts them.
 LISTINGS = [
-    ("x402-list.com", "x402 services", "https://x402-list.com/services/pacta-control-plane-verification", "our entry in the directory",
-     "2026-11-20"),
+    ("402index.io", "the Pacta x402 API endpoints on Base", "https://402index.io/api/v1/services?q=pacta",
+     "returns data, not a page", "2026-11-26"),
+    ("Agentic.Market", "the Pacta x402 endpoints on api.pacta.wtf", "https://agentic.market/services/api-pacta-wtf",
+     None, "2026-11-25"),
+    ("x402-list.com", "x402 services", "https://x402-list.com/services/pacta-control-plane-verification",
+     "our entry in the directory", "2026-11-20"),
+    ("punkpeye/awesome-mcp-servers", "the Pacta MCP server entry in the public GitHub list (merged PR #19455)",
+     "https://github.com/punkpeye/awesome-mcp-servers/pull/19455", None, "2026-11-17"),
+    ("Glama MCP connectors", "the remote Streamable HTTP connector {MCP_NAME} ({MCP_URL})",
+     "https://glama.ai/mcp/connectors/io.github.Fractal-Neurons/pacta", None, "2026-11-14"),
+    ("Glama MCP directory", "the Pacta MCP server, its tools and their schema",
+     "https://glama.ai/mcp/servers/Fractal-Neurons/pacta", None, "2026-11-14"),
     ("Official MCP Registry", "the remote MCP server {MCP_NAME} ({MCP_URL})",
      "https://registry.modelcontextprotocol.io/v0/servers?search={MCP_NAME}", "returns data, not a page", "2026-11-14"),
-    ("Glama MCP directory", "the Pacta MCP server, its tools and their schema", "https://glama.ai/mcp/servers/Fractal-Neurons/pacta", None, "2026-11-14"),
     ("Base EAS explorer (base.easscan.org)", "the onchain schema and the batch attestations of Pacta's findings by pacta.base.eth",
      "https://base.easscan.org/schema/view/{EAS_SCHEMA}", None, "2026-11-12"),
-    ("GitHub", "the public source repository, the evidence summaries, llms.txt and SKILL.md", "{REPO}", None, "2026-11-12"),
+    ("GitHub", "the public source repository, the evidence summaries, llms.txt and SKILL.md",
+     "{REPO}", None, "2026-11-12"),
 ]
-LISTINGS_LEFT_OUT = ("npmjs.com", "smithery.ai", "pulsemcp.com")   # 404, 404, not verified (28 Nov 2026)
-LISTINGS_CHECKED = "2026-11-28"
+LISTINGS_LEFT_OUT = ("npmjs.com", "smithery.ai", "pulsemcp.com", "mcp.so")   # 404, 500, 0 results, 404 (checked 2026-12-02)
+LISTINGS_CHECKED = "2026-12-02"
 LISTED_DESC = ("Pacta reads who can upgrade, pause or change DeFi contracts on Ethereum and Base, compares what a protocol's documents say "
                "with the chain, and attests the compared findings onchain on Base.")
 
@@ -1639,10 +1634,10 @@ def listed_page(H, idx):
 # fingerprint of the text (the article without its generated example answers and dates); a changed text fails the build until
 # its pin is set again. The page shows the later of that day and its newest input (the example's reading, the newest listing).
 CHANGED = "@@CHANGED@@"
-TEXT_PINS = {"learn/who-can-upgrade/": ("2026-11-28", "0b3943c787230351"),
-             "learn/check-before-deposit/": ("2026-11-29", "0a0b5f984929a95f"),
-             "learn/connect-mcp-agent/": ("2026-11-29", "bf0e8a9eaaa00cae"),
-             "listed/": ("2026-11-28", "3f72448b274d13ba")}
+TEXT_PINS = {"learn/who-can-upgrade/": ("2026-12-02", "7d91b40b3fe3d6b9"),
+             "learn/check-before-deposit/": ("2026-12-02", "24aad7a661a77603"),
+             "learn/connect-mcp-agent/": ("2026-12-02", "9878cc09f7b8c6b1"),
+             "listed/": ("2026-12-02", "c1465f0aed43dc76")}
 
 
 def text_fingerprint(html_):

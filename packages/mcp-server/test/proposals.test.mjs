@@ -217,12 +217,14 @@ test("PACTA_PROPOSALS_PATH env var is honoured like PACTA_INDEX_PATH", async () 
   }
 });
 
-test("tools/list includes pacta_list_proposals with its filter schema (free, x402 off and on)", async () => {
+test("pacta_list_proposals keeps its filter schema (an earlier stdio helper: accepted on tools/call, not listed, x402 off and on)", async () => {
+  const { EARLIER_TOOL_DEFINITIONS } = await import("../src/server.mjs");
   for (const x402Url of [null, "https://x402.example.invalid"]) {
     const srv = new PactaMcpServer({ x402Url, fetchImpl: offline });
     const list = await srv.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" });
-    const t = list.result.tools.find((x) => x.name === "pacta_list_proposals");
-    assert.ok(t, `listed with x402Url=${x402Url}`);
+    assert.ok(!list.result.tools.some((x) => x.name === "pacta_list_proposals"), `not listed with x402Url=${x402Url}`);
+    const t = EARLIER_TOOL_DEFINITIONS.find((x) => x.name === "pacta_list_proposals");
+    assert.ok(t);
     assert.deepEqual(t.inputSchema.properties.forum.enum, ["aave", "euler", "morpho", "sky"]);
     assert.deepEqual(t.inputSchema.properties.chain.enum, ["ethereum", "base"]);
     assert.equal(t.inputSchema.properties.topic_id.type, "integer");

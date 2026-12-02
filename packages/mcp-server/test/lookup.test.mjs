@@ -25,9 +25,12 @@ const call = (srv, args, id = 1) => srv.handleMessage({ jsonrpc: "2.0", id, meth
 const body = (r) => JSON.parse(r.result.content[0].text);
 
 test("pacta_lookup_protocol is listed first in both modes, query optional, 0 caller fields in its inputSchema; initialize names it", async () => {
-  assert.equal(TOOL_DEFINITIONS[0], LOOKUP_TOOL);
+  assert.equal(TOOL_DEFINITIONS[0].name, LOOKUP_TOOL.name);
+  assert.equal(TOOL_DEFINITIONS[0].inputSchema.required, undefined, "every field optional");
+  assert.deepEqual(Object.keys(TOOL_DEFINITIONS[0].inputSchema.properties), ["query", "chain", "kind", "limit"], "clean schema: no caller fields");
+  assert.equal(TOOL_DEFINITIONS[0].inputSchema.properties.limit.maximum, LOOKUP_LIMITS.maxLimit);
+  assert.deepEqual(TOOL_DEFINITIONS[0].annotations, { title: "Lookup Indexed DeFi Protocol or Token", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
   assert.deepEqual(LOOKUP_TOOL.inputSchema.required, []);
-  assert.deepEqual(Object.keys(LOOKUP_TOOL.inputSchema.properties), ["query", "chain", "kind", "limit"], "clean schema: no caller fields");
   assert.deepEqual(LOOKUP_TOOL.annotations, { title: "Lookup Protocol or Token by Name", readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
   const local = new PactaMcpServer({ x402Url: "", fetchImpl: rec(() => { throw new Error("no network"); }) });
   const gw = new PactaMcpServer({ x402Url: GW, fetchImpl: rec(() => { throw new Error("no network"); }) });

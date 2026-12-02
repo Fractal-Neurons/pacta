@@ -933,13 +933,14 @@ class Scorecard87(unittest.TestCase):
     # the publish of a version the registry already lists as active, then marks the superseded registry versions deleted
     # (PUBLISH_WORKFLOW_MOVES, each old text exactly once in BASE). Nothing else of it, or of any other workflow, moved.
     # MCP 0.1.8 (control, dependency and wallet-memory registry description): 0.1.7 joins the superseded versions and the delete message names 0.1.8.
+    # MCP 0.1.9 (the 11 listed tools, 2 Dec 2026): 0.1.8 joins the superseded versions and the delete message names 0.1.9.
     PUBLISH_WORKFLOW_MOVES = (
         (('# Streamable HTTP endpoint https://pacta-x402.pacta.workers.dev/mcp, no npm package) to registry.modelcontextprotocol.io.\n'),
          ('# Streamable HTTP endpoint https://api.pacta.wtf/mcp, no npm package) to registry.modelcontextprotocol.io.\n')),
         (('# so bump "version" in server.remote.json (and server.json) to publish an update.\n'),
          ('# so bump "version" in server.remote.json (and server.json) to publish an update. A re-run (workflow_dispatch) skips the\n'
          '# publish only while the registry already lists that exact version as active; then the superseded versions 0.1.1, 0.1.3,\n'
-         '# 0.1.4, 0.1.5, 0.1.6 and 0.1.7 are marked deleted (one already marked deleted is skipped). A failed registry read fails the run.\n')),
+         '# 0.1.4, 0.1.5, 0.1.6, 0.1.7 and 0.1.8 are marked deleted (one already marked deleted is skipped). A failed registry read fails the run.\n')),
         (('      - name: Log in with GitHub OIDC and publish io.github.Fractal-Neurons/pacta\n'
          '        run: |\n'
          '          set -euo pipefail\n'
@@ -969,10 +970,10 @@ class Scorecard87(unittest.TestCase):
          '          else\n'
          '            mcp-publisher publish\n'
          '          fi\n'
-         '          for ver in 0.1.1 0.1.3 0.1.4 0.1.5 0.1.6 0.1.7; do\n'
+         '          for ver in 0.1.1 0.1.3 0.1.4 0.1.5 0.1.6 0.1.7 0.1.8; do\n'
          '            state="$(registry_status "$ver")"\n'
          '            if [ "$state" = "deleted" ]; then echo "io.github.Fractal-Neurons/pacta $ver is already marked deleted"; continue; fi\n'
-         '            mcp-publisher status --status deleted --message "Superseded by 0.1.8 on https://api.pacta.wtf/mcp" io.github.Fractal-Neurons/pacta "$ver"\n'
+         '            mcp-publisher status --status deleted --message "Superseded by 0.1.9 on https://api.pacta.wtf/mcp" io.github.Fractal-Neurons/pacta "$ver"\n'
          '          done\n')),
     )
     WATCH_PAGE_MOVES = (
@@ -1089,9 +1090,17 @@ class Scorecard87(unittest.TestCase):
         # the quick batch moves the footer's catalogue line (316 -> 324 protocols, 127 -> 135 Observed) on every page
         self.assertGreaterEqual(t.count(self.QB_COUNT_MOVE[0]), 1, slug)
         t = t.replace(*self.QB_COUNT_MOVE)
+        # MCP 0.1.9 (2 Dec 2026): the direct Workers origin leaves every page's CSP connect-src, once per page
+        self.assertEqual(t.count(self.CSP_WORKERS_MOVE[0]), 1, slug)
+        t = t.replace(*self.CSP_WORKERS_MOVE)
+        # ... and the live check's MCP tab calls the listed verdict tool (the earlier name still answers), once per page
+        self.assertEqual(t.count(self.MCP_TAB_MOVE[0]), 1, slug)
+        t = t.replace(*self.MCP_TAB_MOVE)
         return t.encode("utf-8")
 
     QB_COUNT_MOVE = ("316 protocols (189 Base-EAS attested + 127 Observed)", "324 protocols (189 Base-EAS attested + 135 Observed)")
+    CSP_WORKERS_MOVE = (" https://pacta.fractalneurons.com https://pacta-x402.pacta.workers.dev https://", " https://pacta.fractalneurons.com https://")
+    MCP_TAB_MOVE = ("pacta_check_preflight({&quot;", "pacta_get_verdict({&quot;")
 
     # P2-GT123-01 (the free re-check after a fix): the maintainer card's left half is the free re-check (the card's one solid button,
     # tier=community) and its right half the dossier alone; a neutral page's issuer callout offers the free re-check next to the dossier;

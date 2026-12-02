@@ -1,5 +1,5 @@
 // Static checks for the MCP registry manifest (server.json) and the portable agent skill (SKILL.md).
-// The key sets below are pinned from https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json
+// The key sets below are pinned from https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json
 // (ServerDetail / Package / StdioTransport / KeyValueInput / Repository). No network access.
 import "./no-network.mjs";
 import test from "node:test";
@@ -16,7 +16,7 @@ const SERVER = JSON.parse(read("server.json"));
 const SKILL = read("SKILL.md");
 const README = read("README.md");
 
-const SCHEMA_URL = "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json";
+const SCHEMA_URL = "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json";
 const SERVER_KEYS = ["$schema", "_meta", "description", "icons", "name", "packages", "remotes", "repository", "title", "version", "websiteUrl"];
 const PACKAGE_KEYS = [
   "environmentVariables", "fileSha256", "identifier", "packageArguments", "registryBaseUrl", "registryType",
@@ -144,7 +144,7 @@ test("canonical live x402 gateway URL is published in SKILL.md, README.md and se
   assert.ok(SKILL.includes(U), "SKILL.md");
   assert.ok(SKILL.includes("PACTA_X402_URL=" + U), "SKILL.md shows the opt-in");
   assert.match(read("Dockerfile"), /^ENV PACTA_X402_URL=https:\/\/api\.pacta\.wtf$/m, "Dockerfile opts in to the canonical gateway");
-  assert.ok(README.includes("PACTA_X402_URL=" + U), "README.md shows the opt-in");
+  assert.ok(README.includes("PACTA_X402_URL=" + U) || README.includes(`"PACTA_X402_URL": "${U}"`), "README.md shows the opt-in");
   assert.doesNotMatch(SKILL + README, /deployment pending|not yet live|planned, not live/);
 });
 
@@ -174,7 +174,7 @@ test("server.json advertises the live remote MCP endpoint; server.remote.json is
   for (const k of ["$schema", "name", "title", "description", "repository", "version", "websiteUrl", "icons"]) assert.deepEqual(REMOTE[k], SERVER[k], k);
 });
 
-// definitions.Icon of the 2025-10-17 server.schema.json (src: https URI, maxLength 255, required; mimeType / sizes / theme optional).
+// definitions.Icon of the 2025-12-11 server.schema.json (src: https URI, maxLength 255, required; mimeType / sizes / theme optional).
 const ICON_KEYS = ["src", "mimeType", "sizes", "theme"];
 const ICON_MIME = ["image/png", "image/jpeg", "image/jpg", "image/svg+xml", "image/webp"];
 const ICON_SIZE = /^(\d+x\d+|any)$/;
@@ -201,8 +201,8 @@ test("0.1.5 icons: server.json and server.remote.json carry the same schema-vali
     assert.ok(doc.description.length <= 100);
     assert.doesNotMatch(doc.version, VERSION_RANGE);
   }
-  assert.equal(SERVER.version, "0.1.8");
-  assert.equal(REMOTE.version, "0.1.8");
+  assert.equal(SERVER.version, "0.1.9");
+  assert.equal(REMOTE.version, "0.1.9");
   // pacta-github-repo: the icon files are the site's own (32x32 PNG, SVG); skipped where the site docs are absent
   const DOCS = join(ROOT, "..", "..", "docs");
   if (existsSync(join(DOCS, "favicon.png"))) {
@@ -213,18 +213,22 @@ test("0.1.5 icons: server.json and server.remote.json carry the same schema-vali
   }
 });
 
-test("0.1.8 metadata: title, public description and package author / bugs / homepage", () => {
+test("0.1.9 metadata: title, public description and package author / bugs / homepage", () => {
   const REMOTE = JSON.parse(read("server.remote.json"));
+  assert.equal(read("server.remote.json"), read("server.json"));
   for (const doc of [SERVER, REMOTE]) {
-    assert.equal(doc.title, "Pacta, by Fractal Neurons");
-    assert.equal(doc.description, "Control, dependency and wallet-memory facts for agents on Ethereum and Base. MCP and x402.");
-    assert.equal(doc.description.length, 90, `description is ${doc.description.length} chars`);
+    assert.equal(doc.title, "Pacta, by Fractal Neurons \u2014 DeFi Control & Dependency Checks");
+    assert.equal(doc.description, "DeFi contract, Safe multisig, timelock & dependency facts on Ethereum & Base (100/day free, no key)");
+    assert.equal(doc.description.length, 99, `description is ${doc.description.length} chars`);
+    assert.deepEqual(doc._meta["io.modelcontextprotocol.registry/publisher-provided"].keywords,
+      ["defi", "ethereum", "base", "evm", "smart-contracts", "gnosis-multisig", "multisig", "timelock", "eas", "x402"]);
+    assert.doesNotMatch(JSON.stringify(doc), /wallet[- ]memory|remember|50\/day/i);
   }
-  // the registry entry names the remote surface (control, dependency and wallet-memory facts); the stdio package keeps its own wording
+  // the registry entry names the remote surface (control, timelock and dependency facts); the stdio package keeps its own wording
   assert.equal(PKG.description, "Zero-dependency MCP server for Pacta, by Fractal Neurons: who can upgrade, pause or change a contract on Ethereum and Base, with optional x402 Base USDC live scans.");
   for (const s of ["who can upgrade, pause or change a contract", "Ethereum and Base"]) assert.ok(PKG.description.toLowerCase().includes(s.toLowerCase()), `${PKG.description} names ${s}`);
   for (const d of [SERVER.description, REMOTE.description]) {
-    for (const s of ["Control, dependency and wallet-memory facts", "Ethereum and Base", "MCP and x402"]) assert.ok(d.includes(s), `${d} names ${s}`);
+    for (const s of ["DeFi contract, Safe multisig, timelock & dependency facts", "Ethereum & Base", "100/day free, no key"]) assert.ok(d.includes(s), `${d} names ${s}`);
   }
   for (const d of [SERVER.description, REMOTE.description, PKG.description]) {
     assert.doesNotMatch(d, /\b86\b|referral|\bsprint\b|\bDRI\b/i);

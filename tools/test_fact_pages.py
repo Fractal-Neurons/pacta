@@ -301,7 +301,7 @@ class Lists(unittest.TestCase):
             out[rel] = t.replace(tag, f'<meta property="og:description" content="{n + 1} DeFi protocols ', 1)
             with self.assertRaises(AssertionError):
                 FP.check(out, self.w["L"], self.w["nums"])
-        self.assertIn("Free within daily limits; the page lists what is paid per call.", FP.DESC["learn/check-before-deposit/"])
+        self.assertTrue(FP.DESC["learn/check-before-deposit/"].endswith(" Free within daily limits."), FP.DESC["learn/check-before-deposit/"])
         self.assertIn(f'content="{BS.E(FP.DESC["learn/check-before-deposit/"])}"', self.w["out"]["learn/check-before-deposit/"])
 
     def test_soft_breaks_keep_the_text(self):
@@ -415,14 +415,15 @@ class Lists(unittest.TestCase):
         tb = t.split('data-tool-table>', 1)[1].split("</tbody>", 1)[0]
         self.assertEqual(re.findall(r'<tr><td data-label="Tool"><code>([^<]+)</code>', tb), list(B.REMOTE_TOOLS))
         # free tier first, then the price above the daily allowance
-        self.assertEqual(R["who_controls"][1], f"Free, up to {B.WHO_CONTROLS_DAILY_QUOTA}/day (keyless)")
-        self.assertEqual(R["pacta_check_preflight"][1:], (f"Free, up to {B.FREE_DAILY_QUOTA}/day (keyless)",
-                                                          "$0.01 USDC via x402 above daily allowance"))
-        self.assertEqual(R["pacta_dossier"][1:], (f"Free, up to {B.FREE_X402_DAILY_QUOTA}/day (keyless)",
-                         f"${dict((r, u) for r, u, _ in B.X402_ENDPOINTS)['/v1/x402/dossier']} USDC via x402 above daily allowance"))
+        self.assertEqual(R["pacta_inspect_controls"][1], f"Free, up to {B.WHO_CONTROLS_DAILY_QUOTA}/day (keyless)")
+        self.assertEqual(R["pacta_trace_dependencies"][1], f"Free, up to {B.TRACE_DAILY_QUOTA}/day (keyless)")
+        for t_, door_ in (("pacta_get_verdict", "verdict"), ("pacta_get_dossier", "dossier")):
+            self.assertEqual(R[t_], (f"GET /v1/check/{door_}", f"Free, up to {B.FREE_X402_DAILY_QUOTA}/day (keyless)",
+                                     f"${dict((r, u) for r, u, _ in B.X402_ENDPOINTS)['/v1/x402/' + door_]} USDC via x402 above daily allowance "
+                                     f"(POST /v1/x402/{door_})"))
         t = out["learn/check-before-deposit/"]
         self.assertIn(B.PAY_TO, t)
-        self.assertIn(f"{B.WHO_CONTROLS_TOOL} is free for {B.WHO_CONTROLS_DAILY_QUOTA} calls a day", t)
+        self.assertIn(f"{B.WHO_CONTROLS_TOOL} and {B.TRACE_TOOL} are free for {B.WHO_CONTROLS_DAILY_QUOTA} calls a day each", t)
         # the run is one protocol (the site's example, Stader Labs ETHx): calls 1 and 3 on the token, call 2 on the record's Safe
         safe = FP.lookup_item(BS, BS.HERO_EXAMPLE[0])["preflightArgs"]["address"]
         run = t.split('id="run"', 1)[1].split("</section>", 1)[0]
@@ -431,19 +432,20 @@ class Lists(unittest.TestCase):
         checks = t.split('id="checks"', 1)[1].split("</section>", 1)[0]
         items = re.findall(r"<li>(.*?)</li>", checks.split("<ol>", 1)[1].split("</ol>", 1)[0], re.S)
         self.assertEqual([re.findall(r"the MCP tool <code>([a-z_]+)</code>", i_)[:1] for i_ in items],
-                         [[B.WHO_CONTROLS_TOOL], ["trace_dependencies"], ["what_changed_since"]])
-        self.assertNotIn("pacta_check_preflight", checks.split("</ol>", 1)[0])
-        self.assertIn("<p data-one-call>Or one call for the whole picture: the MCP tool <code>pacta_check_preflight</code>", checks)
+                         [[B.WHO_CONTROLS_TOOL], [B.TRACE_TOOL], ["pacta_get_live_timelocks"]])
+        self.assertNotIn("pacta_get_verdict", checks.split("</ol>", 1)[0])
+        self.assertIn("<p data-one-call>Or one call for the whole picture: <code>GET https://api.pacta.wtf/v1/check/preflight?chain=ethereum&amp;"
+                      "address=0x…</code> (over MCP, <code>pacta_get_verdict</code>)", checks)
         self.assertIn("four calls: the three checks and the one-call version.", run)
         self.assertNotIn("order of the checks above", t)
         self.assertEqual([re.findall(r"<code>([a-z_]+)</code>", i_)[0] for i_ in re.findall(r"<li>(.*?)</li>", run, re.S)],
-                         [B.WHO_CONTROLS_TOOL, "trace_dependencies", "what_changed_since", "pacta_check_preflight"])
+                         [B.WHO_CONTROLS_TOOL, B.TRACE_TOOL, "pacta_get_live_timelocks", "pacta_get_verdict"])
         self.assertIn(BS.HERO_EXAMPLE[2], run)
         self.assertNotIn("Ethena", run)
         # a tool missing from either list, or a route that is not in openapi.json, fails the build
         what = dict(FP.TOOL_WHAT)
         try:
-            del FP.TOOL_WHAT["forget"]
+            del FP.TOOL_WHAT["pacta_diff_proposal"]
             with self.assertRaises(AssertionError):
                 FP.prices(BS)
         finally:
@@ -452,7 +454,7 @@ class Lists(unittest.TestCase):
         k = "docs/api/v1/openapi.json"
         oa = FP._json(BS, "docs", "api", "v1", "openapi.json")
         try:
-            FP._CACHE[k] = {**oa, "paths": {p_: v for p_, v in oa["paths"].items() if p_ != "/v1/memory/forget"}}
+            FP._CACHE[k] = {**oa, "paths": {p_: v for p_, v in oa["paths"].items() if p_ != "/v1/scan/proposal-diff"}}
             with self.assertRaises(AssertionError):
                 FP.prices(BS)
         finally:
@@ -463,14 +465,13 @@ class Lists(unittest.TestCase):
         per_h = re.search(r"(\d+) per hour per caller", req["summary"]).group(1)
         self.assertEqual(R["pacta_submit_request"], ("POST /v1/requests", f"Free, no daily limit ({per_h} an hour)",
                                                      "none: free only, a refused call gives the wait in seconds (Retry-After)"))
-        self.assertEqual(R["request_feature"], ("POST /v1/feature-request", f"Free, up to {B.FEATURE_REQUEST_DAILY_LIMIT}/day (keyless)",
-                                                "none: free only, the count resets at 00:00 UTC"))
+        self.assertNotIn("request_feature", R)   # an earlier name (MCP 0.1.9): pacta_submit_request with mcp_or_api_feature
         self.assertFalse([t_ for t_, v in R.items() if v[1] == "free, rate-limited"])
         tb = out["learn/connect-mcp-agent/"].split('data-tool-table>', 1)[1].split("</tbody>", 1)[0]
-        row = re.search(r'<tr><td data-label="Tool"><code>request_feature</code>.*?</tr>', tb).group(0)
-        self.assertTrue(row.endswith(f'<td data-label="Free tier first">Free, up to {B.FEATURE_REQUEST_DAILY_LIMIT}/day (keyless)</td>'
-                                     '<td data-label="Above the daily allowance (HTTP x402 on Base)">none: free only, the count resets at 00:00 UTC'
-                                     '</td></tr>'), row)
+        row = re.search(r'<tr><td data-label="Tool"><code>pacta_submit_request</code>.*?</tr>', tb).group(0)
+        self.assertTrue(row.endswith(f'<td data-label="Free tier first">Free, no daily limit ({per_h} an hour)</td>'
+                                     '<td data-label="Above the daily allowance (HTTP x402 on Base)">none: free only, a refused call gives the '
+                                     'wait in seconds (Retry-After)</td></tr>'), row)
 
         def with_paths(**chg):
             return {**oa, "paths": {**oa["paths"], **{p_: {**oa["paths"][p_], "post": {**oa["paths"][p_]["post"], **v}} for p_, v in chg.items()}}}
@@ -515,9 +516,12 @@ class Lists(unittest.TestCase):
         days = [re.sub(r"<[^>]+>", "", re.findall(r'<td data-label="Listed">(.*?)</td>', r)[0]) for r in rows]
         self.assertTrue(all(re.fullmatch(r"\d{4}-\d\d-\d\d", d) for d in days), days)
         self.assertEqual(days, sorted(days, reverse=True))
-        self.assertIn("x402-list.com", rows[0])
-        self.assertIn('href="https://x402-list.com/services/pacta-control-plane-verification"', rows[0])
-        self.assertIn("our entry in the directory", rows[0])
+        self.assertIn(FP.LISTINGS[0][0], rows[0])
+        x402l = [r for r in rows if "x402-list.com" in r]
+        self.assertEqual(len(x402l), 1)
+        self.assertIn('href="https://x402-list.com/services/pacta-control-plane-verification"', x402l[0])
+        self.assertIn("our entry in the directory", x402l[0])
+        self.assertEqual(len(rows), 9)
         self.assertIn("Each link goes to our entry there. If you run", art)
         for gone in ("front page", "page our row is on"):
             self.assertNotIn(gone, art)

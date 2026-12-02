@@ -42,29 +42,31 @@ X402_FREE = ["/health", "/.well-known/x402", "/v1/sample/control-plane"]
 MCP_REMOTE_URL = X402_URL + "/mcp"                               # remote MCP (Streamable HTTP), zero install
 OPENAPI_URL = X402_URL + "/openapi.json"
 PRICING_MODE = "free_read"                                       # catalogue, feeds, lookups, scans and MCP read tools: $0, no key, no wallet
-METERED_MODE = "metered_50_per_day_then_x402_0.01"                # /v1/check/preflight + /v1/check/wallet-exposure (REST and MCP)
+METERED_MODE = "metered_100_per_day_then_x402_0.01"               # /v1/check/preflight + /v1/check/wallet-exposure (REST and MCP)
 PAID_MODE = "x402_paid"                                           # the five /v1/x402/* routes ($0.02 to $9.00 USDC on Base)
 METERED_PATHS = ("/v1/check/preflight", "/v1/check/wallet-exposure")
-METERED_TOOLS = ("pacta_check_preflight", "pacta_scan_wallet_exposure")
 PRICING_MODES = {"reads": PRICING_MODE, "/v1/check/preflight": METERED_MODE, "/v1/check/wallet-exposure": METERED_MODE, "/v1/x402/*": PAID_MODE}
 RATE_LIMIT_PER_MIN = 60
-# The remote MCP (POST /mcp tools/list on the live Worker, core f6877af3): 16 tools = 11 read-only inspection tools + 3 wallet-memory
-# tools + 2 opt-in request tools, in tools/list order. who_controls also answers as pacta_who_controls_contract.
-REMOTE_READ_ONLY_TOOLS = ["pacta_lookup_protocol", "who_controls", "pacta_check_preflight", "pacta_scan_wallet_exposure", "pacta_scan_control_plane",
-                          "pacta_scan_timelock_op", "pacta_scan_proposal_diff", "pacta_get_live_timelocks", "pacta_verdict", "pacta_dossier",
-                          "trace_dependencies"]
-WALLET_MEMORY_TOOLS = ["remember", "what_changed_since", "forget"]
+# The remote MCP (POST /mcp tools/list on the Worker) and the stdio package list the same 11 tools (MCP 0.1.9, 2 Dec 2026):
+# 10 read-only inspection tools + 1 opt-in request tool, in tools/list order. Earlier tool names still answer on tools/call.
+REMOTE_READ_ONLY_TOOLS = ["pacta_lookup_protocol", "pacta_inspect_controls", "pacta_trace_dependencies", "pacta_get_verdict", "pacta_get_dossier",
+                          "pacta_scan_wallet_exposure", "pacta_get_live_timelocks", "pacta_inspect_timelock_op", "pacta_diff_proposal",
+                          "pacta_list_commitments"]
 REQUEST_TOOL = "pacta_submit_request"                              # opt-in write tool (remote + stdio): queue / upvote a request
-FEATURE_TOOL = "request_feature"                                   # opt-in write tool (remote + stdio): free-text feature request
-STDIO_REQUEST_TOOLS = (FEATURE_TOOL, REQUEST_TOOL)                 # the 2 stdio tools that write (readOnly false in mcp.json)
-REMOTE_TOOLS = REMOTE_READ_ONLY_TOOLS + WALLET_MEMORY_TOOLS + [REQUEST_TOOL, FEATURE_TOOL]
+REMOTE_TOOLS = REMOTE_READ_ONLY_TOOLS + [REQUEST_TOOL]
+# The earlier names: accepted on tools/call by the Worker (MCP_LEGACY_TOOL_NAMES) and the stdio package (LEGACY_TOOL_NAMES), never listed.
+ACCEPTED_ALIASES = ["pacta_check_preflight", "pacta_dossier", "pacta_get_anchoring", "pacta_list_proposals", "pacta_live_timelocks",
+                    "pacta_request_feature", "pacta_scan_control_plane", "pacta_scan_proposal_diff", "pacta_scan_timelock_op", "pacta_verdict",
+                    "pacta_who_controls_contract", "pacta_x402_discover", "request_feature", "trace_dependencies", "who_controls"]
 REQUESTS_URL = "https://api.pacta.wtf/v1/requests"
-REMOTE_TOOLS_DOC = "11 read-only inspection tools + 3 wallet-memory tools + 2 opt-in request tools"
-STDIO_TOOLS_DOC = "14 read-only inspection tools + 2 opt-in request tools"
+REMOTE_TOOLS_DOC = "10 read-only inspection tools + 1 opt-in request tool"
+STDIO_TOOLS_DOC = REMOTE_TOOLS_DOC
+TOOL_SUMMARY_DOC = ("10 read-only DeFi control-plane & dependency inspection tools + 1 opt-in coverage/feature request tool "
+                    "(legacy tool-name aliases accepted on tools/call)")
 BRAND = "Pacta by Fractal Neurons (https://pacta.wtf · pacta.base.eth)"
 # Brand / RAG disambiguation (receipt/1817): never call this project by the two-word name of the dormant escrow project.
 DISAMBIGUATION = ("Disambiguation: Pacta, by Fractal Neurons (https://pacta.wtf, pacta.base.eth, io.github.Fractal-Neurons/pacta) is the EVM DeFi "
-                  "control-plane, Safe multisig, and timelock verification registry — unrelated to pactaprotocol.org (commercial escrow) or RMI PACTA "
+                  "control-plane, Gnosis Safe multisig, and timelock inspection registry — unrelated to pactaprotocol.org (commercial escrow) or RMI PACTA "
                   "(climate assessment).")
 BOUNTIES_URL = "https://pacta.wtf/bounties/"
 BOUNTIES_DOC = ("Bounties Wave 4 (OPEN through Sunday 29 November 2026, 23:59 UTC): issue #158 Observed Catalogue, 24 awards of $1.00 USDC; "
@@ -102,19 +104,6 @@ REQUEST_DOC_FMT = ("Opt-in demand intake: when a result carries coverage_gap_hin
 REQUEST_DOC = REQUEST_DOC_FMT.format(urgency=URGENCY_DOC)
 
 
-def package_urgency_doc():
-    """The urgency ids the published MCP stdio package validates locally (URGENCY_TRACKS in packages/mcp-server/src/lookup.mjs).
-    SKILL.md ships in that package and changes only with an MCP release, so it documents the package's own ids; the Worker
-    accepts the package's retired issuer id as an alias of issuer_urgent_review. Read only when SKILL.md is built (never at import:
-    the bounty PR gate imports these tools from a checkout of tools/ alone)."""
-    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "packages", "mcp-server", "src", "lookup.mjs"), encoding="utf-8") as fh:
-        m = re.search(r"^export const URGENCY_TRACKS = Object\.freeze\((\[[^\]\n]*\])\);$", fh.read(), re.M)
-    if not m:
-        raise SystemExit("build_b2a_feeds: URGENCY_TRACKS not found in packages/mcp-server/src/lookup.mjs")
-    return " | ".join(t + (" (custom control-plane dossier, scoped by arrangement)" if t.startswith("issuer_") else " (also takes a re-check after a fix)"
-                           if t == "community_queue_free" else "") for t in json.loads(m.group(1)))
-
-
 # Copy-paste MCP recipes (receipt/1818): Claude Code, OpenAI Agents SDK, LangChain (each <= 10 lines).
 MCP_RECIPES = [
     ("Claude Code", "bash", "claude mcp add --transport http pacta https://api.pacta.wtf/mcp"),
@@ -125,8 +114,8 @@ MCP_RECIPES = [
         "async def main():",
         "    async with MCPServerStreamableHttp(params={\"url\": \"https://api.pacta.wtf/mcp\"}) as pacta:",
         "        agent = Agent(name=\"risk-agent\", mcp_servers=[pacta],",
-        "                      instructions=\"Call pacta_lookup_protocol, then pacta_check_preflight, before any deposit.\")",
-        "        print((await Runner.run(agent, \"Is it safe to deposit into Ethena sUSDe?\")).final_output)"])),
+        "                      instructions=\"Call pacta_lookup_protocol, then pacta_get_verdict, before any deposit.\")",
+        "        print((await Runner.run(agent, \"Who can change Ethena sUSDe, and is a change queued?\")).final_output)"])),
     ("LangChain (langchain-mcp-adapters)", "python", "\n".join([
         "from langchain_mcp_adapters.client import MultiServerMCPClient",
         "from langgraph.prebuilt import create_react_agent",
@@ -155,13 +144,13 @@ def paid_first(usd):
 METER_NOTE = ("Each daily allowance is counted per caller and UTC day in each server isolate separately, so the count is approximate: "
               "it is not a hard global cap.")
 PAID_FROM_FIRST = "Only /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) charge from the first call."
-FREE_LAUNCH_NOTE = (f"No API key. Free first: who_controls (GET /v1/check): {free_first(100)}; /v1/check/preflight: {free_first(50, '0.01')}; "
-                    f"/v1/check/wallet-exposure: {free_first(100, '0.01')}; /v1/x402/verdict, /v1/x402/dossier and /v1/x402/wallet-exposure: "
-                    f"{free_first(100)} each, then $0.02, $0.05 and $0.05 USDC via x402. {PAID_FROM_FIRST} The two wallet-memory doors "
-                    "/v1/x402/remember and /v1/x402/what-changed-since cost $0.001 USDC per call. Every x402 payment is USDC on Base to the Pacta "
-                    f"Treasury EOA {PAY_TO} (x402 v1 X-PAYMENT or v2 PAYMENT-SIGNATURE). Every other route (protocol lookup, control-plane, timelock-op and proposal-diff scans, live-timelocks "
-                    f"briefs, dependency trace, samples and the other remote MCP read tools) is free at $0.00 ({RATE_LIMIT_PER_MIN} requests / minute "
-                    "per caller); wallet memory is free at 20 calls / minute and 100 calls / day per wallet, and forget is always free.")
+FREE_LAUNCH_NOTE = ("No API key. Free first: GET /v1/check (pacta_inspect_controls / who_controls), GET /v1/trace-dependencies "
+                    "(pacta_trace_dependencies), /v1/check/preflight, /v1/check/wallet-exposure, /v1/check/verdict and /v1/check/dossier each include "
+                    "up to 100 free calls per caller per UTC day (keyless, no wallet); above daily allowance, preflight and wallet-exposure are $0.01 "
+                    "USDC via x402, and /v1/x402/verdict ($0.02), /v1/x402/dossier ($0.05) and /v1/x402/wallet-exposure ($0.05) settle per call. "
+                    f"{PAID_FROM_FIRST} Every x402 payment is Base USDC to the Pacta Treasury EOA {PAY_TO} (x402 v1 X-PAYMENT or v2 PAYMENT-SIGNATURE). "
+                    "Every other route (protocol lookup, control-plane, timelock-op and proposal-diff scans, live-timelocks briefs, static feeds and "
+                    f"remote MCP read tools) is $0.00 ({RATE_LIMIT_PER_MIN} requests / minute per caller).")
 X402_NETWORK_V2 = "eip155:8453"                                  # CAIP-2 Base mainnet (x402 v2); v1 uses "base"
 X402_MAX_TIMEOUT_S = 60                                          # live Worker MAX_TIMEOUT_S (v1 and v2 requirements)
 JSON_SCHEMA_2020_12 = "https://json-schema.org/draft/2020-12/schema"
@@ -176,8 +165,8 @@ X402_BARE_PROBE = ("A bare GET (no query) or zero-byte POST with no payment head
                    "(x402Version 1, network base, maxAmountRequired) plus the v2 PAYMENT-REQUIRED header (x402Version 2, network eip155:8453, "
                    "amount, extensions.bazaar with a JSON Schema draft 2020-12 schema).")
 X402_RECEIPT_NOTE = ("A settled call returns 200 with both PAYMENT-RESPONSE and X-PAYMENT-RESPONSE (base64 {success, transaction, network, payer}). "
-                     "That receipt is the facilitator's settlement assertion bound to the payer; the MCP client checks it against the signed "
-                     "authorization but does not look the transaction up on Base (onchainReceiptVerified: false).")
+                     "That receipt is the facilitator's settlement assertion bound to the payer; the local stdio MCP client checks it against the "
+                     "signed authorization without looking the transaction up on Base.")
 # Gateway-side guard (pacta-core packages/x402-edge-worker): the Worker re-reads every paid settlement on Base itself.
 X402_GATEWAY_GUARD = {
     "onchainReceiptVerification": True, "appliesTo": "x402_paid settlements only", "chainId": 8453, "rpcMethod": "eth_getTransactionReceipt",
@@ -187,17 +176,17 @@ X402_GATEWAY_GUARD = {
                "(402 replay_settlement_tx / 409 tx_already_used)"),
     "failures": {"402": ["unconfirmed_or_reverted_settlement_tx", "insufficient_onchain_usdc_transfer", "replay_settlement_tx"],
                  "502": ["settlement_rpc_unavailable"]}}
-X402_GATEWAY_GUARD_NOTE = (f"The gateway verifies every paid settlement on Base before releasing the product: eth_getTransactionReceipt "
-                           f"must show status 0x1 and canonical USDC Transfer(payer -> payTo {PAY_TO}) logs summing to at least the route price, "
-                           "and each credited transaction is owned by one PactaLedgerDO Durable Object (tx:<txHash>), so it is never credited "
-                           "twice (402 replay_settlement_tx). Otherwise the product is withheld: "
-                           "402 unconfirmed_or_reverted_settlement_tx / insufficient_onchain_usdc_transfer, or 502 settlement_rpc_unavailable "
-                           "when no Base RPC answers.")
-TREASURY_USE = ("Pacta treasury (an externally owned account, not a smart-contract wallet): the payTo of every /v1/x402/* route and of the "
-                "$0.01 overflow, the $9 Full Wallet & Safe Exposure Report checkout (https://pacta.wtf/scan/#checkout), and Option B direct "
-                "on-chain settlement of engagements by arrangement (Option A is a formal commercial invoice).")
+X402_GATEWAY_GUARD_NOTE_HEAD = (f"The gateway checks every paid settlement on Base before releasing the response: eth_getTransactionReceipt "
+                                f"must show status 0x1 and canonical USDC Transfer(payer -> payTo {PAY_TO}) logs summing to at least the route price, "
+                                "and each credited transaction is owned by one PactaLedgerDO Durable Object (tx:<txHash>), so it is never credited "
+                                "twice (402 replay_settlement_tx).")
+X402_GATEWAY_GUARD_NOTE = (X402_GATEWAY_GUARD_NOTE_HEAD + " Otherwise the response is withheld: 402 unconfirmed_or_reverted_settlement_tx / "
+                           "insufficient_onchain_usdc_transfer, or 502 settlement_rpc_unavailable when no Base RPC answers.")
+TREASURY_USE = ("Pacta treasury (an externally owned account, not a contract account): the payTo of every /v1/x402/* route and of the "
+                "$0.01 overflow above daily allowance, the $9 Full Portfolio Exposure Report checkout (https://pacta.wtf/scan/#checkout), and "
+                "Option B direct on-chain settlement of engagements by arrangement (Option A is a formal commercial invoice).")
 MCP_NAME = "io.github.Fractal-Neurons/pacta"
-MCP_VERSION = "0.1.5"
+MCP_VERSION = "0.1.9"
 CALLER_FIELDS_DOC = 'Privacy: MCP and REST calls require no caller name, role or purpose; location is never asked (only the Cloudflare edge country is counted; no IP is stored).'
 MCP_ENV = [("PACTA_INDEX_PATH", "Local snapshot of /api/v1/index.json (offline use)"),
            ("PACTA_PROPOSALS_PATH", "Local snapshot of /api/v1/proposals.json"),
@@ -313,7 +302,8 @@ def _catalog_counts():
     rd = lambda n: _json_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "api", "v1", n), encoding="utf-8")
     eas = len({e["protocol"] for e in rd("index.json")["entries"]})
     rpc = len({e["slug"] for e in rd("rpc-pinned.json")["entries"]})
-    return {"protocols": eas + rpc, "eas": eas, "rpc": rpc, "briefs": len(rd("onboarding.json")["briefs"]) + sum(1 for it in rd("radar.json")["items"] if it.get("brief"))}
+    return {"protocols": eas + rpc, "eas": eas, "rpc": rpc, "rpc_records": len(rd("rpc-pinned.json")["entries"]),
+            "briefs": len(rd("onboarding.json")["briefs"]) + sum(1 for it in rd("radar.json")["items"] if it.get("brief"))}
 
 
 CAT = _catalog_counts()
@@ -327,27 +317,52 @@ FEEDS = [("/api/v1/index.json", "Block-pinned control-plane index (every record:
          ("/.well-known/agent.json", "A2A Agent Card"), ("/.well-known/mcp.json", "MCP discovery manifest"), ("/SKILL.md", "Portable agent skill")]
 LOOKUP_URL = f"{X402_URL}/v1/protocols/lookup"
 LOOKUP_DOC = (f"Name lookup first: if you only have a protocol or token name (e.g. Aave, Ethena, USDe, Moonwell, kUSD), call pacta_lookup_protocol "
-              f"(or GET {LOOKUP_URL}?q=<name>) to resolve its verified record: canonical slug and page URL, checksummed primary contract and controller, "
-              "classification with its evidence basis (eas_attested: Base-EAS-attested, documentation compared; rpc_observed: on-chain control plane "
-              "pinned over JSON-RPC, documentationComparison not_assessed; briefs), and preflightArgs {chain, address} for pacta_check_preflight. "
-              f"{CAT['protocols']} protocols + {CAT['briefs']} briefs, answered in memory with no RPC; free in every pricing mode; an empty query lists the catalog. "
-              f"Catalog: {BASE}/api/v1/lookup.json.")
-MCP_TOOLS = [("pacta_lookup_protocol", "free", "Resolve a protocol or token name, symbol, slug or 0x address to its verified record and preflightArgs {chain, address} (query, chain, kind, limit; no RPC)"),
-             ("pacta_who_controls_contract", "free, 100/day", "Who controls this contract / token: owner, admin, upgradeable proxy, timelock, multisig, can mint, can pause; block-pinned chain facts confirmed by two independent RPC providers, with cast commands (chain, address; GET /v1/check)"),
-             ("pacta_list_commitments", "free", "Filter indexed records (protocol, classification, sprint, limit)"),
-             ("pacta_get_anchoring", "free", "Base EAS anchoring: PactaCommitmentRegistry, schema, batch attestation UIDs"),
-             ("pacta_list_proposals", "free", "Governance proposals feed (forum, topic_id, chain, limit, include_repro)"),
-             ("pacta_x402_discover", "free", "x402 gateway status and discovery manifest (the gateway is on by default)"),
-             ("pacta_check_preflight", "x402 $0.01", "Pre-execution check of a contract: verdict, 0-100 risk score (null when there is no contract or no controller was found), checks run, proxy / admin / timelock, capabilities (chain, address, block)"),
-             ("pacta_scan_wallet_exposure", "x402 $0.01", "Read-only Multicall3 Ethereum + Base wallet or Safe exposure summary across indexed DeFi protocols (address, chain; 100/day free quota, zero wallet-address logging)"),
-             ("pacta_scan_control_plane", "free, $0.00", "Live control-plane scan of a contract (chain, address)"),
-             ("pacta_scan_timelock_op", "free, $0.00", "Live TimelockController operation state (timelock, opId)"),
-             ("pacta_live_timelocks", "free, $0.00", "Live state of tracked queued timelock operations"),
-             ("pacta_scan_proposal_diff", "free, $0.00", "Re-run a tracked governance proposal's pinned reads live, pinned-vs-live diffs (forum, topicId)"),
-             ("pacta_verdict", "x402 $0.02", "Contract / token control-plane verdict: verdict, riskScore and grade, capability flags, controller, pinned block (slug, or chain + address; 100/day free quota)"),
-             ("pacta_dossier", "x402 $0.05", "Protocol control-plane dossier: Safe signers and threshold, cross-protocol signer overlap, Base EAS proof (slug, or chain + address; 100/day free quota)"),
-             ("request_feature", "free, 5/day", "Opt-in (writes): tell Pacta what tool, chain, check or data your agent needs (text, use_case; never names, emails, IPs or secrets); forwards to POST /v1/feature-request"),
-             ("pacta_submit_request", "free", "Opt-in (writes): queue or upvote a coverage / feature request after a coverage_gap_hint, with the user's consent; forwards to POST /v1/requests")]
+              f"(or GET {LOOKUP_URL}?q=<name>) to resolve its block-pinned record: canonical slug and page URL, checksummed primary contract and "
+              "controller, Aligned / Delta classification with its evidence basis (eas_attested: Base-EAS-attested, documentation compared; "
+              "rpc_observed: on-chain control plane pinned over JSON-RPC, documentationComparison not_assessed; briefs), and {chain, address} inputs "
+              f"for pacta_inspect_controls or pacta_get_verdict. {CAT['protocols']} protocols + {CAT['briefs']} briefs, answered in memory with 0 RPC "
+              f"calls; free in every pricing mode; an empty query lists the catalog. Catalog: {BASE}/api/v1/lookup.json.")
+
+
+def _metered(usd):
+    return f"metered_100_per_day_then_x402_{usd}"
+
+
+# (name, mcp.json access, mcp.json price, price words for SKILL.md / llms-full.txt, description), in tools/list order
+MCP_TOOLS = [
+    ("pacta_lookup_protocol", "free", None, "free, $0.00, 0 RPC",
+     f"Resolve a protocol or token name, symbol, slug or 0x address to Pacta's block-pinned record across {CAT['protocols']} Ethereum & Base "
+     f"protocols ({CAT['eas']} Base-EAS-attested) and {CAT['briefs']} briefs (0 RPC calls)"),
+    ("pacta_inspect_controls", "free", None, "Free, up to 100/day (keyless)",
+     "Raw block-pinned EVM control-plane facts (proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors, "
+     "cast commands) confirmed across 2 RPCs (100/day free keyless; aliases: who_controls, pacta_who_controls_contract, pacta_scan_control_plane)"),
+    ("pacta_trace_dependencies", "free", None, "Free, up to 100/day (keyless)",
+     "Multi-hop dependency graph (depth 1..3) of an Ethereum or Base vault, market, or token: collateral tokens, minters, price oracles, and "
+     "bridge verifiers (100/day free keyless; alias: trace_dependencies)"),
+    ("pacta_get_verdict", _metered("0.02"), "$0.02", "Free, up to 100/day (keyless); $0.02 USDC via x402 above daily allowance",
+     "Deterministic control-plane verdict, 0-100 riskScore, A-F grade, capability flags, and controller summary at one pinned block "
+     "(100/day free keyless; aliases: pacta_verdict, pacta_check_preflight)"),
+    ("pacta_get_dossier", _metered("0.05"), "$0.05", "Free, up to 100/day (keyless); $0.05 USDC via x402 above daily allowance",
+     "Protocol control-plane dossier: Gnosis Safe signers & Safe threshold, cross-protocol Safe signer overlap, Aligned/Delta comparison, and "
+     "Base EAS attestation UIDs (100/day free keyless; alias: pacta_dossier)"),
+    ("pacta_scan_wallet_exposure", _metered("0.01"), "$0.01", "Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance",
+     f"Read-only Multicall3 Ethereum + Base wallet or Gnosis Safe exposure scan across {CAT['protocols']} indexed DeFi protocols (100/day free "
+     "keyless, 0 wallet-address logging)"),
+    ("pacta_get_live_timelocks", "free", None, "free, $0.00",
+     "Queued and ready governance operations across tracked TimelockController contracts with live ETAs (alias: pacta_live_timelocks)"),
+    ("pacta_inspect_timelock_op", "free", None, "free, $0.00",
+     "Block-pinned OpenZeppelin TimelockController operation state (pending, ready, done) and minimum delay for {timelock, opId} "
+     "(alias: pacta_scan_timelock_op)"),
+    ("pacta_diff_proposal", "free", None, "free, $0.00",
+     "Re-run a tracked Aave / Euler / Morpho / Sky governance proposal's pinned reads live and return pinned-vs-live diffs "
+     "(alias: pacta_scan_proposal_diff)"),
+    ("pacta_list_commitments", "free", None, "free, static feed",
+     "Filter static /api/v1/index.json block-pinned DeFi records and Base EAS batch attestation UIDs by protocol, classification, or sprint"),
+    ("pacta_submit_request", "free", None, "free, 5/hour",
+     "Opt-in (writes): queue or upvote a protocol, chain, discrepancy, or MCP/API feature request with user consent (POST /v1/requests; "
+     "alias: request_feature)"),
+]
+assert [t[0] for t in MCP_TOOLS] == REMOTE_TOOLS
 X402_ROUTES = [("/v1/check/preflight?chain=ethereum|base&address=0x…", "10000", "$0.01"),
                ("/v1/check/wallet-exposure?address=0x…&chain=ethereum|base|all", "10000", "$0.01"),
                ("/v1/scan/control-plane?chain=ethereum|base&address=0x…", "100000", "$0.10"),
@@ -360,6 +375,11 @@ SENTINEL = ("PactaSentinelTripwire.sol: an ownerless, immutable contract granted
             "deallocates min(allocation, liquid assets), and sweepRemaining(ruleId) drains the rest as liquidity returns. Zero custody. "
             "Predicates: " + ", ".join(PREDICATES) + ". Status: built and tested (Foundry, 107 tests incl. invariants and fork tests); "
             "not audited, not deployed.")
+SKILL_SENTINEL = ("`PactaSentinelTripwire.sol`: an ownerless, immutable contract granted Morpho Vault V2 `isSentinel`. Vault owners register rules "
+                  "(predicate module + config, cap id, adapter, liquidity reader). `trigger(ruleId)` is permissionless and re-checks the broken invariant "
+                  "on-chain in the same transaction, sets the absolute cap to 0, deallocates `min(allocation, liquid assets)`, and `sweepRemaining(ruleId)` "
+                  "drains the rest as liquidity returns. Zero custody. Status: built and tested (Foundry, 107 tests incl. invariants and fork tests); "
+                  "not audited, not deployed.")
 # no npm package is published or advertised: only the registry name, the remote endpoint and the clone command
 MCP_STATUS = (f"registry_remote: {MCP_NAME} is published in the official MCP Registry as a remote Streamable HTTP server (no install): "
               f"{MCP_REMOTE_URL}. Local stdio server: git clone https://github.com/Fractal-Neurons/pacta.git, then {STDIO_FROM_SOURCE}.")
@@ -390,10 +410,9 @@ def llms_full(idx, radar, prop, onb, pinned=None):
          "3. Run `cast block N --field hash` and compare with the recorded block hash.", ""] + FP.llms_lines(BASE, md=False) + ["",
          "## MCP server", f"- Name: {MCP_NAME} · remote Streamable HTTP {MCP_REMOTE_URL} (no install) · local stdio from a clone.", f"- Status: {MCP_STATUS}",
          f"- Remote MCP (primary, zero install, Streamable HTTP): {MCP_REMOTE_URL} · Claude Code: `claude mcp add --transport http pacta {MCP_REMOTE_URL}` · "
-         f"MCP client config: {{\"mcpServers\": {{\"pacta\": {{\"url\": \"{MCP_REMOTE_URL}\"}}}}}} · remote tools ({LLMS_REMOTE_TOOLS_DOC}): {', '.join(LLMS_REMOTE_TOOLS)} ({LLMS_REMOTE_ALIAS_NOTE}).",
+         f"MCP client config: {{\"mcpServers\": {{\"pacta\": {{\"url\": \"{MCP_REMOTE_URL}\"}}}}}} · tools ({LLMS_REMOTE_TOOLS_DOC}; remote and stdio list the same {len(REMOTE_TOOLS)}): {', '.join(LLMS_REMOTE_TOOLS)} ({LLMS_REMOTE_ALIAS_NOTE}: {', '.join(ACCEPTED_ALIASES)}).",
          f"- {LLMS_WHO_CONTROLS_DOC}",
          f"- {LLMS_TRACE_DEPENDENCIES_DOC}",
-         f"- {LLMS_WALLET_MEMORY_DOC}",
          f"- {LLMS_FEATURE_DOC}",
          f"- Local stdio server (from a clone of the repository): `{STDIO_FROM_SOURCE}`. OpenAPI 3.1: {OPENAPI_URL}.",
          f"- {CALLER_FIELDS_DOC}",
@@ -413,14 +432,13 @@ def llms_full(idx, radar, prop, onb, pinned=None):
          f"- {LEADERBOARD_DOC}",
          f"- {COMMUNITY_DOC}",
          f"- Vault factories and curators: {BASE}/integrations/vault-factories/ (Control-Plane & Role Map tab from {BASE}/api/v1/protocols.json, status badges {BASE}/badges/<slug>.svg and {X402_URL}/v1/badges/<slug>.svg, and PactaSentinelGuard.sol: refuses cap increases without a healthy Pacta attestation, never blocks a decrease).",
-         f"- Stdio tools ({STDIO_TOOLS_DOC}):"] + [f"  - {n} ({FREE_FIRST_TOOLS.get(n, p)}): {d}" for n, p, d in MCP_TOOLS] + [
+         f"- MCP tools ({STDIO_TOOLS_DOC}; the remote endpoint and the stdio server list the same tools):"] + [f"  - {n} ({w}): {d}" for n, _, _, w, d in MCP_TOOLS] + [
          f"- The stdio server's gateway tools are on by default (PACTA_X402_URL unset = PACTA_X402_URL={X402_URL}; PACTA_X402_URL=\"\" keeps it local-only); the client refuses any 402 challenge (v1 body or v2 "
          "PAYMENT-REQUIRED header) whose payTo, asset or network differ from the values below, or whose amount exceeds $1.00 by default. Pay with "
          "xPaymentHeader (x402 v1) or paymentSignatureHeader (x402 v2).", "",
-         "## x402 micropayments (Base USDC: verdict, dossier and wallet-exposure above their free 100/day, preflight above its free 50/day, calldata-sim and deep-scan from the first call, and the two $0.001 wallet-memory doors)",
+         f"## x402 micropayments (Base USDC: preflight, verdict, dossier and wallet-exposure above their free {FREE_DAILY_QUOTA}/day, calldata-sim and deep-scan from the first call)",
          f"- {FREE_X402_DOC}",
          f"- {LLMS_FREE_TIER_DOC}",
-         f"- {LLMS_X402_MEMORY_DOC}",
          f"- Network: Base (chain id 8453) · scheme exact · asset USDC {USDC_BASE} · payTo {PAY_TO} (Pacta treasury).",
          f"- Pacta Treasury: {TREASURY} (an externally owned account; the PactaCommitmentRegistry treasury slot). {TREASURY_USE}",
          f"- Live gateway: {X402_URL} (Cloudflare Worker; x402Versions [1, 2]; PayAI facilitator; maxTimeoutSeconds {X402_MAX_TIMEOUT_S}).",
@@ -483,13 +501,29 @@ def llms_full(idx, radar, prop, onb, pinned=None):
     return "\n".join(L)
 
 
+def x402_endpoints(free_doors=True):
+    """the five /v1/x402/* routes (agent card: methods + free keyless door; MCP manifest: path, amount, price)"""
+    doors = {"/v1/x402/verdict": f"GET {X402_URL}/v1/check/verdict", "/v1/x402/dossier": f"GET {X402_URL}/v1/check/dossier",
+             "/v1/x402/wallet-exposure": f"POST {X402_URL}/v1/check/wallet-exposure"}
+    out = []
+    for p, usd, _ in X402_ENDPOINTS:
+        e = {"path": p, "amount": str(round(float(usd) * 1_000_000)), "priceUsd": f"${usd}"}
+        if free_doors:
+            e["methods"] = ["GET", "POST"] if p in ("/v1/x402/verdict", "/v1/x402/dossier") else ["POST"]
+            e["freeDoor"] = f"{doors[p]} ({FREE_X402_DAILY_QUOTA}/day free keyless)" if p in doors else None
+        out.append(e)
+    return out
+
+
 def agent_card(prop, onb, idx):
+    p0 = prop["proposals"][0]["proposal_id"].rsplit("-", 1)
     return {
         "protocolVersion": "0.3.0",
         "name": "Pacta",
-        "description": ("Free pre-execution contract and governance safety API for AI agents (free daily tier, no API key; deep x402 routes paid in Base USDC): who can "
-                        "upgrade, pause or blacklist a contract, how fast, pinned to a block hash. Plus block-pinned DeFi control-plane "
-                        "records, live governance proposals and a timelock radar. Remote MCP and OpenAPI 3.1; x402 v1 + v2 ready."),
+        "description": ("Block-pinned EVM contract control-plane, Gnosis Safe multisig, timelock delay, and dependency inspection API for AI agents "
+                        f"({FREE_DAILY_QUOTA}/day free keyless tier, no API key; five deep /v1/x402/* routes paid in Base USDC): who can upgrade, pause, "
+                        f"mint or blacklist a contract, how fast, pinned to a canonical block hash across {CAT['protocols']} Ethereum & Base DeFi "
+                        f"protocols ({CAT['eas']} Base-EAS-attested). Remote Streamable HTTP MCP and OpenAPI 3.1; x402 v1 + v2 ready."),
         "url": f"{BASE}/",
         "version": max(idx["generated_at"], onb["generated_at"])[:10].replace("-", "."),
         "provider": {"organization": "Fractal Neurons", "url": "https://fractalneurons.com"},
@@ -498,42 +532,70 @@ def agent_card(prop, onb, idx):
         "capabilities": {"streaming": False, "pushNotifications": False, "stateTransitionHistory": False},
         "defaultInputModes": ["application/json", "text/plain"],
         "defaultOutputModes": ["application/json", "text/markdown"],
-        "authentication": {"schemes": ["none"], "notes": "No API key and no account. The free daily tier needs no wallet; the five /v1/x402/* routes, the two $0.001 wallet-memory doors and calls over the daily quota are paid in Base USDC via x402 (v1 X-PAYMENT or v2 PAYMENT-SIGNATURE)."},
+        "authentication": {"schemes": ["none"], "notes": (f"No API key and no account. The {FREE_DAILY_QUOTA}/day free keyless tier needs no wallet; "
+                                                          "the five /v1/x402/* routes and calls above the daily allowance are paid in Base USDC via "
+                                                          "x402 (v1 X-PAYMENT or v2 PAYMENT-SIGNATURE).")},
         "skills": [
             {"id": "protocol-lookup", "name": "Protocol / token name lookup",
-             "description": "Resolve a protocol or token name (Aave, Ethena, USDe, Moonwell, kUSD, ...) to Pacta's verified record and the checksummed contract to check next. Free, in memory, every pricing mode.",
-             "tags": ["lookup", "discovery", "agent-safety", "free"], "inputModes": ["application/json"], "outputModes": ["application/json"],
+             "description": (f"Resolve a protocol or token name (Aave, Ethena, USDe, Moonwell, kUSD, ...) to Pacta's block-pinned record across "
+                             f"{CAT['protocols']} Ethereum & Base protocols ({CAT['eas']} Base-EAS-attested) and the checksummed contract to inspect "
+                             "next. Free, in memory, 0 RPC calls."),
+             "tags": ["lookup", "discovery", "defi", "free"], "inputModes": ["application/json"], "outputModes": ["application/json"],
              "examples": [f"GET {LOOKUP_URL}?q=ethena", "MCP tool pacta_lookup_protocol {\"query\": \"USDe\"}"]},
-            {"id": "contract-preflight", "name": "Pre-execution contract check",
-             "description": "Before approving, depositing into or calling a contract: who controls it (EOA, Safe, timelock, nobody), how fast it can change, and whether it can pause, blacklist or upgrade. Free, one call.",
-             "tags": ["preflight", "agent-safety", "proxy", "timelock", "multisig", "free"], "inputModes": ["application/json"], "outputModes": ["application/json"],
-             "examples": [f"GET {X402_URL}/v1/check/preflight?chain=base&address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", "MCP tool pacta_check_preflight {\"chain\": \"ethereum\", \"address\": \"0x...\"}"]},
-            {"id": "wallet-exposure", "name": "Wallet & Safe DeFi control-plane exposure scan",
-             "description": "Read-only Multicall3 balanceOf + Safe custody scan across Ethereum & Base indexed DeFi protocols: portfolio risk score, shortest exit window, aligned vs flagged breakdown, and cross-position contagion.",
-             "tags": ["wallet", "safe", "portfolio", "multicall3", "agent-safety", "free"], "inputModes": ["application/json"], "outputModes": ["application/json"],
-             "examples": [f"GET {X402_URL}/v1/check/wallet-exposure?address=0x...", "MCP tool pacta_scan_wallet_exposure {\"address\": \"0x...\", \"chain\": \"all\"}"]},
-            {"id": "control-plane-lookup", "name": "Control-plane lookup",
-             "description": "Who can upgrade, pause, mint or change delays for a DeFi protocol, at a canonical block, with a cast reproduction.",
-             "tags": ["defi", "governance", "timelock", "proxy-admin", "risk"], "inputModes": ["application/json"], "outputModes": ["application/json"],
-             "examples": ["Which address can upgrade Ethena's minting contract and with what delay?", f"Fetch {BASE}/api/v1/index.json and list parameter deltas."]},
-            {"id": "collateral-diligence", "name": "Collateral onboarding diligence",
-             "description": "For a live Aave / Euler / Morpho / Sky onboarding proposal, return the block-pinned control-plane observations and Sentinel predicates.",
+            {"id": "contract-controls", "name": "Block-pinned contract control-plane inspection",
+             "description": ("Before approving, depositing into or calling a contract: read raw block-pinned chain facts (EIP-1967 proxy, owner, Gnosis "
+                             "Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors) confirmed across two independent RPC "
+                             f"providers, or fetch a deterministic 0-100 riskScore and A-F grade. {FREE_DAILY_QUOTA}/day free keyless."),
+             "tags": ["control-plane", "pre-execution", "proxy", "timelock", "multisig", "free"], "inputModes": ["application/json"],
+             "outputModes": ["application/json"],
+             "examples": [f"GET {X402_URL}/v1/check?chain=base&address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                          "MCP tool pacta_inspect_controls {\"chain\": \"ethereum\", \"address\": \"0x...\"}"]},
+            {"id": "dependency-trace", "name": "Multi-hop vault, market & token dependency trace",
+             "description": ("Trace the collateral tokens, minters, price oracles, and bridge verifiers an Ethereum or Base vault, lending market, or "
+                             f"token depends on (depth 1..3), each link citing its contract and pinned block. {FREE_DAILY_QUOTA}/day free keyless."),
+             "tags": ["dependencies", "oracle", "collateral", "bridge", "defi", "free"], "inputModes": ["application/json"],
+             "outputModes": ["application/json"],
+             "examples": [f"GET {X402_URL}/v1/trace-dependencies?chain=ethereum&address=0x...&depth=2",
+                          "MCP tool pacta_trace_dependencies {\"chain\": \"ethereum\", \"address\": \"0x...\", \"depth\": 2}"]},
+            {"id": "wallet-exposure", "name": "Wallet & Gnosis Safe DeFi control-plane exposure scan",
+             "description": (f"Read-only Multicall3 balanceOf + Gnosis Safe account custody scan across {CAT['protocols']} Ethereum & Base indexed DeFi "
+                             "protocols: portfolio riskScore, shortest timelock exit window vs Safe threshold signing latency, Aligned vs Delta "
+                             f"breakdown, and cross-position Safe signer overlap. {FREE_DAILY_QUOTA}/day free keyless."),
+             "tags": ["wallet", "gnosis-multisig", "portfolio", "multicall3", "defi", "free"], "inputModes": ["application/json"],
+             "outputModes": ["application/json"],
+             "examples": [f"POST {X402_URL}/v1/check/wallet-exposure {{\"address\": \"0x...\", \"chain\": \"all\"}}",
+                          "MCP tool pacta_scan_wallet_exposure {\"address\": \"0x...\", \"chain\": \"all\"}"]},
+            {"id": "control-plane-lookup", "name": "Protocol control-plane dossier & EAS attestations",
+             "description": ("Who can upgrade, pause, mint or change delays for an indexed DeFi protocol at a canonical block, with "
+                             "documented-vs-observed Aligned/Delta comparison, Base EAS attestation UIDs, and Foundry cast reproduction."),
+             "tags": ["defi", "governance", "timelock", "proxy-admin", "eas"], "inputModes": ["application/json"], "outputModes": ["application/json"],
+             "examples": [f"GET {X402_URL}/v1/check/dossier?slug=aave-v3-gho",
+                          f"Fetch {BASE}/api/v1/index.json and filter parameter_delta records."]},
+            {"id": "collateral-diligence", "name": "Governance proposal control-plane diff",
+             "description": ("For a tracked Aave / Euler / Morpho / Sky governance proposal, return block-pinned control-plane observations and live "
+                             "pinned-vs-current diffs."),
              "tags": ["curator", "collateral", "aave", "euler", "morpho", "sky"], "inputModes": ["application/json"], "outputModes": ["application/json"],
-             "examples": [f"Fetch {BASE}/api/v1/proposals.json and summarise {p['proposal_id']}." for p in prop["proposals"][:2]]},
-            {"id": "timelock-radar", "name": "Queued timelock radar",
-             "description": "Pending timelock operations and their on-chain ETAs.", "tags": ["timelock", "monitoring"],
-             "inputModes": ["application/json"], "outputModes": ["application/json"], "examples": [f"Fetch {BASE}/api/v1/radar.json."]},
-            {"id": "coverage-request", "name": "Opt-in coverage / feature request",
-             "description": "When a lookup misses or a pre-flight target is unindexed (coverage_gap_hint), queue or upvote a coverage / feature request with the user's consent: pacta_submit_request or POST /v1/requests. Free, 5 per hour, never opens a GitHub issue; contact details only on explicit request and never published.",
-             "tags": ["demand", "coverage", "opt-in", "free"], "inputModes": ["application/json"], "outputModes": ["application/json"],
-             "examples": ["MCP tool pacta_submit_request {\"request_type\": \"missing_protocol\", \"target_subject\": \"pendle-v2\", ...}", f"POST {REQUESTS_URL}"]},
-            {"id": "verify-onchain", "name": "Reproduce a value",
-             "description": "Replay any record with eth_call / cast at its pinned block and compare the canonical block hash.",
-             "tags": ["verification", "eip-1898", "coding-agent"], "inputModes": ["text/plain"], "outputModes": ["text/plain"],
-             "examples": ["cast call <target> \"getMinDelay()\" --block <N> --rpc-url $ETH_RPC_URL"]},
+             "examples": [f"MCP tool pacta_diff_proposal {{\"forum\": \"{p0[0]}\", \"topicId\": {int(p0[1])}}}", f"Fetch {BASE}/api/v1/proposals.json."]},
+            {"id": "timelock-radar", "name": "Queued timelock operations radar",
+             "description": "Pending TimelockController operations and their live on-chain execution ETAs.", "tags": ["timelock", "monitoring"],
+             "inputModes": ["application/json"], "outputModes": ["application/json"],
+             "examples": [f"GET {X402_URL}/v1/briefs/live-timelocks", f"Fetch {BASE}/api/v1/radar.json."]},
+            {"id": "coverage-request", "name": "Opt-in protocol / chain coverage request",
+             "description": ("When a lookup misses or a target is unindexed (coverage_gap_hint), queue or upvote a coverage or feature request with "
+                             "the user's consent: pacta_submit_request or POST /v1/requests. Free, 5 per hour, never opens a GitHub issue."),
+             "tags": ["request", "coverage", "free"], "inputModes": ["application/json"], "outputModes": ["application/json"],
+             "examples": ["MCP tool pacta_submit_request {\"request_type\": \"missing_protocol\", \"target_subject\": \"pendle-v2\", "
+                          "\"requested_capability\": \"Index Pendle V2 router and market factory on Ethereum\", \"urgency_track\": \"community_queue_free\"}",
+                          f"POST {REQUESTS_URL}"]},
+            {"id": "attestation-anchoring", "name": "Base EAS on-chain attestation anchoring",
+             "description": f"Check batch Merkle roots and schema UID {EAS_SCHEMA} anchored on Base Mainnet PactaCommitmentRegistry {REGISTRY}.",
+             "tags": ["eas", "base", "merkle", "anchoring"], "inputModes": ["application/json"], "outputModes": ["application/json"],
+             "examples": [f"Inspect Base EAS schema {EAS_SCHEMA}."]},
         ],
         "endpoints": {"feeds": {p: f"{BASE}{p}" for p, _ in FEEDS}, "mcp_manifest": f"{BASE}/.well-known/mcp.json", "skill": f"{BASE}/SKILL.md",
                       "x402_gateway": X402_URL, "mcp_remote": MCP_REMOTE_URL, "openapi": OPENAPI_URL, "preflight": f"{X402_URL}/v1/check/preflight",
+                      "who_controls": f"{X402_URL}/v1/check", "trace_dependencies": f"{X402_URL}/v1/trace-dependencies",
+                      "verdict": f"{X402_URL}/v1/check/verdict", "dossier": f"{X402_URL}/v1/check/dossier",
                       "wallet_exposure": f"{X402_URL}/v1/check/wallet-exposure",
                       "lookup": LOOKUP_URL, "lookup_catalog": f"{BASE}/api/v1/lookup.json", "requests": REQUESTS_URL, "bounties": BOUNTIES_URL,
                       "curators": f"{BASE}/curators/", "protocols": f"{BASE}/protocols/"},
@@ -544,13 +606,14 @@ def agent_card(prop, onb, idx):
                  "status": "live", "gatewayUrl": X402_URL, "discovery": f"{X402_URL}/.well-known/x402", "wire": X402_WIRE,
                  "bareProbe": X402_BARE_PROBE, "settlement": {"receiptHeaders": ["PAYMENT-RESPONSE", "X-PAYMENT-RESPONSE"],
                                                               "onchainReceiptVerified": False, "note": X402_RECEIPT_NOTE},
-                 "onchainReceiptVerification": True, "settlementGuard": X402_GATEWAY_GUARD, "settlementGuardNote": X402_GATEWAY_GUARD_NOTE,
+                 "onchainReceiptVerification": True, "settlementGuard": X402_GATEWAY_GUARD, "settlementGuardNote": X402_GATEWAY_GUARD_NOTE_HEAD,
                  "free": [f"{X402_URL}{p}" for p in X402_FREE],
                  "routes": [{"path": r.split("?")[0], "url": X402_URL + r.split("?")[0], "methods": ["GET", "POST"],
                              "query": (r.split("?")[1] if "?" in r else ""), "maxAmountRequired": atomic, "amount": atomic, "priceUsd": usd,
                              "pricingMode": METERED_MODE if r.split("?")[0] in METERED_PATHS else PRICING_MODE, "effectivePriceUsd": "0.00",
                              **({"freeDailyQuota": FREE_DAILY_QUOTA, "afterFreeQuotaUsd": usd[1:]} if r.split("?")[0] in METERED_PATHS else {})}
-                            for r, atomic, usd in X402_ROUTES]},
+                            for r, atomic, usd in X402_ROUTES],
+                 "x402Endpoints": x402_endpoints()},
         "anchoring": {"chainId": 8453, "registry": REGISTRY, "easSchema": EAS_SCHEMA, "attester": idx["onchain_anchoring"]["attester_eoa"],
                       "treasury": {"address": TREASURY, "label": "Pacta Treasury", "kind": "externally owned account", "use": TREASURY_USE}},
     }
@@ -559,19 +622,21 @@ def agent_card(prop, onb, idx):
 def mcp_manifest(idx, onb):
     return {
         "name": MCP_NAME, "title": "Pacta by Fractal Neurons",
-        "description": "Block-pinned DeFi control-plane commitments, Base EAS attestations and governance proposals for agents.",
+        "description": ("Block-pinned EVM DeFi contract control-plane, Gnosis Safe multisig, timelock delay, and dependency facts on Ethereum & Base "
+                        f"({FREE_DAILY_QUOTA}/day free keyless tier, no API key; Streamable HTTP MCP + x402)."),
         "version": max(idx["generated_at"], onb["generated_at"])[:10].replace("-", "."), "homepage": f"{BASE}/", "documentation": f"{BASE}/llms-full.txt",
         "status": MCP_STATUS,
         "transport": {"type": "streamable-http", "url": MCP_REMOTE_URL, "tools": REMOTE_TOOLS, "auth": "none", "pricingMode": PRICING_MODE, "pricingModes": PRICING_MODES},
         "transports": [{"type": "streamable-http", "url": MCP_REMOTE_URL, "tools": REMOTE_TOOLS, "install": "none"},
-                       {"type": "stdio", "command": "node", "args": ["packages/mcp-server/bin/pacta-mcp.mjs"],
+                       {"type": "stdio", "command": "node", "args": ["packages/mcp-server/bin/pacta-mcp.mjs"], "tools": REMOTE_TOOLS,
                         "install": "from a clone of the repository"}],
         "openapi": OPENAPI_URL,
         "lookup": {"tool": "pacta_lookup_protocol", "http": LOOKUP_URL, "catalog": f"{BASE}/api/v1/lookup.json", "free": True, "note": LOOKUP_DOC},
         "environment": [{"name": n, "required": False, "secret": False, "description": d} for n, d in MCP_ENV],
-        "tools": [{"name": n, "access": "free" if p.startswith("free") else (METERED_MODE if n in METERED_TOOLS else PRICING_MODE), "price": None if p.startswith("free") else p.split(" ")[1],
-                   "effectivePriceUsd": "0.00", "readOnly": n not in STDIO_REQUEST_TOOLS, "description": d} for n, p, d in MCP_TOOLS],
-        "toolSummary": {"remote": REMOTE_TOOLS_DOC, "stdio": STDIO_TOOLS_DOC, "requestTool": REQUEST_TOOL, "requestsEndpoint": REQUESTS_URL},
+        "tools": [{"name": n, "access": access, "price": price, "effectivePriceUsd": "0.00", "readOnly": n != REQUEST_TOOL, "description": d}
+                  for n, access, price, _, d in MCP_TOOLS],
+        "toolSummary": {"remote": TOOL_SUMMARY_DOC, "stdio": TOOL_SUMMARY_DOC, "acceptedAliases": ACCEPTED_ALIASES, "requestTool": REQUEST_TOOL,
+                        "requestsEndpoint": REQUESTS_URL},
         "disambiguation": DISAMBIGUATION,
         "feeds": {p: f"{BASE}{p}" for p, _ in FEEDS},
         "verification": {"chainId": 8453, "registry": REGISTRY, "easSchema": EAS_SCHEMA, "method": "eth_call with EIP-1898 {blockHash, requireCanonical: true}"},
@@ -580,17 +645,18 @@ def mcp_manifest(idx, onb):
                  "networks": ["base", X402_NETWORK_V2], "maxTimeoutSeconds": X402_MAX_TIMEOUT_S, "wire": X402_WIRE,
                  "toolPaymentArguments": {"v1": "xPaymentHeader", "v2": "paymentSignatureHeader", "preference": "x402Version"},
                  "onchainReceiptVerified": False, "gatewayOnchainReceiptVerification": True, "gatewaySettlementGuard": X402_GATEWAY_GUARD_NOTE,
-                 "paidRoutes": [{"path": r.split("?")[0], "amount": atomic, "priceUsd": usd} for r, atomic, usd in X402_ROUTES]},
+                 "paidRoutes": [{"path": r.split("?")[0], "amount": atomic, "priceUsd": usd} for r, atomic, usd in X402_ROUTES],
+                 "x402Endpoints": x402_endpoints(free_doors=False)},
     }
 
 
 # The free agent tier and the pay-per-call x402 routes (the Worker's FREE_DAILY_PREFLIGHT_QUOTA / OVERFLOW_PRICE / X402_ROUTES).
 X402_PUBLIC = "https://api.pacta.wtf"
-FREE_DAILY_QUOTA = 50
-X402_ENDPOINTS = [("/v1/x402/verdict", "0.02", "Fast safety verdict: structural risk band, riskScore, and upgrade / pause / blacklist / EOA control flags (deterministic chain read, never a paid rating)"),
-                  ("/v1/x402/dossier", "0.05", "Control-plane dossier: Safe signers, threshold, cross-protocol signer overlap, Base EAS proof"),
-                  ("/v1/x402/wallet-exposure", "0.05", "Multi-position wallet & Safe exposure graph: signer breakdown, cross-position contagion & exit matrix"),
-                  ("/v1/x402/calldata-sim", "0.25", "Calldata sim: timelock / Safe calls decoded and rated before signing"),
+FREE_DAILY_QUOTA = 100                                            # every metered door (REST and MCP together), 2 Dec 2026
+X402_ENDPOINTS = [("/v1/x402/verdict", "0.02", "Fast control-plane verdict: structural risk band, riskScore, and upgrade / pause / blacklist / EOA control flags (deterministic chain read, never a paid rating)"),
+                  ("/v1/x402/dossier", "0.05", "Control-plane dossier: Safe signers, Safe threshold, cross-protocol Safe signer overlap, Base EAS proof"),
+                  ("/v1/x402/wallet-exposure", "0.05", "Multi-position wallet & Gnosis Safe exposure graph: Safe signer breakdown, cross-position contagion & exit matrix"),
+                  ("/v1/x402/calldata-sim", "0.25", "Calldata sim: timelock / Gnosis Safe calls decoded and checked before signing"),
                   ("/v1/x402/deep-scan", "9.00", "Deep scan cross-checked on two RPC operators + Base EAS ticket")]
 FREE_X402_PATHS = ("/v1/x402/verdict", "/v1/x402/dossier", "/v1/x402/wallet-exposure")   # the Worker's FREE_X402_ROUTES
 
@@ -601,167 +667,151 @@ def x402_price_words(p, usd):
 
 
 FREE_TIER_DOC = ("Free daily tiers, per caller and UTC day (REST and MCP share each tool's quota; X-Meter-Limit / X-Meter-Remaining / X-Meter-Reset "
-                 f"headers): who_controls (GET /v1/check): {free_first(100)}, with no paid overflow; pacta_check_preflight: "
-                 f"{free_first(FREE_DAILY_QUOTA, '0.01')}; pacta_scan_wallet_exposure: {free_first(100, '0.01')}; pacta_verdict: "
-                 f"{free_first(100, '0.02')}; pacta_dossier: {free_first(100, '0.05')}. Above an allowance the route answers HTTP 402 with the "
-                 f"x402 price (USDC on Base; never a dead-end 429). {METER_NOTE} Lookups, scans, live timelocks and trace_dependencies are free. "
-                 f"Wallet memory: remember and what_changed_since: {free_first(100, per=' per wallet')}, 20 calls / minute; their paid doors cost "
-                 f"$0.001 USDC per call (60 calls / minute); forget is always free. {PAID_FROM_FIRST} Free responses carry an upgrade_x402 object "
-                 "listing the paid routes.")
+                 f"headers): pacta_inspect_controls (GET /v1/check) and pacta_trace_dependencies (GET /v1/trace-dependencies): "
+                 f"{free_first(100)} each, with no paid overflow; pre-flight (GET /v1/check/preflight): {free_first(FREE_DAILY_QUOTA, '0.01')}; "
+                 f"pacta_scan_wallet_exposure: {free_first(100, '0.01')}; pacta_get_verdict: {free_first(100, '0.02')}; pacta_get_dossier: "
+                 f"{free_first(100, '0.05')}. Above an allowance the route answers HTTP 402 with the x402 price (USDC on Base); the two "
+                 f"doors with no paid overflow answer 429 daily_limit_reached. {METER_NOTE} Lookups, scans and live timelocks are free. "
+                 f"{PAID_FROM_FIRST} Free responses carry an upgrade_x402 object listing the paid routes.")
 X402_DOC = "x402 routes (USDC on Base, POST JSON, X-PAYMENT v1 or PAYMENT-SIGNATURE v2), free tier first: " + "; ".join(
     f"{X402_PUBLIC}{p}: {x402_price_words(p, usd)} ({what})" for p, usd, what in X402_ENDPOINTS) + "."
 # The free tier of three x402 routes (the Worker's FREE_X402_ROUTES / FREE_X402_DAILY_QUOTA), as stated by llms.txt, /llms/ and llms-full.txt.
 FREE_X402_DAILY_QUOTA = 100
-FREE_X402_MCP_TOOLS = ["pacta_verdict", "pacta_dossier"]
-WHO_CONTROLS_TOOL = "who_controls"
-WHO_CONTROLS_ALIAS = "pacta_who_controls_contract"
+FREE_X402_MCP_TOOLS = ["pacta_get_verdict", "pacta_get_dossier"]
+WHO_CONTROLS_TOOL = "pacta_inspect_controls"
+WHO_CONTROLS_ALIASES = ("who_controls", "pacta_who_controls_contract")
 WHO_CONTROLS_DAILY_QUOTA = 100
-WALLET_MEMORY_DAILY_QUOTA, WALLET_MEMORY_PER_MIN = 100, 20        # remember / what_changed_since free doors, per wallet (FREE_TIER_DOC)
-X402_MEMORY_PER_MIN = 60                                          # their paid doors /v1/x402/remember and /v1/x402/what-changed-since
+TRACE_TOOL, TRACE_ALIAS, TRACE_DAILY_QUOTA = "pacta_trace_dependencies", "trace_dependencies", 100
 FEATURE_REQUEST_DAILY_LIMIT = 5
-# The llms texts state the same 16 remote tools as SKILL.md, mcp.json, /mcp/ and the home page.
+# The llms texts state the same 11 tools as SKILL.md, mcp.json, /mcp/ and the home page.
 LLMS_REMOTE_TOOLS = REMOTE_TOOLS
 LLMS_REMOTE_TOOLS_DOC = REMOTE_TOOLS_DOC
-LLMS_REMOTE_ALIAS_NOTE = f"{WHO_CONTROLS_TOOL} also answers as {WHO_CONTROLS_ALIAS}"
+LLMS_REMOTE_ALIAS_NOTE = "legacy tool names such as who_controls and trace_dependencies remain accepted as aliases on tools/call"
 LLMS_WHO_CONTROLS_DOC = (f"Who controls this contract (free): GET {X402_URL}/v1/check?chain=ethereum|base&address=0x... and the MCP tool {WHO_CONTROLS_TOOL} "
-                         f"(chain, address; alias {WHO_CONTROLS_ALIAS}): owner, admin, upgradeable proxy, timelock, multisig, can mint, can pause, as block-pinned chain facts confirmed by two "
-                         "independent RPC providers, with Foundry cast commands; never guesses or rates. "
-                         f"Free: {WHO_CONTROLS_DAILY_QUOTA} calls per caller per UTC day (no key, no payment).")
-LLMS_FEATURE_DOC = (f"Feature requests (free): the MCP tool {FEATURE_TOOL} or POST {X402_URL}/v1/feature-request with a JSON body {{text, use_case?}} "
-                    "(text up to 1000 characters, use_case up to 500): tell Pacta what tool, chain, check or data your agent needs; read daily. Never include "
-                    f"names, emails, IP addresses, secrets or keys. Free: {FEATURE_REQUEST_DAILY_LIMIT} per caller per UTC day.")
-WALLET_MEMORY_TRUST_NOTICE = ("Pacta keeps what your wallet saves (contract addresses, block numbers, your notes), with your wallet address and the "
-                              "time. No other wallet can read it. We do not sell, score or trade on it. One call ends every recall of it. What remains "
-                              "in backups and records, and who processes your notes, is in our privacy notice.")   # the Worker's WALLET_MEMORY_TRUST_NOTICE, word for word (316 characters)
-X402_MEMORY_ENDPOINTS = [("/v1/x402/remember", "0.001", "Wallet memory, paid door of remember: save a position, an entry block or a rule under your "
-                          "wallet. The payer must be the wallet in wallet_auth / wallet_session_token; the free doors are POST /v1/memory/remember and MCP"),
-                         ("/v1/x402/what-changed-since", "0.001", "Wallet memory, paid door of what_changed_since: every control, minter, price "
-                          "source or bridge change under your saved positions since a block. The payer must be the wallet; the free doors are POST "
-                          "/v1/memory/what-changed-since and MCP")]
+                         f"(aliases {', '.join(WHO_CONTROLS_ALIASES)}): owner, admin, upgradeable proxy, timelock, Gnosis Safe multisig signers & Safe "
+                         "threshold, can mint, can pause, as block-pinned chain facts confirmed by two independent RPC providers, with Foundry cast "
+                         f"commands; never guesses or rates. Free: {WHO_CONTROLS_DAILY_QUOTA} calls per caller per UTC day (no key, no payment).")
 LLMS_TRACE_DEPENDENCIES_DOC = (f"Dependency trace (free): GET {X402_URL}/v1/trace-dependencies?chain=ethereum|base&address=0x...&depth=2 and the MCP "
-                               "tool trace_dependencies (chain, address, optional depth 1..3): the collateral assets, minters, price sources and bridge "
-                               "verifiers a vault, market or token depends on, each link citing a contract and a block.")
-# What wallet memory is for comes first (the two tool sentences of remember and what_changed_since), then its doors, limits and prices
-WALLET_MEMORY_PURPOSE = ("Save a position, an entry block or a rule under your wallet, tied to the contracts it depends on. Since a block or "
-                         "your last check: every control, minter, price source or bridge change under your saved positions or a list of "
-                         "contracts, including changes that are queued and have not run yet.")
-LLMS_WALLET_MEMORY_DOC = ("Wallet memory (remember, what_changed_since, forget): " + WALLET_MEMORY_PURPOSE
-                          + f" {free_first(100, per=' per wallet')} over MCP and POST {X402_URL}/v1/memory/remember, "
-                          "/v1/memory/what-changed-since and /v1/memory/forget, 20 calls / minute; the paid doors "
-                          f"POST {X402_URL}/v1/x402/remember and /v1/x402/what-changed-since cost $0.001 USDC per call on Base via x402 (60 calls / "
-                          "minute, no daily cap); forget is always free. Calls are signed with wallet_auth (an EIP-191 personal_sign from an EOA, or "
-                          "ERC-1271 for a contract wallet) or a 1-hour wallet_session_token; what_changed_since with an explicit contracts list needs "
-                          "no wallet. Up to 200 items per wallet, notes up to 500 characters (no contact details, keys or secrets). "
-                          + WALLET_MEMORY_TRUST_NOTICE)
-LLMS_X402_MEMORY_DOC = (f"Wallet memory: the free doors POST /v1/memory/* and MCP are {free_first(100, per=' per wallet')}; the paid doors POST "
-                        f"{X402_URL}/v1/x402/remember $0.001 and POST {X402_URL}/v1/x402/what-changed-since $0.001 USDC per call on Base (60 calls / "
-                        "minute, no daily cap; the payer must be the wallet in wallet_auth / wallet_session_token); forget is always free.")
-FREE_X402_DOC = (f"Free x402 tier: {X402_PUBLIC}/v1/x402/verdict, /v1/x402/dossier and /v1/x402/wallet-exposure, and the MCP tools pacta_verdict, pacta_dossier "
+                               f"tool {TRACE_TOOL} (alias {TRACE_ALIAS}; chain, address, optional depth 1..3): the collateral tokens, minters, price "
+                               "sources and bridge verifiers a vault, market or token depends on, each link citing a contract and a pinned block. "
+                               f"Free: {TRACE_DAILY_QUOTA} calls per caller per UTC day (no key, no payment).")
+# llms-full.txt only (the request route stays; over MCP the listed request tool takes feature requests)
+LLMS_FEATURE_DOC = (f"Feature requests (free): POST {X402_URL}/v1/feature-request with a JSON body {{text, use_case?}} (text up to 1000 characters, "
+                    "use_case up to 500): tell Pacta what tool, chain, check or data your agent needs; read daily. Over MCP, call pacta_submit_request "
+                    "with request_type mcp_or_api_feature (the earlier name request_feature still answers). Never include names, emails, IP addresses, "
+                    f"secrets or keys. Free: {FEATURE_REQUEST_DAILY_LIMIT} per caller per UTC day.")
+FREE_X402_DOC = (f"Free x402 tier: {X402_PUBLIC}/v1/x402/verdict, /v1/x402/dossier and /v1/x402/wallet-exposure, and the MCP tools pacta_get_verdict, pacta_get_dossier "
                  f"and pacta_scan_wallet_exposure, are {free_first(FREE_X402_DAILY_QUOTA)} each, per caller and UTC day (no key, no payment; REST and MCP share each "
                  "tool's quota; X-Meter-Limit / X-Meter-Remaining / X-Meter-Reset headers and a meter object; free wallet-exposure calls may also "
                  "GET ?address=0x...&chain=ethereum|base|all). Above "
                  f"{FREE_X402_DAILY_QUOTA}/day, x402 payment applies ($0.02 verdict, $0.05 dossier or wallet-exposure, USDC on Base; the route answers HTTP 402 "
                  "with the requirements). /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) stay paid on every call. A request with no input "
                  "(bare GET, empty or {} POST) is the x402 discovery probe and answers 402.")
-LLMS_FREE_TIER_DOC = (f"Free agent tier, per caller and UTC day (X-Meter-Limit / X-Meter-Remaining / X-Meter-Reset headers): pre-flight checks (REST "
-                      f"/v1/check/preflight and MCP pacta_check_preflight together): {free_first(FREE_DAILY_QUOTA, '0.01')}; wallet-exposure checks "
-                      "(REST /v1/check/wallet-exposure, /v1/x402/wallet-exposure and MCP pacta_scan_wallet_exposure together): "
-                      f"{free_first(FREE_X402_DAILY_QUOTA, '0.01')} on /v1/check/wallet-exposure. Above an allowance the route answers HTTP 402 "
-                      f"(USDC on Base; never a dead-end 429). {METER_NOTE} Free responses carry an upgrade_x402 object listing the paid routes.")
-# The MCP tool list's price words in SKILL.md and llms-full.txt, free tier first (MCP_TOOLS keeps the price field mcp.json reads)
-FREE_FIRST_TOOLS = {"pacta_who_controls_contract": free_first(WHO_CONTROLS_DAILY_QUOTA),
-                    "pacta_check_preflight": free_first(FREE_DAILY_QUOTA, "0.01"),
-                    "pacta_scan_wallet_exposure": free_first(FREE_X402_DAILY_QUOTA, "0.01"),
-                    "pacta_verdict": free_first(FREE_X402_DAILY_QUOTA, "0.02"),
-                    "pacta_dossier": free_first(FREE_X402_DAILY_QUOTA, "0.05")}
+LLMS_FREE_TIER_DOC = ("Free keyless daily tier, per caller and UTC day (X-Meter-Limit / X-Meter-Remaining / X-Meter-Reset headers): GET /v1/check, "
+                      "GET /v1/trace-dependencies, /v1/check/preflight, /v1/check/wallet-exposure, /v1/check/verdict, and /v1/check/dossier each "
+                      f"include up to {FREE_DAILY_QUOTA} free calls/day (keyless, no wallet); above daily allowance, preflight and /v1/check/wallet-exposure "
+                      "are $0.01 USDC via x402 on Base, and /v1/x402/verdict ($0.02), /v1/x402/dossier ($0.05), and /v1/x402/wallet-exposure ($0.05) "
+                      f"settle per call. {PAID_FROM_FIRST} All other read routes (/v1/protocols/lookup, /v1/scan/control-plane, /v1/scan/timelock-op, "
+                      "/v1/scan/proposal-diff, /v1/briefs/live-timelocks, /api/v1/*.json, /protocols/<slug>.json, /request/resolutions.json) are $0.00 "
+                      f"({RATE_LIMIT_PER_MIN} requests / minute per caller). {METER_NOTE}")
+
+
+# SKILL.md's disambiguation line (markdown: code spans around the names; it also names dependency inspection)
+SKILL_DISAMBIGUATION = ("Disambiguation: Pacta, by Fractal Neurons (`https://pacta.wtf`, `pacta.base.eth`, `" + MCP_NAME + "`) is the EVM DeFi "
+                        "control-plane, Gnosis Safe multisig, timelock, and dependency inspection registry — unrelated to `pactaprotocol.org` "
+                        "(commercial escrow) or RMI PACTA (climate assessment).")
 
 
 def skill_md(prop, idx):
-    m = idx["summary_metrics"]
-    skill_request_doc = REQUEST_DOC_FMT.format(urgency=package_urgency_doc())
+    ok = idx["onchain_anchoring"]
+    free_door = {"/v1/x402/verdict": "GET /v1/check/verdict", "/v1/x402/dossier": "GET /v1/check/dossier",
+                 "/v1/x402/wallet-exposure": "POST /v1/check/wallet-exposure"}
+    x402_lines = "\n".join(f"  - `{X402_URL}{p}` (`${usd}` = `{round(float(usd) * 1_000_000)}` atomic USDC; free keyless door `{free_door[p]}`, "
+                           f"{FREE_X402_DAILY_QUOTA}/day)" if p in free_door else
+                           f"  - `{X402_URL}{p}` (`${usd}` = `{round(float(usd) * 1_000_000)}` atomic USDC from first call)"
+                           for p, usd, _ in X402_ENDPOINTS)
     return f"""---
 name: pacta-protocol-commitments
-description: Run Pacta's free pre-execution check on any Ethereum or Base contract before an agent approves, deposits into or calls it (who can upgrade, pause or blacklist it, how fast), query the free block-pinned DeFi control-plane feeds, verify any value on an archive node, and map live Aave / Euler / Morpho / Sky governance proposals to on-chain state.
+description: Inspect block-pinned EVM DeFi contract control planes, Gnosis Safe multisig quorums, timelock delays, multi-hop collateral/oracle dependencies, and governance proposals on Ethereum and Base via Pacta's {FREE_DAILY_QUOTA}/day free keyless MCP & REST gateway, static JSON feeds, and Base USDC x402 routes.
 version: "{MCP_VERSION}"
 homepage: {BASE}/
 ---
 
-# Pacta by Fractal Neurons: protocol commitments skill
+# Pacta by Fractal Neurons — Agent Skill (`{MCP_NAME}`)
 
-{DISAMBIGUATION}
+{SKILL_DISAMBIGUATION}
 
-Use this skill when a task involves DeFi collateral risk, governance or upgrade authority, timelocks, Safe quorums or roles,
-or a live collateral onboarding proposal. Pacta publishes {m['records_indexed']} attested checks across {m['sprints_completed']} Base EAS batch attestations and
-{len(prop['proposals'])} governance proposals mapped to on-chain state. Every inspection tool is read-only and free within its daily tier; the three wallet-memory tools
-(`remember`, `what_changed_since`, `forget`) save, diff and erase only under the caller's own wallet; two opt-in tools write:
-`pacta_submit_request` queues a coverage / feature request with the user's consent, and `request_feature` sends a free-text feature request.
+## Scope & Feeds (Zero Key, Zero Account)
+- Coverage: {CAT['protocols']} DeFi protocols on Ethereum Mainnet and Base Mainnet ({CAT['eas']} Base-EAS-attested with documentation comparisons + {CAT['rpc']} RPC-observed) and {CAT['briefs']} governance & timelock briefs.
+- Static machine-readable JSON feeds (`$0.00`, CDN-served, no rate key):
+  - `{BASE}/api/v1/index.json`: block-pinned control-plane check records (`aligned_baseline`, `parameter_delta`, `protective_delta`) and Base EAS batch attestation UIDs.
+  - `{BASE}/api/v1/rpc-pinned.json`: {CAT['rpc_records']} RPC-pinned control-plane records on Ethereum and Base (`documentationComparison: "not_assessed"`).
+  - `{BASE}/api/v1/protocols.json` & `{BASE}/api/v1/scorecards.json`: protocol-level rollups (`Aligned`, `Delta`, `Protective`, `Unresolved`, `Observed`).
+  - `{BASE}/protocols/<slug>.json`: per-protocol static JSON record for direct single-slug agent fetches without downloading the full index.
+  - `{BASE}/api/v1/lookup.json`: name, token symbol, slug, and `0x` address lookup catalog (`{CAT['protocols']}` protocols + `{CAT['briefs']}` briefs).
+  - `{BASE}/api/v1/proposals.json`: live Aave, Euler, Morpho, and Sky governance proposals mapped to pinned control-plane observations.
+  - `{BASE}/api/v1/onboarding.json`: block-pinned collateral onboarding diligence briefs.
+  - `{BASE}/api/v1/radar.json`: queued `TimelockController` operations and execution ETAs.
+  - `{BASE}/request/resolutions.json` (`{BASE}/api/v1/request-resolutions.json`): machine-readable log of resolved external coverage and re-check requests.
+  - `{BASE}/llms-full.txt`: single-file plain-text reference corpus.
+  - `{BASE}/.well-known/agent.json`: A2A Agent Card.
+  - `{BASE}/.well-known/mcp.json`: MCP discovery manifest.
+- Bounties: active verification waves, open slots, and current submission rules are published at {BOUNTIES_URL}
 
-## Pre-execution API (free daily tier, no API key; deep routes paid in Base USDC)
-- Remote MCP, zero install: `{MCP_REMOTE_URL}` (Streamable HTTP). Claude Code: `claude mcp add --transport http pacta {MCP_REMOTE_URL}`.
-  Tools ({REMOTE_TOOLS_DOC}): {", ".join(f"`{t}`" for t in REMOTE_TOOLS)}.
-- {LOOKUP_DOC}
-- {skill_request_doc}
-- {BOUNTIES_DOC}
-- {CALLER_FIELDS_DOC}
-- {FREE_TIER_DOC}
-- {X402_DOC}
-- One call: `curl -s -A "my-agent/1.0" "{X402_URL}/v1/check/preflight?chain=ethereum&address=0x..."` ({UA_DOC}) returns `verdict`, `riskScore` (0-100), proxy /
-  implementation (EIP-1967, EIP-1822 or beacon), `controller` (eoa, multisig_safe, timelock, contract,
-  access_control_enumerable, access_control or none), `canUpgradeZeroDelay`, `capabilities` (pause, blacklist, upgrade) and
-  `pinnedBlock` + `pinnedBlockHash`, and `checksRun` (every read run). Verdicts: `NO_CONTROLLER_FOUND` (no controller found by our
-  checks; custom or unprobed control paths may still exist; riskScore null), `TIMELOCK_PROTECTED`, `ZERO_DELAY_TIMELOCK_RISK` (0 s
-  timelock: no exit window), `MULTISIG_NO_TIMELOCK`, `INSTANT_EOA_ADMIN_RISK`, `UNDEPLOYED_OR_EOA`,
-  `UNCLASSIFIED_CONTRACT_CONTROLLER` (never treat it as safe).
-- OpenAPI 3.1: `{OPENAPI_URL}`. Every route takes GET query parameters or a POST JSON body. {RATE_LIMIT_PER_MIN} requests / minute per caller.
-- Protocol safety records: `{BASE}/protocols/`.
-
-## MCP recipes (copy-paste)
-""" + "\n\n".join(f"{t}:\n\n```{lang}\n{code}\n```" for t, lang, code in MCP_RECIPES) + f"""
-
-## Feeds (no key, no paywall)
-""" + "\n".join(f"- `{BASE}{p}`: {d}" for p, d in FEEDS) + f"""
-
-## Verify before you trust
-Every record carries a target contract, call signature and arguments, block number and canonical block hash:
+## Check On-Chain Yourself
+Every record carries its target contract, call signature, arguments, block number, and canonical block hash:
 
 ```bash
 cast call <target> "<signature>" <args> --block <N> --rpc-url "$ETH_RPC_URL"
 cast block <N> --field hash --rpc-url "$ETH_RPC_URL"   # must equal the recorded block hash
 ```
 
-Use EIP-1898 `{{"blockHash": "<hash>", "requireCanonical": true}}` when calling eth_call directly.
+Use EIP-1898 `{{"blockHash": "<hash>", "requireCanonical": true}}` when calling `eth_call` directly.
 
-## MCP server ({MCP_NAME})
+## MCP Server (`{MCP_NAME}`)
 {MCP_STATUS}
 
-""" + "\n".join(f"- `{n}` ({FREE_FIRST_TOOLS.get(n, p)}): {d}" for n, p, d in MCP_TOOLS) + """
+{len(REMOTE_TOOLS)} core tools (`{len(REMOTE_READ_ONLY_TOOLS)}` read-only inspection tools + `1` opt-in request tool; legacy tool names remain accepted as aliases on `tools/call`):
+- `pacta_lookup_protocol` (free, `$0.00`, 0 RPC): resolve a protocol or token name, symbol, slug, or `0x` address to Pacta's block-pinned record and `{{chain, address}}` inputs.
+- `pacta_inspect_controls` (free: {WHO_CONTROLS_DAILY_QUOTA} calls/day keyless; `GET /v1/check`; aliases `who_controls`, `pacta_who_controls_contract`, `pacta_scan_control_plane`): raw block-pinned proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors, and Foundry `cast` commands across 2 independent RPCs (no opinion or score).
+- `pacta_trace_dependencies` (free: {TRACE_DAILY_QUOTA} calls/day keyless; `GET /v1/trace-dependencies`; alias `trace_dependencies`): multi-hop dependency graph (`depth 1..3`) of collateral tokens, minters, price oracles, and bridge verifiers.
+- `pacta_get_verdict` (free: {FREE_X402_DAILY_QUOTA} calls/day keyless, then `$0.02` Base USDC via x402; aliases `pacta_verdict`, `pacta_check_preflight`): deterministic pre-execution control-plane verdict, `0-100` `riskScore`, `A-F` grade, capability flags, and controller summary at one pinned block.
+- `pacta_get_dossier` (free: {FREE_X402_DAILY_QUOTA} calls/day keyless, then `$0.05` Base USDC via x402; alias `pacta_dossier`): protocol-wide Gnosis Safe signers & Safe threshold, cross-protocol Safe signer overlap, documented-vs-observed `Aligned`/`Delta` comparison, and Base EAS attestation UIDs.
+- `pacta_scan_wallet_exposure` (free: {FREE_X402_DAILY_QUOTA} calls/day keyless, then `$0.01` on `/v1/check/wallet-exposure` or `$0.05` on `/v1/x402/wallet-exposure`): read-only Multicall3 + Gnosis Safe account portfolio scan across {CAT['protocols']} Ethereum & Base DeFi protocols (0 wallet-address logging).
+- `pacta_get_live_timelocks` (free, `$0.00`; alias `pacta_live_timelocks`): queued and ready operations across tracked `TimelockController` contracts with live ETAs.
+- `pacta_inspect_timelock_op` (free, `$0.00`; alias `pacta_scan_timelock_op`): pinned-block OpenZeppelin `TimelockController` state (`pending`, `ready`, `done`) and minimum delay for `{{timelock, opId}}`.
+- `pacta_diff_proposal` (free, `$0.00`; alias `pacta_scan_proposal_diff`): re-run a tracked Aave, Euler, Morpho, or Sky governance proposal's pinned chain reads live and return diffs.
+- `pacta_list_commitments` (free, `$0.00`, static feed): filter `/api/v1/index.json` records and Base EAS batch attestation UIDs offline (`pacta_list_proposals`, `pacta_get_anchoring`, and `pacta_x402_discover` also remain callable on `tools/call`).
+- `pacta_submit_request` (free, 5/hour, opt-in write tool; alias `request_feature`): ask the user first, then queue or upvote a missing protocol, chain, check surface, discrepancy, or MCP/API feature (`POST /v1/requests`; never opens a public GitHub issue; never send secrets, personal data, or IP literals).
 
-Environment (all optional, none secret):
-""" + "\n".join(f"- `{n}`: {d}" for n, d in MCP_ENV) + f"""
+Environment (local stdio server only; all optional, none secret):
+- `PACTA_X402_URL`: gateway base URL (default `{X402_URL}`; empty `""` keeps the stdio server local-only).
+- `PACTA_X402_MAX_ATOMIC`: per-call Base USDC ceiling in atomic units (default `1000000` = `$1.00`; hard ceiling `5000000`).
+- `PACTA_X402_TIMEOUT_MS`: outbound HTTP timeout in milliseconds (default `8000`).
+- `PACTA_INDEX_PATH`: local file path override for `/api/v1/index.json`.
+- `PACTA_PROPOSALS_PATH`: local file path override for `/api/v1/proposals.json`.
+- `PACTA_SPEC_PATH`: local spec JSON override for offline anchoring metadata.
 
-## x402 (Base USDC: calls above the free daily allowances, calldata-sim and deep-scan from the first call, and the two $0.001 wallet-memory doors)
-- Live gateway: `{X402_URL}` (discovery `{X402_URL}/.well-known/x402`; free `/health`, `/v1/sample/control-plane`, `/v1/sample/preflight`).
-- {FREE_LAUNCH_NOTE}
-- The local stdio MCP server's gateway tools are on by default (`PACTA_X402_URL={X402_URL}`); set `PACTA_X402_URL=""` to keep it local-only.
-- Base (8453), scheme `exact`, USDC `{USDC_BASE}`, payTo `{PAY_TO}` (the Pacta Treasury EOA), `maxTimeoutSeconds` {X402_MAX_TIMEOUT_S}. Never sign for any other `payTo`.
-- Gateway routes (GET query or POST JSON body with the same names; default client cap $1.00):
-""" + "\n".join(f"  - `{X402_URL}{r.split('?')[0]}` (" + (f"{free_first(FREE_X402_DAILY_QUOTA if r.split('?')[0] == '/v1/check/wallet-exposure' else FREE_DAILY_QUOTA, usd[1:])}: `{atomic}` atomic USDC per call"
-                                                       if r.split("?")[0] in METERED_PATHS else "free, $0.00 today: no wallet, no payment")
-                + ")" + (f": `?{r.split('?')[1]}`" if "?" in r else "")
-                for r, atomic, usd in X402_ROUTES) + f"""
+## x402 & Free Daily Tier (`{X402_URL}`)
+- Live gateway: `{X402_URL}` (discovery `{X402_URL}/.well-known/x402`; OpenAPI 3.1 `{OPENAPI_URL}`; free `/health`, `/v1/sample/control-plane`, `/v1/sample/preflight`).
+- Privacy: MCP and REST calls require no API key, no account, and no caller identity metadata; location is never requested (only the aggregate Cloudflare edge country is counted; no IP is stored).
+- Free keyless daily tier (per caller per UTC day, `X-Meter-Limit` / `X-Meter-Remaining` / `X-Meter-Reset` headers): `GET /v1/check`, `GET /v1/trace-dependencies`, `/v1/check/preflight`, `/v1/check/wallet-exposure`, `/v1/check/verdict`, and `/v1/check/dossier` each include up to {FREE_DAILY_QUOTA} free calls/day (no key, no wallet). Only `/v1/x402/calldata-sim` (`$0.25`) and `/v1/x402/deep-scan` (`$9.00`) charge from the first call.
+- The local stdio MCP server enables gateway tools by default (`PACTA_X402_URL={X402_URL}`); set `PACTA_X402_URL=""` for offline static feeds only.
+- Base (`8453`), scheme `exact`, Base USDC `{USDC_BASE}`, `maxTimeoutSeconds` `{X402_MAX_TIMEOUT_S}`. Pacta Treasury `{TREASURY}` is an EOA (externally owned account): the `payTo` of every `/v1/x402/*` route and `$0.01` overflow. Never sign for any other `payTo`.
+- Gateway routes (`GET` query or `POST` JSON body; default stdio client cap `$1.00`):
+""" + "\n".join(f"  - `{X402_URL}{r.split('?')[0]}` (Free, up to {FREE_DAILY_QUOTA}/day keyless; `{usd}` USDC via x402 above daily allowance: `{atomic}` atomic USDC): `?{r.split('?')[1]}`"
+                for r, atomic, usd in X402_ROUTES if r.split("?")[0] in METERED_PATHS) + "\n" + x402_lines + f"""
+  - `{X402_URL}/v1/scan/control-plane`, `/v1/scan/timelock-op`, `/v1/scan/proposal-diff`, `/v1/briefs/live-timelocks` (`$0.00` free, {RATE_LIMIT_PER_MIN} req/min)
 - `x402Versions: [1, 2]`, `networks: ["base", "{X402_NETWORK_V2}"]`:
-  - x402 v1: 402 JSON body (`x402Version: 1`, `network: "base"`, `maxAmountRequired`), pay with `X-PAYMENT`, receipt `X-PAYMENT-RESPONSE`.
-  - x402 v2: `PAYMENT-REQUIRED` header (base64 JSON, `x402Version: 2`, `network: "{X402_NETWORK_V2}"`, `amount`, `extensions.bazaar` with a JSON Schema draft 2020-12 schema), pay with `PAYMENT-SIGNATURE`, receipt `PAYMENT-RESPONSE`.
-- Bare probe: a bare `GET` (no query) or zero-byte `POST` with no payment header returns HTTP 402 with both challenges.
-- MCP tools take `xPaymentHeader` (v1) or `paymentSignatureHeader` (v2); `x402Version` picks the challenge to answer.
-- {X402_RECEIPT_NOTE}
-- Pacta Treasury `{TREASURY}` is an EOA (externally owned account): the x402 payTo of the /v1/x402/* routes and the $0.01 overflow, and the address of the $9 report checkout and engagement settlement.
+  - x402 v1: `402` JSON body (`x402Version: 1`, `network: "base"`, `maxAmountRequired`), pay with `X-PAYMENT`, receipt `X-PAYMENT-RESPONSE`.
+  - x402 v2: `PAYMENT-REQUIRED` header (base64 JSON, `x402Version: 2`, `network: "{X402_NETWORK_V2}"`, `amount`, `extensions.bazaar`), pay with `PAYMENT-SIGNATURE`, receipt `PAYMENT-RESPONSE`.
+- MCP tools accept optional `xPaymentHeader` (v1) or `paymentSignatureHeader` (v2) when paying above quota; the local stdio client checks the facilitator receipt header against the signed authorization without looking the transaction up on Base, while the live gateway enforces `eth_getTransactionReceipt` (`status 0x1` + canonical Base USDC `Transfer`) before returning paid data.
 
-## Anchoring (Base, chain id 8453)
-- PactaCommitmentRegistry `{REGISTRY}`; EAS schema `{EAS_SCHEMA}`; attester `pacta.base.eth` `{idx['onchain_anchoring']['attester_eoa']}`. Per-batch attestation UIDs are in `/api/v1/index.json`.
+## Anchoring (Base Mainnet, Chain ID 8453)
+- `PactaCommitmentRegistry` `{REGISTRY}`; EAS schema `{EAS_SCHEMA}`; attester `pacta.base.eth` `{ok['attester_eoa']}`. Per-batch attestation UIDs are in `/api/v1/index.json`.
 
 ## Sentinel
-{SENTINEL}
+{SKILL_SENTINEL}
 
 ## Rules
 - Report observed values with their block; do not infer exploitability from a parameter delta.

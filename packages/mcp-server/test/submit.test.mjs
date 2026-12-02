@@ -19,13 +19,17 @@ const rec = (reply) => {
 const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 const call = (srv, args, name = "pacta_submit_request") => srv.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } });
 
-test("tools/list: 14 read-only tools (annotations readOnlyHint/destructiveHint/openWorldHint + _meta) + 2 opt-in request tools (request_feature, pacta_submit_request)", async () => {
-  assert.equal(SERVER_INFO.version, "0.1.8");
+test("tools/list: 10 read-only tools (annotations readOnlyHint/destructiveHint/openWorldHint + _meta) + 1 opt-in request tool (pacta_submit_request); the 14 earlier read-only definitions keep their annotations", async () => {
+  assert.equal(SERVER_INFO.version, "0.1.9");
   assert.equal(READ_ONLY_TOOLS.length, 14);
-  assert.equal(TOOL_DEFINITIONS.length, 16);
-  assert.deepEqual(TOOL_DEFINITIONS.map((t) => t.name).slice(-2), ["request_feature", "pacta_submit_request"]);
-  assert.deepEqual(TOOL_DEFINITIONS.filter((t) => t.annotations.readOnlyHint !== true).map((t) => t.name), ["request_feature", "pacta_submit_request"]);
-  for (const t of READ_ONLY_TOOLS) {
+  assert.equal(TOOL_DEFINITIONS.length, 11);
+  assert.deepEqual(TOOL_DEFINITIONS.map((t) => t.name).slice(-1), ["pacta_submit_request"]);
+  assert.deepEqual(TOOL_DEFINITIONS.filter((t) => t.annotations.readOnlyHint !== true).map((t) => t.name), ["pacta_submit_request"]);
+  const listedSubmit = TOOL_DEFINITIONS[10];
+  assert.equal(listedSubmit.inputSchema, SUBMIT_TOOL.inputSchema, "the listed request tool keeps the package's input schema");
+  assert.deepEqual(listedSubmit.annotations, { title: "Submit Opt-In Coverage or Feature Request", readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false });
+  assert.deepEqual(listedSubmit._meta, { resultType: "demand_receipt", ttlMs: 0, cacheScope: "none" });
+  for (const t of [...READ_ONLY_TOOLS, ...TOOL_DEFINITIONS.slice(0, 10)]) {
     assert.deepEqual([t.annotations.readOnlyHint, t.annotations.destructiveHint, t.annotations.openWorldHint], [true, false, false], t.name);
     assert.equal(typeof t.title, "string", t.name);
     assert.equal(t.annotations.title, t.title, t.name);
@@ -43,7 +47,7 @@ test("tools/list: 14 read-only tools (annotations readOnlyHint/destructiveHint/o
   const gw = new PactaMcpServer({ x402Url: GW, fetchImpl: rec(() => { throw new Error("no network"); }) });
   const dflt = new PactaMcpServer({ fetchImpl: rec(() => { throw new Error("no network"); }) });
   const names = async (srv) => (await srv.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" })).result.tools.map((t) => t.name);
-  assert.equal((await names(gw)).length, 16);
+  assert.equal((await names(gw)).length, 11);
   assert.deepEqual(await names(dflt), await names(gw), "the gateway is on by default (https://api.pacta.wtf)");
   assert.ok(!(await names(local)).includes("pacta_submit_request"), "not listed with the gateway off (zero network)");
 });

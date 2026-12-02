@@ -1,25 +1,29 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Fractal-Neurons/pacta",
-  "title": "Pacta, by Fractal Neurons",
-  "description": "Control, dependency and wallet-memory facts for agents on Ethereum and Base. MCP and x402.",
+  "title": "Pacta, by Fractal Neurons — DeFi Control & Dependency Checks",
+  "description": "DeFi contract, Safe multisig, timelock & dependency facts on Ethereum & Base (100/day free, no key)",
   "repository": {
     "url": "https://github.com/Fractal-Neurons/pacta",
     "source": "github",
     "subfolder": "packages/mcp-server"
   },
-  "version": "0.1.8",
+  "version": "0.1.9",
   "websiteUrl": "https://pacta.wtf/",
   "icons": [
     {
       "src": "https://pacta.wtf/favicon.png",
       "mimeType": "image/png",
-      "sizes": ["32x32"]
+      "sizes": [
+        "32x32"
+      ]
     },
     {
       "src": "https://pacta.wtf/favicon.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
     }
   ],
   "remotes": [
@@ -27,5 +31,21 @@
       "type": "streamable-http",
       "url": "https://api.pacta.wtf/mcp"
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "keywords": [
+        "defi",
+        "ethereum",
+        "base",
+        "evm",
+        "smart-contracts",
+        "gnosis-multisig",
+        "multisig",
+        "timelock",
+        "eas",
+        "x402"
+      ]
+    }
+  }
 }

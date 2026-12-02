@@ -225,7 +225,7 @@ test("pacta_scan_proposal_diff: listed with the Worker contract, GET /v1/scan/pr
   const { body, header } = worker402(R, URL_);
   const f = recordingFetch((url) => (url.includes("/v1/scan/proposal-diff") ? mockRes(402, body, { "PAYMENT-REQUIRED": b64(header) }) : mockRes(404, {})));
   const srv = new PactaMcpServer({ x402Url: BASE_URL, fetchImpl: f, nowSeconds: NOW });
-  assert.ok(srv.getTools().some((t) => t.name === "pacta_scan_proposal_diff"));
+  assert.ok(srv.getTools().some((t) => t.name === "pacta_diff_proposal") && !srv.getTools().some((t) => t.name === "pacta_scan_proposal_diff"));
   const ch = await srv.callTool("pacta_scan_proposal_diff", { ...CALLER,  forum: "aave", topicId: 25128, x402Version: 2, payer: FROM });
   assert.equal(f.calls[0].url, `${URL_}?forum=aave&topicId=25128${CQ}`);
   assert.equal(f.calls[0].init.method, "GET");
@@ -245,7 +245,7 @@ test("pacta_scan_proposal_diff: listed with the Worker contract, GET /v1/scan/pr
 
 test("pacta_check_preflight: Worker contract GET /v1/check/preflight?chain=&address=[&block=], $0.01 challenge when metered, free-launch 200 as unpaid data", async () => {
   const tool = PAID_TOOLS.find((t) => t.name === "pacta_check_preflight");
-  assert.ok(tool && /Free: 50 calls per caller per UTC day \(no key, no payment\), then \$0\.01 Base USDC per call via x402\.$/.test(tool.description) && !/when metered/.test(tool.description));
+  assert.ok(tool && /Free: 100 calls per caller per UTC day \(no key, no payment\), then \$0\.01 Base USDC per call via x402\.$/.test(tool.description) && !/when metered/.test(tool.description));
   assert.equal(PAID_TOOLS[0].name, "pacta_check_preflight");
   assert.deepEqual(tool.inputSchema.required, ["chain", "address"]);
   assert.deepEqual(Object.keys(tool.inputSchema.properties), ["chain", "address", "block"], "clean schema: caller and payment fields accepted, never listed");
@@ -256,7 +256,7 @@ test("pacta_check_preflight: Worker contract GET /v1/check/preflight?chain=&addr
   const verdict = { schema: "pacta.preflight_check.v1", verdict: "TIMELOCK_PROTECTED", riskScore: 15, pinnedBlock: 23800000 };
   const free = recordingFetch(() => mockRes(200, verdict));
   const srv = new PactaMcpServer({ x402Url: BASE_URL, fetchImpl: free, nowSeconds: NOW });
-  assert.ok(srv.getTools().some((t) => t.name === "pacta_check_preflight"));
+  assert.ok(!srv.getTools().some((t) => t.name === "pacta_check_preflight"), "an earlier name: accepted on tools/call, not listed");
   const r = await srv.callTool("pacta_check_preflight", { ...CALLER,  chain: "base", address: FROM });
   assert.equal(free.calls[0].url, `${URL_}?chain=base&address=${FROM}${CQ}`);
   assert.equal(free.calls[0].init.method, "GET");
@@ -285,14 +285,14 @@ test("pacta_check_preflight: Worker contract GET /v1/check/preflight?chain=&addr
   assert.equal(off.calls.length, 0);
 });
 
-test("tool alias: pacta_get_live_timelocks (the remote MCP name) runs pacta_live_timelocks; it is accepted, not listed; prototype keys are not aliases", async () => {
+test("listed name: pacta_get_live_timelocks (the remote MCP name) runs pacta_live_timelocks (the earlier stdio name, accepted, not listed); prototype keys are not aliases", async () => {
   assert.equal(canonicalToolName("pacta_get_live_timelocks"), "pacta_live_timelocks");
   for (const k of ["constructor", "__proto__", "toString", "pacta_live_timelocks"]) assert.equal(canonicalToolName(k), k);
   assert.ok(!TOOL_DEFINITIONS.some((t) => t.name in TOOL_ALIASES));
   const body = { schema: "pacta.live_timelocks.v1", count: 0, operations: [] };
   const f = recordingFetch(() => mockRes(200, body));
   const srv = new PactaMcpServer({ x402Url: BASE_URL, fetchImpl: f, nowSeconds: NOW });
-  assert.ok(!srv.getTools().some((t) => t.name === "pacta_get_live_timelocks"));
+  assert.ok(srv.getTools().some((t) => t.name === "pacta_get_live_timelocks") && !srv.getTools().some((t) => t.name === "pacta_live_timelocks"));
   const a = await srv.callTool("pacta_live_timelocks", { ...CALLER });
   const b = await srv.callTool("pacta_get_live_timelocks", { ...CALLER });
   assert.deepEqual([a.status, b.status, a.data, b.data], [200, 200, body, body]);

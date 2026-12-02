@@ -443,7 +443,7 @@ async function staleResponseScenario() {
 
 // (k) first-party beacon (docs/b.js) with a recording navigator.sendBeacon mock: payloads, copy hooks, scroll once, DNT,
 // fetch fallback, 404, live-checker hook. Nothing leaves the process.
-const BEACON = "https://pacta-x402.pacta.workers.dev/v1/telemetry/beacon";
+const BEACON = "https://api.pacta.wtf/v1/telemetry/beacon";
 const canon = x => Array.isArray(x) ? x.map(canon) : x && typeof x === "object" ? Object.keys(x).sort().reduce((o, k) => (o[k] = canon(x[k]), o), {}) : x;
 const same = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));   // key order does not matter
 function click(el) { const ev = new Event_("click"); el.dispatchEvent(ev); return ev; }

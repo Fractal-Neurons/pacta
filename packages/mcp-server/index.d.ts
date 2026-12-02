@@ -170,12 +170,25 @@ export declare function parseProposalsFeed(input: unknown, source?: string): Gov
 export declare const DEFAULT_ANCHORING: Readonly<Record<string, unknown>>;
 export declare const FREE_TOOLS: ReadonlyArray<Record<string, unknown>>;
 export declare const PAID_TOOLS: ReadonlyArray<Record<string, unknown>>;
+/** tools/list: the 11 listed tools (LISTED_TOOLS); with PACTA_X402_URL="" only pacta_lookup_protocol and pacta_list_commitments are listed. */
 export declare const TOOL_DEFINITIONS: ReadonlyArray<Record<string, unknown>>;
-/** The 14 read-only inspection tools (annotations readOnlyHint true, destructiveHint false, openWorldHint false). */
+/** The 11 listed pacta_<verb>_<noun> tools (10 read-only + pacta_submit_request), the same names and text as the hosted remote MCP. */
+export declare const LISTED_TOOLS: ReadonlyArray<Record<string, unknown>>;
+export declare const LISTED_TOOL_NAMES: ReadonlyArray<string>;
+/** A listed name -> the earlier handler it renames (e.g. pacta_inspect_controls -> pacta_who_controls_contract). */
+export declare const LISTED_HANDLER: Readonly<Record<string, string>>;
+/** Earlier tool names: accepted by tools/call, never listed. */
+export declare const LEGACY_TOOL_NAMES: ReadonlyArray<string>;
+/** The 16 earlier definitions (no longer listed; every one still answers on tools/call). */
+export declare const EARLIER_TOOL_DEFINITIONS: ReadonlyArray<Record<string, unknown>>;
+/** The 14 earlier read-only inspection definitions (annotations readOnlyHint true, destructiveHint false, openWorldHint false). */
 export declare const READ_ONLY_TOOLS: ReadonlyArray<Record<string, unknown>>;
+/** pacta_trace_dependencies: GET <PACTA_X402_URL>/v1/trace-dependencies?chain=&address=[&depth=] (free, 100 calls per caller per UTC day). */
+export declare const TRACE_PATH: string;
+export declare const TRACE_SCHEMA: string;
 /** pacta_who_controls_contract: GET <PACTA_X402_URL>/v1/check?chain=&address= (free, 100 calls per caller per UTC day). */
 export declare const WHO_CONTROLS_TOOL: Readonly<Record<string, unknown>>;
-/** The 2 opt-in write tools: request_feature, pacta_submit_request. */
+/** The 2 earlier opt-in write definitions: request_feature, pacta_submit_request. */
 export declare const REQUEST_TOOLS: ReadonlyArray<Record<string, unknown>>;
 /** Opt-in write tool: request_feature (forwards {text, use_case?} to POST <PACTA_X402_URL>/v1/feature-request; 5 per caller per UTC day). */
 export declare const FEATURE_TOOL: Readonly<Record<string, unknown>>;
@@ -194,7 +207,7 @@ export declare const TOOL_META: Readonly<Record<string, Readonly<{ resultType: s
 export declare const COVERAGE_GAP_HINT: string;
 /** null when a request string is safe to send, else "secret_or_key" | "html" | "control_characters". */
 export declare function demandGuard(s: unknown): null | "secret_or_key" | "html" | "control_characters";
-/** Accepted alternative tool names -> canonical name (accepted in tools/call, not listed). */
+/** Accepted alternative tool names -> handler name (accepted in tools/call, not listed); canonicalToolName also maps LISTED_HANDLER. */
 export declare const TOOL_ALIASES: Readonly<Record<string, string>>;
 export declare function canonicalToolName(name: unknown): unknown;
 export declare const PAID_ROUTES: Readonly<Record<string, Record<string, string>>>;

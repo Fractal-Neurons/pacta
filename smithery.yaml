@@ -1,11 +1,12 @@
-# Smithery config for the Pacta MCP server: free pre-execution contract checks for AI agents.
+# MCP container config for Pacta, by Fractal Neurons: block-pinned EVM control-plane & dependency facts for AI agents.
 #
 # Two ways to connect:
 #   1. Remote (zero install, preferred): Streamable HTTP at https://api.pacta.wtf/mcp (io.github.Fractal-Neurons/pacta)
-#      (16 tools: 11 read-only inspection tools led by pacta_lookup_protocol, who_controls and trace_dependencies + 3 wallet-memory tools
-#      remember, what_changed_since, forget + 2 opt-in request tools request_feature, pacta_submit_request; free read and wallet-memory tiers,
-#      no API key; $0.001 USDC paid memory overflow on Base; forget always free). Register it as an external
-#      remote server with that URL; nothing below is needed for it.
+#      (11 core DeFi tools = 10 read-only inspection tools led by pacta_lookup_protocol, pacta_inspect_controls,
+#      pacta_trace_dependencies, pacta_get_verdict, pacta_get_dossier and pacta_scan_wallet_exposure + 1 opt-in
+#      request tool pacta_submit_request; legacy tool-name aliases such as who_controls and trace_dependencies
+#      remain supported on tools/call; 100/day free keyless daily tier, no API key, no wallet).
+#      Register it as a remote Streamable HTTP server with https://api.pacta.wtf/mcp; nothing below is needed for it.
 #   2. stdio (this file): the zero-dependency Node server in packages/mcp-server, built from its Dockerfile.
 #      Nothing is published on npm, so there is no npx form.
 runtime: container
@@ -19,21 +20,21 @@ startCommand:
     properties:
       x402Url:
         type: string
-        default: https://pacta-x402.pacta.workers.dev
-        description: Pacta gateway base URL for the live tools (pre-flight check, control-plane / timelock / proposal scans). Scans are free; pre-flight checks include 50 free calls per caller per UTC day, then $0.01 USDC per call via x402 on Base. Empty string = static-feed tools only.
+        default: https://api.pacta.wtf
+        description: Pacta gateway base URL for live EVM reads across 324 Ethereum & Base DeFi protocols (189 Base-EAS-attested). Includes 100 free keyless calls per caller per UTC day (no API key, no wallet); optional Base USDC x402 routes above quota. Empty string = static-feed tools only.
       maxAtomic:
         type: string
         default: "1000000"
-        description: Per-payment cap in atomic Base USDC (6 decimals), used only if metering is switched on. Hard ceiling 5000000.
+        description: Per-payment cap in atomic Base USDC (6 decimals), used only when an x402 payment header is supplied. Hard ceiling 5000000.
   commandFunction: |-
     (config) => ({
       command: "node",
       args: ["/app/bin/pacta-mcp.mjs"],
       env: {
-        PACTA_X402_URL: config.x402Url ?? "https://pacta-x402.pacta.workers.dev",
+        PACTA_X402_URL: config.x402Url ?? "https://api.pacta.wtf",
         PACTA_X402_MAX_ATOMIC: config.maxAtomic ?? "1000000"
       }
     })
   exampleConfig:
-    x402Url: https://pacta-x402.pacta.workers.dev
+    x402Url: https://api.pacta.wtf
     maxAtomic: "1000000"

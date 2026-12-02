@@ -369,7 +369,7 @@ def totals(items):
 def catalog_json(items):
     doc = {"schema": CATALOG_SCHEMA, "sources": [BASE + s for s in SOURCES], "totals": totals(items), "items": items,
            "search": {"http": "https://api.pacta.wtf/v1/protocols/lookup?q=<name, token or 0x address>",
-                      "mcp": "pacta_lookup_protocol", "note": "Free discovery in every pricing mode; preflightArgs feed pacta_check_preflight directly."}}
+                      "mcp": "pacta_lookup_protocol", "note": "Free discovery in every pricing mode; preflightArgs feed pacta_get_verdict or pacta_inspect_controls directly."}}
     return json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
 
 

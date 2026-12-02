@@ -375,7 +375,7 @@ const LOOKUP_STRIP = new RegExp("[" + [[0x00, 0x1f], [0x7f, 0x9f], [0x200b, 0x20
 const LOOKUP_NOTE = "easAttested protocols are Base-EAS-anchored records that compare on-chain state with the protocol's documentation. "
   + "rpc_observed protocols pin the on-chain control plane over archive JSON-RPC and do not assess the documentation "
   + "(documentationComparison: not_assessed). Briefs are block-pinned verification briefs. preflightArgs re-read the contract live.";
-const LOOKUP_NEXT = "Pass a result's preflightArgs ({chain, address}) to pacta_check_preflight (or pacta_scan_control_plane) for a live check.";
+const LOOKUP_NEXT = "Pass a result's preflightArgs ({chain, address}) to pacta_get_verdict (or pacta_inspect_controls) for a live check.";
 const lookupIndex = LOOKUP_CATALOG.map((x) => {
   const lc = (s) => (typeof s === "string" ? s.toLowerCase() : "");
   const name = lc(x.name), tokens = x.tokens.map(lc);
@@ -521,7 +521,7 @@ export function lookupProtocols(raw = {}) {
       rpcObservedProtocols: LOOKUP_TOTALS.rpcObservedProtocols },
     totalMatches: scored.length, count: results.length, results, catalog: LOOKUP_CATALOG_URL, nextStep: LOOKUP_NEXT, note: LOOKUP_NOTE };
   if (!results.length) {
-    out.hint = "No match. Call again with an empty query to list what Pacta tracks, or pass a known 0x contract address straight to pacta_check_preflight.";
+    out.hint = "No match. Call again with an empty query to list what Pacta tracks, or pass a known 0x contract address straight to pacta_inspect_controls.";
   }
   return withCitationFooters(out);
 }

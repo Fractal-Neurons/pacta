@@ -969,9 +969,9 @@ def ready_fixture_brief(idx):
 
 # MCP package version: 0.1.5 on Commit 1 (published), 0.1.6 on Commit 2 (the registry bump), 0.1.7 with the control-facts registry
 # description (the publish workflow marks 0.1.1 to 0.1.6 deleted), 0.1.8 with the control, dependency and wallet-memory registry
-# description (0.1.7 joins the deleted list). The package's own files must agree with
-# packages/mcp-server/package.json; site documents may still name an earlier version (docs/SKILL.md: 0.1.5).
-MCP_VERSIONS_OK = {"0.1.5", "0.1.6", "0.1.7", "0.1.8"}
+# description (0.1.7 joins the deleted list), 0.1.9 with the 11 listed pacta_<verb>_<noun> tools (0.1.8 joins the deleted list).
+# The package's own files must agree with packages/mcp-server/package.json; site documents may still name an earlier version.
+MCP_VERSIONS_OK = {"0.1.5", "0.1.6", "0.1.7", "0.1.8", "0.1.9"}
 # packages/mcp-server/SKILL.md vs docs/SKILL.md (tools/build_site.package_skill writes the package copy on every build). From package
 # 0.1.6: an undated bounties pointer, and the MCP status line names only io.github.Fractal-Neurons/pacta, the remote endpoint and the
 # clone command (MCP_STATUS_LINE), whatever the site copy still says. Below 0.1.6 (the frozen 0.1.5 package files): once the site copy
@@ -1178,10 +1178,14 @@ def main(argv=None):
     check(f"homepage #scorecards ships the {len(BS.FLAGSHIP)} flagship protocols statically (every protocol hydrates from /api/v1/scorecards.json: harness)",
           rows == len(BS.FLAGSHIP) == 8 and f'data-sc-explore>Explore all {X["protocols"]} protocol scorecards{BS.ARR}</a>' in page, f"{rows} rows")
     cat_ = f"{X['protocols']} protocols + {X['briefs']} briefs"
-    stale_ = {f: sorted(set(re.findall(r"\b(\d+) protocols \+ (\d+) briefs\b", read(f))) - {(str(X["protocols"]), str(X["briefs"]))})
+    stale_ = {f: sorted(set(re.findall(r"`?\b(\d+)\b`? protocols \+ `?(\d+)\b`? briefs\b", read(f))) - {(str(X["protocols"]), str(X["briefs"]))})
               for f in ("docs/SKILL.md", "docs/llms.txt", "docs/llms-full.txt", "packages/mcp-server/SKILL.md")}
+    cat_md_ = f"(`{X['protocols']}` protocols + `{X['briefs']}` briefs)"   # SKILL.md (agent-docs template) writes the counts as code spans
+    cov_md_ = (f"- Coverage: {X['protocols']} DeFi protocols on Ethereum Mainnet and Base Mainnet ({X['eas_protocols']} Base-EAS-attested with "
+               f"documentation comparisons + {X['rpc_protocols']} RPC-observed) and {X['briefs']} governance & timelock briefs.")
     check(f"agent docs carry the published catalog size ('{cat_}', '{X['eas_protocols']} EAS-attested / {X['rpc_protocols']} RPC-observed'); no stale count",
-          all(cat_ in read(f) for f in stale_) and not any(stale_.values())
+          all(cat_ in read(f) for f in ("docs/llms.txt", "docs/llms-full.txt"))
+          and all(cat_md_ in read(f) and cov_md_ in read(f) for f in ("docs/SKILL.md", "packages/mcp-server/SKILL.md")) and not any(stale_.values())
           and f"({X['eas_protocols']} EAS-attested / {X['rpc_protocols']} RPC-observed)" in read("docs/llms-full.txt"), str(stale_))
     anc = idx["onchain_anchoring"]
     eas = anc["sprint_eas_attestations"]
@@ -1559,13 +1563,15 @@ def main(argv=None):
                                    "defaultInputModes", "defaultOutputModes", "skills")) and len(card["skills"]) >= 3
           and card["x402"]["payTo"] == B2A.PAY_TO and card["x402"]["asset"] == B2A.USDC_BASE and card["x402"]["chainId"] == 8453
           and man["name"] == "io.github.Fractal-Neurons/pacta" and man["transport"]["type"] == "streamable-http" and man["transport"]["url"] == "https://api.pacta.wtf/mcp"
-          and {t_["type"] for t_ in man.get("transports", [])} >= {"streamable-http", "stdio"} and "pacta_list_proposals" in {t["name"] for t in man["tools"]}
+          and {t_["type"] for t_ in man.get("transports", [])} >= {"streamable-http", "stdio"} and "pacta_list_commitments" in {t["name"] for t in man["tools"]}
+          and "pacta_list_proposals" in man["toolSummary"]["acceptedAliases"]
           and man["status"] == MCP_STATUS_LINE and not ({"package", "packageVersion"} & set(man)) and not unresolved, f"unresolved {unresolved[:3]}")
     skill = read("docs/SKILL.md")
     fm = re.match(r"---\n(.*?)\n---\n", skill, re.S)
     check("SKILL.md: YAML frontmatter (name pacta-protocol-commitments, one-line description), feed URLs, verification recipe",
           bool(fm) and "name: pacta-protocol-commitments" in fm.group(1) and re.search(r"^description: .{60,}$", fm.group(1), re.M) is not None
-          and all(f"{base}{p_}" in skill for p_, _ in B2A.FEEDS) and "--block" in skill)
+          and all(f"{base}{p_}" in skill for p_, _ in B2A.FEEDS if p_ not in ("/llms.txt", "/SKILL.md")) and "--block" in skill
+          and all(f"{base}{p_}" in full for p_, _ in B2A.FEEDS))
     X402 = "https://api.pacta.wtf"   # literal on purpose: the generator constant must match it (one API host site-wide)
     llms_now = read("docs/llms.txt")
     surfaces = {"agent.json": card["x402"].get("gatewayUrl") == X402 and card["x402"].get("status") == "live"
@@ -1586,7 +1592,7 @@ def main(argv=None):
     has_v2_version = lambda t: bool(re.search(r'x402Versions?"?:?\s*\[\s*1\s*,\s*2\s*\]', t))
     v2_missing = {k: [tok for tok in v2_tokens if tok not in t] + ([] if has_v2_version(t) else ["x402Versions [1, 2]"]) for k, t in v2_surfaces.items()}
     v2_missing = {k: v for k, v in v2_missing.items() if v}
-    skill_paths = [p_ for p_ in paid_paths if f"{X402}{p_}" not in skill]
+    skill_paths = [p_ for p_ in paid_paths if f"{X402}{p_}" not in skill and f"`{p_}`" not in skill]
     card_routes = {r_["path"]: r_ for r_ in card["x402"]["routes"]}
     wire_ok = (card["x402"].get("x402Versions") == [1, 2] and card["x402"].get("networks") == ["base", "eip155:8453"]
                and card["x402"].get("maxTimeoutSeconds") == 60 and card["x402"]["wire"]["v2"]["paymentHeader"] == "PAYMENT-SIGNATURE"
@@ -1595,7 +1601,7 @@ def main(argv=None):
                and {p_: card_routes[p_]["amount"] for p_ in paid_paths} == {"/v1/check/preflight": "10000", "/v1/check/wallet-exposure": "10000", "/v1/scan/control-plane": "100000", "/v1/scan/timelock-op": "250000",
                                                                           "/v1/scan/proposal-diff": "150000", "/v1/briefs/live-timelocks": "100000"}
                and man["x402"].get("x402Versions") == [1, 2] and man["x402"].get("onchainReceiptVerified") is False
-               and "pacta_scan_proposal_diff" in {t["name"] for t in man["tools"]})
+               and "pacta_diff_proposal" in {t["name"] for t in man["tools"]} and "pacta_scan_proposal_diff" in man["toolSummary"]["acceptedAliases"])
     check("x402 v1 + v2 on all 5 agent surfaces: SKILL.md lists the 5 metered routes; x402Versions [1, 2] / eip155:8453 / PAYMENT-REQUIRED / PAYMENT-SIGNATURE everywhere; agent.json wire + prices; onchainReceiptVerified false",
           not v2_missing and not skill_paths and wire_ok, f"missing {v2_missing}; SKILL paths missing {skill_paths}; wire_ok {wire_ok}")
     near = []
@@ -1760,8 +1766,9 @@ def main(argv=None):
             if "request/" in h_ and (("tier=clearance" in h_ and re.search(r"re-?verif|re-?check", txt_, re.I))
                                      or (re.search(r"re-?check", txt_, re.I) and "tier=community" not in h_)):
                 rv_links.append(f"{rel_}: {txt_[:40]} -> {h_[:60]}")
-    rv_notes = {f_: read(f_).count("(custom control-plane dossier, scoped by arrangement)") for f_ in ("docs/llms.txt", "docs/llms-full.txt", "docs/SKILL.md", "packages/mcp-server/SKILL.md",
+    rv_notes = {f_: read(f_).count("(custom control-plane dossier, scoped by arrangement)") for f_ in ("docs/llms.txt", "docs/llms-full.txt",
                                                                           "docs/api/v1/openapi.json", "packages/mcp-server/src/lookup.mjs")}
+    rv_notes |= {f_: int("urgency" not in read(f_) and "by arrangement" not in read(f_)) for f_ in ("docs/SKILL.md", "packages/mcp-server/SKILL.md")}
     rv_footer = "free re-check after a fix, open to anyone: https://pacta.wtf/request/?tier=community&protocol=" in read("packages/mcp-server/src/lookup.mjs")
     check("P2-GT123-01/02: every post-fix re-check offer is the free one, with no exemption: its request links open tier=community, and no page, README, "
           "REMEDIATION_SERVICES, llms.txt, llms-full.txt, SKILL.md, OpenAPI, MCP lookup module, app.js or issue template offers re-verification by arrangement, "
@@ -1816,7 +1823,7 @@ def main(argv=None):
     primary = {"docs/index.html": home, "docs/request/index.html": req_page, "docs/SKILL.md": read("docs/SKILL.md"),
                "docs/.well-known/mcp.json": read("docs/.well-known/mcp.json"), "docs/llms.txt": read("docs/llms.txt"),
                "docs/llms-full.txt": read("docs/llms-full.txt"), "README.md": read("README.md")}
-    no_remote = [k for k, t in primary.items() if (MCP_ not in t and (WORKERS_API_ + "/mcp") not in t) or "/v1/check/preflight" not in t]
+    no_remote = [k for k, t in primary.items() if MCP_ not in t or "workers.dev" in t or "/v1/check/preflight" not in t]
     check("unshipped npm install removed: 0 'npx @pacta/mcp-server' strings on the site, feeds, README, server.json, glama.json, smithery.yaml; remote MCP + /v1/check/preflight on every primary surface",
           not dead and not no_remote and len(npx_scope) > 50, f"{len(npx_scope)} files scanned; dead npx in {dead}; missing remote/preflight in {no_remote}")
     # no npm name on the site: nothing is published on npm, so no public file advertises one (.well-known included: os.walk sees dot dirs)
@@ -1947,7 +1954,7 @@ def main(argv=None):
         "defined in llms.txt + llms-full.txt": all("rpc_observed (on-chain control plane pinned at an archive block height" in read(f) or
                                                    "Classification rpc_observed: on-chain control plane pinned at an archive block height" in read(f)
                                                    for f in ("docs/llms.txt", "docs/llms-full.txt")),
-        "mcp.json: no npm package / packageVersion keys; package.json 0.1.5 / 0.1.6 / 0.1.7 / 0.1.8": not ({"package", "packageVersion"} & set(json.loads(read("docs/.well-known/mcp.json"))))
+        "mcp.json: no npm package / packageVersion keys; package.json 0.1.5 / 0.1.6 / 0.1.7 / 0.1.8 / 0.1.9": not ({"package", "packageVersion"} & set(json.loads(read("docs/.well-known/mcp.json"))))
                                          and json.loads(read("packages/mcp-server/package.json"))["version"] in MCP_VERSIONS_OK,
         "llms-full names io.github.Fractal-Neurons/pacta, the remote endpoint and the clone command (no npm package)": (
             "- Name: io.github.Fractal-Neurons/pacta · remote Streamable HTTP https://api.pacta.wtf/mcp (no install) · local stdio from a clone." in read("docs/llms-full.txt")
@@ -2141,7 +2148,7 @@ def main(argv=None):
             not [r_ for r_ in FP_.PAGES if "data-fill" in fp[r_] or re.search(r"\[[a-z][^\]<]{6,}\]", re.sub(r"<pre>.*?</pre>", "", fp_art[r_], flags=re.S))]
             and tool_rows == [[t_, FP_.prices(BS)[t_][1], FP_.prices(BS)[t_][2]] for t_ in B2A.REMOTE_TOOLS]
             and price_rows_ == [[t_, FP_.prices(BS)[t_][0], FP_.prices(BS)[t_][1], FP_.prices(BS)[t_][2]]
-                                for t_ in ("who_controls", "trace_dependencies", "pacta_check_preflight", "remember", "what_changed_since", "forget")]
+                                for t_ in ("pacta_inspect_controls", "pacta_trace_dependencies", "pacta_get_live_timelocks", "pacta_get_verdict")]
             and not [r_ for r_ in routes_named if r_ not in json.loads(read("docs/api/v1/openapi.json"))["paths"]],
         "use pages: each copy button carries its page:button marker, no script reads it": sorted(markers) == sorted(FP_.COPY_MARKERS)
             and copy_btns == len(markers) and "data-copy-count" not in read("tools/app.src.js") and "data-copy-count" not in read("docs/b.js"),
@@ -2321,8 +2328,8 @@ def main(argv=None):
                   and 'data-copy-count="connect-mcp-agent:opencode"' in con_)
         # free first: every free-allowance row leads with its free tier; no row says "$0.02 / $0.05 over x402" first
         rows_ = re.findall(r"<td data-x402-price>(.*?)</td>", mcp_)
-        ff_ok_ = (len(rows_) == len(B2A.X402_ENDPOINTS) + len(B2A.X402_MEMORY_ENDPOINTS)
-                  and [r_.startswith("Free, up to 100/day") for r_ in rows_] == [p_ in B2A.FREE_X402_PATHS for p_, _, _ in B2A.X402_ENDPOINTS] + [True, True]
+        ff_ok_ = (len(rows_) == len(B2A.X402_ENDPOINTS) == 5
+                  and [r_.startswith("Free, up to 100/day") for r_ in rows_] == [p_ in B2A.FREE_X402_PATHS for p_, _, _ in B2A.X402_ENDPOINTS]
                   and all(x_ not in read(f_) for f_ in ("docs/SKILL.md", "docs/llms.txt", "docs/llms-full.txt", "docs/mcp/index.html")
                           for x_ in ("verdict / dossier $0.02 / $0.05 over x402", "the five deep", "the five /v1/x402/* routes ($0.02",
                                      "151 agents hit a paywall"))
@@ -2361,8 +2368,8 @@ def main(argv=None):
     reg_ok = {
         "glama.json": glama == {"$schema": "https://glama.ai/mcp/schemas/server.json", "maintainers": ["pacta-fractal-neurons"]},
         "smithery.yaml": bool(re.search(r"^startCommand:\n  type: stdio$", smith, re.M)) and "dockerfile: packages/mcp-server/Dockerfile" in smith
-                         and (MCP_ in smith or (WORKERS_API_ + "/mcp") in smith) and '"/app/bin/pacta-mcp.mjs"' in smith,
-        "server.json remotes": srv.get("remotes") in ([{"type": "streamable-http", "url": MCP_}], [{"type": "streamable-http", "url": WORKERS_API_ + "/mcp"}]) and srv_r.get("remotes") == srv["remotes"]
+                         and MCP_ in smith and "workers.dev" not in smith and '"/app/bin/pacta-mcp.mjs"' in smith,
+        "server.json remotes": srv.get("remotes") == [{"type": "streamable-http", "url": MCP_}] and srv_r.get("remotes") == srv["remotes"]
                                and "packages" not in srv_r and srv_r["name"] == srv["name"] and srv_r["version"] == srv["version"],
         "Dockerfile stdio": 'CMD ["node", "/app/bin/pacta-mcp.mjs"]' in dockerfile and re.search(r"^USER node$", dockerfile, re.M) is not None
                             and not re.search(r"^ENTRYPOINT", dockerfile, re.M) and "EXPOSE" not in dockerfile,
@@ -2379,31 +2386,35 @@ def main(argv=None):
           not f1_bad and card_f1["settlementGuard"]["replay"].startswith("every credited Base USDC transfer is owned by one PactaLedgerDO Durable Object")
           and all("PactaLedgerDO" in read(f) and "without Durable Objects" not in read(f) for f in ("docs/.well-known/agent.json", "docs/.well-known/mcp.json", "docs/llms.txt", "docs/llms-full.txt")),
           str(f1_bad))
-    # Discovery copy: the live remote MCP (POST /mcp tools/list, core f6877af3) = 11 read-only + 3 wallet-memory + 2 request tools
-    remote_tools = ["pacta_lookup_protocol", "who_controls", "pacta_check_preflight", "pacta_scan_wallet_exposure", "pacta_scan_control_plane",
-                    "pacta_scan_timelock_op", "pacta_scan_proposal_diff", "pacta_get_live_timelocks", "pacta_verdict", "pacta_dossier",
-                    "trace_dependencies", "remember", "what_changed_since", "forget", "pacta_submit_request", "request_feature"]
+    # Discovery copy: the remote MCP tools/list (MCP 0.1.9) = the 11 listed pacta_<verb>_<noun> tools (10 read-only + 1 request tool);
+    # earlier names answer on tools/call only and are named in discovery copy as aliases
+    remote_tools = ["pacta_lookup_protocol", "pacta_inspect_controls", "pacta_trace_dependencies", "pacta_get_verdict", "pacta_get_dossier",
+                    "pacta_scan_wallet_exposure", "pacta_get_live_timelocks", "pacta_inspect_timelock_op", "pacta_diff_proposal",
+                    "pacta_list_commitments", "pacta_submit_request"]
     man_ = json.loads(read("docs/.well-known/mcp.json"))
     card_ = json.loads(read("docs/.well-known/agent.json"))
     man_remote = next((t_ for t_ in man_.get("transports", []) if t_.get("type") == "streamable-http"), {})
     srv_src = read("packages/mcp-server/src/server.mjs")
     surfaces5 = {
-        "mcp.json": man_remote.get("url") in (MCP_, WORKERS_API_ + "/mcp") and man_remote.get("tools") == remote_tools,
-        "agent.json": card_.get("endpoints", {}).get("mcp_remote") in (MCP_, WORKERS_API_ + "/mcp") and card_.get("pricing", {}).get("mode") == "free_read"
-                      and card_["pricing"].get("modes", {}).get("/v1/check/preflight") == "metered_50_per_day_then_x402_0.01"
+        "mcp.json": man_remote.get("url") == MCP_ and man_remote.get("tools") == remote_tools == B2A.REMOTE_TOOLS,
+        "agent.json": card_.get("endpoints", {}).get("mcp_remote") == MCP_ and card_.get("pricing", {}).get("mode") == "free_read"
+                      and card_["pricing"].get("modes", {}).get("/v1/check/preflight") == "metered_100_per_day_then_x402_0.01"
+                      and card_["pricing"].get("modes", {}).get("/v1/check/wallet-exposure") == "metered_100_per_day_then_x402_0.01"
                       and card_["pricing"].get("modes", {}).get("/v1/x402/*") == "x402_paid" and card_["x402"].get("pricingMode") == "per_route"
                       # LW-01-R2: the two OpenAPI copies are the Worker's verbatim contract (tools/sync_openapi.py); no agent surface
                       # names the internal free_launch routing label
                       and not any("free_launch" in read(p_) for p_ in ("docs/agent.json", "docs/.well-known/agent.json", "docs/mcp.json", "docs/.well-known/mcp.json",
                                                                      "docs/llms.txt", "docs/llms-full.txt",
-                                                                     "docs/llms/index.html", "docs/api/v1/index.json")) and [k["id"] for k in card_["skills"]][:2] == ["protocol-lookup", "contract-preflight"],
+                                                                     "docs/llms/index.html", "docs/api/v1/index.json")) and [k["id"] for k in card_["skills"]][:2] == ["protocol-lookup", "contract-controls"],
         "SKILL.md": all(n in primary["docs/SKILL.md"] for n in remote_tools),
-        "llms.txt": all(n in primary["docs/llms.txt"] for n in remote_tools) and "## API & MCP for agents (free daily tier + Base USDC x402)" in primary["docs/llms.txt"],
+        "llms.txt": all(n in primary["docs/llms.txt"] for n in remote_tools) and "## API & MCP for agents (100/day free keyless tier + Base USDC x402)" in primary["docs/llms.txt"],
         "llms-full.txt": all(n in primary["docs/llms-full.txt"] for n in remote_tools),
-        "@pacta/mcp-server": 'name: "pacta_check_preflight"' in srv_src and "PAID_ROUTES.checkPreflight" in srv_src,
+        # the stdio server lists the 11 tools; the earlier pacta_check_preflight handler stays callable (preflight over x402)
+        "@pacta/mcp-server": all(f'name: "{n}"' in srv_src for n in remote_tools) and 'name: "pacta_check_preflight"' in srv_src
+                             and "PAID_ROUTES.checkPreflight" in srv_src,
         "SKILL.md copies": skill_copy_ok(primary["docs/SKILL.md"], read("packages/mcp-server/SKILL.md"), read("packages/mcp-server/package.json")),
     }
-    check("remote MCP: 16 tools (11 read-only + 3 wallet-memory + 2 request tools, tools/list order, pacta_lookup_protocol first) on mcp.json, agent.json (free_read / metered / x402_paid pricing; 0 free_launch on agent surfaces), SKILL.md, llms.txt, llms-full.txt; @pacta/mcp-server ships pacta_check_preflight; SKILL.md copies byte-identical",
+    check("remote MCP: 11 listed tools (10 read-only + 1 request tool, tools/list order, pacta_lookup_protocol first) on mcp.json, agent.json (free_read / metered 100/day / x402_paid pricing; 0 free_launch on agent surfaces), SKILL.md, llms.txt, llms-full.txt; @pacta/mcp-server lists the 11 and keeps the pacta_check_preflight handler; SKILL.md copies byte-identical",
           all(surfaces5.values()), str({k: v for k, v in surfaces5.items() if not v}))
 
     # ---- protocol / token lookup (task-14e685be73f9): docs/api/v1/lookup.json == packages/mcp-server/src/lookup.mjs, exact parity with the feeds
@@ -2463,10 +2474,11 @@ def main(argv=None):
                           and (lk.get("empty") or {}).get("count") == 20 and (lk.get("empty") or {}).get("totalMatches") == X["protocols"] + X["briefs"]
                           and set(lk.get("base") or ["x"]) == {"base"} and (lk.get("over") or {}).get("error") == "invalid_input",
         "documented on every agent surface": all("pacta_lookup_protocol" in primary[f] and "/v1/protocols/lookup" in primary[f]
-                                                 for f in ("docs/SKILL.md", "docs/llms.txt", "docs/llms-full.txt"))
-            and card_["endpoints"].get("lookup") in (API_ + "/v1/protocols/lookup", WORKERS_API_ + "/v1/protocols/lookup") and man_.get("lookup", {}).get("tool") == "pacta_lookup_protocol"
+                                                 for f in ("docs/llms.txt", "docs/llms-full.txt"))
+            and "`pacta_lookup_protocol`" in primary["docs/SKILL.md"] and f"{BS.BASE_URL}/api/v1/lookup.json" in primary["docs/SKILL.md"]
+            and card_["endpoints"].get("lookup") == API_ + "/v1/protocols/lookup" and man_.get("lookup", {}).get("tool") == "pacta_lookup_protocol"
             and "pacta_lookup_protocol" in read("docs/llms/index.html") and f"{BS.BASE_URL}/api/v1/lookup.json" in read("docs/sitemap.xml"),
-        "MCP server 0.1.5 / 0.1.6 / 0.1.7 / 0.1.8 everywhere (an npm entry or packageVersion only while still present)": {
+        "MCP server 0.1.5 / 0.1.6 / 0.1.7 / 0.1.8 / 0.1.9 everywhere (an npm entry or packageVersion only while still present)": {
             json.loads(read("packages/mcp-server/package.json"))["version"], json.loads(read("packages/mcp-server/server.json"))["version"],
             *[p_["version"] for p_ in json.loads(read("packages/mcp-server/server.json")).get("packages", [])],
             json.loads(read("packages/mcp-server/server.remote.json"))["version"], *([man_["packageVersion"]] if "packageVersion" in man_ else [])} <= MCP_VERSIONS_OK
@@ -2480,7 +2492,7 @@ def main(argv=None):
           all(lk_ok.values()), str([k for k, v in lk_ok.items() if not v]))
 
     # ---- Phase C: first-party beacon, 404, governance forum digest, MCP Registry workflow, root Dockerfile ----
-    BEACON_URL = WORKERS_API_ + "/v1/telemetry/beacon"
+    BEACON_URL = API_ + "/v1/telemetry/beacon"   # api.pacta.wtf (the workers.dev origin left CSP connect-src, 2 Dec 2026)
     bjs_raw = read("docs/b.js", "rb") if os.path.exists(os.path.join(DOCS, "b.js")) else b""
     bjs = bjs_raw.decode()
     b_urls = set(re.findall(r"https?://[^\s\"'`)]+", bjs))
@@ -3667,7 +3679,7 @@ def main(argv=None):
     oa5 = [json.loads(read(f_)) for f_ in ("docs/openapi.json", "docs/api/v1/openapi.json")]
     ov5 = [o_["paths"]["/v1/orders/verify"]["post"] for o_ in oa5]
     html5 = [k_ for k_, t_ in pages.items() if not k_.startswith(os.path.join("demos", "swapio-x402")) and any(r_ in t_ for r_ in retired5)]
-    free5 = ("pacta_scan_control_plane", "pacta_scan_timelock_op", "pacta_live_timelocks", "pacta_scan_proposal_diff")
+    free5 = ("pacta_get_live_timelocks", "pacta_inspect_timelock_op", "pacta_diff_proposal")   # listed names (MCP 0.1.9) of the free scan tools
     skill5, full5, srv5 = read("docs/SKILL.md"), read("docs/llms-full.txt"), read("packages/mcp-server/src/server.mjs")
     price5 = re.compile(r"\$0\.(?:10|15|25)\b")
     p5_bad = {
@@ -3676,12 +3688,12 @@ def main(argv=None):
                           or any(r_ in json.dumps(o_) for r_ in retired5) for o_ in ov5) or read("docs/openapi.json") != read("docs/api/v1/openapi.json") else [],
         "html": html5,
         "miniapp": [x_ for x_ in ("$19", "$99", "instant-scan-19", "eth_sendTransaction") if x_ in pages.get(os.path.join("miniapp", "index.html"), "")],
-        "tools": [n_ for n_ in free5 if f"- `{n_}` (free, $0.00):" not in skill5 or f"  - {n_} (free, $0.00):" not in full5],
+        "tools": [n_ for n_ in free5 if f"- `{n_}` (free, `$0.00`" not in skill5 or f"  - {n_} (free, $0.00):" not in full5],
         "routes": [l_ for l_ in (skill5 + full5 + read("docs/llms.txt")).splitlines()
                    if any(r_ in l_ for r_ in ("/v1/scan/control-plane", "/v1/scan/timelock-op", "/v1/scan/proposal-diff", "/v1/briefs/live-timelocks"))
                    and price5.search(l_) and "/v1/x402/" not in l_],
         "mcp": [x_ for x_ in ("when metered", "FREE_LAUNCH_HINT") if x_ in srv5] + price5.findall(srv5)
-               # Pack 2: the metered hint is per tool (preflight 50/day; wallet exposure, verdict, dossier 100/day), each used exactly once
+               # the metered hint is per tool (preflight, wallet exposure, verdict, dossier: 100/day each), each used exactly once
                + ([] if srv5.count("FREE_ROUTE_HINT,") == 4 and "METERED_HINT" not in srv5
                   and all(srv5.count(h_ + ",") == 1 for h_ in ("PREFLIGHT_HINT", "WALLET_HINT", "VERDICT_HINT", "DOSSIER_HINT")) else ["hints"]),
     }
@@ -3732,19 +3744,18 @@ def main(argv=None):
         # MCP 0.1.7: README.md names the live remote surface (10 read-only + 2 opt-in request tools); the home page, the request page and
         # smithery.yaml keep their 7 + 1 wording until the site pages are rebuilt. MCP 0.1.8: the remote surface is 11 read-only
         # (+ trace_dependencies) + 3 wallet-memory (remember, what_changed_since, forget) + 2 request tools; the stdio server is unchanged.
-        # Discovery copy: the home page, the request page and smithery.yaml state the same 11 + 3 + 2 remote surface
-        "README, home, request page and smithery.yaml 11 + 3 + 2 remote / 14 + 2 stdio tools": "11 read-only inspection tools + 3 wallet-memory tools + 2 opt-in request tools, led by `pacta_lookup_protocol`" in read("README.md")
-            and "the wallet-memory tools `remember`, `what_changed_since` and `forget`" in read("README.md")
-            and "14 read-only inspection tools + 2 opt-in request tools" in read("README.md") and "10 read-only inspection tools + 2 opt-in request tools" not in read("README.md")
-            and "7 read-only inspection tools" not in read("README.md") and "1 opt-in coverage/feature request tool" not in read("README.md")
-            and "`pacta_live_timelocks`" in read("README.md")
-            and "(16 tools: 11 read-only inspection tools led by pacta_lookup_protocol, who_controls and trace_dependencies + 3 wallet-memory tools" in read("smithery.yaml")
-            and "Remote MCP (11 read-only + 3 wallet-memory + 2 request tools) · free daily tiers + wallet memory (20/min, 100/day per wallet)" in home
-            and "Remote MCP (11 read-only inspection tools + 3 wallet-memory tools + 2 opt-in request tools)." in req_page
-            and not any("7 read-only" in x_ for x_ in (home, req_page, read("smithery.yaml"))),
+        # MCP 0.1.9 (2 Dec 2026): remote and stdio list the same 11 tools (10 read-only + 1 opt-in request tool); earlier names are
+        # aliases on tools/call. The home page, the request page and smithery.yaml state the same 10 + 1 surface
+        "README, home, request page and smithery.yaml 10 + 1 tools (remote = stdio)": "11 tools (10 read-only inspection tools + 1 opt-in request tool), led by `pacta_lookup_protocol`" in read("README.md")
+            and "lists the same 11 tools" in read("README.md") and "`pacta_get_live_timelocks`" in read("README.md")
+            and not re.search(r"wallet[- ]memory|`remember`|`forget`|what_changed_since|14 read-only|2 opt-in request tools|7 read-only inspection tools", read("README.md"))
+            and "(11 core DeFi tools = 10 read-only inspection tools led by pacta_lookup_protocol, pacta_inspect_controls," in read("smithery.yaml")
+            and "Remote MCP (10 read-only + 1 request tool) · free daily tier (100/day, no key)" in home
+            and "Remote MCP (10 read-only inspection tools + 1 opt-in request tool)." in req_page
+            and not any(re.search(r"7 read-only|wallet[- ]memory|16 tools", x_) for x_ in (home, req_page, read("smithery.yaml"))),
         "no stale 5-tool strings": not stale5,
     }
-    check("C1: root + package Dockerfile run as USER node with CMD [node, /app/bin/pacta-mcp.mjs] (Glama mcp-proxy), glama.json maintainers [pacta-fractal-neurons], 11 + 3 + 2 remote / 14 + 2 stdio tools everywhere, 0 stale '5 read-only tools' strings",
+    check("C1: root + package Dockerfile run as USER node with CMD [node, /app/bin/pacta-mcp.mjs] (Glama mcp-proxy), glama.json maintainers [pacta-fractal-neurons], 10 + 1 tools (remote = stdio) everywhere, 0 stale '5 read-only tools' strings",
           all(c1.values()), f"{[k for k, v in c1.items() if not v]} stale {stale5[:4]}")
 
     # C2: post-ETA state from radar.json; READY never rendered as executed; live hydrate (harness)
@@ -3966,8 +3977,9 @@ def main(argv=None):
     cov = BS.coverage_line(idx_)
     d3 = {
         "0 'Pacta Protocol' self-descriptions (llms, SKILL, README, build_site, JSON-LD)": not brand_hits,
-        "disambiguation line in llms.txt / llms-full.txt / /llms/ / README": all(B2AV.DISAMBIGUATION in read(f) or html.escape(B2AV.DISAMBIGUATION, quote=False) in read(f)
-                                                                              for f in ("docs/llms.txt", "docs/llms-full.txt", "docs/llms/index.html", "README.md", "docs/SKILL.md")),
+        "disambiguation line in llms.txt / llms-full.txt / /llms/ / README (SKILL.md: its markdown form)": all(B2AV.DISAMBIGUATION in read(f) or html.escape(B2AV.DISAMBIGUATION, quote=False) in read(f)
+                                                                              for f in ("docs/llms.txt", "docs/llms-full.txt", "docs/llms/index.html", "README.md"))
+            and B2AV.SKILL_DISAMBIGUATION in read("docs/SKILL.md") and "dependency inspection registry" in B2AV.SKILL_DISAMBIGUATION,
         "Organization JSON-LD disambiguatingDescription (home + /llms/)": bool(org) and all(o["disambiguatingDescription"] == B2AV.DISAMBIGUATION for o in org)
             and '"disambiguatingDescription"' in read("docs/index.html") and '"disambiguatingDescription"' in read("docs/llms/index.html"),
         "coverage line from the data": cov == (f"{X['protocols']} protocols ({X['protocols'] - X['rpc_protocols']} Base-EAS attested + {X['rpc_protocols']} Observed) · "
@@ -3975,33 +3987,33 @@ def main(argv=None):
             and cov in read("README.md") and all(cov in t for r, t in pages.items() if 'class="ftr"' in t) and f"{cov}." in read("docs/llms.txt"),
         "0 stale 'Indexed Records' lines": not [r for r, t in pages.items() if "Indexed Records" in t] and "Indexed Records" not in read("README.md")
             and "Indexed Records" not in read("docs/llms.txt"),
-        # Discovery copy: llms.txt / llms-full.txt / /llms/ list the same 16 remote tools as SKILL.md and mcp.json (who_controls, with its
-        # earlier name pacta_who_controls_contract as an alias) and add the dependency-trace and wallet-memory bullets; GET /v1/check +
-        # POST /v1/feature-request stay
-        "11 + 3 + 2 remote / 14 + 2 stdio wording": all(B2AV.LLMS_REMOTE_TOOLS_DOC in read(f) and ", ".join(B2AV.LLMS_REMOTE_TOOLS) in read(f)
-                                                        and B2AV.LLMS_WHO_CONTROLS_DOC in read(f) and B2AV.LLMS_FEATURE_DOC in read(f)
-                                                        and B2AV.LLMS_TRACE_DEPENDENCIES_DOC in read(f) and B2AV.LLMS_WALLET_MEMORY_DOC in read(f)
-                                                        for f in ("docs/llms.txt", "docs/llms-full.txt"))
-            and B2AV.LLMS_REMOTE_TOOLS == ["pacta_lookup_protocol", "who_controls", "pacta_check_preflight", "pacta_scan_wallet_exposure",
-                                           "pacta_scan_control_plane", "pacta_scan_timelock_op", "pacta_scan_proposal_diff", "pacta_get_live_timelocks",
-                                           "pacta_verdict", "pacta_dossier", "trace_dependencies", "remember", "what_changed_since", "forget",
-                                           "pacta_submit_request", "request_feature"]
-            and B2AV.LLMS_REMOTE_TOOLS_DOC == "11 read-only inspection tools + 3 wallet-memory tools + 2 opt-in request tools"
+        # Discovery copy (MCP 0.1.9): llms.txt / llms-full.txt / /llms/ list the same 11 tools as SKILL.md and mcp.json, name the earlier
+        # tool names as tools/call aliases, and keep the who-controls and dependency-trace bullets (GET /v1/check, GET /v1/trace-dependencies);
+        # the feature-request bullet (POST /v1/feature-request, pacta_submit_request mcp_or_api_feature) stays in llms-full.txt
+        "10 + 1 tools wording": all(B2AV.LLMS_REMOTE_TOOLS_DOC in read(f) and ", ".join(B2AV.LLMS_REMOTE_TOOLS) in read(f)
+                                    and B2AV.LLMS_WHO_CONTROLS_DOC in read(f) and B2AV.LLMS_TRACE_DEPENDENCIES_DOC in read(f)
+                                    and B2AV.LLMS_REMOTE_ALIAS_NOTE in read(f)
+                                    for f in ("docs/llms.txt", "docs/llms-full.txt"))
+            and B2AV.LLMS_FEATURE_DOC in read("docs/llms-full.txt")
+            and B2AV.LLMS_REMOTE_TOOLS == B2AV.REMOTE_TOOLS == ["pacta_lookup_protocol", "pacta_inspect_controls", "pacta_trace_dependencies",
+                                                                "pacta_get_verdict", "pacta_get_dossier", "pacta_scan_wallet_exposure",
+                                                                "pacta_get_live_timelocks", "pacta_inspect_timelock_op", "pacta_diff_proposal",
+                                                                "pacta_list_commitments", "pacta_submit_request"]
+            and B2AV.LLMS_REMOTE_TOOLS_DOC == B2AV.REMOTE_TOOLS_DOC == B2AV.STDIO_TOOLS_DOC == "10 read-only inspection tools + 1 opt-in request tool"
             and all(html.escape(x, quote=False) in read("docs/llms/index.html") or x in read("docs/llms/index.html")
-                    for x in (B2AV.LLMS_REMOTE_TOOLS_DOC, B2AV.LLMS_WHO_CONTROLS_DOC, B2AV.LLMS_FEATURE_DOC, B2AV.LLMS_TRACE_DEPENDENCIES_DOC,
-                              B2AV.LLMS_WALLET_MEMORY_DOC, B2AV.LLMS_X402_MEMORY_DOC))
-            and B2AV.REMOTE_TOOLS_DOC in read("docs/SKILL.md")
+                    for x in (B2AV.LLMS_REMOTE_TOOLS_DOC, B2AV.LLMS_WHO_CONTROLS_DOC, B2AV.LLMS_TRACE_DEPENDENCIES_DOC, B2AV.LLMS_REMOTE_ALIAS_NOTE))
+            and all(f"`{n_}`" in read("docs/SKILL.md") for n_ in B2AV.REMOTE_TOOLS)
             and all(B2AV.STDIO_TOOLS_DOC in read(f) for f in ("docs/llms.txt", "docs/llms-full.txt"))
             and not re.search(r"all read-only|Everything is read-only", read("docs/llms.txt") + read("docs/SKILL.md") + read("docs/llms-full.txt")),
-        # Pack 2: the stdio list (MCP_TOOLS) has 16 tools, exactly 2 of them write (request_feature, pacta_submit_request)
-        "mcp.json lists 16 remote tools + readOnly flags": man_["transport"]["tools"] == B2AV.REMOTE_TOOLS and len(B2AV.REMOTE_TOOLS) == 16
-            and len(man_["tools"]) == 16 and [t["name"] for t in man_["tools"] if not t["readOnly"]] == ["request_feature", "pacta_submit_request"],
+        # MCP 0.1.9: the tool list (MCP_TOOLS) has the 11 listed tools, exactly 1 of them writes (pacta_submit_request)
+        "mcp.json lists 11 remote tools + readOnly flags": man_["transport"]["tools"] == B2AV.REMOTE_TOOLS and len(B2AV.REMOTE_TOOLS) == 11
+            and [t["name"] for t in man_["tools"]] == B2AV.REMOTE_TOOLS and [t["name"] for t in man_["tools"] if not t["readOnly"]] == ["pacta_submit_request"],
         "radar: live note + each timelock on its own chain's explorer (Etherscan / Basescan)": "Block-pinned timelock queue — auto-rechecked via RPC in your browser" in home
             and all(f'{BS.EXPLORERS[BS.radar_chain(it, rad)][1]}/address/{it["timelock"]}' in (home if BS.item_state(it) != "executed" else read("docs/radar/index.html"))
                     for it in rad["items"])
             and f'https://etherscan.io/block/{rad["refreshed_at"]["block_number"]}' in home,
         "GitHub repo link in every header": all(re.search(r'<a class="gh"[^>]*href="' + re.escape(BS.REPO) + '"', t) for r, t in pages.items() if 'class="topbar"' in t),
-        "MCP recipes (Claude Code / OpenAI Agents SDK / LangChain, <= 10 lines) in README + SKILL.md": all(code in read("README.md") and code in read("docs/SKILL.md")
+        "MCP recipes (Claude Code / OpenAI Agents SDK / LangChain, <= 10 lines) in the README": all(code in read("README.md")
                                                                                                          and len(code.splitlines()) <= 10 for _, _, code in B2AV.MCP_RECIPES)
             and [t for t, _, _ in B2AV.MCP_RECIPES] == ["Claude Code", "OpenAI Agents SDK (Python)", "LangChain (langchain-mcp-adapters)"],
         "/protocols/ filter: input + Docs vs chain (8), Chain (3) and Basket (5) groups, Clear all, active state, empty-state slot, data attrs on every protocol row":
@@ -4016,132 +4028,109 @@ def main(argv=None):
             "pfilter_initial_all", "pfilter_pills_exact", "pfilter_status_x_chain", "pfilter_text_search", "pfilter_empty_prompt", "pfilter_recover_chain",
             "pfilter_inert", "pfilter_clear_all", "pfilter_reset")),
     }
-    check("D3: v0.1.4 brand / RAG disambiguation (0 'Pacta Protocol', exact disambiguation line, Organization JSON-LD), data-derived coverage line, 11 + 3 + 2 / 14 + 2 tools, "
+    check("D3: v0.1.4 brand / RAG disambiguation (0 'Pacta Protocol', exact disambiguation line, Organization JSON-LD), data-derived coverage line, 10 + 1 tools, "
           "#radar live-mainnet note with Etherscan links, GitHub link in the header, MCP recipes, /protocols/ client-side filter (text only)",
           all(d3.values()), f"{[k for k, v in d3.items() if not v]} brand {brand_hits}")
-    # Discovery copy: /, /mcp/, llms.txt, /llms/, llms-full.txt and smithery.yaml (and the shared call sites SKILL.md, mcp.json,
-    # agent.json, /request/ and 404) state the live remote MCP (16 tools = 11 read-only + 3 wallet-memory + 2 request tools, tools/list order),
-    # the free daily tiers (100/day who_controls, verdict, dossier, wallet-exposure; 50/day preflight), wallet memory (20/min + 100/day per
-    # wallet, forget always free), its two $0.001 paid doors and the Worker's 253-character trust notice
+    # Discovery copy (MCP 0.1.9, registry + agent-docs cleanup, 2 Dec 2026): /, /mcp/, llms.txt, /llms/, llms-full.txt and smithery.yaml
+    # (and the shared call sites SKILL.md, mcp.json, agent.json, /request/ and 404) state the 11 listed tools (10 read-only + 1 opt-in
+    # request tool, tools/list order) with the earlier names as tools/call aliases, one free keyless tier of 100/day on every metered door,
+    # the five x402 doors only, and no wallet-memory tools, doors, prices or notices (the Worker keeps its handlers; /privacy/ keeps its
+    # notice); 0 workers.dev and 0 50/day strings on these surfaces
     g2_mcp = read("docs/mcp/index.html")
     g2_llms, g2_full, g2_llms_html, g2_smithery = read("docs/llms.txt"), read("docs/llms-full.txt"), read("docs/llms/index.html"), read("smithery.yaml")
-    g2_tools = ["pacta_lookup_protocol", "who_controls", "pacta_check_preflight", "pacta_scan_wallet_exposure", "pacta_scan_control_plane",
-                "pacta_scan_timelock_op", "pacta_scan_proposal_diff", "pacta_get_live_timelocks", "pacta_verdict", "pacta_dossier",
-                "trace_dependencies", "remember", "what_changed_since", "forget", "pacta_submit_request", "request_feature"]
-    g2_doc = "11 read-only inspection tools + 3 wallet-memory tools + 2 opt-in request tools"
-    g2_trust = ("Pacta keeps what your wallet saves (contract addresses, block numbers, your notes), with your wallet address and the time. "
-                "No other wallet can read it. We do not sell, score or trade on it. One call ends every recall of it. What remains in backups "
-                "and records, and who processes your notes, is in our privacy notice.")
+    g2_tools = ["pacta_lookup_protocol", "pacta_inspect_controls", "pacta_trace_dependencies", "pacta_get_verdict", "pacta_get_dossier",
+                "pacta_scan_wallet_exposure", "pacta_get_live_timelocks", "pacta_inspect_timelock_op", "pacta_diff_proposal",
+                "pacta_list_commitments", "pacta_submit_request"]
+    g2_aliases = ["pacta_check_preflight", "pacta_dossier", "pacta_get_anchoring", "pacta_list_proposals", "pacta_live_timelocks",
+                  "pacta_request_feature", "pacta_scan_control_plane", "pacta_scan_proposal_diff", "pacta_scan_timelock_op", "pacta_verdict",
+                  "pacta_who_controls_contract", "pacta_x402_discover", "request_feature", "trace_dependencies", "who_controls"]
+    g2_doc = "10 read-only inspection tools + 1 opt-in request tool"
     g2_list = re.search(r'<section class="memo-sec" id="tools"><h2>Tools \(([^)]*)\)</h2><ul>(.*?)</ul>', g2_mcp)
     g2_table = re.search(r'<section class="memo-sec" id="x402">.*?<tbody>(.*?)</tbody>', g2_mcp, re.S)
     g2_rows = [(p_, (re.search(r"\$([0-9.]+) USDC via x402", c_) or re.match("()", "")).group(1), w_) for p_, c_, w_ in re.findall(
         r'<tr><td class="nowrap"><code>POST (/v1/x402/[a-z-]+)</code></td><td data-x402-price>(.*?)</td><td>([^<]*)</td></tr>', g2_table.group(1) if g2_table else "")]
-    g2_memory = re.findall(r'<p class="lede" data-mcp-memory>(.*?)</p>', g2_mcp)
 
     def g2_below(text, first, then):   # the bullets right below `first`, in this order
         ls_ = text.splitlines()
         i_ = next((k_ for k_, l_ in enumerate(ls_) if l_ == "- " + first), None)
         return i_ is not None and ls_[i_ + 1:i_ + 1 + len(then)] == ["- " + x_ for x_ in then]
 
-    def g2_section(text, head):        # the lines of one "## " section
-        return text.split("\n" + head + "\n", 1)[1].split("\n## ", 1)[0] if ("\n" + head + "\n") in text else ""
-    g2_stale = {f: [s for s in ("7 read-only", "1 opt-in coverage/feature request tool", "8 MCP tools", "Free during the launch", "Free read tools",
-                                "50/day live checks", "50 free preflight / ", "10 read-only inspection tools", "50 pre-flight and wallet-exposure checks",
-                                "Paid today: only the five", "wallet-exposure are free for 50", "and wallet-exposure checks include 50",
-                                "The Every scorecard") if s in read(f)]
-                for f in ("docs/index.html", "docs/mcp/index.html", "docs/llms.txt", "docs/llms/index.html", "docs/llms-full.txt", "smithery.yaml",
-                          "docs/SKILL.md", "packages/mcp-server/SKILL.md", "docs/404.html", "docs/request/index.html", "docs/mcp.json",
-                          "docs/.well-known/mcp.json", "docs/agent.json", "docs/.well-known/agent.json", "docs/about/index.html",
-                          "docs/methodology/index.html", "docs/terms/index.html")}
-    g2_purpose = ("Save a position, an entry block or a rule under your wallet, tied to the contracts it depends on. Since a block or your last check: "
-                  "every control, minter, price source or bridge change under your saved positions or a list of contracts, including changes that "
-                  "are queued and have not run yet.")
+    g2_files = ("docs/index.html", "docs/mcp/index.html", "docs/llms.txt", "docs/llms/index.html", "docs/llms-full.txt", "smithery.yaml",
+                "docs/SKILL.md", "packages/mcp-server/SKILL.md", "packages/mcp-server/README.md", "README.md", "docs/404.html",
+                "docs/request/index.html", "docs/mcp.json", "docs/.well-known/mcp.json", "docs/agent.json", "docs/.well-known/agent.json",
+                "docs/about/index.html", "docs/methodology/index.html", "docs/terms/index.html", "docs/api/v1/openapi.json", "docs/openapi.json",
+                "packages/mcp-server/server.json", "packages/mcp-server/server.remote.json", "docs/learn/connect-mcp-agent/index.html",
+                "docs/learn/check-before-deposit/index.html", "docs/listed/index.html", "docs/scan/index.html", "docs/bounties/index.html")
+    # dropped tools / doors / quotas; the bounty page's GitHub issue text (tools/bounty_issues.json, word for word) may still quote the old
+    # workers.dev quickstart of earlier waves, so workers.dev is scanned there outside the quoted issue blocks (details.bounty-issue) only
+    g2_dropped = re.compile(r"wallet[- ]memory|\bremember\b|what_changed_since|what-changed-since|\bforget\b|50/day|\b50 free|metered_50|workers\.dev"
+                            r"|\b16 (?:MCP |remote )?tools|11 read-only|3 wallet-memory|2 opt-in request tools|14 read-only|\$0\.001", re.I)
+
+    def g2_scan(f_):
+        t_ = read(f_)
+        if f_ == "docs/bounties/index.html":
+            t_ = re.sub(r'(?s)<details class="bounty-issue"[^>]*>.*?</details>', "", t_)
+            return [m_.group(0) for m_ in re.finditer(r"workers\.dev|50/day|wallet[- ]memory", t_, re.I)]
+        return [m_.group(0) for m_ in g2_dropped.finditer(t_)]
+    g2_stale = {f: g2_scan(f) for f in g2_files}
+    g2_q50 = sorted(os.path.relpath(os.path.join(r_, n_), DOCS) for r_, _, ns_ in os.walk(DOCS) for n_ in ns_
+                    if n_.endswith((".html", ".txt", ".json", ".md", ".js", ".xml", ".yaml"))
+                    and re.search(r"50/day|\b50 free|metered_50", open(os.path.join(r_, n_), encoding="utf-8", errors="replace").read(), re.I))
     g2 = {
-        "shared constants": B2AV.REMOTE_TOOLS == g2_tools and B2AV.LLMS_REMOTE_TOOLS == g2_tools and B2AV.REMOTE_TOOLS_DOC == g2_doc
-            and B2AV.LLMS_REMOTE_TOOLS_DOC == g2_doc and B2AV.STDIO_TOOLS_DOC == "14 read-only inspection tools + 2 opt-in request tools"
-            and B2AV.WALLET_MEMORY_TRUST_NOTICE == g2_trust and len(g2_trust) == 316 and (B2AV.WHO_CONTROLS_TOOL, B2AV.WHO_CONTROLS_ALIAS) == ("who_controls", "pacta_who_controls_contract"),
-        "0 stale discovery strings": not any(g2_stale.values()),
-        "/mcp/ badge": g2_mcp.count('data-mcp-tier>16 MCP tools · free read &amp; wallet memory</span>') == 1,
-        "/mcp/ lede: free reads + daily tiers": all(x_ in g2_mcp for x_ in (
-            '<code data-mcp-endpoint>https://api.pacta.wtf/mcp</code>: Streamable HTTP, JSON-RPC 2.0',
-            "<b>Read-only checks and dependency trace (11 tools):</b> <code>pacta_lookup_protocol</code>, the <code>/v1/scan/*</code> tools, "
-            "<code>pacta_get_live_timelocks</code> and <code>trace_dependencies</code> (<code>GET /v1/trace-dependencies</code>) are free ($0, <b>no API key and no wallet</b>)",
-            "<code>who_controls</code> (<code>GET /v1/check</code>), <code>pacta_verdict</code>, <code>pacta_dossier</code> and <code>pacta_scan_wallet_exposure</code> "
-            "are <b>Free, up to 100/day (keyless)</b> each and <code>pacta_check_preflight</code> is <b>Free, up to 50/day (keyless)</b>",
-            "only <code>/v1/x402/calldata-sim</code> ($0.25) and <code>/v1/x402/deep-scan</code> ($9.00) charge from the first call",
-            f"Rate limit: {html.escape(BS.RATE_LIMIT)}.")),
-        "/mcp/ lede: wallet memory + trust notice + /privacy/ link": len(g2_memory) == 1 and all(x_ in g2_memory[0] for x_ in (
-            "<b>Free, up to 100/day per wallet (keyless)</b> on MCP and <code>POST /v1/memory/*</code> (20 calls per minute)",
-            "<code>wallet_auth</code> (an EOA or ERC-1271 signature) or a 1-hour <code>wallet_session_token</code>",
-            "up to 200 items per wallet, notes up to 500 characters",
-            "$0.001 USDC each on Base via <code>POST /v1/x402/remember</code> and <code>POST /v1/x402/what-changed-since</code> (60 calls per minute, no daily cap)",
-            "<code>forget</code> is always free", f"<span data-trust-notice>{html.escape(g2_trust)}</span>", '(<a href="../privacy/">Privacy</a>)')),
-        "/mcp/ tools: heading + 16 tools in tools/list order + alias": bool(g2_list) and g2_list.group(1) == g2_doc
-            and re.findall(r"<li><code>([a-z_]+)</code>", g2_list.group(2)) == g2_tools
-            and "<li><code>who_controls</code> (alias <code>pacta_who_controls_contract</code>)</li>" in g2_list.group(2),
-        "/mcp/ free tiers + 7 x402 rows (2 paid memory doors, payer == wallet, free doors POST /v1/memory/* and MCP)":
+        "shared constants": B2AV.REMOTE_TOOLS == g2_tools and B2AV.LLMS_REMOTE_TOOLS == g2_tools
+            and B2AV.REMOTE_TOOLS_DOC == B2AV.LLMS_REMOTE_TOOLS_DOC == B2AV.STDIO_TOOLS_DOC == g2_doc
+            and sorted(B2AV.ACCEPTED_ALIASES) == g2_aliases and not set(g2_aliases) & set(g2_tools)
+            and (B2AV.WHO_CONTROLS_TOOL, tuple(B2AV.WHO_CONTROLS_ALIASES)) == ("pacta_inspect_controls", ("who_controls", "pacta_who_controls_contract"))
+            and (B2AV.TRACE_TOOL, B2AV.TRACE_ALIAS) == ("pacta_trace_dependencies", "trace_dependencies")
+            and B2AV.FREE_DAILY_QUOTA == B2AV.FREE_X402_DAILY_QUOTA == 100 and B2AV.MCP_VERSION == "0.1.9"
+            and not [n_ for n_ in dir(B2AV) if re.match(r"(?:LLMS_)?(?:WALLET_MEMORY|X402_MEMORY)|LLMS_WALLET", n_)],
+        "/mcp/ badge": g2_mcp.count('data-mcp-tier>11 MCP tools · 100/day free, no key</span>') == 1,
+        "/mcp/ tools: heading + 11 tools in tools/list order": bool(g2_list) and g2_list.group(1) == g2_doc
+            and re.findall(r"<li><code>([a-z_0-9]+)</code>", g2_list.group(2)) == g2_tools,
+        "/mcp/: no wallet-memory lede": "data-mcp-memory" not in g2_mcp,
+        "/mcp/ free tier: one 100/day tier, no paid overflow on pacta_inspect_controls / pacta_trace_dependencies":
             f"<p>{html.escape(B2AV.FREE_TIER_DOC)}</p>" in g2_mcp and all(x_ in B2AV.FREE_TIER_DOC for x_ in (
-                "who_controls (GET /v1/check): Free, up to 100/day (keyless), with no paid overflow",
-                "pacta_check_preflight: Free, up to 50/day (keyless); $0.01 USDC via x402 above daily allowance",
+                "pacta_inspect_controls (GET /v1/check) and pacta_trace_dependencies (GET /v1/trace-dependencies): Free, up to 100/day (keyless) each, with no paid overflow",
+                "pre-flight (GET /v1/check/preflight): Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance",
                 "pacta_scan_wallet_exposure: Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance",
-                "pacta_verdict: Free, up to 100/day (keyless); $0.02 USDC via x402 above daily allowance",
-                "pacta_dossier: Free, up to 100/day (keyless); $0.05 USDC via x402 above daily allowance",
-                "remember and what_changed_since: Free, up to 100/day per wallet (keyless), 20 calls / minute", "$0.001 USDC per call (60 calls / minute)",
-                "forget is always free"))
+                "pacta_get_verdict: Free, up to 100/day (keyless); $0.02 USDC via x402 above daily allowance",
+                "pacta_get_dossier: Free, up to 100/day (keyless); $0.05 USDC via x402 above daily allowance"))
             and [(p_, u_) for p_, u_, _ in g2_rows] == [("/v1/x402/verdict", "0.02"), ("/v1/x402/dossier", "0.05"), ("/v1/x402/wallet-exposure", "0.05"),
-                                                      ("/v1/x402/calldata-sim", "0.25"), ("/v1/x402/deep-scan", "9.00"), ("/v1/x402/remember", "0.001"),
-                                                      ("/v1/x402/what-changed-since", "0.001")]
-            and all("The payer must be the wallet" in w_ and f"the free doors are POST /v1/memory/{p_.rsplit('/', 1)[1]} and MCP" in w_ for p_, _, w_ in g2_rows[5:]),
-        "home: how it works (agents) + AI agents card + free plan + x402 strip (5 routes)": all(x_ in home for x_ in (
-            "16 remote tools: 11 read-only inspection tools (among them <code>who_controls</code>, Free, up to 100/day (keyless), and <code>trace_dependencies</code>, free)",
-            "+ 3 wallet-memory tools (<code>remember</code>, <code>what_changed_since</code> and <code>forget</code>: Free, up to 100/day per wallet (keyless), 20 calls / minute, "
-            "then $0.001 USDC a call over x402; <code>forget</code> is always free) + 2 opt-in request tools.</p>",
-            '<p class="s" style="margin-top:12px" data-agents-mcp>Remote MCP (11 read-only + 3 wallet-memory + 2 request tools) · free daily tiers + wallet memory (20/min, 100/day per wallet)</p>',
-            "<li>Preflight: Free, up to 50/day (keyless); verdict, dossier, wallet-exposure: Free, up to 100/day (keyless) each; x402 only above the allowance</li>",
-            "<small>Preflight: Free, up to 50/day (keyless), then $0.01 a call; the price applies only above the daily allowance</small>"))
-            and home.count('data-x402-route="') == 5 and home.count("data-hiw-mcp>") == 1 and home.count("data-agents-mcp>") == 1,
-        "wallet memory leads with its purpose (llms.txt, llms-full.txt, /llms/, /mcp/), then its doors and prices":
-            B2AV.WALLET_MEMORY_PURPOSE == g2_purpose
-            and B2AV.LLMS_WALLET_MEMORY_DOC.startswith("Wallet memory (remember, what_changed_since, forget): " + g2_purpose + " Free, up to 100/day per wallet (keyless) over MCP and POST ")
-            and all(x_.count("- " + B2AV.LLMS_WALLET_MEMORY_DOC + "\n") == 1 for x_ in (g2_llms, g2_full))
-            and html.escape(B2AV.LLMS_WALLET_MEMORY_DOC, quote=False) in g2_llms_html
-            and len(g2_memory) == 1 and g2_memory[0].startswith('<b>Wallet memory</b> (<code>remember</code>, <code>what_changed_since</code>, '
-                                                              '<code>forget</code>): ' + html.escape(g2_purpose) + " <b>Free, up to 100/day per wallet (keyless)</b> on MCP and "),
-        "/about/, /methodology/, /terms/: 50 free pre-flight and 100 free wallet-exposure calls a day; /terms/ wording":
-            all(read(f_).count(html.escape(BS.FREE_FIRST_LINE, quote=True)) == 1 for f_ in ("docs/about/index.html", "docs/methodology/index.html"))
-            and read("docs/terms/index.html").count("public documentation. Every scorecard, public JSON feed and remote MCP read tool stays free; "
-                                                    + html.escape(BS.FREE_FIRST_LINE, quote=True)) == 1,
-        "/request/ + 404": html.escape(BS.FREE_FIRST_LINE, quote=True) in req_page
-            and "<li>Preflight: Free, up to 50/day (keyless); verdict, dossier, wallet-exposure: Free, up to 100/day (keyless) each; x402 only above the allowance</li>" in req_page
-            and f"<p>16 MCP tools ({g2_doc}) over Streamable HTTP, zero install" in read("docs/404.html"),
-        "llms.txt + llms-full.txt: alias note, trace + memory bullets right below who-controls, paid memory doors in the x402 section":
-            all(f"{', '.join(g2_tools)} (who_controls also answers as pacta_who_controls_contract)." in x_
-                and g2_below(x_, B2AV.LLMS_WHO_CONTROLS_DOC, [B2AV.LLMS_TRACE_DEPENDENCIES_DOC, B2AV.LLMS_WALLET_MEMORY_DOC]) and g2_trust in x_
-                for x_ in (g2_llms, g2_full))
-            and B2AV.LLMS_WALLET_MEMORY_DOC.endswith(" " + g2_trust)
-            and ("- " + B2AV.LLMS_X402_MEMORY_DOC) in g2_section(g2_llms, "## x402 API (live for AI agents & programmatic callers)").splitlines()
-            and ("- " + B2AV.LLMS_X402_MEMORY_DOC) in g2_section(g2_full, next((l_ for l_ in g2_full.splitlines() if l_.startswith("## x402 micropayments (")), "-")).splitlines()
-            and all(x_ in B2AV.LLMS_X402_MEMORY_DOC for x_ in ("/v1/x402/remember $0.001", "/v1/x402/what-changed-since $0.001", "the payer must be the wallet"))
-            and html.escape(g2_trust, quote=False) in g2_llms_html,
-        "smithery.yaml: remote comment (16 tools) + x402Url description; runtime / commandFunction / exampleConfig kept":
+                                                      ("/v1/x402/calldata-sim", "0.25"), ("/v1/x402/deep-scan", "9.00")],
+        "/, /request/, 404 and the shared pricing line: 10 + 1 tools, 100/day each":
+            '<p class="s" style="margin-top:12px" data-agents-mcp>Remote MCP (10 read-only + 1 request tool) · free daily tier (100/day, no key)</p>' in home
+            and all("<li>Preflight, verdict, dossier and wallet-exposure: Free, up to 100/day (keyless) each; x402 only above the allowance</li>" in x_
+                    for x_ in (home, req_page))
+            and all("<small>Preflight: Free, up to 100/day (keyless), then $0.01 a call; the price applies only above the daily allowance</small>" in x_
+                    for x_ in (home, req_page))
+            and "Free, up to 100/day (keyless) each" in BS.FREE_FIRST_LINE and "50" not in BS.FREE_FIRST_LINE
+            and f"<p>11 MCP tools ({g2_doc}) over Streamable HTTP, zero install" in read("docs/404.html"),
+        "llms.txt, llms-full.txt, /llms/: the 11 tools + alias note, then the who-controls and dependency-trace bullets":
+            all(f"{', '.join(g2_tools)}" in x_ and B2AV.LLMS_REMOTE_ALIAS_NOTE in x_
+                and g2_below(x_, B2AV.LLMS_WHO_CONTROLS_DOC, [B2AV.LLMS_TRACE_DEPENDENCIES_DOC]) for x_ in (g2_llms, g2_full))
+            and all(html.escape(x_, quote=False) in g2_llms_html for x_ in (B2AV.LLMS_WHO_CONTROLS_DOC, B2AV.LLMS_TRACE_DEPENDENCIES_DOC, B2AV.LLMS_REMOTE_ALIAS_NOTE))
+            and "100 calls per caller per UTC day" in B2AV.LLMS_WHO_CONTROLS_DOC and "100 calls per caller per UTC day" in B2AV.LLMS_TRACE_DEPENDENCIES_DOC,
+        "smithery.yaml: remote comment (11 core DeFi tools) + x402Url description; runtime / commandFunction / exampleConfig kept":
             "#   1. Remote (zero install, preferred): Streamable HTTP at https://api.pacta.wtf/mcp (io.github.Fractal-Neurons/pacta)\n"
-            "#      (16 tools: 11 read-only inspection tools led by pacta_lookup_protocol, who_controls and trace_dependencies + 3 wallet-memory tools\n"
-            "#      remember, what_changed_since, forget + 2 opt-in request tools request_feature, pacta_submit_request; free read and wallet-memory tiers,\n"
-            "#      no API key; $0.001 USDC paid memory overflow on Base; forget always free). Register it as an external\n" in g2_smithery
-            and "Scans are free; pre-flight checks include 50 free calls per caller per UTC day, then $0.01 USDC per call via x402 on Base. "
-                "Empty string = static-feed tools only." in g2_smithery
+            "#      (11 core DeFi tools = 10 read-only inspection tools led by pacta_lookup_protocol, pacta_inspect_controls,\n" in g2_smithery
+            and "Includes 100 free keyless calls per caller per UTC day (no API key, no wallet)" in g2_smithery
             and all(x_ in g2_smithery for x_ in ("runtime: container", "commandFunction:", "exampleConfig:")),
-        "mcp.json + agent.json + SKILL.md": all(json.loads(read(f))["transport"]["tools"] == g2_tools and json.loads(read(f))["toolSummary"]["remote"] == g2_doc
+        "mcp.json + agent.json + SKILL.md": all(json.loads(read(f))["transport"]["tools"] == g2_tools
+                                                and json.loads(read(f))["toolSummary"]["remote"] == B2AV.TOOL_SUMMARY_DOC
+                                                and json.loads(read(f))["toolSummary"]["acceptedAliases"] == B2AV.ACCEPTED_ALIASES
                                                 for f in ("docs/mcp.json", "docs/.well-known/mcp.json"))
             and all(json.loads(read(f))["pricing"]["note"] == B2AV.FREE_LAUNCH_NOTE for f in ("docs/agent.json", "docs/.well-known/agent.json"))
-            and "/v1/check/wallet-exposure: Free, up to 100/day (keyless)" in B2AV.FREE_LAUNCH_NOTE and "wallet-memory doors /v1/x402/remember and /v1/x402/what-changed-since" in B2AV.FREE_LAUNCH_NOTE
-            and B2AV.FREE_TIER_DOC in read("docs/SKILL.md") and ", ".join(f"`{n_}`" for n_ in g2_tools) in read("docs/SKILL.md")
-            and "/v1/check/wallet-exposure` (Free, up to 100/day (keyless)" in read("docs/SKILL.md"),
+            and "/v1/check/wallet-exposure" in B2AV.FREE_LAUNCH_NOTE and "up to 100 free calls" in B2AV.FREE_LAUNCH_NOTE
+            and all(f"`{n_}`" in read("docs/SKILL.md") for n_ in g2_tools) and 'version: "0.1.9"' in read("docs/SKILL.md"),
+        "0 dropped strings (wallet memory, $0.001 doors, 50/day, workers.dev, 16 / 11 + 3 + 2 / 14 + 2 counts) on the discovery surfaces":
+            not any(g2_stale.values()),
+        "0 '50/day' / '50 free' / metered_50 in any built text file (the Base Mini-App's tag reads the shared 100/day quota)":
+            not g2_q50 and f'<span class="ma-free-tag mono">{B2AV.FREE_DAILY_QUOTA} free / day · no key</span>' in read("docs/miniapp/index.html"),
     }
-    check("Discovery copy: /, /mcp/, llms.txt, /llms/, llms-full.txt, smithery.yaml (+ SKILL.md, mcp.json, agent.json, /request/, 404) state 16 remote "
-          "tools (11 + 3 + 2, tools/list order), 100/day + 50/day free tiers, wallet memory 20/min + 100/day per wallet, 2 x $0.001 paid memory doors, "
-          "the 316-character trust notice; 0 stale 7 + 1 strings",
-          all(g2.values()), f"{[k for k, v in g2.items() if not v]} stale {({k: v for k, v in g2_stale.items() if v})}")
+    check("Discovery copy: /, /mcp/, llms.txt, /llms/, llms-full.txt, smithery.yaml (+ SKILL.md, mcp.json, agent.json, /request/, 404, README, "
+          "OpenAPI, server.json) state the 11 listed MCP tools (10 + 1, tools/list order, earlier names as tools/call aliases), one 100/day free "
+          "keyless tier, the five x402 doors; 0 wallet-memory, $0.001, 50/day or workers.dev strings",
+          all(g2.values()), f"{[k for k, v in g2.items() if not v]} stale {({k: v for k, v in g2_stale.items() if v})} 50-per-day {g2_q50}")
 
     bounty = read("docs/bounties/index.html")
     bd = BS.load_bounties()
@@ -4712,7 +4701,7 @@ def main(argv=None):
     pp["S01 (demo): /demos/swapio-x402/ meta CSP before any <script>: script-src 'self' + the sha256 of its single inline script (recomputed here), style-src 'unsafe-inline' (inline style attributes), connect-src self + the first-party beacon Worker; no frame-ancestors"] = (
         len(demo_inl) == 1 and demo_.count('http-equiv="Content-Security-Policy"') == 1 and demo_.find(demo_csp.group(0)) < demo_.find("<script")
         and demo_src.get("script-src") == ["'self'", "'sha256-" + base64.b64encode(hashlib.sha256(demo_inl[0].encode("utf-8")).digest()).decode() + "'"]
-        and demo_src.get("default-src") == ["'self'"] and demo_src.get("connect-src") == ["'self'", "https://pacta-x402.pacta.workers.dev"]
+        and demo_src.get("default-src") == ["'self'"] and demo_src.get("connect-src") == ["'self'", "https://api.pacta.wtf"]
         and demo_src.get("object-src") == ["'none'"] and "frame-ancestors" not in demo_csp.group(1)
         and not re.search(r'<[^>]+\son[a-z]+=', demo_) and not re.search(r'(?:src|href)="(?:https?:)?//(?!pacta\.wtf)[^"]*"[^>]*>', re.sub(r"<a\b[^>]*>", "", demo_.split("<body")[0])))
     check("PP2: website, accessibility & trust polish v2 (V06 dossier + free path, F03 radar truth, F02 inspector sync, F04/F06 freshness + timeout, F05 repro, S02, V07, A01 contrast / copy / h1 / links, V02 nav + MCP, icons, referrer, feeds, JSON-LD)",
@@ -4774,8 +4763,9 @@ def main(argv=None):
             for a_, b_ in (("agent.json", ".well-known/agent.json"), ("mcp.json", ".well-known/mcp.json"), ("openapi.json", "api/v1/openapi.json")))
         and oa_.get("openapi") == "3.1.0" and len(oa_.get("paths", {})) >= 10
         # LW-01-R2: the snapshot is the Worker's answer on its canonical host https://api.pacta.wtf (tools/sync_openapi.py ORIGIN), which lists
-        # that host first, then the custom domain, then the direct Workers origin (Worker 3d92dd59 openapi servers)
-        and [s_.get("url") for s_ in oa_.get("servers", [])] == ["https://api.pacta.wtf", "https://pacta.fractalneurons.com", WORKERS_API_])
+        # that host first, then the custom domain (2 Dec 2026: the direct Workers origin left the servers list)
+        and [s_.get("url") for s_ in oa_.get("servers", [])] == ["https://api.pacta.wtf", "https://pacta.fractalneurons.com"]
+        and "workers.dev" not in read("docs/api/v1/openapi.json"))
     rendered_ = "".join(pages.values())
     e3["0 'npx @pacta/mcp-server' / 'npx -y @pacta' install commands and 0 third-party list star counts (97.8k, awesome-mcp-servers) in any rendered page"] = (
         # v4 (M4 trust strip): the merged awesome-mcp-servers listing is linked by its PR (#19455), never as a star count
@@ -4925,7 +4915,8 @@ def main(argv=None):
         and 'curl -s "https://api.pacta.wtf/v1/check/preflight' in read("README.md"))
     v1["P1 attribution never blocks a call: CALLER_FIELDS_DOC / SKILL.md / MCP README ask for zero caller survey fields (no caller_agent / requester_role / caller_purpose)"] = (
         "no caller name, role or purpose" in B2AV1.CALLER_FIELDS_DOC and "-32602" not in B2AV1.CALLER_FIELDS_DOC
-        and B2AV1.CALLER_FIELDS_DOC in read("docs/SKILL.md")
+        and B2AV1.CALLER_FIELDS_DOC in read("docs/llms.txt") and "require no API key, no account, and no caller identity metadata" in read("docs/SKILL.md")
+        and not re.search(r"caller_agent|requester_role|caller_purpose", read("docs/SKILL.md"))
         and skill_copy_ok(read("docs/SKILL.md"), read("packages/mcp-server/SKILL.md"), read("packages/mcp-server/package.json")) and "Free-tier caller fields" not in read("packages/mcp-server/README.md")
         and "required on every gateway tool" not in read("packages/mcp-server/README.md"))
     wd_bad = []
@@ -5079,7 +5070,7 @@ def main(argv=None):
     check("Wave 4 Batch 1 + Batch 2 (24 places) won / open at snapshot: 0 disagreement between /bounties/, Issue #158's open-slots line, "
           "catalogue-targets-batch1.json + batch2.json and the merged bounties/wave-4/catalogue/*.json entries (the issue may lag them only "
           "by merges after its last update, each named with its merge time); every won slot links its merged pull request; "
-          "llms.txt / llms-full.txt / SKILL.md bounty line = each issue's pool",
+          "llms.txt / llms-full.txt bounty line = each issue's pool (SKILL.md: the bounties pointer)",
           len(rows_w4) == len(tgt_w4) == 24 and open_m_w4 is not None and int(open_m_w4.group(2)) == 24
           and set(merged_w4) <= set(tgt_w4)
           and all(m_["slot_id"] == s_ and m_["chain"] == tgt_w4[s_]["chain"] and m_["contract_address"] == tgt_w4[s_]["contract_address"]
@@ -5100,7 +5091,7 @@ def main(argv=None):
           and all(p_ is not None for p_ in pools_w4.values())
           and all(f"issue #{k_} {lbl_}, {pools_w4[k_].group(1)};" in doc_w4
                   for k_, lbl_ in (("158", "Observed Catalogue"), ("159", "Control-Plane Watch"), ("161", "Documents Changed")))
-          and all(doc_w4 in read(f_) for f_ in ("docs/llms.txt", "docs/llms-full.txt", "docs/SKILL.md")),
+          and all(doc_w4 in read(f_) for f_ in ("docs/llms.txt", "docs/llms-full.txt")) and PKG_SKILL_BOUNTIES in read("docs/SKILL.md"),
           f"won {len(page_won_w4)} (merged entries {len(merged_w4)}, PR links {len(BS_w4.WAVE4_WON_PR)}); open {sorted(page_open_w4)}; "
           f"issue open {iss_open_w4}; merged after the issue's last update {sorted(ahead_w4)}; "
           f"issue-side notes (quoted in the verbatim snapshot label): {w4_['issue_notes']}")

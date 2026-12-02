@@ -8,11 +8,11 @@
    "address": "0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14",
    "kind": "externally owned account",
    "label": "Pacta Treasury",
-   "use": "Pacta treasury (an externally owned account, not a smart-contract wallet): the payTo of every /v1/x402/* route and of the $0.01 overflow, the $9 Full Wallet & Safe Exposure Report checkout (https://pacta.wtf/scan/#checkout), and Option B direct on-chain settlement of engagements by arrangement (Option A is a formal commercial invoice)."
+   "use": "Pacta treasury (an externally owned account, not a contract account): the payTo of every /v1/x402/* route and of the $0.01 overflow above daily allowance, the $9 Full Portfolio Exposure Report checkout (https://pacta.wtf/scan/#checkout), and Option B direct on-chain settlement of engagements by arrangement (Option A is a formal commercial invoice)."
   }
  },
  "authentication": {
-  "notes": "No API key and no account. The free daily tier needs no wallet; the five /v1/x402/* routes, the two $0.001 wallet-memory doors and calls over the daily quota are paid in Base USDC via x402 (v1 X-PAYMENT or v2 PAYMENT-SIGNATURE).",
+  "notes": "No API key and no account. The 100/day free keyless tier needs no wallet; the five /v1/x402/* routes and calls above the daily allowance are paid in Base USDC via x402 (v1 X-PAYMENT or v2 PAYMENT-SIGNATURE).",
   "schemes": [
    "none"
   ]
@@ -30,11 +30,12 @@
   "application/json",
   "text/markdown"
  ],
- "description": "Free pre-execution contract and governance safety API for AI agents (free daily tier, no API key; deep x402 routes paid in Base USDC): who can upgrade, pause or blacklist a contract, how fast, pinned to a block hash. Plus block-pinned DeFi control-plane records, live governance proposals and a timelock radar. Remote MCP and OpenAPI 3.1; x402 v1 + v2 ready.",
+ "description": "Block-pinned EVM contract control-plane, Gnosis Safe multisig, timelock delay, and dependency inspection API for AI agents (100/day free keyless tier, no API key; five deep /v1/x402/* routes paid in Base USDC): who can upgrade, pause, mint or blacklist a contract, how fast, pinned to a canonical block hash across 324 Ethereum & Base DeFi protocols (189 Base-EAS-attested). Remote Streamable HTTP MCP and OpenAPI 3.1; x402 v1 + v2 ready.",
  "documentationUrl": "https://pacta.wtf/llms-full.txt",
  "endpoints": {
   "bounties": "https://pacta.wtf/bounties/",
   "curators": "https://pacta.wtf/curators/",
+  "dossier": "https://api.pacta.wtf/v1/check/dossier",
   "feeds": {
    "/.well-known/agent.json": "https://pacta.wtf/.well-known/agent.json",
    "/.well-known/mcp.json": "https://pacta.wtf/.well-known/mcp.json",
@@ -57,7 +58,10 @@
   "protocols": "https://pacta.wtf/protocols/",
   "requests": "https://api.pacta.wtf/v1/requests",
   "skill": "https://pacta.wtf/SKILL.md",
+  "trace_dependencies": "https://api.pacta.wtf/v1/trace-dependencies",
+  "verdict": "https://api.pacta.wtf/v1/check/verdict",
   "wallet_exposure": "https://api.pacta.wtf/v1/check/wallet-exposure",
+  "who_controls": "https://api.pacta.wtf/v1/check",
   "x402_gateway": "https://api.pacta.wtf"
  },
  "iconUrl": "https://pacta.wtf/favicon.png",
@@ -66,12 +70,12 @@
   "apiKey": false,
   "mode": "free_read",
   "modes": {
-   "/v1/check/preflight": "metered_50_per_day_then_x402_0.01",
-   "/v1/check/wallet-exposure": "metered_50_per_day_then_x402_0.01",
+   "/v1/check/preflight": "metered_100_per_day_then_x402_0.01",
+   "/v1/check/wallet-exposure": "metered_100_per_day_then_x402_0.01",
    "/v1/x402/*": "x402_paid",
    "reads": "free_read"
   },
-  "note": "No API key. Free first: who_controls (GET /v1/check): Free, up to 100/day (keyless); /v1/check/preflight: Free, up to 50/day (keyless); $0.01 USDC via x402 above daily allowance; /v1/check/wallet-exposure: Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance; /v1/x402/verdict, /v1/x402/dossier and /v1/x402/wallet-exposure: Free, up to 100/day (keyless) each, then $0.02, $0.05 and $0.05 USDC via x402. Only /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) charge from the first call. The two wallet-memory doors /v1/x402/remember and /v1/x402/what-changed-since cost $0.001 USDC per call. Every x402 payment is USDC on Base to the Pacta Treasury EOA 0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14 (x402 v1 X-PAYMENT or v2 PAYMENT-SIGNATURE). Every other route (protocol lookup, control-plane, timelock-op and proposal-diff scans, live-timelocks briefs, dependency trace, samples and the other remote MCP read tools) is free at $0.00 (60 requests / minute per caller); wallet memory is free at 20 calls / minute and 100 calls / day per wallet, and forget is always free.",
+  "note": "No API key. Free first: GET /v1/check (pacta_inspect_controls / who_controls), GET /v1/trace-dependencies (pacta_trace_dependencies), /v1/check/preflight, /v1/check/wallet-exposure, /v1/check/verdict and /v1/check/dossier each include up to 100 free calls per caller per UTC day (keyless, no wallet); above daily allowance, preflight and wallet-exposure are $0.01 USDC via x402, and /v1/x402/verdict ($0.02), /v1/x402/dossier ($0.05) and /v1/x402/wallet-exposure ($0.05) settle per call. Only /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) charge from the first call. Every x402 payment is Base USDC to the Pacta Treasury EOA 0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14 (x402 v1 X-PAYMENT or v2 PAYMENT-SIGNATURE). Every other route (protocol lookup, control-plane, timelock-op and proposal-diff scans, live-timelocks briefs, static feeds and remote MCP read tools) is $0.00 (60 requests / minute per caller).",
   "priceUsd": "0.00",
   "rateLimitPerMinute": 60,
   "wallet": false
@@ -83,7 +87,7 @@
  },
  "skills": [
   {
-   "description": "Resolve a protocol or token name (Aave, Ethena, USDe, Moonwell, kUSD, ...) to Pacta's verified record and the checksummed contract to check next. Free, in memory, every pricing mode.",
+   "description": "Resolve a protocol or token name (Aave, Ethena, USDe, Moonwell, kUSD, ...) to Pacta's block-pinned record across 324 Ethereum & Base protocols (189 Base-EAS-attested) and the checksummed contract to inspect next. Free, in memory, 0 RPC calls.",
    "examples": [
     "GET https://api.pacta.wtf/v1/protocols/lookup?q=ethena",
     "MCP tool pacta_lookup_protocol {\"query\": \"USDe\"}"
@@ -99,27 +103,27 @@
    "tags": [
     "lookup",
     "discovery",
-    "agent-safety",
+    "defi",
     "free"
    ]
   },
   {
-   "description": "Before approving, depositing into or calling a contract: who controls it (EOA, Safe, timelock, nobody), how fast it can change, and whether it can pause, blacklist or upgrade. Free, one call.",
+   "description": "Before approving, depositing into or calling a contract: read raw block-pinned chain facts (EIP-1967 proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors) confirmed across two independent RPC providers, or fetch a deterministic 0-100 riskScore and A-F grade. 100/day free keyless.",
    "examples": [
-    "GET https://api.pacta.wtf/v1/check/preflight?chain=base&address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-    "MCP tool pacta_check_preflight {\"chain\": \"ethereum\", \"address\": \"0x...\"}"
+    "GET https://api.pacta.wtf/v1/check?chain=base&address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "MCP tool pacta_inspect_controls {\"chain\": \"ethereum\", \"address\": \"0x...\"}"
    ],
-   "id": "contract-preflight",
+   "id": "contract-controls",
    "inputModes": [
     "application/json"
    ],
-   "name": "Pre-execution contract check",
+   "name": "Block-pinned contract control-plane inspection",
    "outputModes": [
     "application/json"
    ],
    "tags": [
-    "preflight",
-    "agent-safety",
+    "control-plane",
+    "pre-execution",
     "proxy",
     "timelock",
     "multisig",
@@ -127,39 +131,62 @@
    ]
   },
   {
-   "description": "Read-only Multicall3 balanceOf + Safe custody scan across Ethereum & Base indexed DeFi protocols: portfolio risk score, shortest exit window, aligned vs flagged breakdown, and cross-position contagion.",
+   "description": "Trace the collateral tokens, minters, price oracles, and bridge verifiers an Ethereum or Base vault, lending market, or token depends on (depth 1..3), each link citing its contract and pinned block. 100/day free keyless.",
    "examples": [
-    "GET https://api.pacta.wtf/v1/check/wallet-exposure?address=0x...",
+    "GET https://api.pacta.wtf/v1/trace-dependencies?chain=ethereum&address=0x...&depth=2",
+    "MCP tool pacta_trace_dependencies {\"chain\": \"ethereum\", \"address\": \"0x...\", \"depth\": 2}"
+   ],
+   "id": "dependency-trace",
+   "inputModes": [
+    "application/json"
+   ],
+   "name": "Multi-hop vault, market & token dependency trace",
+   "outputModes": [
+    "application/json"
+   ],
+   "tags": [
+    "dependencies",
+    "oracle",
+    "collateral",
+    "bridge",
+    "defi",
+    "free"
+   ]
+  },
+  {
+   "description": "Read-only Multicall3 balanceOf + Gnosis Safe account custody scan across 324 Ethereum & Base indexed DeFi protocols: portfolio riskScore, shortest timelock exit window vs Safe threshold signing latency, Aligned vs Delta breakdown, and cross-position Safe signer overlap. 100/day free keyless.",
+   "examples": [
+    "POST https://api.pacta.wtf/v1/check/wallet-exposure {\"address\": \"0x...\", \"chain\": \"all\"}",
     "MCP tool pacta_scan_wallet_exposure {\"address\": \"0x...\", \"chain\": \"all\"}"
    ],
    "id": "wallet-exposure",
    "inputModes": [
     "application/json"
    ],
-   "name": "Wallet & Safe DeFi control-plane exposure scan",
+   "name": "Wallet & Gnosis Safe DeFi control-plane exposure scan",
    "outputModes": [
     "application/json"
    ],
    "tags": [
     "wallet",
-    "safe",
+    "gnosis-multisig",
     "portfolio",
     "multicall3",
-    "agent-safety",
+    "defi",
     "free"
    ]
   },
   {
-   "description": "Who can upgrade, pause, mint or change delays for a DeFi protocol, at a canonical block, with a cast reproduction.",
+   "description": "Who can upgrade, pause, mint or change delays for an indexed DeFi protocol at a canonical block, with documented-vs-observed Aligned/Delta comparison, Base EAS attestation UIDs, and Foundry cast reproduction.",
    "examples": [
-    "Which address can upgrade Ethena's minting contract and with what delay?",
-    "Fetch https://pacta.wtf/api/v1/index.json and list parameter deltas."
+    "GET https://api.pacta.wtf/v1/check/dossier?slug=aave-v3-gho",
+    "Fetch https://pacta.wtf/api/v1/index.json and filter parameter_delta records."
    ],
    "id": "control-plane-lookup",
    "inputModes": [
     "application/json"
    ],
-   "name": "Control-plane lookup",
+   "name": "Protocol control-plane dossier & EAS attestations",
    "outputModes": [
     "application/json"
    ],
@@ -168,20 +195,20 @@
     "governance",
     "timelock",
     "proxy-admin",
-    "risk"
+    "eas"
    ]
   },
   {
-   "description": "For a live Aave / Euler / Morpho / Sky onboarding proposal, return the block-pinned control-plane observations and Sentinel predicates.",
+   "description": "For a tracked Aave / Euler / Morpho / Sky governance proposal, return block-pinned control-plane observations and live pinned-vs-current diffs.",
    "examples": [
-    "Fetch https://pacta.wtf/api/v1/proposals.json and summarise aave-25128.",
-    "Fetch https://pacta.wtf/api/v1/proposals.json and summarise aave-25499."
+    "MCP tool pacta_diff_proposal {\"forum\": \"aave\", \"topicId\": 25128}",
+    "Fetch https://pacta.wtf/api/v1/proposals.json."
    ],
    "id": "collateral-diligence",
    "inputModes": [
     "application/json"
    ],
-   "name": "Collateral onboarding diligence",
+   "name": "Governance proposal control-plane diff",
    "outputModes": [
     "application/json"
    ],
@@ -195,15 +222,16 @@
    ]
   },
   {
-   "description": "Pending timelock operations and their on-chain ETAs.",
+   "description": "Pending TimelockController operations and their live on-chain execution ETAs.",
    "examples": [
+    "GET https://api.pacta.wtf/v1/briefs/live-timelocks",
     "Fetch https://pacta.wtf/api/v1/radar.json."
    ],
    "id": "timelock-radar",
    "inputModes": [
     "application/json"
    ],
-   "name": "Queued timelock radar",
+   "name": "Queued timelock operations radar",
    "outputModes": [
     "application/json"
    ],
@@ -213,43 +241,43 @@
    ]
   },
   {
-   "description": "When a lookup misses or a pre-flight target is unindexed (coverage_gap_hint), queue or upvote a coverage / feature request with the user's consent: pacta_submit_request or POST /v1/requests. Free, 5 per hour, never opens a GitHub issue; contact details only on explicit request and never published.",
+   "description": "When a lookup misses or a target is unindexed (coverage_gap_hint), queue or upvote a coverage or feature request with the user's consent: pacta_submit_request or POST /v1/requests. Free, 5 per hour, never opens a GitHub issue.",
    "examples": [
-    "MCP tool pacta_submit_request {\"request_type\": \"missing_protocol\", \"target_subject\": \"pendle-v2\", ...}",
+    "MCP tool pacta_submit_request {\"request_type\": \"missing_protocol\", \"target_subject\": \"pendle-v2\", \"requested_capability\": \"Index Pendle V2 router and market factory on Ethereum\", \"urgency_track\": \"community_queue_free\"}",
     "POST https://api.pacta.wtf/v1/requests"
    ],
    "id": "coverage-request",
    "inputModes": [
     "application/json"
    ],
-   "name": "Opt-in coverage / feature request",
+   "name": "Opt-in protocol / chain coverage request",
    "outputModes": [
     "application/json"
    ],
    "tags": [
-    "demand",
+    "request",
     "coverage",
-    "opt-in",
     "free"
    ]
   },
   {
-   "description": "Replay any record with eth_call / cast at its pinned block and compare the canonical block hash.",
+   "description": "Check batch Merkle roots and schema UID 0x7ff485bc1159dff3c70eefcb9dff2d65be990301760c2d53799e5a45e3badf83 anchored on Base Mainnet PactaCommitmentRegistry 0x35D21Bb4Df6586FE7759b5e57263ffeB3e1fd872.",
    "examples": [
-    "cast call <target> \"getMinDelay()\" --block <N> --rpc-url $ETH_RPC_URL"
+    "Inspect Base EAS schema 0x7ff485bc1159dff3c70eefcb9dff2d65be990301760c2d53799e5a45e3badf83."
    ],
-   "id": "verify-onchain",
+   "id": "attestation-anchoring",
    "inputModes": [
-    "text/plain"
+    "application/json"
    ],
-   "name": "Reproduce a value",
+   "name": "Base EAS on-chain attestation anchoring",
    "outputModes": [
-    "text/plain"
+    "application/json"
    ],
    "tags": [
-    "verification",
-    "eip-1898",
-    "coding-agent"
+    "eas",
+    "base",
+    "merkle",
+    "anchoring"
    ]
   }
  ],
@@ -276,8 +304,8 @@
   "payTo": "0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14",
   "pricingMode": "per_route",
   "pricingModes": {
-   "/v1/check/preflight": "metered_50_per_day_then_x402_0.01",
-   "/v1/check/wallet-exposure": "metered_50_per_day_then_x402_0.01",
+   "/v1/check/preflight": "metered_100_per_day_then_x402_0.01",
+   "/v1/check/wallet-exposure": "metered_100_per_day_then_x402_0.01",
    "/v1/x402/*": "x402_paid",
    "reads": "free_read"
   },
@@ -286,7 +314,7 @@
     "afterFreeQuotaUsd": "0.01",
     "amount": "10000",
     "effectivePriceUsd": "0.00",
-    "freeDailyQuota": 50,
+    "freeDailyQuota": 100,
     "maxAmountRequired": "10000",
     "methods": [
      "GET",
@@ -294,7 +322,7 @@
     ],
     "path": "/v1/check/preflight",
     "priceUsd": "$0.01",
-    "pricingMode": "metered_50_per_day_then_x402_0.01",
+    "pricingMode": "metered_100_per_day_then_x402_0.01",
     "query": "chain=ethereum|base&address=0x…",
     "url": "https://api.pacta.wtf/v1/check/preflight"
    },
@@ -302,7 +330,7 @@
     "afterFreeQuotaUsd": "0.01",
     "amount": "10000",
     "effectivePriceUsd": "0.00",
-    "freeDailyQuota": 50,
+    "freeDailyQuota": 100,
     "maxAmountRequired": "10000",
     "methods": [
      "GET",
@@ -310,7 +338,7 @@
     ],
     "path": "/v1/check/wallet-exposure",
     "priceUsd": "$0.01",
-    "pricingMode": "metered_50_per_day_then_x402_0.01",
+    "pricingMode": "metered_100_per_day_then_x402_0.01",
     "query": "address=0x…&chain=ethereum|base|all",
     "url": "https://api.pacta.wtf/v1/check/wallet-exposure"
    },
@@ -373,7 +401,7 @@
   ],
   "scheme": "exact",
   "settlement": {
-   "note": "A settled call returns 200 with both PAYMENT-RESPONSE and X-PAYMENT-RESPONSE (base64 {success, transaction, network, payer}). That receipt is the facilitator's settlement assertion bound to the payer; the MCP client checks it against the signed authorization but does not look the transaction up on Base (onchainReceiptVerified: false).",
+   "note": "A settled call returns 200 with both PAYMENT-RESPONSE and X-PAYMENT-RESPONSE (base64 {success, transaction, network, payer}). That receipt is the facilitator's settlement assertion bound to the payer; the local stdio MCP client checks it against the signed authorization without looking the transaction up on Base.",
    "onchainReceiptVerified": false,
    "receiptHeaders": [
     "PAYMENT-RESPONSE",
@@ -400,7 +428,7 @@
    "requires": "receipt status 0x1 and canonical USDC (Base) Transfer(payer -> payTo) logs summing to at least the route price",
    "rpcMethod": "eth_getTransactionReceipt"
   },
-  "settlementGuardNote": "The gateway verifies every paid settlement on Base before releasing the product: eth_getTransactionReceipt must show status 0x1 and canonical USDC Transfer(payer -> payTo 0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14) logs summing to at least the route price, and each credited transaction is owned by one PactaLedgerDO Durable Object (tx:<txHash>), so it is never credited twice (402 replay_settlement_tx). Otherwise the product is withheld: 402 unconfirmed_or_reverted_settlement_tx / insufficient_onchain_usdc_transfer, or 502 settlement_rpc_unavailable when no Base RPC answers.",
+  "settlementGuardNote": "The gateway checks every paid settlement on Base before releasing the response: eth_getTransactionReceipt must show status 0x1 and canonical USDC Transfer(payer -> payTo 0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14) logs summing to at least the route price, and each credited transaction is owned by one PactaLedgerDO Durable Object (tx:<txHash>), so it is never credited twice (402 replay_settlement_tx).",
   "status": "live",
   "wire": {
    "v1": {
@@ -421,6 +449,55 @@
     "x402Version": 2
    }
   },
+  "x402Endpoints": [
+   {
+    "amount": "20000",
+    "freeDoor": "GET https://api.pacta.wtf/v1/check/verdict (100/day free keyless)",
+    "methods": [
+     "GET",
+     "POST"
+    ],
+    "path": "/v1/x402/verdict",
+    "priceUsd": "$0.02"
+   },
+   {
+    "amount": "50000",
+    "freeDoor": "GET https://api.pacta.wtf/v1/check/dossier (100/day free keyless)",
+    "methods": [
+     "GET",
+     "POST"
+    ],
+    "path": "/v1/x402/dossier",
+    "priceUsd": "$0.05"
+   },
+   {
+    "amount": "50000",
+    "freeDoor": "POST https://api.pacta.wtf/v1/check/wallet-exposure (100/day free keyless)",
+    "methods": [
+     "POST"
+    ],
+    "path": "/v1/x402/wallet-exposure",
+    "priceUsd": "$0.05"
+   },
+   {
+    "amount": "250000",
+    "freeDoor": null,
+    "methods": [
+     "POST"
+    ],
+    "path": "/v1/x402/calldata-sim",
+    "priceUsd": "$0.25"
+   },
+   {
+    "amount": "9000000",
+    "freeDoor": null,
+    "methods": [
+     "POST"
+    ],
+    "path": "/v1/x402/deep-scan",
+    "priceUsd": "$9.00"
+   }
+  ],
   "x402Version": 1,
   "x402Versions": [
    1,

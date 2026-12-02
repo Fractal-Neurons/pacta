@@ -6,6 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   PactaMcpServer, TOOL_DEFINITIONS, READ_ONLY_TOOLS, REQUEST_TOOLS, WHO_CONTROLS_TOOL, FEATURE_TOOL, PAID_TOOLS, TOOL_META, TOOL_ALIASES,
+  LISTED_TOOLS, LISTED_TOOL_NAMES, LISTED_HANDLER, LEGACY_TOOL_NAMES, EARLIER_TOOL_DEFINITIONS,
   PAYMENT_ARGUMENTS, CALLER_FIELDS, MCP_INSTRUCTIONS, X402_DEFAULTS, PAID_ROUTES, ALLOWED_PAY_TO, BASE_USDC, hasIpLiteral, canonicalToolName,
 } from "../src/server.mjs";
 import { CALLER } from "./helpers.mjs";
@@ -32,7 +33,6 @@ const NINE = ["xPaymentHeader", "paymentSignatureHeader", "x402Version", "payer"
 const b64 = (v) => Buffer.from(JSON.stringify(v), "utf8").toString("base64");
 const PRICE_ENDINGS = [
   "Free ($0.00) today: rate-limited, no wallet or payment required.",
-  "Free: 50 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.",
   "Free: 100 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.",
   "Free: 100 calls per caller per UTC day (no key, no payment), then $0.02 Base USDC per call via x402.",
   "Free: 100 calls per caller per UTC day (no key, no payment), then $0.05 Base USDC per call via x402.",
@@ -43,11 +43,48 @@ const PRICE_ENDINGS = [
   "Free in every pricing mode: 5 per hour.",
 ];
 
-test("H1: 16 tools, 0 of the 9 payment / caller fields in any inputSchema, 0 setup labels, pricing text last, buyer words first", () => {
-  assert.equal(TOOL_DEFINITIONS.length, 16);
-  assert.deepEqual(REQUEST_TOOLS.map((t) => t.name), ["request_feature", "pacta_submit_request"]);
+// the pricing sentence that ends each listed tool's description (MCP 0.1.9, the same text as the hosted remote MCP)
+const LISTED_ENDINGS = [
+  "Read-only in-memory catalog (0 RPC calls); free ($0.00, no API key, 60 req/min).",
+  "Read-only; free: 100 calls per caller per UTC day (no API key, no wallet).",
+  "Read-only compiled graph (0 live RPC calls); free: 100 calls per caller per UTC day (no API key, no wallet).",
+  "Read-only; free: 100 calls/day (no key), then $0.02 Base USDC via x402.",
+  "Read-only; free: 100 calls/day (no key), then $0.05 Base USDC via x402.",
+  "Read-only; free: 100 calls/day (no key), then $0.01 Base USDC via x402.",
+  "Read-only; free ($0.00, no API key, 60 req/min).",
+  "Read-only static feed; free ($0.00, no API key, no payment).",
+  "Writes request queue record; free (5 per caller per hour).",
+];
+
+test("H1: 11 listed pacta_<verb>_<noun> tools, 0 of the 9 payment / caller fields in any inputSchema, 0 setup labels, when to call / when not, pricing text last", () => {
+  assert.equal(TOOL_DEFINITIONS, LISTED_TOOLS);
+  assert.deepEqual([...LISTED_TOOL_NAMES], ["pacta_lookup_protocol", "pacta_inspect_controls", "pacta_trace_dependencies", "pacta_get_verdict", "pacta_get_dossier", "pacta_scan_wallet_exposure", "pacta_get_live_timelocks", "pacta_inspect_timelock_op", "pacta_diff_proposal", "pacta_list_commitments", "pacta_submit_request"]);
   assert.deepEqual([...PAYMENT_ARGUMENTS, ...CALLER_FIELDS], NINE);
   for (const t of TOOL_DEFINITIONS) {
+    assert.match(t.name, /^pacta_[a-z]+_[a-z_]+$/);
+    assert.deepEqual(Object.keys(t.inputSchema.properties || {}).filter((k) => NINE.includes(k)), [], t.name);
+    assert.equal(t.inputSchema.additionalProperties, false, t.name);
+    assert.doesNotMatch(t.description, /Gateway tool|requires PACTA_X402_URL/, t.name);
+    assert.match(t.description, / When to call: .+ When NOT to call: /, t.name);
+    const end = LISTED_ENDINGS.find((e) => t.description.endsWith(" " + e));
+    assert.ok(end, `${t.name}: ends with its price text: ${t.description.slice(-120)}`);
+    assert.ok(!/\$\d/.test(t.description.slice(0, -end.length)), `${t.name}: no price before the end`);
+    assert.ok(t.description.length < 1000, t.name);
+    assert.equal(t.annotations.title, t.title, t.name);
+    assert.deepEqual(Object.keys(t._meta), ["resultType", "ttlMs", "cacheScope"], t.name);
+    for (const m of t.description.matchAll(/\bpacta_[a-z_]+/g)) assert.ok(LISTED_TOOL_NAMES.includes(m[0]), `${t.name} names ${m[0]}`);
+  }
+  assert.deepEqual(TOOL_DEFINITIONS.filter((t) => t.annotations.readOnlyHint !== true).map((t) => t.name), ["pacta_submit_request"]);
+  for (const n of LEGACY_TOOL_NAMES) assert.ok(!LISTED_TOOL_NAMES.includes(n), n + " is accepted, never listed");
+  assert.match(MCP_INSTRUCTIONS, /^Pacta by Fractal Neurons: 11 tools for EVM contracts & wallets on Ethereum and Base: 10 read-only, block-pinned inspection tools and 1 opt-in request tool\. /);
+  assert.match(MCP_INSTRUCTIONS, /call pacta_inspect_controls with chain \+ address/);
+  assert.ok(!/remember|what_changed_since|wallet[- ]memory/i.test(MCP_INSTRUCTIONS + JSON.stringify(TOOL_DEFINITIONS)));
+});
+
+test("the 16 earlier definitions (accepted on tools/call, not listed): 0 of the 9 payment / caller fields, pricing text last, buyer words first", () => {
+  assert.equal(EARLIER_TOOL_DEFINITIONS.length, 16);
+  assert.deepEqual(REQUEST_TOOLS.map((t) => t.name), ["request_feature", "pacta_submit_request"]);
+  for (const t of EARLIER_TOOL_DEFINITIONS) {
     const props = Object.keys(t.inputSchema.properties || {});
     assert.deepEqual(props.filter((k) => NINE.includes(k)), [], t.name);
     assert.equal(t.inputSchema.additionalProperties, false, t.name);
@@ -64,13 +101,10 @@ test("H1: 16 tools, 0 of the 9 payment / caller fields in any inputSchema, 0 set
   const buyer = { pacta_who_controls_contract: /^who controls this contract/, pacta_check_preflight: /^Smart contract security pre-flight \/ rug check/,
     pacta_scan_wallet_exposure: /^Wallet risk \/ DeFi exposure/, pacta_verdict: /^Token safety/, pacta_scan_control_plane: /^Who can upgrade or control this contract/,
     pacta_lookup_protocol: /^Find a DeFi protocol or token/, request_feature: /^Request a missing tool/ };
-  for (const [n, re] of Object.entries(buyer)) assert.match(TOOL_DEFINITIONS.find((t) => t.name === n).description, re, n);
-  assert.match(MCP_INSTRUCTIONS, /^Pacta by Fractal Neurons: 14 read-only, block-pinned inspection tools for EVM contracts \(Ethereum, Base\) \+ 2 opt-in request tools\. /);
-  assert.match(MCP_INSTRUCTIONS, /call pacta_who_controls_contract/);
-  assert.match(MCP_INSTRUCTIONS, /call request_feature/);
+  for (const [n, re] of Object.entries(buyer)) assert.match(EARLIER_TOOL_DEFINITIONS.find((t) => t.name === n).description, re, n);
 });
 
-test("pacta_who_controls_contract: exact description, schema of only chain + address, read-only annotations, alias who_controls", () => {
+test("pacta_who_controls_contract (listed as pacta_inspect_controls): exact description, schema of only chain + address, read-only annotations, alias who_controls", () => {
   assert.equal(WHO_CONTROLS_TOOL.description,
     "who controls this contract / token: owner, admin, upgradeable proxy, timelock, multisig, can mint, can pause; rug check, token safety. Block-pinned chain facts on Ethereum and Base confirmed by two independent RPC providers, with Foundry cast commands; never guesses or rates. Free: 100 calls per caller per UTC day (no key, no payment).");
   assert.deepEqual(WHO_CONTROLS_TOOL.inputSchema, {
@@ -78,8 +112,10 @@ test("pacta_who_controls_contract: exact description, schema of only chain + add
     properties: { chain: { type: "string", enum: ["ethereum", "base"] }, address: { type: "string", pattern: "^0x[0-9a-fA-F]{40}$" } },
   });
   assert.deepEqual(WHO_CONTROLS_TOOL.annotations, { title: WHO_CONTROLS_TOOL.title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false });
-  assert.equal(TOOL_DEFINITIONS[1], WHO_CONTROLS_TOOL, "listed right after pacta_lookup_protocol");
+  assert.equal(TOOL_DEFINITIONS[1].name, "pacta_inspect_controls", "its listed name, right after pacta_lookup_protocol");
+  assert.equal(canonicalToolName("pacta_inspect_controls"), "pacta_who_controls_contract");
   assert.equal(canonicalToolName("who_controls"), "pacta_who_controls_contract");
+  assert.equal(LISTED_HANDLER.pacta_inspect_controls, "pacta_who_controls_contract");
   assert.equal(canonicalToolName("pacta_request_feature"), "request_feature");
   assert.ok(!TOOL_DEFINITIONS.some((t) => t.name in TOOL_ALIASES), "aliases are never listed");
 });
@@ -100,6 +136,9 @@ test("pacta_who_controls_contract: one GET /v1/check?chain=&address= (no caller 
   const r2 = await rpc(srv, "who_controls", { chain: "base", address: ADDR.toLowerCase() });
   assert.equal(r2.result.isError, false);
   assert.equal(f.calls[1].url, `${GW}/v1/check?chain=base&address=${ADDR.toLowerCase()}`);
+  // the listed name: the same request and the same answer
+  const r3 = await rpc(srv, "pacta_inspect_controls", { chain: "ethereum", address: ADDR });
+  assert.deepEqual([r3.result.isError, bodyOf(r3), f.calls[2].url], [false, out, `${GW}/v1/check?chain=ethereum&address=${ADDR}`]);
 });
 
 test("pacta_who_controls_contract: invalid input never fetches; gateway refusals keep the gateway's code and meter; malformed 200 refused", async () => {
@@ -262,4 +301,54 @@ test("default gateway: PACTA_X402_URL unset -> https://api.pacta.wtf; explicit x
     if (prev === undefined) delete process.env.PACTA_X402_URL;
     else process.env.PACTA_X402_URL = prev;
   }
+});
+
+test("pacta_trace_dependencies (alias trace_dependencies): one GET /v1/trace-dependencies?chain=&address=[&depth=] (no caller or payment fields sent), the gateway JSON returned as is; invalid input never fetches; gateway off: x402_disabled", async () => {
+  const out = { schema: "pacta.trace_dependencies.v1", chain: "base", address: ADDR, indexed: true, depth: 2, edges: [] };
+  const f = rec(() => mockRes(200, out));
+  const srv = new PactaMcpServer({ x402Url: GW, fetchImpl: f });
+  const r = await rpc(srv, "pacta_trace_dependencies", { chain: "base", address: ADDR, depth: 2, ...CALLER, xPaymentHeader: "ignored" });
+  assert.equal(r.result.isError, false);
+  assert.deepEqual(bodyOf(r), out);
+  assert.equal(f.calls[0].url, `${GW}/v1/trace-dependencies?chain=base&address=${ADDR}&depth=2`);
+  assert.deepEqual([f.calls[0].init.method ?? "GET", f.calls[0].init.redirect, f.calls[0].init.headers["X-PAYMENT"]], ["GET", "error", undefined]);
+  const r2 = await rpc(srv, "trace_dependencies", { chain: "ethereum", address: ADDR });
+  assert.deepEqual([r2.result.isError, f.calls[1].url], [false, `${GW}/v1/trace-dependencies?chain=ethereum&address=${ADDR}`]);
+  const nf = never();
+  const strict = new PactaMcpServer({ x402Url: GW, fetchImpl: nf });
+  for (const bad of [{ chain: "polygon", address: ADDR }, { chain: "base" }, { chain: "base", address: ADDR, depth: 4 }, { chain: "base", address: ADDR, depth: "2" },
+    { chain: "base", address: ADDR, block: "1" }]) {
+    const x = await rpc(strict, "pacta_trace_dependencies", bad);
+    assert.equal(x.result.isError, true, JSON.stringify(bad));
+    assert.equal(bodyOf(x).code, "invalid_argument", JSON.stringify(bad));
+  }
+  assert.equal(nf.calls.length, 0);
+  const capped = new PactaMcpServer({ x402Url: GW, fetchImpl: rec(() => mockRes(429, { error: "daily_limit_reached", retryAfterSeconds: 60, meter: { limit: 100, remaining: 0, reset: NOW } })) });
+  const c = await rpc(capped, "pacta_trace_dependencies", { chain: "base", address: ADDR });
+  assert.equal(c.result.isError, true);
+  assert.match(c.result.content[0].text, /daily_limit_reached/);
+  const malformed = new PactaMcpServer({ x402Url: GW, fetchImpl: rec(() => mockRes(200, { schema: "other" })) });
+  assert.equal(bodyOf(await rpc(malformed, "pacta_trace_dependencies", { chain: "base", address: ADDR })).code, "malformed_upstream_json");
+  const off = new PactaMcpServer({ x402Url: "", fetchImpl: never() });
+  assert.equal(bodyOf(await rpc(off, "pacta_trace_dependencies", { chain: "base", address: ADDR })).code, "x402_disabled");
+});
+
+test("every listed name runs the earlier handler it renames (the same request), and every earlier name still answers on tools/call", async () => {
+  const pairs = [["pacta_get_verdict", "pacta_verdict", { chain: "ethereum", address: ADDR }], ["pacta_get_dossier", "pacta_dossier", { slug: "aave-v3-gho" }],
+    ["pacta_get_live_timelocks", "pacta_live_timelocks", {}], ["pacta_inspect_timelock_op", "pacta_scan_timelock_op", { timelock: ADDR, opId: "0x" + "77".repeat(32) }],
+    ["pacta_diff_proposal", "pacta_scan_proposal_diff", { forum: "aave", topicId: 25128 }], ["pacta_inspect_controls", "pacta_who_controls_contract", { chain: "base", address: ADDR }]];
+  for (const [listed, earlier, args] of pairs) {
+    assert.equal(LISTED_HANDLER[listed], earlier, listed);
+    const fa = rec(() => mockRes(200, { schema: "pacta.who_controls.v1" })), fb = rec(() => mockRes(200, { schema: "pacta.who_controls.v1" }));
+    await rpc(new PactaMcpServer({ x402Url: GW, fetchImpl: fa }), listed, args);
+    await rpc(new PactaMcpServer({ x402Url: GW, fetchImpl: fb }), earlier, args);
+    assert.deepEqual(fa.calls.map((c) => c.url), fb.calls.map((c) => c.url), listed);
+    assert.equal(fa.calls.length, 1, listed);
+  }
+  const srv = new PactaMcpServer({ x402Url: GW, fetchImpl: rec(() => mockRes(500, {})) });
+  for (const n of [...LEGACY_TOOL_NAMES, ...EARLIER_TOOL_DEFINITIONS.map((t) => t.name)]) {
+    const r = await rpc(srv, n, {});
+    assert.ok(r.error === undefined || !/Unknown tool/.test(r.error.message), n + " is a known tool");
+  }
+  assert.equal((await rpc(srv, "remember", {})).error.code, -32602, "the remote-only wallet-memory tools are not stdio tools");
 });
