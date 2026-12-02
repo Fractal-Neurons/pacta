@@ -85,6 +85,54 @@ class Derive(unittest.TestCase):
         d = CC.derive(e)
         self.assertEqual(([x["kind"] for x in d["terminalControllers"]], d["behindTimelock"], d["enumerationStatus"]), (["renounced"], None, "complete"))
 
+    def test_converging_paths_one_through_a_timelock_one_without(self):
+        # T -> timelock -> M -> Safe and T -> B -> C -> M -> Safe: the Safe acts on T through M without the delay
+        T, TL, M, S, B, C = A[0], A[1], A[2], A[3], A[4], A[5]
+        delayed = [L(T, "owner()", TL, "timelock", delay=172800), L(TL, "PROPOSER_ROLE", M, "contract"),
+                   L(M, "owner()", S, "safe_multisig", threshold=3, signers=5)]
+        bypass = [L(T, "admin()", B, "contract"), L(B, "owner()", C, "contract"), L(C, "owner()", M, "contract")]
+        for links in (delayed + bypass, bypass + delayed, delayed[:1] + bypass + delayed[1:]):   # in any link order
+            d = CC.derive({"slug": "x", "links": links})
+            self.assertEqual((d["behindTimelock"], d["enumerationStatus"], d["openCycles"]), (False, "complete", []))
+            (t,) = d["terminalControllers"]
+            self.assertEqual((t["address"], t["behindTimelock"]), (S, False))
+            self.assertEqual([(p["via"], p["on"], p["path"], p["cancelOnly"], p["behindTimelock"], p["timelockDelaySeconds"]) for p in t["powers"]],
+                             [("owner()", M, [T, B, C, M, S], False, False, None)])
+        # the delayed path alone stays true, the bypass alone stays false
+        d = CC.derive({"slug": "x", "links": delayed})
+        self.assertEqual((d["behindTimelock"], d["terminalControllers"][0]["powers"][0]["path"], d["terminalControllers"][0]["powers"][0]["timelockDelaySeconds"]),
+                         (True, [T, TL, M, S], 172800))
+        d = CC.derive({"slug": "x", "links": [bypass[0], bypass[1], bypass[2], delayed[2]]})
+        self.assertEqual((d["behindTimelock"], d["terminalControllers"][0]["powers"][0]["path"]), (False, [T, B, C, M, S]))
+        # a bypass that only cancels (CANCELLER_ROLE) leaves the non-cancel path through the timelock: still true
+        cancel = [L(T, "CANCELLER_ROLE", B, "contract")] + bypass[1:]
+        d = CC.derive({"slug": "x", "links": delayed + cancel})
+        p = d["terminalControllers"][0]["powers"][0]
+        self.assertEqual((d["behindTimelock"], p["path"], p["cancelOnly"], p["behindTimelock"], p["timelockDelaySeconds"]), (True, [T, TL, M, S], False, True, 172800))
+
+    def test_mutual_cycle_without_a_terminal_is_not_complete(self):
+        cycle = [L(A[0], "owner()", A[1], "contract"), L(A[1], "owner()", A[0], "contract")]
+        d = CC.derive({"slug": "x", "links": cycle})
+        self.assertEqual((d["enumerationStatus"], d["behindTimelock"], d["terminalControllers"], d["openCycles"], d["openEnds"]),
+                         ("could_not_read", None, [], [A[0], A[1]], []))
+        # a key on a contract of the cycle resolves it (every contract reaches the key); a cycle beside the root (A0 -> A1 <-> A2) that
+        # reaches no terminal stays open, while the direct key proves a non-cancel power without a timelock (false)
+        d = CC.derive({"slug": "x", "links": cycle + [L(A[0], "pauser()", A[3], "single_key")]})
+        self.assertEqual((d["enumerationStatus"], d["behindTimelock"], d["openCycles"]), ("complete", False, []))
+        d = CC.derive({"slug": "x", "links": [L(A[0], "pauser()", A[3], "single_key"), L(A[0], "owner()", A[1], "contract"),
+                                              L(A[1], "owner()", A[2], "contract"), L(A[2], "owner()", A[1], "contract")]})
+        self.assertEqual((d["enumerationStatus"], d["behindTimelock"], d["openCycles"]), ("could_not_read", False, [A[1], A[2]]))
+        # a cycle through a timelock that also ends at a Safe is resolved: complete
+        d = CC.derive({"slug": "x", "links": [L(A[0], "owner()", A[1], "timelock", delay=86400), L(A[1], "DEFAULT_ADMIN_ROLE", A[0], "contract"),
+                                              L(A[1], "PROPOSER_ROLE", A[2], "safe_multisig", threshold=2, signers=3)]})
+        self.assertEqual((d["enumerationStatus"], d["behindTimelock"], d["openCycles"]), ("complete", True, []))
+        # the feed publishes an unresolved cycle only with an openItem that names one of its contracts
+        src = {"readDate": "2026-12-02", "entries": [{"slug": "x", "name": "X", "chains": ["ethereum"], "links": cycle}]}
+        with self.assertRaises(AssertionError):
+            CC.entries(src)
+        src["entries"][0]["openItems"] = [{"subject": f"who can act on {A[1]} outside the cycle", "kind": "power_not_named", "detail": "d"}]
+        self.assertEqual(CC.entries(src)[0]["enumerationStatus"], "could_not_read")
+
 
 class Feed(unittest.TestCase):
     @classmethod

@@ -8,10 +8,14 @@ Derived here, never typed: per entry the terminal controllers (where each follow
 on-chain vote, a single key, a renounced holder) with every power each holds and the path to it, behindTimelock and
 enumerationStatus, with the same rules as the hosted GET /v1/check read-through (pacta-core x402-edge-worker wcChainOut):
   - a power is cancelOnly when its link (or a link before it on the path) only cancels: CANCELLER_ROLE, vetoAdmin();
-  - a power is behind a timelock when a timelock is on its path before the holder (its shortest delay is timelockDelaySeconds);
-  - behindTimelock is false when any non-cancel power is not behind a timelock, true when every one is (and no path ends unresolved),
-    null when the entry has no non-cancel power (a power whose holder is renounced, 0x...dEaD or the zero address, is left out);
-  - enumerationStatus is complete when every followed path ends at a terminal controller or a role with no holder.
+  - a power is behind a timelock when a timelock is on its path before the holder (its shortest delay is timelockDelaySeconds); the
+    paths are walked per state (contract, behind a timelock, cancel only), so a contract reached both through a timelock and without
+    one lists its powers with the path without (and a non-cancel path before a cancel-only one);
+  - behindTimelock is false when any non-cancel power is reachable without a timelock, true when every one passes one (and no path ends
+    unresolved), null when the entry has no non-cancel power (a power whose holder is renounced, 0x...dEaD or the zero address, is
+    left out);
+  - enumerationStatus is complete when every followed path ends at a terminal controller or a role with no holder; a control cycle
+    whose contracts reach neither (A.owner() = B, B.owner() = A) leaves it could_not_read.
 No status, grade or classification is read from or written by this module: the controller chains change no protocol status.
 
 Writes (from build_site.py and build_lookup.py):
@@ -86,7 +90,7 @@ def _node(chain, a):
 
 
 def derive(e):
-    """{terminalControllers, behindTimelock, enumerationStatus, openEnds} of one input entry (links only)."""
+    """{terminalControllers, behindTimelock, enumerationStatus, openEnds, openCycles} of one input entry (links only)."""
     links = e["links"]
     out_of = {}
     for i, l in enumerate(links):
@@ -107,40 +111,41 @@ def derive(e):
             assert kind_of[k] == l["holderKind"], (e["slug"], l["holder"], kind_of[k], l["holderKind"])
             if l["holderKind"] == "timelock" and l["delaySeconds"] is not None:
                 delay_of.setdefault(k, l["delaySeconds"])
-    # breadth-first from every controlled contract: the link each contract was first reached by
-    prev, queue = {r: None for r in roots}, list(roots)
+    # breadth-first over path states (node, behind a timelock, cancel only) from every controlled contract: the link each state was first
+    # reached by. A contract reached on two paths (one through a timelock or a cancel-only power, one without) keeps both; each state is
+    # reached once, so the walk is bounded (at most 4 states per node) and a control cycle ends it.
+    start = [(r, kind_of.get(r) == "timelock", False) for r in roots]
+    prev, queue = {s: None for s in start}, list(start)
     while queue:
-        k = queue.pop(0)
-        for i in out_of.get(k, []):
+        s = queue.pop(0)
+        for i in out_of.get(s[0], []):
             l = links[i]
             if not l["holder"]:
                 continue
             h = _node(l.get("holderChain", l["chain"]), l["holder"])
-            if h not in prev:
-                prev[h] = i
+            t = (h, s[1] or kind_of[h] == "timelock", s[2] or l["power"] in CANCEL_ONLY)
+            if t not in prev:
+                prev[t] = (s, i)
                 if kind_of[h] in FOLLOWED:
-                    queue.append(h)
+                    queue.append(t)
+    reached = {s[0] for s in prev}
+    # the state a power on contract c is listed with: a path without a cancel-only power first, then one without a timelock
+    best = {}
+    for s in prev:
+        if s[0] not in best or (s[2], s[1]) < (best[s[0]][2], best[s[0]][1]):
+            best[s[0]] = s
 
-    def path_to(k):
+    def path_to(s):
         p = []
-        while k is not None:
-            p.insert(0, k)
-            i = prev.get(k)
-            k = None if i is None else _node(links[i]["chain"], links[i]["contract"])
+        while s is not None:
+            p.insert(0, s[0])
+            s = prev[s][0] if prev[s] else None
         return p
-
-    def cancel_before(k):
-        while prev.get(k) is not None:
-            l = links[prev[k]]
-            if l["power"] in CANCEL_ONLY:
-                return True
-            k = _node(l["chain"], l["contract"])
-        return False
 
     terminals, open_ends = {}, []
     for i, l in enumerate(links):
         c = _node(l["chain"], l["contract"])
-        if c not in prev or not l["holder"]:
+        if c not in reached or not l["holder"]:
             continue
         h = _node(l.get("holderChain", l["chain"]), l["holder"])
         if h == c and kind_of[h] not in TERMINAL:
@@ -150,15 +155,30 @@ def derive(e):
                 open_ends.append((l["holder"], "holder_kind_not_read" if kind_of[h] == "not_read" else "upstream_not_read"))
             continue
         assert kind_of[h] in TERMINAL, (e["slug"], l["holder"], kind_of[h])
-        p = path_to(c) if h != c else []   # a record of the multisig itself (contract equals holder): the path is the multisig alone
+        s = best[c]
+        p = path_to(s) if h != c else []   # a record of the multisig itself (contract equals holder): the path is the multisig alone
         ds = [delay_of.get(x) for x in p if kind_of.get(x) == "timelock"]
         known = [d for d in ds if d is not None]
         t = terminals.setdefault(h, {"chain": h[0], "address": l["holder"], "label": l["holderLabel"], "kind": kind_of[h],
                                      "threshold": l["threshold"], "signers": l["signers"], "powers": []})
         t["powers"].append({"via": l["power"], "on": l["contract"], "path": [addr_of(links, x) for x in p] + [l["holder"]],
                             # a record of the multisig itself names no contract it controls: whether a timelock is on that path is not read
-                            "cancelOnly": l["power"] in CANCEL_ONLY or cancel_before(c), "behindTimelock": bool(ds) if h != c else None,
+                            "cancelOnly": l["power"] in CANCEL_ONLY or s[2], "behindTimelock": bool(ds) if h != c else None,
                             "timelockDelaySeconds": min(known) if known else None, "block": l["block"], "basis": l["basis"]})
+    # an unresolved control cycle: a reached contract whose every followed path returns into the cycle (A.owner() = B, B.owner() = A)
+    # and never ends at a terminal controller, a role without a holder or an unread end
+    resolved, grew = set(), True
+    while grew:
+        grew = False
+        for k in reached - resolved:
+            for i in out_of.get(k, []):
+                l = links[i]
+                h = l["holder"] and _node(l.get("holderChain", l["chain"]), l["holder"])
+                if not h or kind_of[h] in TERMINAL or not out_of.get(h) or (h in resolved and h != k):
+                    resolved.add(k)
+                    grew = True
+                    break
+    open_cycles = sorted(addr_of(links, k) for k in reached if out_of.get(k) and k not in resolved)
     tcs = []
     for t in terminals.values():
         ch = [p for p in t["powers"] if not p["cancelOnly"]]
@@ -169,13 +189,13 @@ def derive(e):
     open_ctl = [o for o in e.get("openItems", []) if o["kind"] != "scope_not_read"]
     if any(not p["behindTimelock"] for p in change):
         behind = False
-    elif change and not open_ends and not open_ctl:
+    elif change and not open_ends and not open_ctl and not open_cycles:
         behind = True
     else:
         behind = None
-    found = ["contract_endpoint"] * bool(open_ends) + [OPEN_STATUS[o["kind"]] for o in open_ctl]
+    found = ["contract_endpoint"] * bool(open_ends) + ["could_not_read"] * bool(open_cycles) + [OPEN_STATUS[o["kind"]] for o in open_ctl]
     status = min(found, key=STATUS_ORDER.index) if found else "complete"
-    return {"terminalControllers": tcs, "behindTimelock": behind, "enumerationStatus": status, "openEnds": open_ends}
+    return {"terminalControllers": tcs, "behindTimelock": behind, "enumerationStatus": status, "openEnds": open_ends, "openCycles": open_cycles}
 
 
 def addr_of(links, k):
@@ -238,6 +258,9 @@ def entries(src=None, eip55=None):
         d = derive(e)
         # an unread end is an openItem of its kind that names the address (upstream_not_read for a contract, holder_kind_not_read for not_read)
         assert all(any(o["kind"] == k and a.lower() in o["subject"].lower() for o in e.get("openItems", [])) for a, k in d["openEnds"]), (e["slug"], d["openEnds"])
+        # an unresolved control cycle is published only with an openItem (other than scope_not_read) that names one of its contracts
+        assert not d["openCycles"] or any(o["kind"] != "scope_not_read" and any(c.lower() in o["subject"].lower() for c in d["openCycles"])
+                                          for o in e.get("openItems", [])), (e["slug"], d["openCycles"])
         out.append({"slug": e["slug"], "name": e["name"], "url": f"{BASE_URL}/protocols/{e['slug']}/", "json": f"{BASE_URL}/protocols/{e['slug']}.json",
                     "chains": e["chains"], "readDate": src["readDate"], "behindTimelock": d["behindTimelock"],
                     "enumerationStatus": d["enumerationStatus"], "terminalControllers": d["terminalControllers"], "links": e["links"],
