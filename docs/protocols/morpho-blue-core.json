@@ -59,6 +59,57 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa",
+    "label": "Morpho DAO Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 6,
+    "signers": 10,
+    "powers": [
+     {
+      "via": "owner()",
+      "on": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+      "path": [
+       "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+       "0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544816,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+    "contractLabel": "Morpho Blue Singleton",
+    "power": "owner()",
+    "powerText": "The owner enables new IRMs and LLTVs and sets fee recipients and market fees within the coded bounds.",
+    "holder": "0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa",
+    "holderLabel": "Morpho DAO Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 10,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers"
+   }
+  ],
+  "openItems": []
  }
 }

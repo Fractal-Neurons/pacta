@@ -1038,6 +1038,30 @@
    ]
   },
   {
+   "chain": "ethereum",
+   "block_number": 26544816,
+   "block_hash": "0xbb74d945e70b02b76f3111a2beeca6fcadfb444bfb69e2d630dd353664420782",
+   "timestamp": 1796243159,
+   "block_time_utc": "2026-12-02T20:25:59Z",
+   "records": [
+    "rpc_pinned"
+   ],
+   "sprints": [],
+   "summary_states_time": false,
+   "providers": [
+    {
+     "url": "https://ethereum-rpc.publicnode.com",
+     "hash": "0xbb74d945e70b02b76f3111a2beeca6fcadfb444bfb69e2d630dd353664420782",
+     "timestamp": "0x6b107ed7"
+    },
+    {
+     "url": "https://rpc.mevblocker.io",
+     "hash": "0xbb74d945e70b02b76f3111a2beeca6fcadfb444bfb69e2d630dd353664420782",
+     "timestamp": "0x6b107ed7"
+    }
+   ]
+  },
+  {
    "chain": "base",
    "block_number": 57635450,
    "block_hash": "0x78ddbdca540b630c823e1c79dcadbfc25dd957c60d1396f4c6b60f11f67a164f",
@@ -1524,6 +1548,30 @@
      "url": "https://base-rpc.publicnode.com",
      "hash": "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30",
      "timestamp": "0x6b02312e"
+    }
+   ]
+  },
+  {
+   "chain": "base",
+   "block_number": 65261872,
+   "block_hash": "0xab3f64cfed37d56b8fa329f260664630660b8ef400fad417204c7dffa715bf91",
+   "timestamp": 1796242750,
+   "block_time_utc": "2026-12-02T20:19:10Z",
+   "records": [
+    "rpc_pinned"
+   ],
+   "sprints": [],
+   "summary_states_time": false,
+   "providers": [
+    {
+     "url": "https://base-rpc.publicnode.com",
+     "hash": "0xab3f64cfed37d56b8fa329f260664630660b8ef400fad417204c7dffa715bf91",
+     "timestamp": "0x6b107d3e"
+    },
+    {
+     "url": "https://mainnet.base.org",
+     "hash": "0xab3f64cfed37d56b8fa329f260664630660b8ef400fad417204c7dffa715bf91",
+     "timestamp": "0x6b107d3e"
     }
    ]
   }

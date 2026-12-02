@@ -10,11 +10,11 @@
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26466974,
- "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+ "pinnedBlock": 26544816,
+ "blockHash": "0xbb74d945e70b02b76f3111a2beeca6fcadfb444bfb69e2d630dd353664420782",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:09:59Z",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T20:25:59Z",
  "readTimeBasis": "block_time",
  "statusRecordId": "harvest-finance-control-plane",
  "finding": "FARM Reward Token · Non-Proxy Bytecode & Controller",
@@ -43,10 +43,10 @@
    "current": true,
    "readMethod": "RPC-pinned",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
-   "readDate": "2026-11-22",
-   "readTimeUtc": "2026-11-22T00:09:59Z",
+   "pinnedBlock": 26544816,
+   "blockHash": "0xbb74d945e70b02b76f3111a2beeca6fcadfb444bfb69e2d630dd353664420782",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T20:25:59Z",
    "readTimeBasis": "block_time",
    "targetContract": "0xa0246c9032bC3A600820415aE600c6388619A14D",
    "targetLabel": "FARM Reward Token",
@@ -57,6 +57,57 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0xF066789028fE31D4f53B69B81b328B8218Cc0641",
+    "label": "Harvest governance Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "powers": [
+     {
+      "via": "governance()",
+      "on": "0xa0246c9032bC3A600820415aE600c6388619A14D",
+      "path": [
+       "0xa0246c9032bC3A600820415aE600c6388619A14D",
+       "0xF066789028fE31D4f53B69B81b328B8218Cc0641"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544816,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xa0246c9032bC3A600820415aE600c6388619A14D",
+    "contractLabel": "FARM Reward Token",
+    "power": "governance()",
+    "powerText": "Adds minters and sets the Storage contract (addMinter / setStorage).",
+    "holder": "0xF066789028fE31D4f53B69B81b328B8218Cc0641",
+    "holderLabel": "Harvest governance Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers"
+   }
+  ],
+  "openItems": []
  }
 }

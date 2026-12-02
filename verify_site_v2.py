@@ -83,10 +83,13 @@ EXPECT = {
 X = EXPECT
 # sha256 of docs/api/v1/graph-manifest.json: changes only through a deliberate re-pin (a Sprint stage / stamp rewrites it after the
 # rebuild); a merged Wave 2 claim or any site-only change must leave it as is
-GRAPH_MANIFEST_SHA256 = "db9e09bfa244e788f717b641c1878f0f92240b75a23cdf6022e473fe41da47b8"   # re-pinned (2 Dec 2026): the re-read of the open Delta records (2 gap nodes and 2 edges added for the new RPC-pinned Polygon Bridge and Ethena records; the 4 superseded records' gap edges carry superseded_by; 6 controller edges' evidence moves; no minted text changed)
+GRAPH_MANIFEST_SHA256 = "f8be59ce757d47975625f7dfc3543710962473533a9d3d55367ca3b5e02f66b9"   # re-pinned (2 Dec 2026): the controller re-reads of the harvest-finance and spark-usdc-vault-base RPC-pinned records (1 controller node and 1 edge added for the Harvest governance() Safe, minted in tools/graph_minted.json; the rpc-pinned.json and protocols.json source hashes and those records' edge evidence move; no minted text changed). Before: db9e09bfa244e788f717b641c1878f0f92240b75a23cdf6022e473fe41da47b8 (the re-read of the open Delta records)
 # before: b374bb9b26002d4fc7ff1a29ed42198c920b3586d1d2e995107215540d7bc0cb, re-pinned (1 Dec 2026): Zama Aligned to Delta on an RPC-pinned record (2 nodes and 2 edges added, the token edge's badge tier moves; no minted text changed)
 R4_REREAD_HEADS = {"ethereum": (26466974, "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd"),   # wording-35 r4 re-read pins
                    "base": (60576992, "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30")}
+# 2 Dec 2026: the two records re-read with their controllers (tools/apply_rpc_controller_reads_20261202.py), each at its own finalized block
+CONTROLLER_REREAD_HEADS = {"harvest-finance-control-plane": (26544816, "0xbb74d945e70b02b76f3111a2beeca6fcadfb444bfb69e2d630dd353664420782"),
+                           "spark-usdc-vault-base-control-plane": (65261872, "0xab3f64cfed37d56b8fa329f260664630660b8ef400fad417204c7dffa715bf91")}
 # /watch/ (receipt 8741 #1): the one approved 24-hour sentence family (a person at Pacta emailing about a watched protocol, or confirming
 # the sign-up). The older bans on a "within 24 hours" clearance promise read every page with exactly these sentences removed.
 WATCH_24H_RE = re.compile(r"[Aa] person at Pacta (?:emails you[^.<]{0,80}?, normally|will confirm your watch list by email) within 24 hours"
@@ -1904,7 +1907,8 @@ def main(argv=None):
             pin_bad.append(f'{e["id"]}: attestation fields')
         # wording-35 r4 re-read 32 records at one later head per chain (code byte count + keccak equal at both pins); every other record
         # stays on the chain's pinned head
-        if ((e["block_number"], e["block_hash"]) not in {(h.get("block_number"), h.get("block_hash")), R4_REREAD_HEADS.get(e["chain"])}
+        if ((e["block_number"], e["block_hash"]) not in {(h.get("block_number"), h.get("block_hash")), R4_REREAD_HEADS.get(e["chain"]),
+                                                         CONTROLLER_REREAD_HEADS.get(e["id"])}
                 or e["chain_id"] != h.get("chain_id")):
             pin_bad.append(f'{e["id"]}: block != pinned head')
         if not all(eip55_ok(a) for a in (e["target_contract"], e.get("controller_address"), e.get("upstream_controller"), e.get("paired_contract")) if a):

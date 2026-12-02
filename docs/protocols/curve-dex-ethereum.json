@@ -59,6 +59,64 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": null,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x467947EE34aF926cF1DCac093870f613C96B1E0c",
+    "label": "Curve DEX (Ethereum) Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 5,
+    "signers": 9,
+    "powers": [
+     {
+      "via": "getThreshold() / getOwners()",
+      "on": "0x467947EE34aF926cF1DCac093870f613C96B1E0c",
+      "path": [
+       "0x467947EE34aF926cF1DCac093870f613C96B1E0c"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": null,
+      "timelockDelaySeconds": null,
+      "block": 26438867,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": null
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x467947EE34aF926cF1DCac093870f613C96B1E0c",
+    "contractLabel": "Curve DEX (Ethereum) Gnosis Safe",
+    "power": "getThreshold() / getOwners()",
+    "powerText": "Multisig named in the record; the record does not name the contracts it administers.",
+    "holder": "0x467947EE34aF926cF1DCac093870f613C96B1E0c",
+    "holderLabel": "Curve DEX (Ethereum) Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26438867,
+    "basis": "published_record",
+    "recordId": "curve-dex-ethereum-safe-threshold-s26",
+    "note": "contract equals holder: the record reads this Gnosis Safe only. The crvUSD record reads the same address as emergency_dao() of the LendingOwnerProxy."
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "Curve DEX (Ethereum) Gnosis Safe 0x467947EE34aF926cF1DCac093870f613C96B1E0c: the contracts it administers",
+    "kind": "scope_not_read",
+    "detail": "The published record reads this multisig itself and names no contract it controls."
+   }
+  ]
  }
 }

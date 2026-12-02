@@ -83,6 +83,274 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52",
+    "label": "yChad Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "powers": [
+     {
+      "via": "PROPOSER_ROLE",
+      "on": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+      "path": [
+       "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+       "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+       "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 604800,
+      "block": 26544816,
+      "basis": "event_log_replay"
+     },
+     {
+      "via": "CANCELLER_ROLE",
+      "on": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+      "path": [
+       "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+       "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+       "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52"
+      ],
+      "cancelOnly": true,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 604800,
+      "block": 26544816,
+      "basis": "event_log_replay"
+     },
+     {
+      "via": "EXECUTOR_ROLE",
+      "on": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+      "path": [
+       "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+       "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+       "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 604800,
+      "block": 26544816,
+      "basis": "event_log_replay"
+     },
+     {
+      "via": "getDaddy()",
+      "on": "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+      "path": [
+       "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+       "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26401725,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7",
+    "label": "Yearn Brain Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 3,
+    "signers": 6,
+    "powers": [
+     {
+      "via": "CANCELLER_ROLE",
+      "on": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+      "path": [
+       "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+       "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+       "0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7"
+      ],
+      "cancelOnly": true,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 604800,
+      "block": 26544816,
+      "basis": "event_log_replay"
+     },
+     {
+      "via": "getExecutors()",
+      "on": "0xF8f60BF9456A6e0141149Db2DD6f02C60da5779B",
+      "path": [
+       "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+       "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+       "0xF8f60BF9456A6e0141149Db2DD6f02C60da5779B",
+       "0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 604800,
+      "block": 26544816,
+      "basis": "rpc_view_two_providers"
+     },
+     {
+      "via": "getBrain()",
+      "on": "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+      "path": [
+       "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+       "0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26401725,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+    "contractLabel": "Yearn V3 RoleManager",
+    "power": "governance()",
+    "powerText": "Sets vault roles, the default accountant and debt allocator, and transfers governance.",
+    "holder": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+    "holderLabel": "Yearn V3 TimelockController",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 604800,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+    "contractLabel": "Yearn V3 TimelockController",
+    "power": "PROPOSER_ROLE",
+    "powerText": "Schedules operations that run after the minimum delay.",
+    "holder": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52",
+    "holderLabel": "yChad Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+    "contractLabel": "Yearn V3 TimelockController",
+    "power": "CANCELLER_ROLE",
+    "powerText": "Cancels scheduled operations.",
+    "holder": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52",
+    "holderLabel": "yChad Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+    "contractLabel": "Yearn V3 TimelockController",
+    "power": "CANCELLER_ROLE",
+    "powerText": "Cancels scheduled operations.",
+    "holder": "0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7",
+    "holderLabel": "Yearn Brain Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 6,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+    "contractLabel": "Yearn V3 TimelockController",
+    "power": "EXECUTOR_ROLE",
+    "powerText": "Executes operations once their delay has passed (execution is restricted).",
+    "holder": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52",
+    "holderLabel": "yChad Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x88Ba032be87d5EF1fbE87336B7090767F367BF73",
+    "contractLabel": "Yearn V3 TimelockController",
+    "power": "EXECUTOR_ROLE",
+    "powerText": "Executes operations once their delay has passed (execution is restricted).",
+    "holder": "0xF8f60BF9456A6e0141149Db2DD6f02C60da5779B",
+    "holderLabel": "Yearn TimelockExecutor",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xF8f60BF9456A6e0141149Db2DD6f02C60da5779B",
+    "contractLabel": "Yearn TimelockExecutor",
+    "power": "getExecutors()",
+    "powerText": "Only listed executors can call the timelock through this contract.",
+    "holder": "0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7",
+    "holderLabel": "Yearn Brain Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 6,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+    "contractLabel": "Yearn V3 RoleManager",
+    "power": "getDaddy()",
+    "powerText": "Holds the RoleManager governance-level roles on vaults.",
+    "holder": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52",
+    "holderLabel": "yChad Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26401725,
+    "basis": "published_record",
+    "recordId": "yearn-v3-role-manager-timelock"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
+    "contractLabel": "Yearn V3 RoleManager",
+    "power": "getBrain()",
+    "powerText": "Holds the RoleManager operational roles on vaults.",
+    "holder": "0x16388463d60FFE0661Cf7F1f31a7D658aC790ff7",
+    "holderLabel": "Yearn Brain Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 6,
+    "delaySeconds": null,
+    "block": 26401725,
+    "basis": "published_record",
+    "recordId": "yearn-v3-role-manager-timelock"
+   }
+  ],
+  "openItems": []
  }
 }

@@ -43,6 +43,7 @@ import scorecard_corrections as CORR  # noqa: E402  declarative wording / scope 
 import ui as U  # noqa: E402  shadcn/ui component markup (data-slot anatomy)
 import decoded_briefs as DB  # noqa: E402  v4.6: radar briefs rendered from tools/briefs_decoded.json
 import fact_pages as FP  # noqa: E402  pages for assistants: fact lists, chain pages, use pages, /listed/, record-page links
+import controller_chains as CC  # noqa: E402  2 Dec 2026: indexed controller chains of the 36 (docs/api/v1/controller-chains.json)
 
 ARR, EXT = U.arrow("right"), U.arrow("up-right")   # v4.4 (R-V4): inline icons, never a raw arrow glyph (U+2192 / U+2197) in HTML
 
@@ -7596,9 +7597,18 @@ def build_all():
     w("api/v1/scorecards.json", scorecards_json(sc_cards))
     # 2 Dec 2026: /protocols/<slug>.json for every published protocol, /protocols/index.json and /request/resolutions.json
     cards_by = {c["slug"]: c for c in sc_cards}
+    # 2 Dec 2026: the indexed controller chains of the 36 deposit-program protocols: the feed, and a controllerChain key on their
+    # /protocols/<slug>.json (no status, count or difference is read from or written by them)
+    cc_entries = CC.entries(eip55=LK.eip55)
+    cc_by = {e["slug"]: e for e in cc_entries}
+    assert len(cc_by) == 36 and set(cc_by) <= {v["slug"] for v in sp.values()}, sorted(set(cc_by) - {v["slug"] for v in sp.values()})
+    w("api/v1/controller-chains.json", CC.feed_doc(cc_entries))
     st_docs = []
     for name, v in sp.items():
         d_ = protocol_status_doc(name, v, cards_by[v["slug"]])
+        if v["slug"] in cc_by:
+            d_["controllerChain"] = CC.protocol_key(cc_by[v["slug"]])
+            d_["sources"]["controllerChains"] = CC.FEED_URL
         st_docs.append(d_)
         w(f"protocols/{v['slug']}.json", json.dumps(d_, indent=1, ensure_ascii=False) + "\n")
     w("protocols/index.json", json.dumps(protocol_status_index(st_docs, delta_count_key(idx)), indent=1, ensure_ascii=False) + "\n")

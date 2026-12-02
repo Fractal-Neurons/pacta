@@ -7039,8 +7039,8 @@
    "chain": "ethereum",
    "chainId": 1,
    "classification": "rpc_observed",
-   "controllerAddress": null,
-   "controllerKind": null,
+   "controllerAddress": "0xF066789028fE31D4f53B69B81b328B8218Cc0641",
+   "controllerKind": "multisig_safe",
    "documentationComparison": "not_assessed",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
@@ -7050,16 +7050,14 @@
     "chain": "ethereum"
    },
    "primaryContract": "0xa0246c9032bC3A600820415aE600c6388619A14D",
-   "relatedContracts": [
-    "0xF066789028fE31D4f53B69B81b328B8218Cc0641"
-   ],
+   "relatedContracts": [],
    "slug": "harvest-finance",
    "sprints": [],
    "surfaces": [
     {
      "baseEasUid": null,
-     "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
-     "blockNumber": 26466974,
+     "blockHash": "0xbb74d945e70b02b76f3111a2beeca6fcadfb444bfb69e2d630dd353664420782",
+     "blockNumber": 26544816,
      "chain": "ethereum",
      "classification": "rpc_observed",
      "id": "harvest-finance-control-plane",
@@ -13886,15 +13884,17 @@
    "primaryContract": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
    "relatedContracts": [
     "0x0f963A8A8c01042B69054e787E5763ABbB0646A3",
-    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    "0xfda082e00EF89185d9DB7E5DcD8c5505070F5A3B",
+    "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "0xf5748bBeFa17505b2F7222B23ae11584932C908B"
    ],
    "slug": "spark-usdc-vault-base",
    "sprints": [],
    "surfaces": [
     {
      "baseEasUid": null,
-     "blockHash": "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30",
-     "blockNumber": 60576992,
+     "blockHash": "0xab3f64cfed37d56b8fa329f260664630660b8ef400fad417204c7dffa715bf91",
+     "blockNumber": 65261872,
      "chain": "base",
      "classification": "rpc_observed",
      "id": "spark-usdc-vault-base-control-plane",

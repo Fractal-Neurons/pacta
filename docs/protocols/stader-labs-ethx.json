@@ -68,6 +68,198 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": null,
+  "enumerationStatus": "could_not_read",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x45B977CeCB9Dfaa17dFcBa88826ef684b8489fF6",
+    "label": "Stader Community Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "powers": [
+     {
+      "via": "PROPOSER_ROLE",
+      "on": "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+      "path": [
+       "0xA35b1B31Ce002FBF2058D22F30f95D405200A15b",
+       "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+       "0x45B977CeCB9Dfaa17dFcBa88826ef684b8489fF6"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 604800,
+      "block": 26403676,
+      "basis": "published_record"
+     },
+     {
+      "via": "CANCELLER_ROLE",
+      "on": "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+      "path": [
+       "0xA35b1B31Ce002FBF2058D22F30f95D405200A15b",
+       "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+       "0x45B977CeCB9Dfaa17dFcBa88826ef684b8489fF6"
+      ],
+      "cancelOnly": true,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 604800,
+      "block": 26544816,
+      "basis": "event_log_replay"
+     }
+    ],
+    "behindTimelock": true
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xA35b1B31Ce002FBF2058D22F30f95D405200A15b",
+    "contractLabel": "ETHx (proxy)",
+    "power": "EIP-1967 admin slot",
+    "powerText": "The ProxyAdmin upgrades the ETHx implementation.",
+    "holder": "0x67B12264Ca3e0037Fc7E22F2457b42643a04C86e",
+    "holderLabel": "ETHx ProxyAdmin",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "stader-ethx-manager-safe-and-timelock"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x67B12264Ca3e0037Fc7E22F2457b42643a04C86e",
+    "contractLabel": "ETHx ProxyAdmin",
+    "power": "owner()",
+    "powerText": "Upgrades the ETHx implementation.",
+    "holder": "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+    "holderLabel": "Stader TimelockController",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 604800,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "stader-ethx-manager-safe-and-timelock"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xA35b1B31Ce002FBF2058D22F30f95D405200A15b",
+    "contractLabel": "ETHx (proxy)",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the ETHx roles (minter, pauser).",
+    "holder": "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+    "holderLabel": "Stader TimelockController",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 604800,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "stader-ethx-manager-safe-and-timelock"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x4ABEF2263d5A5ED582FC9A9789a41D85b68d69DB",
+    "contractLabel": "StaderConfig",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Changes Stader configuration and contract addresses.",
+    "holder": "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+    "holderLabel": "Stader TimelockController",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 604800,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "stader-ethx-manager-safe-and-timelock"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+    "contractLabel": "Stader TimelockController",
+    "power": "PROPOSER_ROLE",
+    "powerText": "Schedules operations that run after the 7-day minimum delay.",
+    "holder": "0x45B977CeCB9Dfaa17dFcBa88826ef684b8489fF6",
+    "holderLabel": "Stader Community Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "stader-ethx-manager-safe-and-timelock"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+    "contractLabel": "Stader TimelockController",
+    "power": "CANCELLER_ROLE",
+    "powerText": "Cancels scheduled operations.",
+    "holder": "0x45B977CeCB9Dfaa17dFcBa88826ef684b8489fF6",
+    "holderLabel": "Stader Community Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay",
+    "quorumRecordId": "stader-ethx-manager-safe-and-timelock",
+    "note": "Holder from the event-log replay; the 6-of-9 quorum is the published record value at #26,403,676."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x1112D5C55670Cb5144BF36114C20a122908068B9",
+    "contractLabel": "Stader TimelockController",
+    "power": "EXECUTOR_ROLE",
+    "powerText": "Executes operations once their delay has passed.",
+    "holder": null,
+    "holderLabel": "any address (role granted to the zero address)",
+    "holderKind": "none",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay",
+    "note": "EXECUTOR_ROLE is held by the zero address only, which opens execution to any address (OpenZeppelin onlyRoleOrOpenRole)."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xAAfb31780e4b9c95Bc920e388f4925A874cd07AF",
+    "contractLabel": "Stader Manager Gnosis Safe",
+    "power": "getThreshold() / getOwners()",
+    "powerText": "Multisig named in the record; the record does not name the contracts it administers.",
+    "holder": "0xAAfb31780e4b9c95Bc920e388f4925A874cd07AF",
+    "holderLabel": "Stader Manager Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 6,
+    "delaySeconds": null,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "stader-ethx-manager-safe-and-timelock",
+    "note": "contract equals holder: the record reads this Gnosis Safe only."
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "Stader TimelockController TIMELOCK_ADMIN_ROLE holder 0x0000000000000000000000000000000000000001",
+    "kind": "holder_kind_not_read",
+    "detail": "The event-log replay leaves this role with the timelock itself and with address 0x0000000000000000000000000000000000000001 (the ecrecover precompile); no account kind applies."
+   },
+   {
+    "subject": "Stader Manager Gnosis Safe 0xAAfb31780e4b9c95Bc920e388f4925A874cd07AF: the contracts it administers",
+    "kind": "scope_not_read",
+    "detail": "The published record reads this multisig itself and names no contract it controls."
+   }
+  ]
  }
 }

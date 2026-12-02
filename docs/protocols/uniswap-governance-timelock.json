@@ -135,6 +135,92 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": true,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x408ED6354d4973f66138C91495F2f2FCbd8724C3",
+    "label": "Uniswap GovernorBravoDelegator (on-chain UNI vote)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "admin()",
+      "on": "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+      "path": [
+       "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+       "0xf2371551Fe3937Db7c750f4DfABe5c2fFFdcBf5A",
+       "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+       "0x408ED6354d4973f66138C91495F2f2FCbd8724C3"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 172800,
+      "block": 26431152,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": true
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+    "contractLabel": "UniswapV3Factory",
+    "power": "owner()",
+    "powerText": "Enables fee tiers and sets protocol fees.",
+    "holder": "0xf2371551Fe3937Db7c750f4DfABe5c2fFFdcBf5A",
+    "holderLabel": "V3OpenFeeAdapter",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26431152,
+    "basis": "published_record",
+    "recordId": "uniswap-governance-v3-factory-owner-timelock-s23"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xf2371551Fe3937Db7c750f4DfABe5c2fFFdcBf5A",
+    "contractLabel": "V3OpenFeeAdapter",
+    "power": "owner()",
+    "powerText": "Runs the factory owner functions through the adapter.",
+    "holder": "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+    "holderLabel": "Uniswap Timelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 172800,
+    "block": 26431152,
+    "basis": "published_record",
+    "recordId": "uniswap-governance-v3-factory-owner-timelock-s23"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+    "contractLabel": "Uniswap Timelock",
+    "power": "admin()",
+    "powerText": "Queues and executes transactions that passed a governance vote.",
+    "holder": "0x408ED6354d4973f66138C91495F2f2FCbd8724C3",
+    "holderLabel": "Uniswap GovernorBravoDelegator (on-chain UNI vote)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26431152,
+    "basis": "published_record",
+    "recordId": "uniswap-governance-timelock-delay-2d-s23"
+   }
+  ],
+  "openItems": []
  }
 }

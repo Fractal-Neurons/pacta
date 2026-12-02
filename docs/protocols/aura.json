@@ -59,6 +59,119 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "requires_event_log_replay",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x5feA4413E3Cc5Cf3A29a49dB41ac0c24850417a0",
+    "label": "Aura Protocol Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "owner()",
+      "on": "0x3Fa73f1E5d8A792C80F426fc8F84FBF7Ce9bBCAC",
+      "path": [
+       "0x3Fa73f1E5d8A792C80F426fc8F84FBF7Ce9bBCAC",
+       "0x5feA4413E3Cc5Cf3A29a49dB41ac0c24850417a0"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     },
+     {
+      "via": "owner()",
+      "on": "0x2b5Ac82C5e934407514768CE3e399d9c18381621",
+      "path": [
+       "0x2b5Ac82C5e934407514768CE3e399d9c18381621",
+       "0x5feA4413E3Cc5Cf3A29a49dB41ac0c24850417a0"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544816,
+      "basis": "rpc_view_two_providers"
+     },
+     {
+      "via": "owner()",
+      "on": "0x48e529218743E41F6De5B7E8D552E8173707cE81",
+      "path": [
+       "0x48e529218743E41F6De5B7E8D552E8173707cE81",
+       "0x5feA4413E3Cc5Cf3A29a49dB41ac0c24850417a0"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x3Fa73f1E5d8A792C80F426fc8F84FBF7Ce9bBCAC",
+    "contractLabel": "AuraLocker (vlAURA)",
+    "power": "owner()",
+    "powerText": "Sets lock parameters, reward tokens and distributors, and shuts the locker down.",
+    "holder": "0x5feA4413E3Cc5Cf3A29a49dB41ac0c24850417a0",
+    "holderLabel": "Aura Protocol Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2b5Ac82C5e934407514768CE3e399d9c18381621",
+    "contractLabel": "Aura GaugeVoterModule",
+    "power": "owner()",
+    "powerText": "Sets the keepers that may cast capped gauge votes through the Gnosis Safe.",
+    "holder": "0x5feA4413E3Cc5Cf3A29a49dB41ac0c24850417a0",
+    "holderLabel": "Aura Protocol Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x48e529218743E41F6De5B7E8D552E8173707cE81",
+    "contractLabel": "Aura ExtraRewardStashModule",
+    "power": "owner()",
+    "powerText": "Sets the keepers and the tokens they may add as stash rewards.",
+    "holder": "0x5feA4413E3Cc5Cf3A29a49dB41ac0c24850417a0",
+    "holderLabel": "Aura Protocol Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "GaugeVoterModule and ExtraRewardStashModule authorizedKeepers (keeper addresses and the owner of the keeper multicall)",
+    "kind": "holder_not_read",
+    "detail": "The reads show the keeper flags set and a keeper-multicall owner without contract code, but do not record which keeper addresses were read."
+   }
+  ]
  }
 }

@@ -100,6 +100,305 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF",
+    "label": "f(x) OpsSafe Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "powers": [
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0x32356FE312Eba9B7D6A157ad28D1ca91b571CdA6",
+      "path": [
+       "0x32356FE312Eba9B7D6A157ad28D1ca91b571CdA6",
+       "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26400152,
+      "basis": "published_record"
+     },
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0xb178197E88D58Da21bE22A408E850d1e6Dc09A38",
+      "path": [
+       "0xb178197E88D58Da21bE22A408E850d1e6Dc09A38",
+       "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26400152,
+      "basis": "published_record"
+     },
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0x6D9e81c5b7C4b37d0Fe9E8CDA776e057f4040868",
+      "path": [
+       "0x6D9e81c5b7C4b37d0Fe9E8CDA776e057f4040868",
+       "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26400152,
+      "basis": "published_record"
+     },
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0x87d5e4cAaF4358A4337C10859c7107c7AEF4f8Ce",
+      "path": [
+       "0x87d5e4cAaF4358A4337C10859c7107c7AEF4f8Ce",
+       "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26400152,
+      "basis": "published_record"
+     },
+     {
+      "via": "owner()",
+      "on": "0x33636D49FbefBE798e15e7F356E8DBef543CC708",
+      "path": [
+       "0x33636D49FbefBE798e15e7F356E8DBef543CC708",
+       "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26448221,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x28c921adAC4c1072658eB01a28DA06b5F651eF62",
+    "label": "f(x) EmergencySafe Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 3,
+    "signers": 4,
+    "powers": [
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0x32356FE312Eba9B7D6A157ad28D1ca91b571CdA6",
+      "path": [
+       "0x32356FE312Eba9B7D6A157ad28D1ca91b571CdA6",
+       "0x28c921adAC4c1072658eB01a28DA06b5F651eF62"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26400152,
+      "basis": "published_record"
+     },
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0xb178197E88D58Da21bE22A408E850d1e6Dc09A38",
+      "path": [
+       "0xb178197E88D58Da21bE22A408E850d1e6Dc09A38",
+       "0x28c921adAC4c1072658eB01a28DA06b5F651eF62"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26400152,
+      "basis": "published_record"
+     },
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0x6D9e81c5b7C4b37d0Fe9E8CDA776e057f4040868",
+      "path": [
+       "0x6D9e81c5b7C4b37d0Fe9E8CDA776e057f4040868",
+       "0x28c921adAC4c1072658eB01a28DA06b5F651eF62"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26400152,
+      "basis": "published_record"
+     },
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0x87d5e4cAaF4358A4337C10859c7107c7AEF4f8Ce",
+      "path": [
+       "0x87d5e4cAaF4358A4337C10859c7107c7AEF4f8Ce",
+       "0x28c921adAC4c1072658eB01a28DA06b5F651eF62"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26400152,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x32356FE312Eba9B7D6A157ad28D1ca91b571CdA6",
+    "contractLabel": "ProtocolTreasury (wstETH)",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the treasury roles and changes treasury settings.",
+    "holder": "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF",
+    "holderLabel": "f(x) OpsSafe Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26400152,
+    "basis": "published_record",
+    "recordId": "fx-protocol-v2-treasury-admin",
+    "note": "The timelock 0x68863fb8855b04509a835082478D6E3D0bE4E61a (getMinDelay 259,200 s) does not hold this role."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x32356FE312Eba9B7D6A157ad28D1ca91b571CdA6",
+    "contractLabel": "ProtocolTreasury (wstETH)",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the treasury roles and changes treasury settings.",
+    "holder": "0x28c921adAC4c1072658eB01a28DA06b5F651eF62",
+    "holderLabel": "f(x) EmergencySafe Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 4,
+    "delaySeconds": null,
+    "block": 26400152,
+    "basis": "published_record",
+    "recordId": "fx-protocol-v2-treasury-admin"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xb178197E88D58Da21bE22A408E850d1e6Dc09A38",
+    "contractLabel": "ProtocolTreasury",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the treasury roles and changes treasury settings.",
+    "holder": "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF",
+    "holderLabel": "f(x) OpsSafe Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26400152,
+    "basis": "published_record",
+    "recordId": "fx-protocol-v2-treasury-admin",
+    "note": "The timelock 0x68863fb8855b04509a835082478D6E3D0bE4E61a (getMinDelay 259,200 s) does not hold this role."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xb178197E88D58Da21bE22A408E850d1e6Dc09A38",
+    "contractLabel": "ProtocolTreasury",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the treasury roles and changes treasury settings.",
+    "holder": "0x28c921adAC4c1072658eB01a28DA06b5F651eF62",
+    "holderLabel": "f(x) EmergencySafe Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 4,
+    "delaySeconds": null,
+    "block": 26400152,
+    "basis": "published_record",
+    "recordId": "fx-protocol-v2-treasury-admin"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x6D9e81c5b7C4b37d0Fe9E8CDA776e057f4040868",
+    "contractLabel": "ProtocolTreasury",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the treasury roles and changes treasury settings.",
+    "holder": "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF",
+    "holderLabel": "f(x) OpsSafe Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26400152,
+    "basis": "published_record",
+    "recordId": "fx-protocol-v2-treasury-admin",
+    "note": "The timelock 0x68863fb8855b04509a835082478D6E3D0bE4E61a (getMinDelay 259,200 s) does not hold this role."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x6D9e81c5b7C4b37d0Fe9E8CDA776e057f4040868",
+    "contractLabel": "ProtocolTreasury",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the treasury roles and changes treasury settings.",
+    "holder": "0x28c921adAC4c1072658eB01a28DA06b5F651eF62",
+    "holderLabel": "f(x) EmergencySafe Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 4,
+    "delaySeconds": null,
+    "block": 26400152,
+    "basis": "published_record",
+    "recordId": "fx-protocol-v2-treasury-admin"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x87d5e4cAaF4358A4337C10859c7107c7AEF4f8Ce",
+    "contractLabel": "ProtocolTreasury",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the treasury roles and changes treasury settings.",
+    "holder": "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF",
+    "holderLabel": "f(x) OpsSafe Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26400152,
+    "basis": "published_record",
+    "recordId": "fx-protocol-v2-treasury-admin",
+    "note": "The timelock 0x68863fb8855b04509a835082478D6E3D0bE4E61a (getMinDelay 259,200 s) does not hold this role."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x87d5e4cAaF4358A4337C10859c7107c7AEF4f8Ce",
+    "contractLabel": "ProtocolTreasury",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the treasury roles and changes treasury settings.",
+    "holder": "0x28c921adAC4c1072658eB01a28DA06b5F651eF62",
+    "holderLabel": "f(x) EmergencySafe Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 4,
+    "delaySeconds": null,
+    "block": 26400152,
+    "basis": "published_record",
+    "recordId": "fx-protocol-v2-treasury-admin"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x33636D49FbefBE798e15e7F356E8DBef543CC708",
+    "contractLabel": "f(x) V2 Router (Diamond)",
+    "power": "owner()",
+    "powerText": "Adds, replaces and removes Diamond facets (diamondCut).",
+    "holder": "0x26B2ec4E02ebe2F54583af25b647b1D619e67BbF",
+    "holderLabel": "f(x) OpsSafe Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26448221,
+    "basis": "published_record",
+    "recordId": "f-x-protocol-v2-router-owner-safe-s29"
+   }
+  ],
+  "openItems": []
  }
 }

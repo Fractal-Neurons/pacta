@@ -15,8 +15,8 @@
       "PROTECTIVE": 7,
       "OBSERVED_rpc_pinned": 135
     },
-    "graph_nodes": 1020,
-    "graph_edges": 884,
+    "graph_nodes": 1021,
+    "graph_edges": 885,
     "collateral_contagion_upstream_edges": 7,
     "flagged_comparisons_breakdown": {
       "historically_flagged": 56,

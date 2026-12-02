@@ -68,6 +68,308 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "contract_endpoint",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e",
+    "label": "Fluid Team Avocado multisig 1",
+    "kind": "avocado_multisig",
+    "threshold": 6,
+    "signers": 12,
+    "powers": [
+     {
+      "via": "TEAM_MULTISIG()",
+      "on": "0xB031913cB7AD81b8A4Ba412B471c2dA69BEA410B",
+      "path": [
+       "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+       "0xB031913cB7AD81b8A4Ba412B471c2dA69BEA410B",
+       "0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     },
+     {
+      "via": "guardian()",
+      "on": "0x2386DC45AdDed673317eF068992F19421B481F4c",
+      "path": [
+       "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+       "0x2386DC45AdDed673317eF068992F19421B481F4c",
+       "0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     },
+     {
+      "via": "isDeployer",
+      "on": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+      "path": [
+       "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+       "0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544816,
+      "basis": "event_log_replay"
+     },
+     {
+      "via": "isVaultAuth (Vaults 76, 110, 111, 144)",
+      "on": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+      "path": [
+       "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+       "0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26401405,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x0204Cd037B2ec03605CFdFe482D8e257C765fA1B",
+    "label": "InstaGovernorBravoDelegator (on-chain FLUID vote)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "admin()",
+      "on": "0x2386DC45AdDed673317eF068992F19421B481F4c",
+      "path": [
+       "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+       "0x2386DC45AdDed673317eF068992F19421B481F4c",
+       "0x0204Cd037B2ec03605CFdFe482D8e257C765fA1B"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": true
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x1e2e1aeD876f67Fe4Fd54090FD7B8F57Ce234219",
+    "label": "Fluid Team Avocado multisig 2",
+    "kind": "avocado_multisig",
+    "threshold": 6,
+    "signers": 12,
+    "powers": [
+     {
+      "via": "isDeployer",
+      "on": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+      "path": [
+       "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+       "0x1e2e1aeD876f67Fe4Fd54090FD7B8F57Ce234219"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544816,
+      "basis": "event_log_replay"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+    "contractLabel": "FluidVaultFactory",
+    "power": "owner()",
+    "powerText": "Sets deployers, global auths and vault auths, and the vault deployment logic.",
+    "holder": "0xB031913cB7AD81b8A4Ba412B471c2dA69BEA410B",
+    "holderLabel": "Fluid VaultFactoryOwner",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xB031913cB7AD81b8A4Ba412B471c2dA69BEA410B",
+    "contractLabel": "Fluid VaultFactoryOwner",
+    "power": "governance (the EIP-1967 admin of Liquidity)",
+    "powerText": "Runs the owner functions of the VaultFactory for Fluid governance.",
+    "holder": "0x2386DC45AdDed673317eF068992F19421B481F4c",
+    "holderLabel": "Fluid InstaTimelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "note": "The VaultFactoryOwner reads governance from the admin slot of Liquidity 0x52Aa899454998Be5b000Ad077a46Bbe360F4e497."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xB031913cB7AD81b8A4Ba412B471c2dA69BEA410B",
+    "contractLabel": "Fluid VaultFactoryOwner",
+    "power": "TEAM_MULTISIG()",
+    "powerText": "Runs the team functions of the VaultFactoryOwner.",
+    "holder": "0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e",
+    "holderLabel": "Fluid Team Avocado multisig 1",
+    "holderKind": "avocado_multisig",
+    "threshold": 6,
+    "signers": 12,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2386DC45AdDed673317eF068992F19421B481F4c",
+    "contractLabel": "Fluid InstaTimelock",
+    "power": "admin()",
+    "powerText": "Queues and executes transactions after the timelock delay.",
+    "holder": "0x0204Cd037B2ec03605CFdFe482D8e257C765fA1B",
+    "holderLabel": "InstaGovernorBravoDelegator (on-chain FLUID vote)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "note": "pendingAdmin() reads the zero address."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2386DC45AdDed673317eF068992F19421B481F4c",
+    "contractLabel": "Fluid InstaTimelock",
+    "power": "guardian()",
+    "powerText": "Cancels queued transactions.",
+    "holder": "0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e",
+    "holderLabel": "Fluid Team Avocado multisig 1",
+    "holderKind": "avocado_multisig",
+    "threshold": 6,
+    "signers": 12,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+    "contractLabel": "FluidVaultFactory",
+    "power": "isGlobalAuth",
+    "powerText": "A global auth can change the configuration of every vault.",
+    "holder": "0x2386DC45AdDed673317eF068992F19421B481F4c",
+    "holderLabel": "Fluid InstaTimelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+    "contractLabel": "FluidVaultFactory",
+    "power": "isGlobalAuth",
+    "powerText": "A global auth can change the configuration of every vault.",
+    "holder": "0xEf363bA369Bd2140C5371C973dA9542c08bA9f9F",
+    "holderLabel": "FluidVaultFeeRewardsAuth",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+    "contractLabel": "FluidVaultFactory",
+    "power": "isDeployer",
+    "powerText": "A deployer can deploy new vaults.",
+    "holder": "0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e",
+    "holderLabel": "Fluid Team Avocado multisig 1",
+    "holderKind": "avocado_multisig",
+    "threshold": 6,
+    "signers": 12,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+    "contractLabel": "FluidVaultFactory",
+    "power": "isDeployer",
+    "powerText": "A deployer can deploy new vaults.",
+    "holder": "0x1e2e1aeD876f67Fe4Fd54090FD7B8F57Ce234219",
+    "holderLabel": "Fluid Team Avocado multisig 2",
+    "holderKind": "avocado_multisig",
+    "threshold": 6,
+    "signers": 12,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xB031913cB7AD81b8A4Ba412B471c2dA69BEA410B",
+    "contractLabel": "Fluid VaultFactoryOwner",
+    "power": "dust-position auths (DustAuth events)",
+    "powerText": "A dust auth can transfer dust positions.",
+    "holder": null,
+    "holderLabel": "0 holders",
+    "holderKind": "none",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay",
+    "note": "0 holders"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+    "contractLabel": "FluidVaultFactory",
+    "power": "isVaultAuth (Vaults 76, 110, 111, 144)",
+    "powerText": "A vault auth can change the configuration of that vault.",
+    "holder": "0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e",
+    "holderLabel": "Fluid Team Avocado multisig 1",
+    "holderKind": "avocado_multisig",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26401405,
+    "basis": "published_record",
+    "recordId": "fluid-instadapp-vault-factory-auth",
+    "note": "The quorum of this Avocado multisig is on the TEAM_MULTISIG() link (two-provider read)."
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "FluidVaultFeeRewardsAuth 0xEf363bA369Bd2140C5371C973dA9542c08bA9f9F: the parties that may call it",
+    "kind": "upstream_not_read",
+    "detail": "Its getters were not read."
+   }
+  ]
  }
 }

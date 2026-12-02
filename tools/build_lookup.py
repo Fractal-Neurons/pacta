@@ -7,7 +7,8 @@ are curated here, and a protocol without aliases fails the build.
 
 Writes:
   docs/api/v1/lookup.json                       the catalog (schema pacta.protocol_lookup_catalog.v1)
-  packages/mcp-server/src/lookup.mjs            the same items, between the CATALOG-BEGIN / CATALOG-END markers
+  packages/mcp-server/src/lookup.mjs            the same items, between the CATALOG-BEGIN / CATALOG-END markers, and
+                                                CONTROLLER_CHAINS (tools/controller_chains.py) between CHAINS-BEGIN / CHAINS-END
 pacta-core keeps packages/mcp-server/src/lookup.mjs byte-identical and embeds its LOOKUP block verbatim in
 packages/x402-edge-worker/worker.mjs (scripts/sync-lookup-catalog.py), so the hosted gateway answers lookups in memory.
 
@@ -26,6 +27,7 @@ from onboarding_scan import eip55  # noqa: E402  (pure keccak / EIP-55 helper; i
 import control_diff as CD  # noqa: E402  ("What differs": changed vs matched parameters of flagged records)
 import re  # noqa: E402
 import scorecard_corrections as CORR  # noqa: E402  recordDisplay (Observed / Uncompared rows)
+import controller_chains as CC  # noqa: E402  2 Dec 2026: CONTROLLER_CHAINS (the indexed controller chains of the 36)
 
 ADDR_RE = re.compile(r"\b0x[0-9a-fA-F]{40}\b")
 RELATED_MAX = 16
@@ -384,10 +386,14 @@ def catalog_js(items):
 
 
 def sync_module(path, items):
-    """Rewrite the generated catalog between the markers of packages/mcp-server/src/lookup.mjs; True when it changed."""
+    """Rewrite the generated catalog between the markers of packages/mcp-server/src/lookup.mjs, and CONTROLLER_CHAINS between the
+    CHAINS-BEGIN / CHAINS-END markers (2 Dec 2026, from tools/controller_chains_20261202.json); True when it changed."""
     src = open(path, encoding="utf-8").read()
     a, b = src.index(BEGIN), src.index(END) + len(END)
     new = src[:a] + catalog_js(items) + src[b:]
+    assert new.count(CC.CHAINS_BEGIN) == 1 and new.count(CC.CHAINS_END) == 1, "lookup.mjs: expected one CHAINS-BEGIN / CHAINS-END pair"
+    a, b = new.index(CC.CHAINS_BEGIN), new.index(CC.CHAINS_END) + len(CC.CHAINS_END)
+    new = new[:a] + CC.chains_js(CC.entries(eip55=eip55)) + new[b:]
     if new != src:
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(new)

@@ -10,11 +10,11 @@
  "chains": [
   "base"
  ],
- "pinnedBlock": 60576992,
- "blockHash": "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30",
+ "pinnedBlock": 65261872,
+ "blockHash": "0xab3f64cfed37d56b8fa329f260664630660b8ef400fad417204c7dffa715bf91",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:02:54Z",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T20:19:10Z",
  "readTimeBasis": "block_time",
  "statusRecordId": "spark-usdc-vault-base-control-plane",
  "finding": "Spark MetaMorpho vault · Non-Proxy Bytecode & Controller",
@@ -43,10 +43,10 @@
    "current": true,
    "readMethod": "RPC-pinned",
    "chain": "base",
-   "pinnedBlock": 60576992,
-   "blockHash": "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30",
-   "readDate": "2026-11-22",
-   "readTimeUtc": "2026-11-22T00:02:54Z",
+   "pinnedBlock": 65261872,
+   "blockHash": "0xab3f64cfed37d56b8fa329f260664630660b8ef400fad417204c7dffa715bf91",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T20:19:10Z",
    "readTimeBasis": "block_time",
    "targetContract": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
    "targetLabel": "Spark MetaMorpho vault",
@@ -57,6 +57,289 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "requires_event_log_replay",
+  "terminalControllers": [
+   {
+    "chain": "base",
+    "address": "0x0f963A8A8c01042B69054e787E5763ABbB0646A3",
+    "label": "Spark Base vault curator Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 2,
+    "signers": 2,
+    "powers": [
+     {
+      "via": "curator()",
+      "on": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+      "path": [
+       "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+       "0x0f963A8A8c01042B69054e787E5763ABbB0646A3"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 65261872,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "base",
+    "address": "0xf5748bBeFa17505b2F7222B23ae11584932C908B",
+    "label": "Spark Base vault guardian Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "powers": [
+     {
+      "via": "guardian()",
+      "on": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+      "path": [
+       "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+       "0xf5748bBeFa17505b2F7222B23ae11584932C908B"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 65261872,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x929d9A1435662357F54AdcF64DcEE4d6b867a6f9",
+    "label": "Sky Chief (on-chain SKY vote)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "authority()",
+      "on": "0xbE286431454714F511008713973d3B053A2d38f3",
+      "path": [
+       "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+       "0xF93B7122450A50AF3e5A76E1d546e95Ac1d0F579",
+       "0xfda082e00EF89185d9DB7E5DcD8c5505070F5A3B",
+       "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+       "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+       "0xbE286431454714F511008713973d3B053A2d38f3",
+       "0x929d9A1435662357F54AdcF64DcEE4d6b867a6f9"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 172800,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": true
+   }
+  ],
+  "links": [
+   {
+    "chain": "base",
+    "contract": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+    "contractLabel": "Spark MetaMorpho vault (Base)",
+    "power": "owner()",
+    "powerText": "Sets curator, guardian, allocators, fees and the timelock.",
+    "holder": "0xF93B7122450A50AF3e5A76E1d546e95Ac1d0F579",
+    "holderLabel": "Spark Base Executor",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 0,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "Owner and curator changes wait for the vault timelock() of 864,000 s (10 days). delaySeconds is the Executor delay() read at Base #65,236,929."
+   },
+   {
+    "chain": "base",
+    "contract": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+    "contractLabel": "Spark MetaMorpho vault (Base)",
+    "power": "curator()",
+    "powerText": "Sets market supply caps and removes markets.",
+    "holder": "0x0f963A8A8c01042B69054e787E5763ABbB0646A3",
+    "holderLabel": "Spark Base vault curator Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 2,
+    "delaySeconds": null,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "Owner and curator changes wait for the vault timelock() of 864,000 s (10 days). curator() read at Base #65,236,929."
+   },
+   {
+    "chain": "base",
+    "contract": "0x7BfA7C4f149E7415b73bdeDfe609237e29CBF34A",
+    "contractLabel": "Spark MetaMorpho vault (Base)",
+    "power": "guardian()",
+    "powerText": "Revokes pending timelocked vault changes.",
+    "holder": "0xf5748bBeFa17505b2F7222B23ae11584932C908B",
+    "holderLabel": "Spark Base vault guardian Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "delaySeconds": null,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "guardian() read at Base #65,236,929."
+   },
+   {
+    "chain": "base",
+    "contract": "0xF93B7122450A50AF3e5A76E1d546e95Ac1d0F579",
+    "contractLabel": "Spark Base Executor",
+    "power": "SUBMISSION_ROLE",
+    "powerText": "The submitter queues action sets that the Executor runs after its delay.",
+    "holder": "0xfda082e00EF89185d9DB7E5DcD8c5505070F5A3B",
+    "holderLabel": "Spark OptimismReceiver (Base)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 0,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "hasRole(SUBMISSION_ROLE) reads 1 for the OptimismReceiver; DEFAULT_ADMIN_ROLE is held by the Executor itself and no longer by the deployer. delaySeconds is the Executor delay() read at Base #65,236,929."
+   },
+   {
+    "chain": "base",
+    "contract": "0xfda082e00EF89185d9DB7E5DcD8c5505070F5A3B",
+    "contractLabel": "Spark OptimismReceiver (Base)",
+    "power": "l1Authority()",
+    "powerText": "Only messages from this Ethereum address are relayed to the Executor.",
+    "holder": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "holderLabel": "Spark SubProxy (Ethereum)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "holderChain": "ethereum"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "contractLabel": "Spark SubProxy (SPARK_PROXY)",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of the SubProxy, which executes Spark spells.",
+    "holder": "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+    "holderLabel": "GSM pause proxy (DSPauseProxy)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay",
+    "note": "Rely/Deny events of the SubProxy replayed (3 wards); wards() of the deployer 0xd1236a6A111879d9862f8374BA15344b6B233Fbd reads 0."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "contractLabel": "Spark SubProxy (SPARK_PROXY)",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of the SubProxy, which executes Spark spells.",
+    "holder": "0x09e05fF6142F2f9de8B6B65855A1d56B6cfE4c58",
+    "holderLabel": "Emergency Shutdown Module (ESM)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "contractLabel": "Spark SubProxy (SPARK_PROXY)",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of the SubProxy, which executes Spark spells.",
+    "holder": "0x6605aa120fe8b656482903E7757BaBF56947E45E",
+    "holderLabel": "Spark StarGuard",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x09e05fF6142F2f9de8B6B65855A1d56B6cfE4c58",
+    "contractLabel": "Emergency Shutdown Module (ESM)",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of this module.",
+    "holder": "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+    "holderLabel": "GSM pause proxy (DSPauseProxy)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x6605aa120fe8b656482903E7757BaBF56947E45E",
+    "contractLabel": "Spark StarGuard",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of this module.",
+    "holder": "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+    "holderLabel": "GSM pause proxy (DSPauseProxy)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+    "contractLabel": "GSM pause proxy (DSPauseProxy)",
+    "power": "owner (DSPause.proxy())",
+    "powerText": "The pause proxy runs only spells scheduled through its DSPause, after the pause delay.",
+    "holder": "0xbE286431454714F511008713973d3B053A2d38f3",
+    "holderLabel": "GSM pause (DSPause)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 172800,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "note": "The DSPause address is from the published record spark-sky-gsm-pause-delay; the two-provider reads give its proxy() and delay()."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xbE286431454714F511008713973d3B053A2d38f3",
+    "contractLabel": "GSM pause (DSPause)",
+    "power": "authority()",
+    "powerText": "The authority decides who may plot spells on the pause (the hat of the Chief).",
+    "holder": "0x929d9A1435662357F54AdcF64DcEE4d6b867a6f9",
+    "holderLabel": "Sky Chief (on-chain SKY vote)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "note": "owner() of the DSPause reads the zero address."
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "Spark Base Executor SUBMISSION_ROLE: the full holder set",
+    "kind": "holder_not_read",
+    "detail": "The OptimismReceiver's grant is from a partial log window and hasRole reads 1 for it; further holders are not excluded."
+   }
+  ]
  }
 }

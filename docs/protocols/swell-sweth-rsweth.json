@@ -59,6 +59,157 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": true,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x20fDF47509C5eFC0e1101e3CE443691781C17F90",
+    "label": "Swell Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "admin()",
+      "on": "0xbA829003e6b5dD858fbed3945719939a6DC3073b",
+      "path": [
+       "0x625087d72c762254a72CB22cC2ECa40da6b95EAC",
+       "0xbA829003e6b5dD858fbed3945719939a6DC3073b",
+       "0x20fDF47509C5eFC0e1101e3CE443691781C17F90"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 604800,
+      "block": 26403676,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": true
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xf951E335afb289353dc249e82926178EaC7DEd78",
+    "contractLabel": "swETH",
+    "power": "EIP-1967 admin slot",
+    "powerText": "The ProxyAdmin upgrades the swETH implementation.",
+    "holder": "0x25EAf579cA2255fAA5463c635eec28697b5b8846",
+    "holderLabel": "swETH ProxyAdmin",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "swell-sweth-rsweth-timelock-and-reprice-bounds"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x25EAf579cA2255fAA5463c635eec28697b5b8846",
+    "contractLabel": "swETH ProxyAdmin",
+    "power": "owner()",
+    "powerText": "Upgrades the swETH implementation.",
+    "holder": "0xbA829003e6b5dD858fbed3945719939a6DC3073b",
+    "holderLabel": "SwellTimelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 604800,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "swell-sweth-rsweth-timelock-and-reprice-bounds"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xFAe103DC9cf190eD75350761e95403b7b8aFa6c0",
+    "contractLabel": "rswETH",
+    "power": "EIP-1967 admin slot",
+    "powerText": "The ProxyAdmin upgrades the rswETH implementation.",
+    "holder": "0xD750B84845f1cAdfEAc63f96Ec74635e949bFd14",
+    "holderLabel": "rswETH ProxyAdmin",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "swell-sweth-rsweth-timelock-and-reprice-bounds"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xD750B84845f1cAdfEAc63f96Ec74635e949bFd14",
+    "contractLabel": "rswETH ProxyAdmin",
+    "power": "owner()",
+    "powerText": "Upgrades the rswETH implementation.",
+    "holder": "0xbA829003e6b5dD858fbed3945719939a6DC3073b",
+    "holderLabel": "SwellTimelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 604800,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "swell-sweth-rsweth-timelock-and-reprice-bounds"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x625087d72c762254a72CB22cC2ECa40da6b95EAC",
+    "contractLabel": "Swell AccessControlManager",
+    "power": "PLATFORM_ADMIN",
+    "powerText": "Grants the platform roles and changes protocol settings.",
+    "holder": "0xbA829003e6b5dD858fbed3945719939a6DC3073b",
+    "holderLabel": "SwellTimelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 604800,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "swell-sweth-rsweth-timelock-and-reprice-bounds",
+    "note": "The SwellTimelock is the only PLATFORM_ADMIN."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x796592b2092F7E150C48643dA19Dd2F28be3333F",
+    "contractLabel": "Swell AccessControlManager",
+    "power": "PLATFORM_ADMIN",
+    "powerText": "Grants the platform roles and changes protocol settings.",
+    "holder": "0xbA829003e6b5dD858fbed3945719939a6DC3073b",
+    "holderLabel": "SwellTimelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 604800,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "swell-sweth-rsweth-timelock-and-reprice-bounds",
+    "note": "The SwellTimelock is the only PLATFORM_ADMIN."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xbA829003e6b5dD858fbed3945719939a6DC3073b",
+    "contractLabel": "SwellTimelock",
+    "power": "admin()",
+    "powerText": "Queues and executes timelocked transactions.",
+    "holder": "0x20fDF47509C5eFC0e1101e3CE443691781C17F90",
+    "holderLabel": "Swell Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26403676,
+    "basis": "published_record",
+    "recordId": "swell-sweth-rsweth-timelock-and-reprice-bounds"
+   }
+  ],
+  "openItems": []
  }
 }

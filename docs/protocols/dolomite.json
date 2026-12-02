@@ -59,6 +59,64 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": null,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0xa75c21C5BE284122a87A37a76cc6C4DD3E55a1D4",
+    "label": "Dolomite Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "powers": [
+     {
+      "via": "getThreshold() / getOwners()",
+      "on": "0xa75c21C5BE284122a87A37a76cc6C4DD3E55a1D4",
+      "path": [
+       "0xa75c21C5BE284122a87A37a76cc6C4DD3E55a1D4"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": null,
+      "timelockDelaySeconds": null,
+      "block": 26450616,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": null
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xa75c21C5BE284122a87A37a76cc6C4DD3E55a1D4",
+    "contractLabel": "Dolomite Gnosis Safe",
+    "power": "getThreshold() / getOwners()",
+    "powerText": "Multisig named in the record; the record does not name the contracts it administers.",
+    "holder": "0xa75c21C5BE284122a87A37a76cc6C4DD3E55a1D4",
+    "holderLabel": "Dolomite Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "delaySeconds": null,
+    "block": 26450616,
+    "basis": "published_record",
+    "recordId": "dolomite-safe-threshold-a75c21-s31",
+    "note": "contract equals holder: the record reads this Gnosis Safe only."
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "Dolomite Gnosis Safe 0xa75c21C5BE284122a87A37a76cc6C4DD3E55a1D4: the contracts it administers",
+    "kind": "scope_not_read",
+    "detail": "The published record reads this multisig itself and names no contract it controls."
+   }
+  ]
  }
 }

@@ -274,9 +274,9 @@ def say_dur(s):
 def block_times(root, radar=None):
     """{(chain, block): unix time} from the pinned data in the repository: the controller-fact pins (tools/
     graph_controller_facts.json), the radar's finalized pins, and the header lines of the audit summaries every Base-EAS-attested
-    record names (audits/**/*.md: "Block Timestamp" or "... Mainnet pin ... timestamp ... (`T`)"), and the block_time_utc of each
-    RPC-pinned record of an EAS-attested protocol (rpc-pinned.json records_in_attested_protocols). Two sources for one block must
-    agree, and on each chain a later block never has an earlier time."""
+    record names (audits/**/*.md: "Block Timestamp" or "... Mainnet pin ... timestamp ... (`T`)"), the block_time_utc of each
+    RPC-pinned record of an EAS-attested protocol (rpc-pinned.json records_in_attested_protocols) and every pin of
+    tools/staged/block-times.json. Two sources for one block must agree, and on each chain a later block never has an earlier time."""
     out = {}
 
     def put(ch, b, t, src):
@@ -296,6 +296,10 @@ def block_times(root, radar=None):
     for e in ((rp.get("records_in_attested_protocols") or {}).get("entries") or []):
         t_ = dt.datetime.strptime(e["block_time_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
         put(e["chain"], e["block_number"], int(t_.timestamp()), e["id"])
+    # every published record's block header, read on two public RPC providers (tools/staged/block-times.json): the blocks of the two
+    # RPC-pinned records re-read with their controllers on 2 Dec 2026 have no other time source
+    for r in json.load(open(os.path.join(root, "tools", "staged", "block-times.json"), encoding="utf-8"))["pins"]:
+        put(r["chain"], r["block_number"], r["timestamp"], "block-times.json")
     for p in sorted(glob.glob(os.path.join(root, "audits", "**", "*.md"), recursive=True)):
         with open(p, encoding="utf-8", errors="replace") as fh:
             top = fh.read(6000)

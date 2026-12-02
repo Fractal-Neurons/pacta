@@ -84,6 +84,227 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": null,
+  "enumerationStatus": "requires_event_log_replay",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x929d9A1435662357F54AdcF64DcEE4d6b867a6f9",
+    "label": "Sky Chief (on-chain SKY vote)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "authority()",
+      "on": "0xbE286431454714F511008713973d3B053A2d38f3",
+      "path": [
+       "0x02C3eA4e34C0cBd694D2adFa2c690EECbC1793eE",
+       "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+       "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+       "0xbE286431454714F511008713973d3B053A2d38f3",
+       "0x929d9A1435662357F54AdcF64DcEE4d6b867a6f9"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 172800,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": true
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x02C3eA4e34C0cBd694D2adFa2c690EECbC1793eE",
+    "contractLabel": "Spark PoolAddressesProvider (Ethereum)",
+    "power": "owner()",
+    "powerText": "Replaces pool component addresses and the ACL admin.",
+    "holder": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "holderLabel": "Spark SubProxy (SPARK_PROXY)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "base",
+    "contract": "0x3128a0F7f0ea68E7B7c9B00AFa7E41045828e858",
+    "contractLabel": "Spark sUSDC UsdcVaultL2 proxy (Base)",
+    "power": "wards",
+    "powerText": "A ward can upgrade the UUPS implementation (_authorizeUpgrade is auth) and call the vault admin functions.",
+    "holder": "0xF93B7122450A50AF3e5A76E1d546e95Ac1d0F579",
+    "holderLabel": "Spark Base Executor",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 0,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "wards() reads 1 for the Executor and 0 for the deployer; the reads do not enumerate the full ward set. delaySeconds is the Executor delay() read at Base #65,236,929."
+   },
+   {
+    "chain": "base",
+    "contract": "0xF93B7122450A50AF3e5A76E1d546e95Ac1d0F579",
+    "contractLabel": "Spark Base Executor",
+    "power": "SUBMISSION_ROLE",
+    "powerText": "The submitter queues action sets that the Executor runs after its delay.",
+    "holder": "0xfda082e00EF89185d9DB7E5DcD8c5505070F5A3B",
+    "holderLabel": "Spark OptimismReceiver (Base)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 0,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "hasRole(SUBMISSION_ROLE) reads 1 for the OptimismReceiver; DEFAULT_ADMIN_ROLE is held by the Executor itself and no longer by the deployer. delaySeconds is the Executor delay() read at Base #65,236,929."
+   },
+   {
+    "chain": "base",
+    "contract": "0xfda082e00EF89185d9DB7E5DcD8c5505070F5A3B",
+    "contractLabel": "Spark OptimismReceiver (Base)",
+    "power": "l1Authority()",
+    "powerText": "Only messages from this Ethereum address are relayed to the Executor.",
+    "holder": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "holderLabel": "Spark SubProxy (Ethereum)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "holderChain": "ethereum"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "contractLabel": "Spark SubProxy (SPARK_PROXY)",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of the SubProxy, which executes Spark spells.",
+    "holder": "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+    "holderLabel": "GSM pause proxy (DSPauseProxy)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay",
+    "note": "Rely/Deny events of the SubProxy replayed (3 wards); wards() of the deployer 0xd1236a6A111879d9862f8374BA15344b6B233Fbd reads 0."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "contractLabel": "Spark SubProxy (SPARK_PROXY)",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of the SubProxy, which executes Spark spells.",
+    "holder": "0x09e05fF6142F2f9de8B6B65855A1d56B6cfE4c58",
+    "holderLabel": "Emergency Shutdown Module (ESM)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3300f198988e4C9C63F75dF86De36421f06af8c4",
+    "contractLabel": "Spark SubProxy (SPARK_PROXY)",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of the SubProxy, which executes Spark spells.",
+    "holder": "0x6605aa120fe8b656482903E7757BaBF56947E45E",
+    "holderLabel": "Spark StarGuard",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x09e05fF6142F2f9de8B6B65855A1d56B6cfE4c58",
+    "contractLabel": "Emergency Shutdown Module (ESM)",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of this module.",
+    "holder": "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+    "holderLabel": "GSM pause proxy (DSPauseProxy)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x6605aa120fe8b656482903E7757BaBF56947E45E",
+    "contractLabel": "Spark StarGuard",
+    "power": "wards",
+    "powerText": "A ward can call the authorized functions of this module.",
+    "holder": "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+    "holderLabel": "GSM pause proxy (DSPauseProxy)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xBE8E3e3618f7474F8cB1d074A26afFef007E98FB",
+    "contractLabel": "GSM pause proxy (DSPauseProxy)",
+    "power": "owner (DSPause.proxy())",
+    "powerText": "The pause proxy runs only spells scheduled through its DSPause, after the pause delay.",
+    "holder": "0xbE286431454714F511008713973d3B053A2d38f3",
+    "holderLabel": "GSM pause (DSPause)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 172800,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "note": "The DSPause address is from the published record spark-sky-gsm-pause-delay; the two-provider reads give its proxy() and delay()."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xbE286431454714F511008713973d3B053A2d38f3",
+    "contractLabel": "GSM pause (DSPause)",
+    "power": "authority()",
+    "powerText": "The authority decides who may plot spells on the pause (the hat of the Chief).",
+    "holder": "0x929d9A1435662357F54AdcF64DcEE4d6b867a6f9",
+    "holderLabel": "Sky Chief (on-chain SKY vote)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "note": "owner() of the DSPause reads the zero address."
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "Spark sUSDC (Base) wards: the full ward set",
+    "kind": "holder_not_read",
+    "detail": "wards() reads 1 for the Executor and 0 for the deployer; the full ward set was not enumerated."
+   },
+   {
+    "subject": "Spark Base Executor SUBMISSION_ROLE: the full holder set",
+    "kind": "holder_not_read",
+    "detail": "The OptimismReceiver's grant is from a partial log window and hasRole reads 1 for it; further holders are not excluded."
+   }
+  ]
  }
 }

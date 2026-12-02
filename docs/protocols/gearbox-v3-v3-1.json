@@ -68,6 +68,222 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x000000000000000000000000000000000000dEaD",
+    "label": "0x...dEaD (no queue admin can act)",
+    "kind": "renounced",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "queueAdmins()",
+      "on": "0x29B97F37B3E0C704bCFD785F5b7bBa2A0B7df2c7",
+      "path": [
+       "0xa133C9A92Fb8dDB962Af1cbae58b2723A0bdf23b",
+       "0x29B97F37B3E0C704bCFD785F5b7bBa2A0B7df2c7",
+       "0x000000000000000000000000000000000000dEaD"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544816,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xbb803559B4D58b75E12dd74641AB955e8B0Df40E",
+    "label": "Gearbox Veto Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 12,
+    "powers": [
+     {
+      "via": "vetoAdmin()",
+      "on": "0x29B97F37B3E0C704bCFD785F5b7bBa2A0B7df2c7",
+      "path": [
+       "0xa133C9A92Fb8dDB962Af1cbae58b2723A0bdf23b",
+       "0x29B97F37B3E0C704bCFD785F5b7bBa2A0B7df2c7",
+       "0xbb803559B4D58b75E12dd74641AB955e8B0Df40E"
+      ],
+      "cancelOnly": true,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": null
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x1E9ec044853611F4bCD4BBcFE7657508BD1c53D3",
+    "label": "Gearbox InstanceManager Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 21,
+    "powers": [
+     {
+      "via": "owner()",
+      "on": "0x77777777144339Bdc3aCceE992D8d4D31734CB2e",
+      "path": [
+       "0x77777777144339Bdc3aCceE992D8d4D31734CB2e",
+       "0x1E9ec044853611F4bCD4BBcFE7657508BD1c53D3"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26403523,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xa133C9A92Fb8dDB962Af1cbae58b2723A0bdf23b",
+    "contractLabel": "Gearbox LegacyTimelock",
+    "power": "admin()",
+    "powerText": "Queues and executes transactions after the timelock delay.",
+    "holder": "0x29B97F37B3E0C704bCFD785F5b7bBa2A0B7df2c7",
+    "holderLabel": "Gearbox LegacyGovernor",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "note": "LegacyTimelock delay() = 129,600 s (36 hours); pendingAdmin() reads the zero address. The timelock address is the published one; the LegacyGovernor code holds it."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x29B97F37B3E0C704bCFD785F5b7bBa2A0B7df2c7",
+    "contractLabel": "Gearbox LegacyGovernor",
+    "power": "queueAdmins()",
+    "powerText": "A queue admin can queue batches on the LegacyTimelock.",
+    "holder": "0x000000000000000000000000000000000000dEaD",
+    "holderLabel": "0x...dEaD (no queue admin can act)",
+    "holderKind": "renounced",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "rpc_view_two_providers",
+    "note": "The only queue admin is 0x...dEaD; isExecutionByContractsAllowed() reads false."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x29B97F37B3E0C704bCFD785F5b7bBa2A0B7df2c7",
+    "contractLabel": "Gearbox LegacyGovernor",
+    "power": "vetoAdmin()",
+    "powerText": "Cancels queued batches.",
+    "holder": "0xbb803559B4D58b75E12dd74641AB955e8B0Df40E",
+    "holderLabel": "Gearbox Veto Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 12,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x77777777144339Bdc3aCceE992D8d4D31734CB2e",
+    "contractLabel": "Gearbox InstanceManager",
+    "power": "owner()",
+    "powerText": "Configures the Gearbox instance (markets, credit managers, adapters).",
+    "holder": "0x1E9ec044853611F4bCD4BBcFE7657508BD1c53D3",
+    "holderLabel": "Gearbox InstanceManager Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 21,
+    "delaySeconds": null,
+    "block": 26403523,
+    "basis": "published_record",
+    "recordId": "gearbox-v3-legacy-timelock-and-instance-safe"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xA7D5DDc1b8557914F158076b228AA91eF613f1D5",
+    "contractLabel": "Gearbox Tech Gnosis Safe",
+    "power": "getThreshold() / getOwners()",
+    "powerText": "Multisig named in the record; the record does not name the contracts it administers.",
+    "holder": "0xA7D5DDc1b8557914F158076b228AA91eF613f1D5",
+    "holderLabel": "Gearbox Tech Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 12,
+    "delaySeconds": null,
+    "block": 26403523,
+    "basis": "published_record",
+    "recordId": "gearbox-v3-legacy-timelock-and-instance-safe",
+    "note": "contract equals holder: the record reads this Gnosis Safe only."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x7b065Fcb0760dF0CEA8CFd144e08554F3CeA73D1",
+    "contractLabel": "Gearbox Treasury Gnosis Safe",
+    "power": "getThreshold() / getOwners()",
+    "powerText": "Multisig named in the record; the record does not name the contracts it administers.",
+    "holder": "0x7b065Fcb0760dF0CEA8CFd144e08554F3CeA73D1",
+    "holderLabel": "Gearbox Treasury Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 10,
+    "delaySeconds": null,
+    "block": 26403523,
+    "basis": "published_record",
+    "recordId": "gearbox-v3-legacy-timelock-and-instance-safe",
+    "note": "contract equals holder: the record reads this Gnosis Safe only."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3E965117A51186e41c2BB58b729A1e518A715e5F",
+    "contractLabel": "Gearbox Fee Gnosis Safe",
+    "power": "getThreshold() / getOwners()",
+    "powerText": "Multisig named in the record; the record does not name the contracts it administers.",
+    "holder": "0x3E965117A51186e41c2BB58b729A1e518A715e5F",
+    "holderLabel": "Gearbox Fee Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 10,
+    "delaySeconds": null,
+    "block": 26403523,
+    "basis": "published_record",
+    "recordId": "gearbox-v3-legacy-timelock-and-instance-safe",
+    "note": "contract equals holder: the record reads this Gnosis Safe only."
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "Gearbox Tech Gnosis Safe 0xA7D5DDc1b8557914F158076b228AA91eF613f1D5: the contracts it administers",
+    "kind": "scope_not_read",
+    "detail": "The published record reads this multisig itself and names no contract it controls."
+   },
+   {
+    "subject": "Gearbox Treasury Gnosis Safe 0x7b065Fcb0760dF0CEA8CFd144e08554F3CeA73D1: the contracts it administers",
+    "kind": "scope_not_read",
+    "detail": "The published record reads this multisig itself and names no contract it controls."
+   },
+   {
+    "subject": "Gearbox Fee Gnosis Safe 0x3E965117A51186e41c2BB58b729A1e518A715e5F: the contracts it administers",
+    "kind": "scope_not_read",
+    "detail": "The published record reads this multisig itself and names no contract it controls."
+   }
+  ]
  }
 }

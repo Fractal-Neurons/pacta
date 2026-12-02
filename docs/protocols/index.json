@@ -1549,9 +1549,9 @@
    "status": "Observed",
    "statusKey": "observed",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
+   "pinnedBlock": 26544816,
    "readMethod": "RPC-pinned",
-   "readDate": "2026-11-22",
+   "readDate": "2026-12-02",
    "json": "https://pacta.wtf/protocols/harvest-finance.json",
    "page": "https://pacta.wtf/protocols/harvest-finance/"
   },
@@ -2989,9 +2989,9 @@
    "status": "Observed",
    "statusKey": "observed",
    "chain": "base",
-   "pinnedBlock": 60576992,
+   "pinnedBlock": 65261872,
    "readMethod": "RPC-pinned",
-   "readDate": "2026-11-22",
+   "readDate": "2026-12-02",
    "json": "https://pacta.wtf/protocols/spark-usdc-vault-base.json",
    "page": "https://pacta.wtf/protocols/spark-usdc-vault-base/"
   },

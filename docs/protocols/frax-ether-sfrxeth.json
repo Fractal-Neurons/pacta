@@ -107,6 +107,223 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x8306300ffd616049FD7e4b0354a64Da835c1A81C",
+    "label": "Frax Comptroller Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "owner()",
+      "on": "0xbAFA44EFE7901E04E39Dad13167D089C559c1138",
+      "path": [
+       "0xbAFA44EFE7901E04E39Dad13167D089C559c1138",
+       "0x8306300ffd616049FD7e4b0354a64Da835c1A81C"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26425374,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27",
+    "label": "Frax lockbox Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "powers": [
+     {
+      "via": "owner() (LayerZero delegate)",
+      "on": "0x1c1649A38f4A3c5A0c4a24070f688C525AB7D6E6",
+      "path": [
+       "0x1c1649A38f4A3c5A0c4a24070f688C525AB7D6E6",
+       "0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26425374,
+      "basis": "published_record"
+     },
+     {
+      "via": "owner() (LayerZero delegate)",
+      "on": "0xbBc424e58ED38dd911309611ae2d7A23014Bd960",
+      "path": [
+       "0xbBc424e58ED38dd911309611ae2d7A23014Bd960",
+       "0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26425374,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xfFFffF4F3baC444b2C0ecf2A1840d018bE783937",
+    "label": "Frax Gnosis Safe (timelock admin)",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "admin()",
+      "on": "0xb898Ad2976b4d8f2E21521C9db16b7497825E503",
+      "path": [
+       "0x1c1649A38f4A3c5A0c4a24070f688C525AB7D6E6",
+       "0x223a681fc5c5522c85C96157c0efA18cd6c5405c",
+       "0xb898Ad2976b4d8f2E21521C9db16b7497825E503",
+       "0xfFFffF4F3baC444b2C0ecf2A1840d018bE783937"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 26425374,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": true
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xbAFA44EFE7901E04E39Dad13167D089C559c1138",
+    "contractLabel": "frxETHMinter",
+    "power": "owner()",
+    "powerText": "Sets minting parameters and withdraws fees; not upgradeable.",
+    "holder": "0x8306300ffd616049FD7e4b0354a64Da835c1A81C",
+    "holderLabel": "Frax Comptroller Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26425374,
+    "basis": "published_record",
+    "recordId": "frax-ether-comptroller-owns-frxethminter-s20"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x1c1649A38f4A3c5A0c4a24070f688C525AB7D6E6",
+    "contractLabel": "frxETH lockbox",
+    "power": "owner() (LayerZero delegate)",
+    "powerText": "Sets LayerZero peers and options for the lockbox.",
+    "holder": "0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27",
+    "holderLabel": "Frax lockbox Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "delaySeconds": null,
+    "block": 26425374,
+    "basis": "published_record",
+    "recordId": "frax-ether-lockbox-multisig-3of5-s20"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x1c1649A38f4A3c5A0c4a24070f688C525AB7D6E6",
+    "contractLabel": "frxETH lockbox",
+    "power": "EIP-1967 admin slot",
+    "powerText": "The ProxyAdmin upgrades the lockbox implementation.",
+    "holder": "0x223a681fc5c5522c85C96157c0efA18cd6c5405c",
+    "holderLabel": "Frax lockbox ProxyAdmin",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26425374,
+    "basis": "published_record",
+    "recordId": "frax-ether-upgrade-timelock-24h-s20",
+    "alsoRecordIds": [
+     "frax-ether-lockbox-multisig-3of5-s20"
+    ]
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xbBc424e58ED38dd911309611ae2d7A23014Bd960",
+    "contractLabel": "sfrxETH lockbox",
+    "power": "owner() (LayerZero delegate)",
+    "powerText": "Sets LayerZero peers and options for the lockbox.",
+    "holder": "0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27",
+    "holderLabel": "Frax lockbox Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "delaySeconds": null,
+    "block": 26425374,
+    "basis": "published_record",
+    "recordId": "frax-ether-lockbox-multisig-3of5-s20"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xbBc424e58ED38dd911309611ae2d7A23014Bd960",
+    "contractLabel": "sfrxETH lockbox",
+    "power": "EIP-1967 admin slot",
+    "powerText": "The ProxyAdmin upgrades the lockbox implementation.",
+    "holder": "0x223a681fc5c5522c85C96157c0efA18cd6c5405c",
+    "holderLabel": "Frax lockbox ProxyAdmin",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26425374,
+    "basis": "published_record",
+    "recordId": "frax-ether-upgrade-timelock-24h-s20",
+    "alsoRecordIds": [
+     "frax-ether-lockbox-multisig-3of5-s20"
+    ]
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x223a681fc5c5522c85C96157c0efA18cd6c5405c",
+    "contractLabel": "Frax lockbox ProxyAdmin",
+    "power": "owner()",
+    "powerText": "Upgrades both Ethereum lockboxes.",
+    "holder": "0xb898Ad2976b4d8f2E21521C9db16b7497825E503",
+    "holderLabel": "Frax Admin Timelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 26425374,
+    "basis": "published_record",
+    "recordId": "frax-ether-upgrade-timelock-24h-s20"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xb898Ad2976b4d8f2E21521C9db16b7497825E503",
+    "contractLabel": "Frax Admin Timelock",
+    "power": "admin()",
+    "powerText": "Queues and executes timelocked transactions.",
+    "holder": "0xfFFffF4F3baC444b2C0ecf2A1840d018bE783937",
+    "holderLabel": "Frax Gnosis Safe (timelock admin)",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26425374,
+    "basis": "published_record",
+    "recordId": "frax-ether-upgrade-timelock-24h-s20"
+   }
+  ],
+  "openItems": []
  }
 }

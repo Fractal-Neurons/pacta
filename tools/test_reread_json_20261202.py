@@ -68,6 +68,7 @@ class Reread(unittest.TestCase):
         cls.docs = {os.path.basename(p)[:-5]: j("protocols", os.path.basename(p)) for p in glob.glob(os.path.join(DOCS, "protocols", "*.json"))
                     if os.path.basename(p) != "index.json"}
         cls.index = j("protocols", "index.json")
+        cls.chains = {e["slug"]: e for e in j("api", "v1", "controller-chains.json")["entries"]}
         cls.res = j("request", "resolutions.json")
         with open(os.path.join(HERE, "scorecard_corrections.json"), encoding="utf-8") as f:
             cls.corr = json.load(f)
@@ -154,7 +155,8 @@ class Reread(unittest.TestCase):
         self.assertEqual(set(self.docs), set(self.cards))
         self.assertEqual(len(self.docs), 324)
         for s, d in self.docs.items():
-            self.assertEqual(list(d), TOP, s)
+            # the 36 protocols with an indexed controller chain (api/v1/controller-chains.json) carry it last, as controllerChain
+            self.assertEqual(list(d), TOP + (["controllerChain"] if s in self.chains else []), s)
             self.assertEqual((d["schema"], d["slug"], d["page"]), ("pacta.protocol_status.v1", s, f"{BASE_URL}/protocols/{s}/"))
             self.assertEqual(d["status"], STATUS_WORD[self.cards[s]["grade"]], s)
             self.assertEqual(d["statusKey"], self.cards[s]["grade"], s)

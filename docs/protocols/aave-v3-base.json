@@ -83,6 +83,150 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "base",
+    "address": "0x56C1a4b54921DEA9A344967a8693C7E661D72968",
+    "label": "Aave Protocol Guardian Gnosis Safe (Base)",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "EMERGENCY_ADMIN",
+      "on": "0x43955b0899Ab7232E3a454cf84AedD22Ad46FD33",
+      "path": [
+       "0x43955b0899Ab7232E3a454cf84AedD22Ad46FD33",
+       "0x56C1a4b54921DEA9A344967a8693C7E661D72968"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 57886975,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7",
+    "label": "Aave Governance V3 (Ethereum, on-chain AAVE vote)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "MESSAGE_ORIGINATOR()",
+      "on": "0x2DC219E716793fb4b21548C0f009Ba3Af753ab01",
+      "path": [
+       "0x43955b0899Ab7232E3a454cf84AedD22Ad46FD33",
+       "0x9390B1735def18560c509E2d0bc090E9d6BA257a",
+       "0x2DC219E716793fb4b21548C0f009Ba3Af753ab01",
+       "0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 57886975,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": true
+   }
+  ],
+  "links": [
+   {
+    "chain": "base",
+    "contract": "0x43955b0899Ab7232E3a454cf84AedD22Ad46FD33",
+    "contractLabel": "Aave ACLManager (Base)",
+    "power": "EMERGENCY_ADMIN",
+    "powerText": "Pauses and unpauses the pool or single reserves.",
+    "holder": "0x56C1a4b54921DEA9A344967a8693C7E661D72968",
+    "holderLabel": "Aave Protocol Guardian Gnosis Safe (Base)",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "aave-v3-base-emergency-admin-protocol-guardian-4of7-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0x43955b0899Ab7232E3a454cf84AedD22Ad46FD33",
+    "contractLabel": "Aave ACLManager (Base)",
+    "power": "DEFAULT_ADMIN_ROLE and POOL_ADMIN",
+    "powerText": "Grants every ACL role and changes pool configuration.",
+    "holder": "0x9390B1735def18560c509E2d0bc090E9d6BA257a",
+    "holderLabel": "ExecutorLvl1 (Base)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "aave-v3-base-payloads-level1-1d-delay-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0xe20fCBdBfFC4Dd138cE8b2E6FBb6CB49777ad64D",
+    "contractLabel": "Aave PoolAddressesProvider (Base)",
+    "power": "owner() and getACLAdmin()",
+    "powerText": "Replaces pool component addresses and the ACL admin.",
+    "holder": "0x9390B1735def18560c509E2d0bc090E9d6BA257a",
+    "holderLabel": "ExecutorLvl1 (Base)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "aave-v3-base-payloads-level1-1d-delay-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0x9390B1735def18560c509E2d0bc090E9d6BA257a",
+    "contractLabel": "ExecutorLvl1 (Base)",
+    "power": "owner()",
+    "powerText": "Runs level-1 payloads that the PayloadsController releases after its delay.",
+    "holder": "0x2DC219E716793fb4b21548C0f009Ba3Af753ab01",
+    "holderLabel": "Aave Governance V3 PayloadsController (Base)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "aave-v3-base-payloads-level1-1d-delay-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0x2DC219E716793fb4b21548C0f009Ba3Af753ab01",
+    "contractLabel": "Aave Governance V3 PayloadsController (Base)",
+    "power": "MESSAGE_ORIGINATOR()",
+    "powerText": "Only payloads from this Ethereum governance contract are queued.",
+    "holder": "0x9AEE0B04504CeF83A65AC3f0e838D0593BCb2BC7",
+    "holderLabel": "Aave Governance V3 (Ethereum, on-chain AAVE vote)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 57886975,
+    "basis": "published_record",
+    "holderChain": "ethereum",
+    "recordId": "aave-v3-base-payloads-level1-1d-delay-s19",
+    "note": "ORIGIN_CHAIN_ID() = 1."
+   }
+  ],
+  "openItems": []
  }
 }

@@ -59,6 +59,92 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0xa3C5A1e09150B75ff251c1a7815A07182c3de2FB",
+    "label": "Convex DAO Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "powers": [
+     {
+      "via": "owner chain, hop 3 (getter not named in the record)",
+      "on": "0x256e1bbA846611C37CF89844a02435E6C098b86D",
+      "path": [
+       "0xF403C135812408BFbE8713b5A23a04b3D48AAE31",
+       "0x3cE6408F923326f81A7D7929952947748180f1E6",
+       "0x256e1bbA846611C37CF89844a02435E6C098b86D",
+       "0xa3C5A1e09150B75ff251c1a7815A07182c3de2FB"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26401312,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xF403C135812408BFbE8713b5A23a04b3D48AAE31",
+    "contractLabel": "Convex Booster",
+    "power": "owner()",
+    "powerText": "Sets fee distribution, factories and the voter delegate, and shuts pools down.",
+    "holder": "0x3cE6408F923326f81A7D7929952947748180f1E6",
+    "holderLabel": "Convex owner contract (hop 1)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26401312,
+    "basis": "published_record",
+    "recordId": "convex-booster-governance-chain"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3cE6408F923326f81A7D7929952947748180f1E6",
+    "contractLabel": "Convex owner contract (hop 1)",
+    "power": "owner chain, hop 2 (getter not named in the record)",
+    "powerText": "Next hop of the Booster owner chain as the record reads it.",
+    "holder": "0x256e1bbA846611C37CF89844a02435E6C098b86D",
+    "holderLabel": "Convex owner contract (hop 2)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26401312,
+    "basis": "published_record",
+    "recordId": "convex-booster-governance-chain"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x256e1bbA846611C37CF89844a02435E6C098b86D",
+    "contractLabel": "Convex owner contract (hop 2)",
+    "power": "owner chain, hop 3 (getter not named in the record)",
+    "powerText": "Last hop of the Booster owner chain as the record reads it.",
+    "holder": "0xa3C5A1e09150B75ff251c1a7815A07182c3de2FB",
+    "holderLabel": "Convex DAO Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "delaySeconds": null,
+    "block": 26401312,
+    "basis": "published_record",
+    "recordId": "convex-booster-governance-chain"
+   }
+  ],
+  "openItems": []
  }
 }

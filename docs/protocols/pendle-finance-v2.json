@@ -83,6 +83,150 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x8119EC16F0573B7dAc7C0CB94EB504FB32456ee1",
+    "label": "Pendle Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "powers": [
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0x2aD631F72fB16d91c4953A7f4260A97C2fE2f31e",
+      "path": [
+       "0x6d247b1c044fA1E22e6B04fA9F71Baf99EB29A9f",
+       "0x2aD631F72fB16d91c4953A7f4260A97C2fE2f31e",
+       "0x8119EC16F0573B7dAc7C0CB94EB504FB32456ee1"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26422243,
+      "basis": "published_record"
+     },
+     {
+      "via": "owner()",
+      "on": "0xA28c08f165116587D4F3E708743B4dEe155c5E64",
+      "path": [
+       "0x6d247b1c044fA1E22e6B04fA9F71Baf99EB29A9f",
+       "0xA28c08f165116587D4F3E708743B4dEe155c5E64",
+       "0x8119EC16F0573B7dAc7C0CB94EB504FB32456ee1"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26422243,
+      "basis": "published_record"
+     },
+     {
+      "via": "owner()",
+      "on": "0x3E6EBa46AbC5ab18ED95F6667d8B2fd4020E4637",
+      "path": [
+       "0x3E6EBa46AbC5ab18ED95F6667d8B2fd4020E4637",
+       "0x8119EC16F0573B7dAc7C0CB94EB504FB32456ee1"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26422243,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x6d247b1c044fA1E22e6B04fA9F71Baf99EB29A9f",
+    "contractLabel": "PendleMarketFactory (V7Upg)",
+    "power": "owner()",
+    "powerText": "Sets the treasury, reserve fee and default fees.",
+    "holder": "0x2aD631F72fB16d91c4953A7f4260A97C2fE2f31e",
+    "holderLabel": "PendleGovernanceProxy",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "pendle-finance-v2-reserve-fee-80-lp-20-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2aD631F72fB16d91c4953A7f4260A97C2fE2f31e",
+    "contractLabel": "PendleGovernanceProxy",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Calls owner functions of Pendle contracts through the proxy.",
+    "holder": "0x8119EC16F0573B7dAc7C0CB94EB504FB32456ee1",
+    "holderLabel": "Pendle Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "pendle-finance-v2-reserve-fee-80-lp-20-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x6d247b1c044fA1E22e6B04fA9F71Baf99EB29A9f",
+    "contractLabel": "PendleMarketFactory (V7Upg)",
+    "power": "EIP-1967 admin slot",
+    "powerText": "The ProxyAdmin upgrades the factory implementation.",
+    "holder": "0xA28c08f165116587D4F3E708743B4dEe155c5E64",
+    "holderLabel": "Pendle ProxyAdmin",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "pendle-finance-v2-reserve-fee-80-lp-20-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xA28c08f165116587D4F3E708743B4dEe155c5E64",
+    "contractLabel": "Pendle ProxyAdmin",
+    "power": "owner()",
+    "powerText": "Upgrades the proxies this ProxyAdmin administers.",
+    "holder": "0x8119EC16F0573B7dAc7C0CB94EB504FB32456ee1",
+    "holderLabel": "Pendle Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "pendle-finance-v2-reserve-fee-80-lp-20-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3E6EBa46AbC5ab18ED95F6667d8B2fd4020E4637",
+    "contractLabel": "PendleYieldContractFactory",
+    "power": "owner()",
+    "powerText": "Sets the interest and reward fee rates (up to 20%).",
+    "holder": "0x8119EC16F0573B7dAc7C0CB94EB504FB32456ee1",
+    "holderLabel": "Pendle Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "pendle-finance-v2-yt-interest-fee-5pct-s19"
+   }
+  ],
+  "openItems": []
  }
 }

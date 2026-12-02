@@ -59,6 +59,97 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "contract_endpoint",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x2CFe3ec4d5a6811f4B8067F0DE7e47DfA938Aa30",
+    "label": "Aave Protocol Guardian Gnosis Safe (Ethereum)",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "EMERGENCY_ADMIN",
+      "on": "0xc2aaCf6553D20d1e9d78E365AAba8032af9c85b0",
+      "path": [
+       "0xc2aaCf6553D20d1e9d78E365AAba8032af9c85b0",
+       "0x2CFe3ec4d5a6811f4B8067F0DE7e47DfA938Aa30"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26402160,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xc2aaCf6553D20d1e9d78E365AAba8032af9c85b0",
+    "contractLabel": "Aave ACLManager (Ethereum)",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants every ACL role, including GHO facilitator and pool admin roles.",
+    "holder": "0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
+    "holderLabel": "Executor Lvl1 (Ethereum)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26402160,
+    "basis": "published_record",
+    "recordId": "aave-v3-gho-acl-manager-and-executor-lvl1"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xc2aaCf6553D20d1e9d78E365AAba8032af9c85b0",
+    "contractLabel": "Aave ACLManager (Ethereum)",
+    "power": "EMERGENCY_ADMIN",
+    "powerText": "Pauses and unpauses the pool or single reserves.",
+    "holder": "0x2CFe3ec4d5a6811f4B8067F0DE7e47DfA938Aa30",
+    "holderLabel": "Aave Protocol Guardian Gnosis Safe (Ethereum)",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26402160,
+    "basis": "published_record",
+    "recordId": "aave-v3-gho-acl-manager-and-executor-lvl1"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
+    "contractLabel": "Executor Lvl1 (Ethereum)",
+    "power": "level-1 executor of the PayloadsController (getExecutorSettingsByAccessControl(1))",
+    "powerText": "The PayloadsController sends level-1 payloads to this executor after its delay.",
+    "holder": "0xdAbad81aF85554E9ae636395611C58F7eC1aAEc5",
+    "holderLabel": "Aave Governance V3 PayloadsController (Ethereum)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 26402160,
+    "basis": "published_record",
+    "recordId": "aave-v3-gho-acl-manager-and-executor-lvl1",
+    "note": "The record gives the controller's level-1 executor setting; the executor's owner() is not in the record."
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "PayloadsController 0xdAbad81aF85554E9ae636395611C58F7eC1aAEc5: the governance that queues its payloads",
+    "kind": "upstream_not_read",
+    "detail": "The published record names the level-1 executor and its 1-day delay, not the contract that sends payloads to this PayloadsController."
+   }
+  ]
  }
 }

@@ -107,6 +107,151 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "could_not_read",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0xC1db28B3301331277e307FDCfF8DE28242A4486E",
+    "label": "Lido DualGovernance (LDO vote with stETH holder veto)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "getGovernance()",
+      "on": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+      "path": [
+       "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+       "0xC1db28B3301331277e307FDCfF8DE28242A4486E"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26403121,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x8B7854488Fde088d686Ea672B6ba1A5242515f45",
+    "label": "Lido Emergency Activation Committee Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "emergency activation committee (getter not named in the record)",
+      "on": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+      "path": [
+       "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+       "0x8B7854488Fde088d686Ea672B6ba1A5242515f45"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26448221,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF",
+    "label": "Lido Emergency Execution Committee Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 5,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "emergency execution committee (getter not named in the record)",
+      "on": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+      "path": [
+       "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+       "0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26448221,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+    "contractLabel": "Lido EmergencyProtectedTimelock",
+    "power": "getGovernance()",
+    "powerText": "Submits and schedules proposals on the timelock.",
+    "holder": "0xC1db28B3301331277e307FDCfF8DE28242A4486E",
+    "holderLabel": "Lido DualGovernance (LDO vote with stETH holder veto)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26403121,
+    "basis": "published_record",
+    "recordId": "lido-dual-governance-emergency-timelock",
+    "note": "The timelock waits 259,200 s after submit and 86,400 s after schedule (getAfterSubmitDelay / getAfterScheduleDelay)."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+    "contractLabel": "Lido EmergencyProtectedTimelock",
+    "power": "emergency activation committee (getter not named in the record)",
+    "powerText": "Activates emergency mode once, for a limited time.",
+    "holder": "0x8B7854488Fde088d686Ea672B6ba1A5242515f45",
+    "holderLabel": "Lido Emergency Activation Committee Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26448221,
+    "basis": "published_record",
+    "recordId": "lido-dual-governance-emergency-activation-safe-s29",
+    "alsoRecordIds": [
+     "lido-dual-governance-emergency-timelock"
+    ]
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+    "contractLabel": "Lido EmergencyProtectedTimelock",
+    "power": "emergency execution committee (getter not named in the record)",
+    "powerText": "Executes scheduled proposals while emergency mode is active.",
+    "holder": "0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF",
+    "holderLabel": "Lido Emergency Execution Committee Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26448221,
+    "basis": "published_record",
+    "recordId": "lido-dual-governance-emergency-execution-safe-s29",
+    "alsoRecordIds": [
+     "lido-dual-governance-emergency-timelock"
+    ]
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "Reseal Committee Gnosis Safe 0xFFe21561251c49AdccFad065C94Fb4931dF49081 (5-of-6) and CircuitBreaker Committee Gnosis Safe 0x8772E3a2D86B9347A2688f9bc1808A6d8917760C (3-of-6): the contract and getter each acts through",
+    "kind": "power_not_named",
+    "detail": "The published record lists both committees with the Dual Governance timelock but names neither the contract they act on nor the getter."
+   }
+  ]
  }
 }

@@ -59,6 +59,653 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0xcAD001c30E96765aC90307669d578219D4fb1DCe",
+    "label": "Euler DAO Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "PROPOSER_ROLE",
+      "on": "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+       "0xcAD001c30E96765aC90307669d578219D4fb1DCe"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 345600,
+      "block": 26544400,
+      "basis": "event_log_replay"
+     },
+     {
+      "via": "CANCELLER_ROLE",
+      "on": "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+       "0xcAD001c30E96765aC90307669d578219D4fb1DCe"
+      ],
+      "cancelOnly": true,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 345600,
+      "block": 26544400,
+      "basis": "event_log_replay"
+     }
+    ],
+    "behindTimelock": true
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xA5FBDfAFB99f05078D2fd8F499497FfF2AAB557f",
+    "label": "Euler second canceller Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "powers": [
+     {
+      "via": "CANCELLER_ROLE",
+      "on": "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+       "0xA5FBDfAFB99f05078D2fd8F499497FfF2AAB557f"
+      ],
+      "cancelOnly": true,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 345600,
+      "block": 26544816,
+      "basis": "event_log_replay"
+     }
+    ],
+    "behindTimelock": null
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27",
+    "label": "Euler unpause Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "powers": [
+     {
+      "via": "UNPAUSE_ADMIN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xEdE212613FddB323fc93aB7D64FAaC5e3821592e",
+    "label": "Euler pause guardian Gnosis Safe (1 owner)",
+    "kind": "safe_multisig",
+    "threshold": 1,
+    "signers": 1,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xEdE212613FddB323fc93aB7D64FAaC5e3821592e"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xff217004BdD3A6A592162380dc0E6BbF143291eB",
+    "label": "Euler pause guardian key 1 (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xff217004BdD3A6A592162380dc0E6BbF143291eB"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x1416063eb15EDf4978dc964A06A640364C12CBCC",
+    "label": "Euler pause guardian key 2 (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0x1416063eb15EDf4978dc964A06A640364C12CBCC"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xBf8D6762123228f40015dF03911EA3024117CFAF",
+    "label": "Euler pause guardian key 3 (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xBf8D6762123228f40015dF03911EA3024117CFAF"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x14f340927e23BB97d5cA48Dccf80f145f9EbA4Be",
+    "label": "Euler pause guardian key 4 (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0x14f340927e23BB97d5cA48Dccf80f145f9EbA4Be"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xCf6F6b243F8d56cE187D43c7DE6b89b313C28497",
+    "label": "Euler pause guardian key 5 (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xCf6F6b243F8d56cE187D43c7DE6b89b313C28497"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xCa4a58bd899b7F702b678e26a38FE93D55cF5D0a",
+    "label": "Euler pause guardian key 6 (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xCa4a58bd899b7F702b678e26a38FE93D55cF5D0a"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xc5C6985ea1825523dadec6B017AEBC0D8D85250A",
+    "label": "Euler pause guardian key 7 (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0xc5C6985ea1825523dadec6B017AEBC0D8D85250A"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x329bf3a7e7201edAB67E93a35F9382C634a50A23",
+    "label": "Euler pause guardian key 8 (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0x329bf3a7e7201edAB67E93a35F9382C634a50A23"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x70759C643C4e60d87A50F96A9813a18EE4b2672b",
+    "label": "Euler pause guardian key 9 (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "PAUSE_GUARDIAN_ROLE",
+      "on": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "path": [
+       "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+       "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+       "0x70759C643C4e60d87A50F96A9813a18EE4b2672b"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26544400,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+    "contractLabel": "EulerEVaultFactory (GenericFactory)",
+    "power": "upgradeAdmin()",
+    "powerText": "Sets the implementation of every vault the factory deploys.",
+    "holder": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "holderLabel": "Euler FactoryGovernor",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Calls the factory admin functions and grants the governor roles.",
+    "holder": "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+    "holderLabel": "Euler TimelockController",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 345600,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "note": "The only DEFAULT_ADMIN_ROLE member."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+    "contractLabel": "Euler TimelockController",
+    "power": "PROPOSER_ROLE",
+    "powerText": "Schedules operations that run after the minimum delay.",
+    "holder": "0xcAD001c30E96765aC90307669d578219D4fb1DCe",
+    "holderLabel": "Euler DAO Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "event_log_replay",
+    "recordValue": {
+     "threshold": 4,
+     "signers": 8,
+     "block": 26421541,
+     "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+    }
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+    "contractLabel": "Euler TimelockController",
+    "power": "CANCELLER_ROLE",
+    "powerText": "Cancels scheduled operations.",
+    "holder": "0xcAD001c30E96765aC90307669d578219D4fb1DCe",
+    "holderLabel": "Euler DAO Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "event_log_replay",
+    "recordValue": {
+     "threshold": 4,
+     "signers": 8,
+     "block": 26421541,
+     "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+    }
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+    "contractLabel": "Euler TimelockController",
+    "power": "CANCELLER_ROLE",
+    "powerText": "Cancels scheduled operations.",
+    "holder": "0xA5FBDfAFB99f05078D2fd8F499497FfF2AAB557f",
+    "holderLabel": "Euler second canceller Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay",
+    "note": "Granted at block 26,542,793, in the block that revoked the role from 0xb3b84e8320250Afe7a5fb313Ee32B52982b73c53 (the canceller in the published record); hasRole reads 0 for that address."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+    "contractLabel": "Euler TimelockController",
+    "power": "EXECUTOR_ROLE",
+    "powerText": "Executes operations once their delay has passed.",
+    "holder": null,
+    "holderLabel": "any address (role granted to the zero address)",
+    "holderKind": "none",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "event_log_replay",
+    "note": "EXECUTOR_ROLE is held by the zero address only, which opens execution to any address (OpenZeppelin onlyRoleOrOpenRole)."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "UNPAUSE_ADMIN_ROLE",
+    "powerText": "Unpauses the factory and its vaults.",
+    "holder": "0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27",
+    "holderLabel": "Euler unpause Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 3,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "recordValue": {
+     "threshold": 2,
+     "signers": 6,
+     "block": 26421541,
+     "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+    }
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0xEdE212613FddB323fc93aB7D64FAaC5e3821592e",
+    "holderLabel": "Euler pause guardian Gnosis Safe (1 owner)",
+    "holderKind": "safe_multisig",
+    "threshold": 1,
+    "signers": 1,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers",
+    "note": "The published record lists 3 PAUSE_GUARDIAN_ROLE members at #26,421,541; 10 hold the role at #26,544,400."
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0xff217004BdD3A6A592162380dc0E6BbF143291eB",
+    "holderLabel": "Euler pause guardian key 1 (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0x1416063eb15EDf4978dc964A06A640364C12CBCC",
+    "holderLabel": "Euler pause guardian key 2 (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0xBf8D6762123228f40015dF03911EA3024117CFAF",
+    "holderLabel": "Euler pause guardian key 3 (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0x14f340927e23BB97d5cA48Dccf80f145f9EbA4Be",
+    "holderLabel": "Euler pause guardian key 4 (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0xCf6F6b243F8d56cE187D43c7DE6b89b313C28497",
+    "holderLabel": "Euler pause guardian key 5 (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0xCa4a58bd899b7F702b678e26a38FE93D55cF5D0a",
+    "holderLabel": "Euler pause guardian key 6 (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0xc5C6985ea1825523dadec6B017AEBC0D8D85250A",
+    "holderLabel": "Euler pause guardian key 7 (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0x329bf3a7e7201edAB67E93a35F9382C634a50A23",
+    "holderLabel": "Euler pause guardian key 8 (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+    "contractLabel": "Euler FactoryGovernor",
+    "power": "PAUSE_GUARDIAN_ROLE",
+    "powerText": "Pauses the factory and its vaults.",
+    "holder": "0x70759C643C4e60d87A50F96A9813a18EE4b2672b",
+    "holderLabel": "Euler pause guardian key 9 (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544400,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x0C9a3dd6b8F28529d72d7f9cE918D493519EE383",
+    "contractLabel": "EthereumVaultConnector (EVC)",
+    "power": "owner() / admin() and EIP-1967 slots",
+    "powerText": "No upgrade or admin path: no EIP-1967 slots; owner() and admin() revert.",
+    "holder": null,
+    "holderLabel": "no controller",
+    "holderKind": "none",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26421541,
+    "basis": "published_record",
+    "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+   }
+  ],
+  "openItems": []
  }
 }

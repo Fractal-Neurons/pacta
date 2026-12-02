@@ -68,6 +68,133 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0xE478de485ad2fe566d49342Cbd03E49ed7DB3356",
+    "label": "Curve ownership Aragon Voting (on-chain veCRV vote)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "Aragon Voting",
+      "on": "0x40907540d8a6C65c637785e8f8B742ae6b0b9968",
+      "path": [
+       "0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC",
+       "0xeDA020b067872717901916a3B8C724C21f6080d1",
+       "0x40907540d8a6C65c637785e8f8B742ae6b0b9968",
+       "0xE478de485ad2fe566d49342Cbd03E49ed7DB3356"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26403523,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x467947EE34aF926cF1DCac093870f613C96B1E0c",
+    "label": "Curve EmergencyDAO Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 5,
+    "signers": 9,
+    "powers": [
+     {
+      "via": "emergency_dao()",
+      "on": "0xeDA020b067872717901916a3B8C724C21f6080d1",
+      "path": [
+       "0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC",
+       "0xeDA020b067872717901916a3B8C724C21f6080d1",
+       "0x467947EE34aF926cF1DCac093870f613C96B1E0c"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26403523,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC",
+    "contractLabel": "crvUSD ControllerFactory",
+    "power": "admin()",
+    "powerText": "Adds markets and sets debt ceilings and fee receivers.",
+    "holder": "0xeDA020b067872717901916a3B8C724C21f6080d1",
+    "holderLabel": "Curve LendingOwnerProxy",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26403523,
+    "basis": "published_record",
+    "recordId": "curve-crvusd-factory-lending-owner-proxy"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xeDA020b067872717901916a3B8C724C21f6080d1",
+    "contractLabel": "Curve LendingOwnerProxy",
+    "power": "dao()",
+    "powerText": "Runs every admin function of the proxy.",
+    "holder": "0x40907540d8a6C65c637785e8f8B742ae6b0b9968",
+    "holderLabel": "CurveOwnershipAgent (Aragon agent)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26403523,
+    "basis": "published_record",
+    "recordId": "curve-crvusd-factory-lending-owner-proxy"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x40907540d8a6C65c637785e8f8B742ae6b0b9968",
+    "contractLabel": "CurveOwnershipAgent (Aragon agent)",
+    "power": "Aragon Voting",
+    "powerText": "Executes what a veCRV vote passes (voteTime 604,800 s).",
+    "holder": "0xE478de485ad2fe566d49342Cbd03E49ed7DB3356",
+    "holderLabel": "Curve ownership Aragon Voting (on-chain veCRV vote)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26403523,
+    "basis": "published_record",
+    "recordId": "curve-crvusd-factory-lending-owner-proxy"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xeDA020b067872717901916a3B8C724C21f6080d1",
+    "contractLabel": "Curve LendingOwnerProxy",
+    "power": "emergency_dao()",
+    "powerText": "Can lower debt ceilings and take emergency actions without a vote.",
+    "holder": "0x467947EE34aF926cF1DCac093870f613C96B1E0c",
+    "holderLabel": "Curve EmergencyDAO Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 26403523,
+    "basis": "published_record",
+    "recordId": "curve-crvusd-factory-lending-owner-proxy"
+   }
+  ],
+  "openItems": []
  }
 }

@@ -87,6 +87,199 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "base",
+    "address": "0x446342AF4F3bCD374276891C6bb3411bf2F8779E",
+    "label": "Moonwell Security Council Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "powers": [
+     {
+      "via": "owner()",
+      "on": "0x8b621804a7637b781e2BbD58e256a591F2dF7d51",
+      "path": [
+       "0xfBb21d0380beE3312B33c4353c8936a0F13EF26C",
+       "0x8b621804a7637b781e2BbD58e256a591F2dF7d51",
+       "0x446342AF4F3bCD374276891C6bb3411bf2F8779E"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 57842915,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": true
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x8769B70ac7c93AF0e75de0D69877709B66d75838",
+    "label": "Moonwell MultichainGovernor (on-chain WELL vote)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "allTrustedSenders(2)",
+      "on": "0x8b621804a7637b781e2BbD58e256a591F2dF7d51",
+      "path": [
+       "0xfBb21d0380beE3312B33c4353c8936a0F13EF26C",
+       "0x8b621804a7637b781e2BbD58e256a591F2dF7d51",
+       "0x8769B70ac7c93AF0e75de0D69877709B66d75838"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 57842915,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": true
+   },
+   {
+    "chain": "base",
+    "address": "0x5B710010586C1b728B047c3E42473c700eeA4026",
+    "label": "Moonwell pause guardian Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 2,
+    "signers": 4,
+    "powers": [
+     {
+      "via": "pauseGuardian()",
+      "on": "0xfBb21d0380beE3312B33c4353c8936a0F13EF26C",
+      "path": [
+       "0xfBb21d0380beE3312B33c4353c8936a0F13EF26C",
+       "0x5B710010586C1b728B047c3E42473c700eeA4026"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 57842915,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "base",
+    "address": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+    "label": "Moonwell cap guardian Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 2,
+    "signers": 4,
+    "powers": [
+     {
+      "via": "borrowCapGuardian() and supplyCapGuardian()",
+      "on": "0xfBb21d0380beE3312B33c4353c8936a0F13EF26C",
+      "path": [
+       "0xfBb21d0380beE3312B33c4353c8936a0F13EF26C",
+       "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 57842915,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "base",
+    "contract": "0xfBb21d0380beE3312B33c4353c8936a0F13EF26C",
+    "contractLabel": "Moonwell Unitroller (Comptroller proxy)",
+    "power": "admin()",
+    "powerText": "Sets markets, risk parameters and guardians, and upgrades the Comptroller.",
+    "holder": "0x8b621804a7637b781e2BbD58e256a591F2dF7d51",
+    "holderLabel": "Moonwell TemporalGovernor (Base)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 57842915,
+    "basis": "published_record",
+    "recordId": "moonwell-temporal-governor-24h-security-council-3of5-s18",
+    "note": "proposalDelay() = 86,400 s; pendingAdmin() reads 0."
+   },
+   {
+    "chain": "base",
+    "contract": "0x8b621804a7637b781e2BbD58e256a591F2dF7d51",
+    "contractLabel": "Moonwell TemporalGovernor (Base)",
+    "power": "owner()",
+    "powerText": "Pauses the TemporalGovernor and changes the senders it accepts.",
+    "holder": "0x446342AF4F3bCD374276891C6bb3411bf2F8779E",
+    "holderLabel": "Moonwell Security Council Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 5,
+    "delaySeconds": null,
+    "block": 57842915,
+    "basis": "published_record",
+    "recordId": "moonwell-temporal-governor-24h-security-council-3of5-s18"
+   },
+   {
+    "chain": "base",
+    "contract": "0x8b621804a7637b781e2BbD58e256a591F2dF7d51",
+    "contractLabel": "Moonwell TemporalGovernor (Base)",
+    "power": "allTrustedSenders(2)",
+    "powerText": "Only proposals relayed from this sender are queued.",
+    "holder": "0x8769B70ac7c93AF0e75de0D69877709B66d75838",
+    "holderLabel": "Moonwell MultichainGovernor (on-chain WELL vote)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 57842915,
+    "basis": "published_record",
+    "holderChain": "ethereum",
+    "recordId": "moonwell-temporal-governor-24h-security-council-3of5-s18",
+    "note": "The record reads allTrustedSenders(2) (Ethereum) = this MultichainGovernor and allTrustedSenders(16) (Moonbeam) = empty."
+   },
+   {
+    "chain": "base",
+    "contract": "0xfBb21d0380beE3312B33c4353c8936a0F13EF26C",
+    "contractLabel": "Moonwell Unitroller (Comptroller proxy)",
+    "power": "pauseGuardian()",
+    "powerText": "Pauses minting, borrowing, transfers and seizing.",
+    "holder": "0x5B710010586C1b728B047c3E42473c700eeA4026",
+    "holderLabel": "Moonwell pause guardian Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 4,
+    "delaySeconds": null,
+    "block": 57842915,
+    "basis": "published_record",
+    "recordId": "moonwell-pause-guardian-2of4-safe-s18"
+   },
+   {
+    "chain": "base",
+    "contract": "0xfBb21d0380beE3312B33c4353c8936a0F13EF26C",
+    "contractLabel": "Moonwell Unitroller (Comptroller proxy)",
+    "power": "borrowCapGuardian() and supplyCapGuardian()",
+    "powerText": "Sets borrow and supply caps.",
+    "holder": "0x08eDEbFFaE68970DCf751baa826182b3a4aCFC05",
+    "holderLabel": "Moonwell cap guardian Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 4,
+    "delaySeconds": null,
+    "block": 57842915,
+    "basis": "published_record",
+    "recordId": "moonwell-pause-guardian-2of4-safe-s18"
+   }
+  ],
+  "openItems": []
  }
 }

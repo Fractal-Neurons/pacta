@@ -83,6 +83,112 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x10A19e7eE7d7F8a52822f6817de8ea18204F2e4f",
+    "label": "Balancer DAO Multi-sig Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 6,
+    "signers": 11,
+    "powers": [
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0xA331D84eC860Bf466b4CdCcFb4aC09a1B43F3aE6",
+      "path": [
+       "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+       "0x6048A8c631Fb7e77EcA533Cf9C29784e482391e7",
+       "0xA331D84eC860Bf466b4CdCcFb4aC09a1B43F3aE6",
+       "0x10A19e7eE7d7F8a52822f6817de8ea18204F2e4f"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26427612,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "contractLabel": "BalancerV2Vault",
+    "power": "upgrade path and pause window",
+    "powerText": "Not a proxy; the pause window and buffer period have ended.",
+    "holder": null,
+    "holderLabel": "no upgrade or pause controller",
+    "holderKind": "none",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26427612,
+    "basis": "published_record",
+    "recordId": "balancer-v2-vault-timelock-vault-immutable-pause-expired-s21"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xBA12222222228d8Ba445958a75a0704d566BF2C8",
+    "contractLabel": "BalancerV2Vault",
+    "power": "authorizer (AuthorizerWithAdaptorValidation)",
+    "powerText": "Every permission check of the Vault goes to its authorizer.",
+    "holder": "0x6048A8c631Fb7e77EcA533Cf9C29784e482391e7",
+    "holderLabel": "AuthorizerWithAdaptorValidation",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26427612,
+    "basis": "published_record",
+    "recordId": "balancer-v2-vault-timelock-authorizer-admin-dao-multisig-s21",
+    "alsoRecordIds": [
+     "balancer-v2-vault-timelock-vault-immutable-pause-expired-s21"
+    ]
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x6048A8c631Fb7e77EcA533Cf9C29784e482391e7",
+    "contractLabel": "AuthorizerWithAdaptorValidation",
+    "power": "getActualAuthorizer()",
+    "powerText": "Answers the Vault permission checks through this authorizer.",
+    "holder": "0xA331D84eC860Bf466b4CdCcFb4aC09a1B43F3aE6",
+    "holderLabel": "Balancer V2 Authorizer",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26427612,
+    "basis": "published_record",
+    "recordId": "balancer-v2-vault-timelock-authorizer-admin-dao-multisig-s21"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xA331D84eC860Bf466b4CdCcFb4aC09a1B43F3aE6",
+    "contractLabel": "Balancer V2 Authorizer",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants every Vault and pool permission.",
+    "holder": "0x10A19e7eE7d7F8a52822f6817de8ea18204F2e4f",
+    "holderLabel": "Balancer DAO Multi-sig Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 6,
+    "signers": 11,
+    "delaySeconds": null,
+    "block": 26427612,
+    "basis": "published_record",
+    "recordId": "balancer-v2-vault-timelock-authorizer-admin-dao-multisig-s21",
+    "note": "getRoleMemberCount(DEFAULT_ADMIN_ROLE) = 1."
+   }
+  ],
+  "openItems": []
  }
 }

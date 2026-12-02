@@ -83,6 +83,227 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x309a862bbC1A00e45506cB8A802D1ff10004c8C0",
+    "label": "CompoundGovernor (on-chain COMP vote)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "admin()",
+      "on": "0x6d903f6003cca6255D85CcA4D3B5E5146dC33925",
+      "path": [
+       "0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf",
+       "0xCC3E7c85Bb0EE4f09380e041fee95a0caeDD4a02",
+       "0x18281dfC4d00905DA1aaA6731414EABa843c468A",
+       "0x6d903f6003cca6255D85CcA4D3B5E5146dC33925",
+       "0x309a862bbC1A00e45506cB8A802D1ff10004c8C0"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 26402160,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": true
+   },
+   {
+    "chain": "base",
+    "address": "0x3cb4653F3B45F448D9100b118B75a1503281d2ee",
+    "label": "Compound pause guardian Gnosis Safe (Base)",
+    "kind": "safe_multisig",
+    "threshold": 5,
+    "signers": 9,
+    "powers": [
+     {
+      "via": "pauseGuardian()",
+      "on": "0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf",
+      "path": [
+       "0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf",
+       "0x3cb4653F3B45F448D9100b118B75a1503281d2ee"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 57886975,
+      "basis": "published_record"
+     },
+     {
+      "via": "pauseGuardian()",
+      "on": "0xb125E6687d4313864e53df431d5425969c15Eb2F",
+      "path": [
+       "0xb125E6687d4313864e53df431d5425969c15Eb2F",
+       "0x3cb4653F3B45F448D9100b118B75a1503281d2ee"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 57886975,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "base",
+    "contract": "0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf",
+    "contractLabel": "Compound III cUSDbCv3 (Base)",
+    "power": "governor()",
+    "powerText": "Changes market configuration and upgrades the market implementations.",
+    "holder": "0xCC3E7c85Bb0EE4f09380e041fee95a0caeDD4a02",
+    "holderLabel": "Compound local Timelock (Base)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "compound-v3-base-mainnet-timelock-local-1d-delay-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0xb125E6687d4313864e53df431d5425969c15Eb2F",
+    "contractLabel": "Compound III cUSDCv3 (Base)",
+    "power": "governor()",
+    "powerText": "Changes market configuration and upgrades the market implementations.",
+    "holder": "0xCC3E7c85Bb0EE4f09380e041fee95a0caeDD4a02",
+    "holderLabel": "Compound local Timelock (Base)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "compound-v3-base-mainnet-timelock-local-1d-delay-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0xbdE8F31D2DdDA895264e27DD990faB3DC87b372d",
+    "contractLabel": "CometProxyAdmin (Base)",
+    "power": "owner()",
+    "powerText": "Changes market configuration and upgrades the market implementations.",
+    "holder": "0xCC3E7c85Bb0EE4f09380e041fee95a0caeDD4a02",
+    "holderLabel": "Compound local Timelock (Base)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "compound-v3-base-mainnet-timelock-local-1d-delay-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0x45939657d1CA34A8FA39A924B71D28Fe8431e581",
+    "contractLabel": "Comet Configurator (Base)",
+    "power": "governor()",
+    "powerText": "Changes market configuration and upgrades the market implementations.",
+    "holder": "0xCC3E7c85Bb0EE4f09380e041fee95a0caeDD4a02",
+    "holderLabel": "Compound local Timelock (Base)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "compound-v3-base-mainnet-timelock-local-1d-delay-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0xCC3E7c85Bb0EE4f09380e041fee95a0caeDD4a02",
+    "contractLabel": "Compound local Timelock (Base)",
+    "power": "admin()",
+    "powerText": "Queues and executes transactions on the local timelock.",
+    "holder": "0x18281dfC4d00905DA1aaA6731414EABa843c468A",
+    "holderLabel": "Compound BridgeReceiver (Base)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "compound-v3-base-mainnet-timelock-local-1d-delay-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0x18281dfC4d00905DA1aaA6731414EABa843c468A",
+    "contractLabel": "Compound BridgeReceiver (Base)",
+    "power": "govTimelock()",
+    "powerText": "Only proposals sent by this Ethereum timelock are queued on Base.",
+    "holder": "0x6d903f6003cca6255D85CcA4D3B5E5146dC33925",
+    "holderLabel": "Compound Timelock (Ethereum)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 172800,
+    "block": 57886975,
+    "basis": "published_record",
+    "holderChain": "ethereum",
+    "recordId": "compound-v3-base-mainnet-timelock-local-1d-delay-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x6d903f6003cca6255D85CcA4D3B5E5146dC33925",
+    "contractLabel": "Compound Timelock (Ethereum)",
+    "power": "admin()",
+    "powerText": "Queues and executes transactions that passed a governance vote.",
+    "holder": "0x309a862bbC1A00e45506cB8A802D1ff10004c8C0",
+    "holderLabel": "CompoundGovernor (on-chain COMP vote)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26402160,
+    "basis": "published_record",
+    "recordId": "compound-v3-comet-timelock-and-pause-safe"
+   },
+   {
+    "chain": "base",
+    "contract": "0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf",
+    "contractLabel": "Compound III cUSDbCv3 (Base)",
+    "power": "pauseGuardian()",
+    "powerText": "Pauses supply, transfer, withdraw, absorb and buy actions.",
+    "holder": "0x3cb4653F3B45F448D9100b118B75a1503281d2ee",
+    "holderLabel": "Compound pause guardian Gnosis Safe (Base)",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "compound-v3-base-pause-guardian-community-multisig-5of9-s19"
+   },
+   {
+    "chain": "base",
+    "contract": "0xb125E6687d4313864e53df431d5425969c15Eb2F",
+    "contractLabel": "Compound III cUSDCv3 (Base)",
+    "power": "pauseGuardian()",
+    "powerText": "Pauses supply, transfer, withdraw, absorb and buy actions.",
+    "holder": "0x3cb4653F3B45F448D9100b118B75a1503281d2ee",
+    "holderLabel": "Compound pause guardian Gnosis Safe (Base)",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 9,
+    "delaySeconds": null,
+    "block": 57886975,
+    "basis": "published_record",
+    "recordId": "compound-v3-base-pause-guardian-community-multisig-5of9-s19"
+   }
+  ],
+  "openItems": []
  }
 }

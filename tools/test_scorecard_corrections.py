@@ -705,7 +705,10 @@ class V9(unittest.TestCase):
 
     def _rec(self, rid):
         if V9.INDEX is None:
-            V9.INDEX = {e["id"]: e for e in j("api", "v1", "index.json")["entries"]}
+            # the attested records, and the RPC-pinned records a scorecard may cite (2 Dec 2026: spark-usdc-vault-base's guardian()
+            # Safe is the first Strong emergency row that cites one)
+            pin = j("api", "v1", "rpc-pinned.json")
+            V9.INDEX = {e["id"]: e for e in j("api", "v1", "index.json")["entries"] + pin["entries"] + pin["records_in_attested_protocols"]["entries"]}
         return V9.INDEX[rid]
 
     def _em(self, rid, g):
@@ -755,7 +758,9 @@ class V9(unittest.TestCase):
         addr = re.compile(r"0x[0-9a-fA-F]{40}")
         strong = [(s, x) for s, c in CARDS.items() for x in c["factors"] if x["key"] == "emergency" and x["state"] == "g"]
         self.assertEqual(len(CARDS), 324)
-        self.assertEqual(len(strong), 13)   # Scorecard-87: hop-protocol emergency is reviewed down (M-group), 14 -> 13
+        # Scorecard-87: hop-protocol emergency is reviewed down (M-group), 14 -> 13; 2 Dec 2026 (controller re-reads):
+        # spark-usdc-vault-base's guardian() Safe 2-of-3, 13 -> 14
+        self.assertEqual(len(strong), 14)
         for s, x in strong:
             t = self._rec(x["evidenceRecordId"])["onchain_observed"]
             for sent in re.split(r";|(?<=[a-z0-9)])\.\s+(?=[A-Z])", t):
@@ -1047,6 +1052,20 @@ class Scorecard87(unittest.TestCase):
                "polygon-bridge-mapping-safe-4of12-rpc-20261202"]
     DEC02_FEED = ("finding:chainlink-ccip:S32:adverse_delta", "finding:chainlink-ccip:S32:aligned_baseline")
     DEC02_MOVED_ITEMS = {"finding:inverse-finance-firm:S30:adverse_delta", "finding:polygon-bridge:S30:adverse_delta"}
+    # 2 Dec 2026 (CTRL02, the controller re-reads): two RPC-pinned records in rpc-pinned.json entries are replaced in place by their
+    # re-reads (tools/apply_rpc_controller_reads_20261202.py; same id, the same 43 keys in the same order, rpc_observed):
+    # harvest-finance-control-plane (governance() Safe 2-of-3, Ethereum #26,544,816) and spark-usdc-vault-base-control-plane (its
+    # curator() and guardian() Safes, Base #65,261,872). Against BASE that adds exactly: harvest-finance's quorum slice (CTRL02_SLICES;
+    # spark-usdc-vault-base is a quick-batch protocol with no BASE slice), harvest-finance's page and card, and its feed item's block,
+    # hash and main post (CTRL02_FEED_FIELDS; the item keeps its feedId; its rosette follows its scorecard like every item).
+    # spark-usdc-vault-base's card is redrawn with the quick batch's.
+    CTRL02_SLICES = {"harvest-finance:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"}}
+    CTRL02_PAGES = {"harvest-finance"}
+    CTRL02_CARDS = {"harvest-finance"}
+    CTRL02_RPC = {"harvest-finance-control-plane": {"block_hash", "block_number", "call_signature", "controller_address", "controller_kind",
+                                                     "extra_calls", "onchain_observed", "repro_calldata", "safe_quorum", "selector_or_slot"}}
+    CTRL02_FEED = "finding:harvest-finance:rpc-ethereum-26458556:rpc_observed"
+    CTRL02_FEED_FIELDS = {"blockHash", "mainPostText", "pinnedBlock"}
 
     @staticmethod
     def _unheaded(b):
@@ -1173,11 +1192,21 @@ class Scorecard87(unittest.TestCase):
     def test_exactly_the_130_slices_change(self):
         self.assertEqual(len(self.N), 1580)
         self.assertEqual(set(self.B), set(self.N))
-        self.assertEqual(self.changed, set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES))
+        self.assertEqual(self.changed, set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES) | set(self.CTRL02_SLICES))
         # 1 Dec 2026 (REQ30): 1441 -> 1439 unchanged slices, Zama's upgrade and parity
         # 2 Dec 2026 (DEC02): 1439 -> 1436, chainlink-ccip's parity, inverse-finance-firm's timelock and polygon-bridge's quorum (the other
         # two are reference slices)
-        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1436))
+        # 2 Dec 2026 (CTRL02): 1436 -> 1435, harvest-finance's quorum
+        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1435))
+        self.assertFalse(set(self.CTRL02_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)))
+        for sid, moved in self.CTRL02_SLICES.items():
+            s, k = sid.rsplit(":", 1)
+            f, b = self.N[(s, k)], self.B[(s, k)]
+            self.assertEqual({x for x in set(f) | set(b) if f.get(x) != b.get(x)}, moved, sid)
+        hq = self.N[("harvest-finance", "quorum")]
+        self.assertEqual((self.B[("harvest-finance", "quorum")]["state"], hq["state"], hq["value"], hq["evidenceRecordId"]),
+                         ("n", "b", "Lowest controlling quorum: 2-of-3", "harvest-finance-control-plane"))
+        self.assertTrue(hq["evidenceCaption"].endswith(" — Ethereum block #26,544,816"), hq["evidenceCaption"])
         self.assertEqual(set(self.DEC02_SLICES) & set(self.EXP), self.DEC02_REF)
         sup = CORR.data()["supersededRecords"]["records"]
         for sid, moved in self.DEC02_SLICES.items():
@@ -1285,8 +1314,9 @@ class Scorecard87(unittest.TestCase):
             if key[0] in QUICK_BATCH_SLUGS:
                 continue                                       # published after BASE: no BASE slice (test_only_the_quick_batch_protocols_are_new)
             if f"{key[0]}:{key[1]}" in self.A40_SLICES or f"{key[0]}:{key[1]}" in self.REQ30_SLICES or \
+                    f"{key[0]}:{key[1]}" in self.CTRL02_SLICES or \
                     (f"{key[0]}:{key[1]}" in self.DEC02_SLICES and f"{key[0]}:{key[1]}" not in self.EXP):
-                self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone; REQ30: the new record
+                self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone; REQ30, CTRL02: the new record
             elif f"{key[0]}:{key[1]}" not in self.EXP:
                 self.assertEqual(f, self.B[key], key)
 
@@ -1298,8 +1328,11 @@ class Scorecard87(unittest.TestCase):
     REDRAWN = {"aave-v3-gho"}
 
     def test_clean_pages_and_cards_byte_identical_and_every_feed_rosette_follows_its_scorecard(self):
-        clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS - self.REQ30_PAGES - self.DEC02_PAGES)
-        self.assertEqual(len(clean), 225)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02)
+        clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS - self.REQ30_PAGES - self.DEC02_PAGES - self.CTRL02_PAGES)
+        self.assertEqual(len(clean), 224)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02)
+        for s in sorted(self.CTRL02_PAGES):                       # CTRL02: the page reads the re-read record; its card is redrawn
+            for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
+                self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
         for s in sorted(self.DEC02_PAGES):                        # DEC02: the page lists the superseded record, labelled; three cards redrawn
             p = os.path.join("docs", "protocols", s, "index.html")
             self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
@@ -1363,6 +1396,17 @@ class Scorecard87(unittest.TestCase):
                 for k in ("docsSay", "chainSays", "mainPostText"):
                     self.assertNotRegex(it[k], self.FORBIDDEN, fid)
                 self.assertLessEqual(len(it["mainPostText"]), 270, fid)
+            elif fid == self.CTRL02_FEED:
+                # CTRL02: the item keeps its feedId, kind and priority; block, hash and main post follow the re-read record
+                b = base_feed[fid]
+                self.assertEqual({k for k in set(it) | set(b) if k != "rosette" and it.get(k) != b.get(k)}, self.CTRL02_FEED_FIELDS, fid)
+                self.assertEqual((it["pinnedBlock"], it["kind"]), (26544816, "rpc_observed"), fid)
+                moved_keys = {sid.rsplit(":", 1)[1] for sid in self.CTRL02_SLICES if sid.startswith(it["slug"] + ":")}
+                for r, rb in zip(it["rosette"], b["rosette"]):   # its other rosette entries count with the x-feed repair below
+                    for k in ("state", "cue", "value"):
+                        if r["key"] not in moved_keys and r[k] != rb[k]:
+                            repaired[(r["key"], k)] += 1
+                            items.add(fid)
             elif it["slug"] in QUICK_BATCH_SLUGS:
                 continue                                       # new item: its rosette is checked above
             elif it["slug"] not in self.pages:
@@ -1395,6 +1439,7 @@ class Scorecard87(unittest.TestCase):
         self.assertTrue(texted <= self.pages, sorted(texted - self.pages))
         # x-feed repair: a clean protocol's card is redrawn only where a drawn rosette field (cue / state word) moved: aave-v3-gho alone
         redrawn = {i["slug"] for i in feed if i["slug"] not in self.pages and i["slug"] != self.A40 and i["feedId"] != self.REQ30_FEED[1]
+                   and i["slug"] not in self.CTRL02_CARDS
                    and any((r["state"], r["cue"]) != (rb["state"], rb["cue"]) for r, rb in zip(i["rosette"], base_feed[i["feedId"]]["rosette"]))}
         self.assertEqual(redrawn, self.REDRAWN)
         # the /seal/ social card (make_og.py, 1200 x 628) is redrawn once: its copy now offers the free re-check after a fix and keeps
@@ -1405,8 +1450,8 @@ class Scorecard87(unittest.TestCase):
             b = _read(os.path.join(ROOT, "docs", "cards", f"{s}.png"), "rb")
             self.assertEqual((b[:8], struct.unpack(">II", b[16:24])), (b"\x89PNG\r\n\x1a\n", (1200, 628)), s)
         diff -= social
-        want = moved | texted | redrawn | {self.A40} | QUICK_BATCH_SLUGS | self.REQ30_CARDS | self.DEC02_CARDS
-        self.assertEqual(diff, want, sorted(diff ^ want))   # + A40 + the quick batch's 8 new cards + REQ30 (Zama) + DEC02 (three)
+        want = moved | texted | redrawn | {self.A40} | QUICK_BATCH_SLUGS | self.REQ30_CARDS | self.DEC02_CARDS | self.CTRL02_CARDS
+        self.assertEqual(diff, want, sorted(diff ^ want))   # + A40 + the quick batch's 8 new cards + REQ30 (Zama) + DEC02 (three) + CTRL02 (Harvest)
         for s in diff:
             b = _read(os.path.join(ROOT, "docs", "cards", f"{s}.png"), "rb")
             self.assertEqual(b[:8], b"\x89PNG\r\n\x1a\n", s)
@@ -1466,6 +1511,12 @@ class Scorecard87(unittest.TestCase):
         # rpc-pinned.json: BASE plus the quick batch's 8 appended records / protocol rows, its summary counts and one appended
         # sentence each in description and verification; every BASE record and protocol row byte-equal
         b_p, n_p = json.loads(self._git("docs/api/v1/rpc-pinned.json")), j("api", "v1", "rpc-pinned.json")
+        # 2 Dec 2026 (CTRL02): a re-read record keeps its place, id, 43 keys, key order and classification; only CTRL02_RPC moves
+        for i, (b, n) in enumerate(zip(b_p["entries"], n_p["entries"])):
+            if b["id"] in self.CTRL02_RPC:
+                self.assertEqual((n["id"], list(n), len(n), n["classification"]), (b["id"], list(b), 43, b["classification"]), b["id"])
+                self.assertEqual({k for k in b if b[k] != n[k]}, self.CTRL02_RPC[b["id"]], b["id"])
+                n_p["entries"][i] = b
         self.assertEqual(n_p["entries"][:len(b_p["entries"])], b_p["entries"])
         self.assertEqual({e["slug"] for e in n_p["entries"][len(b_p["entries"]):]}, QUICK_BATCH_SLUGS)
         self.assertEqual([x for x in n_p["protocols"] if x["slug"] not in QUICK_BATCH_SLUGS], b_p["protocols"])

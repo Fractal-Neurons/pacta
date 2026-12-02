@@ -127,6 +127,144 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": true,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0x408ED6354d4973f66138C91495F2f2FCbd8724C3",
+    "label": "Uniswap GovernorBravoDelegator (on-chain UNI vote)",
+    "kind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "admin()",
+      "on": "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+      "path": [
+       "0x000000000004444c5dc75cB358380D2e3dE08A90",
+       "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+       "0x408ED6354d4973f66138C91495F2f2FCbd8724C3"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 172800,
+      "block": 26433001,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": true
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x000000000004444c5dc75cB358380D2e3dE08A90",
+    "contractLabel": "Uniswap V4 PoolManager (Ethereum)",
+    "power": "owner()",
+    "powerText": "Sets the protocol fee controller.",
+    "holder": "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+    "holderLabel": "Uniswap Timelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 172800,
+    "block": 26433001,
+    "basis": "published_record",
+    "recordId": "uniswap-v4-poolmanager-owner-timelock-s24"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x89A5D5bF00a27D55c02951E49078a5C5771051dB",
+    "contractLabel": "Uniswap V4FeeAdapter (Ethereum)",
+    "power": "owner() and feeSetter()",
+    "powerText": "Sets v4 protocol fees.",
+    "holder": "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+    "holderLabel": "Uniswap Timelock",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 172800,
+    "block": 26433001,
+    "basis": "published_record",
+    "recordId": "uniswap-v4-v4feeadapter-owner-timelock-s24",
+    "alsoRecordIds": [
+     "uniswap-v4-poolmanager-owner-timelock-s24"
+    ]
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+    "contractLabel": "Uniswap Timelock",
+    "power": "admin()",
+    "powerText": "Queues and executes transactions that passed a governance vote.",
+    "holder": "0x408ED6354d4973f66138C91495F2f2FCbd8724C3",
+    "holderLabel": "Uniswap GovernorBravoDelegator (on-chain UNI vote)",
+    "holderKind": "governor_vote",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26433001,
+    "basis": "published_record",
+    "recordId": "uniswap-v4-poolmanager-owner-timelock-s24"
+   },
+   {
+    "chain": "base",
+    "contract": "0x498581fF718922c3f8e6A244956aF099B2652b2b",
+    "contractLabel": "Uniswap V4 PoolManager (Base)",
+    "power": "owner()",
+    "powerText": "Sets the protocol fee controller.",
+    "holder": "0x31FAfd4889FA1269F7a13A66eE0fB458f27D72A9",
+    "holderLabel": "Uniswap cross-chain owner (Base)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 58534152,
+    "basis": "published_record",
+    "recordId": "uniswap-v4-poolmanager-protocol-fee-controller-base-s24"
+   },
+   {
+    "chain": "base",
+    "contract": "0xc53DD825dedBE7814562528A1A30e8e5BCbB4b55",
+    "contractLabel": "Uniswap V4FeeAdapter (Base)",
+    "power": "owner()",
+    "powerText": "Sets v4 protocol fees on Base.",
+    "holder": "0x31FAfd4889FA1269F7a13A66eE0fB458f27D72A9",
+    "holderLabel": "Uniswap cross-chain owner (Base)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 58534152,
+    "basis": "published_record",
+    "recordId": "uniswap-v4-poolmanager-protocol-fee-controller-base-s24"
+   },
+   {
+    "chain": "base",
+    "contract": "0x31FAfd4889FA1269F7a13A66eE0fB458f27D72A9",
+    "contractLabel": "Uniswap cross-chain owner (Base)",
+    "power": "stored L1 owner",
+    "powerText": "Acts for this Ethereum owner.",
+    "holder": "0x1a9C8182C09F50C8318d769245beA52c32BE35BC",
+    "holderLabel": "Uniswap Timelock (Ethereum)",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 58534152,
+    "basis": "published_record",
+    "holderChain": "ethereum",
+    "recordId": "uniswap-v4-poolmanager-protocol-fee-controller-base-s24",
+    "note": "The Timelock delay is on the Ethereum links of this entry."
+   }
+  ],
+  "openItems": []
  }
 }

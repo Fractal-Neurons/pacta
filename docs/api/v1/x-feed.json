@@ -14630,8 +14630,8 @@
    "xUrl": "https://x.com/harvest_finance",
    "kind": "rpc_observed",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26544816,
+   "blockHash": "0xbb74d945e70b02b76f3111a2beeca6fcadfb444bfb69e2d630dd353664420782",
    "easUid": null,
    "sprint": null,
    "recordId": "harvest-finance-control-plane",
@@ -14654,9 +14654,9 @@
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "b",
+     "cue": "M",
+     "value": "Lowest controlling quorum: 2-of-3"
     },
     {
      "key": "emergency",
@@ -14675,7 +14675,7 @@
    ],
    "docsSay": "not compared yet",
    "chainSays": "Non-proxy contract, governance() is a safe",
-   "mainPostText": "Harvest Finance @harvest_finance. On-chain at Ethereum block #26,466,974: Non-proxy contract, governance() is a safe. Not yet compared with the docs. Receipt below.",
+   "mainPostText": "Harvest Finance @harvest_finance. On-chain at Ethereum block #26,544,816: Non-proxy contract, governance() is a safe. Not yet compared with the docs. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/harvest-finance/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "harvest-finance.png",
    "receiptUrl": "https://pacta.wtf/protocols/harvest-finance/",
@@ -19370,8 +19370,8 @@
    "xUrl": null,
    "kind": "rpc_observed",
    "chain": "base",
-   "pinnedBlock": 60576992,
-   "blockHash": "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30",
+   "pinnedBlock": 65261872,
+   "blockHash": "0xab3f64cfed37d56b8fa329f260664630660b8ef400fad417204c7dffa715bf91",
    "easUid": null,
    "sprint": null,
    "recordId": "spark-usdc-vault-base-control-plane",
@@ -19394,16 +19394,16 @@
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "b",
+     "cue": "M",
+     "value": "Lowest controlling quorum: 2-of-2"
     },
     {
      "key": "emergency",
      "label": "Emergency / freeze scope",
-     "state": "n",
-     "cue": "—",
-     "value": "No pause / freeze authority in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Pause / freeze authority scoped behind a multi-signer controller (2-of-3)"
     },
     {
      "key": "parity",
@@ -19415,7 +19415,7 @@
    ],
    "docsSay": "not compared yet",
    "chainSays": "Non-proxy contract controlled by a contract",
-   "mainPostText": "Spark USDC Vault (Base). On-chain at Base block #60,576,992: Non-proxy contract controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "mainPostText": "Spark USDC Vault (Base). On-chain at Base block #65,261,872: Non-proxy contract controlled by a contract. Not yet compared with the docs. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/spark-usdc-vault-base/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "spark-usdc-vault-base.png",
    "receiptUrl": "https://pacta.wtf/protocols/spark-usdc-vault-base/",

@@ -59,6 +59,152 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "base",
+    "address": "0x0078FF435a3d440C1Ceb2e3e0Bf023122f80B0bc",
+    "label": "single key (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0x1455717668fA96534f675856347A973fA907e922",
+      "path": [
+       "0x1455717668fA96534f675856347A973fA907e922",
+       "0x0078FF435a3d440C1Ceb2e3e0Bf023122f80B0bc"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 65261872,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "base",
+    "address": "0xF6a9bd8F6DC537675D499Ac1CA14f2c55d8b5569",
+    "label": "IPOR DAO fee manager Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 4,
+    "signers": 6,
+    "powers": [
+     {
+      "via": "DAO_FEE_MANAGER_ROLE",
+      "on": "0x1455717668fA96534f675856347A973fA907e922",
+      "path": [
+       "0x1455717668fA96534f675856347A973fA907e922",
+       "0xF6a9bd8F6DC537675D499Ac1CA14f2c55d8b5569"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 65236929,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "base",
+    "address": "0x580CB2bd64bbceCb40eAFf341F45A7f641Ff3119",
+    "label": "EIP-7702 delegated account",
+    "kind": "eip7702_delegated",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "MAINTENANCE_MANAGER_ROLE",
+      "on": "0x1455717668fA96534f675856347A973fA907e922",
+      "path": [
+       "0x1455717668fA96534f675856347A973fA907e922",
+       "0x580CB2bd64bbceCb40eAFf341F45A7f641Ff3119"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 65236929,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "base",
+    "contract": "0x1455717668fA96534f675856347A973fA907e922",
+    "contractLabel": "IPOR Fusion Factory proxy (Base)",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Administers every factory role.",
+    "holder": "0x0078FF435a3d440C1Ceb2e3e0Bf023122f80B0bc",
+    "holderLabel": "single key (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "1 member (getRoleMemberCount)."
+   },
+   {
+    "chain": "base",
+    "contract": "0x1455717668fA96534f675856347A973fA907e922",
+    "contractLabel": "IPOR Fusion Factory proxy (Base)",
+    "power": "DAO_FEE_MANAGER_ROLE",
+    "powerText": "Sets the DAO fee recipient and fee rates.",
+    "holder": "0xF6a9bd8F6DC537675D499Ac1CA14f2c55d8b5569",
+    "holderLabel": "IPOR DAO fee manager Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 4,
+    "signers": 6,
+    "delaySeconds": null,
+    "block": 65236929,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "base",
+    "contract": "0x1455717668fA96534f675856347A973fA907e922",
+    "contractLabel": "IPOR Fusion Factory proxy (Base)",
+    "power": "MAINTENANCE_MANAGER_ROLE",
+    "powerText": "Updates the factory, base and fuse addresses used for new vaults.",
+    "holder": "0x580CB2bd64bbceCb40eAFf341F45A7f641Ff3119",
+    "holderLabel": "EIP-7702 delegated account",
+    "holderKind": "eip7702_delegated",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 65236929,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "base",
+    "contract": "0x1455717668fA96534f675856347A973fA907e922",
+    "contractLabel": "IPOR Fusion Factory proxy (Base)",
+    "power": "PAUSE_MANAGER_ROLE",
+    "powerText": "Pauses the factory.",
+    "holder": null,
+    "holderLabel": "0 holders",
+    "holderKind": "none",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 65236929,
+    "basis": "rpc_view_two_providers",
+    "note": "0 holders"
+   }
+  ],
+  "openItems": []
  }
 }

@@ -59,6 +59,171 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "requires_event_log_replay",
+  "terminalControllers": [
+   {
+    "chain": "base",
+    "address": "0x89226a5Fd572f380991Bb17c20c96ba91F98aD2e",
+    "label": "Superform admin Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 2,
+    "signers": 4,
+    "powers": [
+     {
+      "via": "DEFAULT_ADMIN_ROLE",
+      "on": "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+      "path": [
+       "0x10AC0b33e1C4501CF3ec1cB1AE51ebfdbd2d4698",
+       "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+       "0x89226a5Fd572f380991Bb17c20c96ba91F98aD2e"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 65261872,
+      "basis": "rpc_view_two_providers"
+     },
+     {
+      "via": "SUPER_GOVERNOR_ROLE",
+      "on": "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+      "path": [
+       "0x10AC0b33e1C4501CF3ec1cB1AE51ebfdbd2d4698",
+       "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+       "0x89226a5Fd572f380991Bb17c20c96ba91F98aD2e"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 65261872,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "base",
+    "address": "0x9e01f41da2212C1FBc32A041CfAEF72479FA48eC",
+    "label": "single key (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "GOVERNOR_ROLE",
+      "on": "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+      "path": [
+       "0x10AC0b33e1C4501CF3ec1cB1AE51ebfdbd2d4698",
+       "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+       "0x9e01f41da2212C1FBc32A041CfAEF72479FA48eC"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 65261872,
+      "basis": "rpc_view_two_providers"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "base",
+    "contract": "0x10AC0b33e1C4501CF3ec1cB1AE51ebfdbd2d4698",
+    "contractLabel": "Superform SuperVaultAggregator (Base)",
+    "power": "SUPER_GOVERNOR()",
+    "powerText": "The SuperGovernor sets aggregator-wide parameters and managers.",
+    "holder": "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+    "holderLabel": "Superform SuperGovernor (Base)",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 65236929,
+    "basis": "rpc_view_two_providers"
+   },
+   {
+    "chain": "base",
+    "contract": "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+    "contractLabel": "Superform SuperGovernor (Base)",
+    "power": "DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants and revokes every SuperGovernor role.",
+    "holder": "0x89226a5Fd572f380991Bb17c20c96ba91F98aD2e",
+    "holderLabel": "Superform admin Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 4,
+    "delaySeconds": null,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "Holder from the RoleGranted log in the SuperGovernor log windows read; hasRole read 1 at Base #65,261,872. The windows do not cover the full log history."
+   },
+   {
+    "chain": "base",
+    "contract": "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+    "contractLabel": "Superform SuperGovernor (Base)",
+    "power": "SUPER_GOVERNOR_ROLE",
+    "powerText": "Changes protocol-level settings, fees and the registered contracts.",
+    "holder": "0x89226a5Fd572f380991Bb17c20c96ba91F98aD2e",
+    "holderLabel": "Superform admin Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 2,
+    "signers": 4,
+    "delaySeconds": null,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "Holder from the RoleGranted log in the SuperGovernor log windows read; hasRole read 1 at Base #65,261,872. The windows do not cover the full log history."
+   },
+   {
+    "chain": "base",
+    "contract": "0xB5396ef2bF8CA360cEB4166b77AFb2bed20e74d4",
+    "contractLabel": "Superform SuperGovernor (Base)",
+    "power": "GOVERNOR_ROLE",
+    "powerText": "Runs governor-level operations of the SuperGovernor.",
+    "holder": "0x9e01f41da2212C1FBc32A041CfAEF72479FA48eC",
+    "holderLabel": "single key (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 65261872,
+    "basis": "rpc_view_two_providers",
+    "note": "Holder from the RoleGranted log in the SuperGovernor log windows read; hasRole read 1 at Base #65,261,872. The windows do not cover the full log history."
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "SuperGovernor GUARDIAN_ROLE holder",
+    "kind": "holder_not_read",
+    "detail": "The reads show one holder without contract code but do not record its address."
+   },
+   {
+    "subject": "SuperGovernor BANK_MANAGER_ROLE holder",
+    "kind": "holder_not_read",
+    "detail": "The holder was not read on chain."
+   },
+   {
+    "subject": "SuperGovernor ORACLE_MANAGER_ROLE holder",
+    "kind": "holder_not_read",
+    "detail": "The holder was not read on chain."
+   },
+   {
+    "subject": "SuperGovernor GAS_MANAGER_ROLE holder",
+    "kind": "holder_not_read",
+    "detail": "The holder was not read on chain."
+   },
+   {
+    "subject": "SuperGovernor DEFAULT_ADMIN_ROLE, SUPER_GOVERNOR_ROLE and GOVERNOR_ROLE: the full holder sets",
+    "kind": "holder_not_read",
+    "detail": "Each holder is from a partial log window and hasRole reads 1 for it; further holders are not excluded."
+   }
+  ]
  }
 }

@@ -92,6 +92,176 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "complete",
+  "terminalControllers": [
+   {
+    "chain": "base",
+    "address": "0xE6A41fE61E7a1996B59d508661e3f524d6A32075",
+    "label": "Aerodrome governor Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 3,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "pauser() and feeManager()",
+      "on": "0x420DD381b31aEf6683db6B902084cB0FFECe40Da",
+      "path": [
+       "0x420DD381b31aEf6683db6B902084cB0FFECe40Da",
+       "0xE6A41fE61E7a1996B59d508661e3f524d6A32075"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 58203774,
+      "basis": "published_record"
+     },
+     {
+      "via": "governor()",
+      "on": "0x16613524e02ad97eDfeF371bC883F2F5d6C480A5",
+      "path": [
+       "0x16613524e02ad97eDfeF371bC883F2F5d6C480A5",
+       "0xE6A41fE61E7a1996B59d508661e3f524d6A32075"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 58203774,
+      "basis": "published_record"
+     },
+     {
+      "via": "owner()",
+      "on": "0x5C3F18F06CC09CA1910767A34a20F771039E37C0",
+      "path": [
+       "0x5C3F18F06CC09CA1910767A34a20F771039E37C0",
+       "0xE6A41fE61E7a1996B59d508661e3f524d6A32075"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 58203774,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "base",
+    "address": "0x42255e3C2d0b71a0b006243148fdF1a71d054cE0",
+    "label": "Aerodrome migration Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 3,
+    "signers": 7,
+    "powers": [
+     {
+      "via": "owner()",
+      "on": "0x22a2F7340a3fB4C7C389D91eE954766B12476721",
+      "path": [
+       "0x16613524e02ad97eDfeF371bC883F2F5d6C480A5",
+       "0x22a2F7340a3fB4C7C389D91eE954766B12476721",
+       "0x42255e3C2d0b71a0b006243148fdF1a71d054cE0"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 58203774,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   }
+  ],
+  "links": [
+   {
+    "chain": "base",
+    "contract": "0x420DD381b31aEf6683db6B902084cB0FFECe40Da",
+    "contractLabel": "AerodromePoolFactory",
+    "power": "pauser() and feeManager()",
+    "powerText": "Pauses swaps and sets pool fees up to MAX_FEE.",
+    "holder": "0xE6A41fE61E7a1996B59d508661e3f524d6A32075",
+    "holderLabel": "Aerodrome governor Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 58203774,
+    "basis": "published_record",
+    "recordId": "aerodrome-finance-base-poolfactory-max-fee-3pct-s21"
+   },
+   {
+    "chain": "base",
+    "contract": "0x16613524e02ad97eDfeF371bC883F2F5d6C480A5",
+    "contractLabel": "AerodromeVoter",
+    "power": "governor()",
+    "powerText": "Whitelists tokens and creates gauges.",
+    "holder": "0xE6A41fE61E7a1996B59d508661e3f524d6A32075",
+    "holderLabel": "Aerodrome governor Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 58203774,
+    "basis": "published_record",
+    "recordId": "aerodrome-finance-base-poolfactory-max-fee-3pct-s21",
+    "alsoRecordIds": [
+     "aerodrome-finance-base-emergency-council-migration-s21"
+    ]
+   },
+   {
+    "chain": "base",
+    "contract": "0x5C3F18F06CC09CA1910767A34a20F771039E37C0",
+    "contractLabel": "Aerodrome FactoryRegistry",
+    "power": "owner()",
+    "powerText": "Approves pool, gauge and reward factories.",
+    "holder": "0xE6A41fE61E7a1996B59d508661e3f524d6A32075",
+    "holderLabel": "Aerodrome governor Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 58203774,
+    "basis": "published_record",
+    "recordId": "aerodrome-finance-base-poolfactory-max-fee-3pct-s21"
+   },
+   {
+    "chain": "base",
+    "contract": "0x16613524e02ad97eDfeF371bC883F2F5d6C480A5",
+    "contractLabel": "AerodromeVoter",
+    "power": "emergencyCouncil() and epochGovernor()",
+    "powerText": "Kills and revives gauges and sets the epoch governor.",
+    "holder": "0x22a2F7340a3fB4C7C389D91eE954766B12476721",
+    "holderLabel": "AerodromeMigration",
+    "holderKind": "contract",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 58203774,
+    "basis": "published_record",
+    "recordId": "aerodrome-finance-base-emergency-council-migration-s21"
+   },
+   {
+    "chain": "base",
+    "contract": "0x22a2F7340a3fB4C7C389D91eE954766B12476721",
+    "contractLabel": "AerodromeMigration",
+    "power": "owner()",
+    "powerText": "Runs the AerodromeMigration owner functions.",
+    "holder": "0x42255e3C2d0b71a0b006243148fdF1a71d054cE0",
+    "holderLabel": "Aerodrome migration Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 7,
+    "delaySeconds": null,
+    "block": 58203774,
+    "basis": "published_record",
+    "recordId": "aerodrome-finance-base-emergency-council-migration-s21"
+   }
+  ],
+  "openItems": []
  }
 }

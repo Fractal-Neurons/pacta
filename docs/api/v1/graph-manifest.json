@@ -14,9 +14,9 @@
  ],
  "sources": {
   "sha256": {
-   "protocols.json": "ff81a082ecb22cff974bd00fba76fd550a88adb972b15e7c4c86716c59b3cb18",
+   "protocols.json": "ffb96ce853a7571abaccaf572aa33e853a842cb9a50a23150ba3449a14eafaad",
    "index.json": "4dcbe636554ac1015a19aaae9b1c63410c5b5f8f1f5a8c117b15c7ad85a81515",
-   "rpc-pinned.json": "785a98d26cce772214fa7d0d0b27172c315c85682166e633ab5ce51c2f634752",
+   "rpc-pinned.json": "f7a8045f9e9b4384705994dc28eabdde2a60874571087a5f3205f593fbc9e886",
    "graph_dependencies.json": "c32f718b692f497f33bd8e50e300b883ae1ce3316215fb5e2d01f2c235bff4fa",
    "graph_controller_facts.json": "2c8f996ca52268e2bb65b65339774b642e5de63153e2f5f90beb69bb0f9b70ff"
   },
@@ -355,16 +355,16 @@
  ],
  "counts": {
   "protocols": 324,
-  "nodes": 1020,
+  "nodes": 1021,
   "nodes_by_kind": {
    "protocol": 324,
-   "controller": 590,
+   "controller": 591,
    "control_plane_gap": 69,
    "eas_attestation": 37
   },
-  "edges": 884,
+  "edges": 885,
   "edges_by_relation": {
-   "governed_by_controller": 595,
+   "governed_by_controller": 596,
    "exhibits_control_plane_gap": 69,
    "attested_by_base_eas": 213,
    "collateral_contagion_upstream": 7
@@ -3162,6 +3162,11 @@
    "id": "pacta-ctrl-ethereum-f063fe1a",
    "kind": "controller",
    "text": "DxSale.Network (MainToken) 0xF063..B589 [Ethereum 1, primary/checked] owner(); documented at www.dx.app/dxsecurity."
+  },
+  {
+   "id": "pacta-ctrl-ethereum-f0667890",
+   "kind": "controller",
+   "text": "multisig safe 0xF066..0641 [Ethereum 1 of Harvest Finance] controls FARM Reward Token."
   },
   {
    "id": "pacta-ctrl-ethereum-f1376bce",
@@ -25916,6 +25921,41 @@
    "content_hash": "9cc0657b40b14f82908d28bde9f8fdec17914a97fd00e590514f3fc207cf0d3c"
   },
   {
+   "edge_key": "governed_by_controller:pacta-proto-harvest-finance->pacta-ctrl-ethereum-f0667890",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-harvest-finance",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-f0667890",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-harvest-finance->pacta-ctrl-ethereum-f0667890",
+    "protocol_slug": "harvest-finance",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "f066789028fe31d4f53b69b81b328b8218cc0641",
+    "address_roles": [
+     "controller"
+    ],
+    "surface_ids": [],
+    "target_labels": [],
+    "controller_kind": "multisig_safe",
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "rpc_observed",
+    "observed_controller": null
+   },
+   "content_hash": "29d3d41512d6ac9dd6580d1c7064a19a106e1a909d95f2f7e0c2d80e12dbe8ec"
+  },
+  {
    "edge_key": "governed_by_controller:pacta-proto-hashport->pacta-ctrl-ethereum-10ab2d9c",
    "relation": "governed_by_controller",
    "direction": "directed",
@@ -42043,5 +42083,5 @@
    "content_hash": "05ef371295b62fdb44d9ca5283d2bb88c8b04b97efbd3cd97341b187a3797141"
   }
  ],
- "manifest_sha256": "d01e81bcdd60cde008ce8e58495d410346e86deed009f036ea6a8a8b107ecfa1"
+ "manifest_sha256": "a15a4de72d8b66509d0bb3edb7ef2450828b9e86a7c144db057b2452082515d3"
 }

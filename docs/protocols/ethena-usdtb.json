@@ -92,6 +92,285 @@
   "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
   "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
   "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
-  "index": "https://pacta.wtf/protocols/index.json"
+  "index": "https://pacta.wtf/protocols/index.json",
+  "controllerChains": "https://pacta.wtf/api/v1/controller-chains.json"
+ },
+ "controllerChain": {
+  "feed": "https://pacta.wtf/api/v1/controller-chains.json",
+  "readDate": "2026-12-02",
+  "behindTimelock": false,
+  "enumerationStatus": "requires_event_log_replay",
+  "terminalControllers": [
+   {
+    "chain": "ethereum",
+    "address": "0xd93826BB299765c87D13AeBa2A7E5d9B27A03956",
+    "label": "single key (no contract code)",
+    "kind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "powers": [
+     {
+      "via": "owner() and DEFAULT_ADMIN_ROLE",
+      "on": "0xC139190F447e929f090Edeb554D95AbB8b18aC1C",
+      "path": [
+       "0xC139190F447e929f090Edeb554D95AbB8b18aC1C",
+       "0xd93826BB299765c87D13AeBa2A7E5d9B27A03956"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26422243,
+      "basis": "published_record"
+     },
+     {
+      "via": "owner()",
+      "on": "0x3C405F68d5C6eCE868e5646cAC926679839aCd68",
+      "path": [
+       "0x3C405F68d5C6eCE868e5646cAC926679839aCd68",
+       "0xd93826BB299765c87D13AeBa2A7E5d9B27A03956"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": false,
+      "timelockDelaySeconds": null,
+      "block": 26422243,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": false
+   },
+   {
+    "chain": "ethereum",
+    "address": "0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862",
+    "label": "Ethena Dev Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 5,
+    "signers": 10,
+    "powers": [
+     {
+      "via": "PROPOSER_ROLE",
+      "on": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+      "path": [
+       "0x73E35C5c35A274E34AdE6EB13cC7f62aEE323728",
+       "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+       "0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 26422243,
+      "basis": "published_record"
+     },
+     {
+      "via": "CANCELLER_ROLE",
+      "on": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+      "path": [
+       "0x73E35C5c35A274E34AdE6EB13cC7f62aEE323728",
+       "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+       "0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862"
+      ],
+      "cancelOnly": true,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 26422243,
+      "basis": "published_record"
+     },
+     {
+      "via": "EXECUTOR_ROLE",
+      "on": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+      "path": [
+       "0x73E35C5c35A274E34AdE6EB13cC7f62aEE323728",
+       "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+       "0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 26422243,
+      "basis": "published_record"
+     }
+    ],
+    "behindTimelock": true
+   },
+   {
+    "chain": "ethereum",
+    "address": "0xA07591b02fBD07d03df21ED9a574F058Bf45C344",
+    "label": "Ethena executor Gnosis Safe",
+    "kind": "safe_multisig",
+    "threshold": 3,
+    "signers": 6,
+    "powers": [
+     {
+      "via": "EXECUTOR_ROLE",
+      "on": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+      "path": [
+       "0x73E35C5c35A274E34AdE6EB13cC7f62aEE323728",
+       "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+       "0xA07591b02fBD07d03df21ED9a574F058Bf45C344"
+      ],
+      "cancelOnly": false,
+      "behindTimelock": true,
+      "timelockDelaySeconds": 86400,
+      "block": 26544816,
+      "basis": "event_log_replay"
+     }
+    ],
+    "behindTimelock": true
+   }
+  ],
+  "links": [
+   {
+    "chain": "ethereum",
+    "contract": "0x73E35C5c35A274E34AdE6EB13cC7f62aEE323728",
+    "contractLabel": "USDtb PSM",
+    "power": "owner() and DEFAULT_ADMIN_ROLE",
+    "powerText": "Configures the PSM and its roles.",
+    "holder": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+    "holderLabel": "EthenaTimelockController",
+    "holderKind": "timelock",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": 86400,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "ethena-usdtb-psm-owner-24h-timelock-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xC139190F447e929f090Edeb554D95AbB8b18aC1C",
+    "contractLabel": "USDtb token proxy",
+    "power": "owner() and DEFAULT_ADMIN_ROLE",
+    "powerText": "Grants the token roles (mint / burn, blocklist, pause).",
+    "holder": "0xd93826BB299765c87D13AeBa2A7E5d9B27A03956",
+    "holderLabel": "single key (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "ethena-usdtb-single-admin-no-timelock-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0x3C405F68d5C6eCE868e5646cAC926679839aCd68",
+    "contractLabel": "USDtb ProxyAdmin",
+    "power": "owner()",
+    "powerText": "Upgrades the USDtb token implementation.",
+    "holder": "0xd93826BB299765c87D13AeBa2A7E5d9B27A03956",
+    "holderLabel": "single key (no contract code)",
+    "holderKind": "single_key",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "ethena-usdtb-single-admin-no-timelock-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+    "contractLabel": "EthenaTimelockController",
+    "power": "PROPOSER_ROLE",
+    "powerText": "Schedules operations that run after the 1-day minimum delay.",
+    "holder": "0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862",
+    "holderLabel": "Ethena Dev Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 10,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "ethena-usdtb-psm-owner-24h-timelock-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+    "contractLabel": "EthenaTimelockController",
+    "power": "CANCELLER_ROLE",
+    "powerText": "Cancels scheduled operations.",
+    "holder": "0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862",
+    "holderLabel": "Ethena Dev Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 10,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "ethena-usdtb-psm-owner-24h-timelock-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+    "contractLabel": "EthenaTimelockController",
+    "power": "EXECUTOR_ROLE",
+    "powerText": "Executes operations once their delay has passed (execution is restricted).",
+    "holder": "0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862",
+    "holderLabel": "Ethena Dev Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 5,
+    "signers": 10,
+    "delaySeconds": null,
+    "block": 26422243,
+    "basis": "published_record",
+    "recordId": "ethena-usdtb-psm-owner-24h-timelock-s19"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+    "contractLabel": "EthenaTimelockController",
+    "power": "EXECUTOR_ROLE",
+    "powerText": "Executes operations once their delay has passed (execution is restricted).",
+    "holder": "0xA07591b02fBD07d03df21ED9a574F058Bf45C344",
+    "holderLabel": "Ethena executor Gnosis Safe",
+    "holderKind": "safe_multisig",
+    "threshold": 3,
+    "signers": 6,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   },
+   {
+    "chain": "ethereum",
+    "contract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+    "contractLabel": "EthenaTimelockController",
+    "power": "EXECUTOR_ROLE",
+    "powerText": "Executes operations once their delay has passed (execution is restricted).",
+    "holder": "0x352040dC5F272563A2d6e0eF7ABcd567A7440E8f",
+    "holderLabel": "Ethena executor key",
+    "holderKind": "not_read",
+    "threshold": null,
+    "signers": null,
+    "delaySeconds": null,
+    "block": 26544816,
+    "basis": "event_log_replay"
+   }
+  ],
+  "openItems": [
+   {
+    "subject": "USDtb token MINTER_BURNER_ROLE holder",
+    "kind": "holder_not_read",
+    "detail": "The published record says one address without contract code holds the role but does not give the address."
+   },
+   {
+    "subject": "USDtb token BLOCKLISTER_ROLE holder",
+    "kind": "holder_not_read",
+    "detail": "The published record says one address without contract code holds the role but does not give the address."
+   },
+   {
+    "subject": "USDtb token PAUSER_ROLE holder",
+    "kind": "holder_not_read",
+    "detail": "The published record says one address without contract code holds the role but does not give the address."
+   },
+   {
+    "subject": "EthenaTimelockController role 0x389e8c0e82c32d300e95b13fa579aabf6ac32df2485cb1f756e174c811676cb2 (held by the Dev Gnosis Safe 0x3B0AAf6e6fCd4a7cEEf8c92C32DFeA9E64dC1862)",
+    "kind": "power_not_named",
+    "detail": "The role hash matches none of the role names tried, so its power is not named."
+   },
+   {
+    "subject": "EthenaTimelockController EXECUTOR_ROLE holder 0x352040dC5F272563A2d6e0eF7ABcd567A7440E8f: account kind",
+    "kind": "holder_kind_not_read",
+    "detail": "The event-log replay gives the address; its contract code was not read."
+   }
+  ]
  }
 }
