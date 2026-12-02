@@ -1796,6 +1796,20 @@ def main(argv=None):
           f"{treasury[:6]}…{treasury[-4:]} (Base + Ethereum USDC); 0 Safe / multisig wording within 300 chars of the treasury on any HTML page",
           all(pay_ok.values()) and not safe_near, f"{pay_ok}; near {sorted(set(safe_near))[:4]}")
 
+    # ---- /request/ evidence disclosures: each "What the check found" summary is a native <summary> with a page-local 44 px min-height
+    rr_tbl = re.search(r'<table class="tbl rr-tbl" data-request-resolutions>.*?</table>', req_page, re.S)
+    rr_blk = rr_tbl.group(0) if rr_tbl else ""
+    rr_sum = re.findall(r'<details class="ev-full"><summary>What the check found</summary>', rr_blk)
+    rr_css = re.search(r"table\.rr-tbl \.ev-full>summary\{([^}]*)\}", req_page)
+    rr_decl = rr_css.group(1) if rr_css else ""
+    rr_min = re.search(r"(?:^|;)min-height:(\d+)px(?:;|$)", rr_decl)
+    rr_items = len(json.loads(read("docs/api/v1/request-resolutions.json"))["items"])
+    check("/request/ 'What the check found' disclosures: one native <summary> per resolved report in [data-request-resolutions], with a "
+          "page-local min-height of at least 44 px (display:list-item keeps the disclosure marker; no tabindex or role added)",
+          rr_items >= 1 and len(rr_sum) == rr_items and rr_min is not None and int(rr_min.group(1)) >= 44 and "display:list-item" in rr_decl
+          and "<summary tabindex" not in rr_blk and " role=" not in rr_blk,
+          f"{len(rr_sum)} summaries for {rr_items} reports; rule {rr_decl!r}")
+
     # ---- prefill safety (static): the prefill code writes .value / .checked only; no inline scripts on the request surfaces
     pre = re.search(r"PREFILL-BEGIN(.*?)PREFILL-END", appjs, re.S)
     init_req = appjs[appjs.find("function initRequest()"): appjs.find("// ---- live pre-flight checker")]

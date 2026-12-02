@@ -4234,10 +4234,12 @@ def for_protocols_page(idx):
 # in its own re-reads with no request (tools/scorecard_corrections.json supersededRecords, reason closed_on_chain). Each request ID is the
 # one its sender's receipt carried (hashed from the request type and subject only); no caller data is printed. Both tables stack into
 # labelled rows below 900 px through the page's own <style>, so docs/styles.css and every other page stay as they are. Machine-readable
-# together, with the Delta count key: /request/resolutions.json.
+# together, with the Delta count key: /request/resolutions.json. Each "What the check found" summary is a native disclosure with a
+# 44 px minimum hit height (the same page-local <style>; it keeps its wrapping, the disclosure marker, keyboard activation and focus).
 REQUEST_RESOLUTIONS_SRC = os.path.join(DOCS, "api", "v1", "request-resolutions.json")
 RR_STATUS = {"checked_record_updated": "neutral", "checked_unresolved_canonical_docs": "outline"}   # status code -> badge variant
 REQ_RES_CSS = ("<style>table.rr-tbl td code,table.rr-tbl time{white-space:nowrap}table.rr-tbl .ev-full{margin-top:6px}"
+               "table.rr-tbl .ev-full>summary{display:list-item;min-height:44px;padding:11px 0;box-sizing:border-box;cursor:pointer}"
                "#resolutions h3{margin:28px 0 12px}#resolutions [data-count-key]{margin:20px 0 0;"
                "max-width:var(--container-prose)}"
                "table.rr-tbl .rr-addr{overflow-wrap:anywhere}"
