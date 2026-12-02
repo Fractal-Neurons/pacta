@@ -1,0 +1,92 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "ether.fi Core (eETH / weETH)",
+ "slug": "ether-fi-core-eeth-weeth",
+ "page": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/",
+ "status": "Protective",
+ "statusKey": "protective",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26405302,
+ "blockHash": "0xe05f4fd5698556131e7514b3a8eb24960962a768f8e0bfe0e99e3f1681127f65",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-13",
+ "readTimeUtc": "2026-11-13T09:59:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "etherfi-core-timelock-op-0x244e",
+ "finding": "Core Upgrade Timelock (10d) — queued LayerZero V2 setDelegate to Timelock",
+ "differences": [
+  {
+   "parameter": "Core Upgrade Timelock (10d) — queued LayerZero V2 setDelegate to Timelock",
+   "onChain": "getMinDelay() = 864000s (10d);",
+   "documented": "Public pre-execution brief https://pacta.wtf/briefs/etherfi-op-0x244e/ (decoded calldata, storage-layout and delegate trace).",
+   "recordId": "etherfi-core-timelock-op-0x244e",
+   "classification": "protective_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
+   "label": "ether.fi Upgrade Timelock"
+  }
+ ],
+ "counts": {
+  "records": 2,
+  "currentRecords": 2,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "etherfi-core-timelocks",
+   "surface": "Sampled Upgrade & Operating Timelock Delays",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26401638,
+   "blockHash": "0xe62ad2969617ad07c23bec298c3d5e197ea7c3084f7f66c90d2eb51d04c6273e",
+   "readDate": "2026-11-12",
+   "readTimeUtc": "2026-11-12T21:45:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
+   "targetLabel": "ether.fi Upgrade Timelock",
+   "page": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/#etherfi-core-timelocks",
+   "sprint": 7,
+   "baseEasUid": "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779"
+  },
+  {
+   "recordId": "etherfi-core-timelock-op-0x244e",
+   "surface": "Core Upgrade Timelock (10d) — queued LayerZero V2 setDelegate to Timelock",
+   "status": "Protective",
+   "classification": "protective_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26405302,
+   "blockHash": "0xe05f4fd5698556131e7514b3a8eb24960962a768f8e0bfe0e99e3f1681127f65",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T09:59:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
+   "targetLabel": "EtherFiTimelock",
+   "page": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/#etherfi-core-timelock-op-0x244e",
+   "sprint": 13,
+   "baseEasUid": "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

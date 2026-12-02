@@ -1,0 +1,107 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Reserve Protocol (eUSD RToken)",
+ "slug": "reserve-protocol-rtoken",
+ "page": "https://pacta.wtf/protocols/reserve-protocol-rtoken/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26431152,
+ "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-17",
+ "readTimeUtc": "2026-11-17T00:22:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "reserve-eusd-unstaking-delay-2-weeks-s23",
+ "finding": "Long freeze: 1 week, the documented default",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x7697aE4dEf3C3Cd52493Ba3a6F57fc6d8c59108a",
+   "label": "Reserve eUSD Main"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x18ba6e33ceb80f077DEb9260c9111e62f21aE7B8",
+   "label": "Reserve eUSD StRSR"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "reserve-eusd-long-freeze-1-week-s23",
+   "surface": "Long freeze: 1 week, the documented default",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26431152,
+   "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T00:22:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x7697aE4dEf3C3Cd52493Ba3a6F57fc6d8c59108a",
+   "targetLabel": "Reserve eUSD Main",
+   "page": "https://pacta.wtf/protocols/reserve-protocol-rtoken/#reserve-eusd-long-freeze-1-week-s23",
+   "sprint": 23,
+   "baseEasUid": "0x435a5212e2490cd6024859f474dbbd897752b24985480413301d7573cb195801"
+  },
+  {
+   "recordId": "reserve-eusd-short-freeze-3-days-s23",
+   "surface": "Short freeze: 3 days, the documented default",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26431152,
+   "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T00:22:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x7697aE4dEf3C3Cd52493Ba3a6F57fc6d8c59108a",
+   "targetLabel": "Reserve eUSD Main",
+   "page": "https://pacta.wtf/protocols/reserve-protocol-rtoken/#reserve-eusd-short-freeze-3-days-s23",
+   "sprint": 23,
+   "baseEasUid": "0x435a5212e2490cd6024859f474dbbd897752b24985480413301d7573cb195801"
+  },
+  {
+   "recordId": "reserve-eusd-unstaking-delay-2-weeks-s23",
+   "surface": "RSR unstaking delay: 2 weeks; withdrawal leak 5% (documented mainnet defaults)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26431152,
+   "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T00:22:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x18ba6e33ceb80f077DEb9260c9111e62f21aE7B8",
+   "targetLabel": "Reserve eUSD StRSR",
+   "page": "https://pacta.wtf/protocols/reserve-protocol-rtoken/#reserve-eusd-unstaking-delay-2-weeks-s23",
+   "sprint": 23,
+   "baseEasUid": "0x435a5212e2490cd6024859f474dbbd897752b24985480413301d7573cb195801"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

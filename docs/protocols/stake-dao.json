@@ -1,0 +1,156 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Stake DAO",
+ "slug": "stake-dao",
+ "page": "https://pacta.wtf/protocols/stake-dao/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26429396,
+ "blockHash": "0x3fb83aa053c26ac6b98d634858da1b3c23bb65bae7a12f8f14d72d8273e16d71",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T18:30:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "stake-dao-treasury-safe-3of5-s22",
+ "finding": "Executing queued changes: permissioned (EXECUTOR_ROLE held by the governance multisig), not permissionless",
+ "differences": [
+  {
+   "parameter": "Executing queued changes: permissioned (EXECUTOR_ROLE held by the governance multisig), not permissionless",
+   "onChain": "ProtocolTimelock 0xb27afc7844988948FBd6210AeF4E1362bC2d8E6a: hasRole(EXECUTOR_ROLE, address(0)) = false, so execution is permissioned, not permissionless;",
+   "documented": "docs.stakedao.org (timelock, role structure): Executor 'Can execute operations after delay (permissionless)';",
+   "recordId": "stake-dao-timelock-executor-permissioned-s22",
+   "classification": "parameter_delta",
+   "structured": false
+  },
+  {
+   "parameter": "Treasury wallet (Ethereum): a 3-of-5 multisig",
+   "onChain": "Treasury Safe 0xF930EBBd05eF8b25B1797b9b2109DDC9B0d43063: 3-of-5 (getThreshold() = 3, getOwners() = 5 owners; Safe v1.3.0, no modules), the same five signers as the Governance Safe 0xB0552b6860CE5C0202976Db056b5e3Cc4f9C…",
+   "documented": "docs.stakedao.org (treasury): 'All wallets use a 4-of-7 multisig structure.' / 'Ethereum | `0xf930ebbd05ef8b25b1797b9b2109ddc9b0d43063`'",
+   "recordId": "stake-dao-treasury-safe-3of5-s22",
+   "classification": "parameter_delta",
+   "structured": false
+  },
+  {
+   "parameter": "Protocol changes wait 5 days, longer than the documented 48 hours",
+   "onChain": "5 d",
+   "documented": "2 d",
+   "recordId": "stake-dao-protocol-timelock-min-delay-5d-s22",
+   "classification": "protective_delta",
+   "structured": true
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xb27afc7844988948FBd6210AeF4E1362bC2d8E6a",
+   "label": "Stake DAO ProtocolTimelock"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x2d8BcE1FaE00a959354aCD9eBf9174337A64d4fb",
+   "label": "Stake DAO ProtocolController"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xF930EBBd05eF8b25B1797b9b2109DDC9B0d43063",
+   "label": "Stake DAO Treasury Safe (Ethereum)"
+  }
+ ],
+ "counts": {
+  "records": 4,
+  "currentRecords": 4,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 4,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 2
+ },
+ "findings": [
+  {
+   "recordId": "stake-dao-protocol-timelock-min-delay-5d-s22",
+   "surface": "Protocol changes wait 5 days, longer than the documented 48 hours",
+   "status": "Protective",
+   "classification": "protective_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26429396,
+   "blockHash": "0x3fb83aa053c26ac6b98d634858da1b3c23bb65bae7a12f8f14d72d8273e16d71",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T18:30:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xb27afc7844988948FBd6210AeF4E1362bC2d8E6a",
+   "targetLabel": "Stake DAO ProtocolTimelock",
+   "page": "https://pacta.wtf/protocols/stake-dao/#stake-dao-protocol-timelock-min-delay-5d-s22",
+   "sprint": 22,
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  },
+  {
+   "recordId": "stake-dao-timelock-executor-permissioned-s22",
+   "surface": "Executing queued changes: permissioned (EXECUTOR_ROLE held by the governance multisig), not permissionless",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26429396,
+   "blockHash": "0x3fb83aa053c26ac6b98d634858da1b3c23bb65bae7a12f8f14d72d8273e16d71",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T18:30:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xb27afc7844988948FBd6210AeF4E1362bC2d8E6a",
+   "targetLabel": "Stake DAO ProtocolTimelock",
+   "page": "https://pacta.wtf/protocols/stake-dao/#stake-dao-timelock-executor-permissioned-s22",
+   "sprint": 22,
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  },
+  {
+   "recordId": "stake-dao-timelock-owns-protocol-controller-s22",
+   "surface": "ProtocolController owner: the ProtocolTimelock",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26429396,
+   "blockHash": "0x3fb83aa053c26ac6b98d634858da1b3c23bb65bae7a12f8f14d72d8273e16d71",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T18:30:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x2d8BcE1FaE00a959354aCD9eBf9174337A64d4fb",
+   "targetLabel": "Stake DAO ProtocolController",
+   "page": "https://pacta.wtf/protocols/stake-dao/#stake-dao-timelock-owns-protocol-controller-s22",
+   "sprint": 22,
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  },
+  {
+   "recordId": "stake-dao-treasury-safe-3of5-s22",
+   "surface": "Treasury wallet (Ethereum): a 3-of-5 multisig",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26429396,
+   "blockHash": "0x3fb83aa053c26ac6b98d634858da1b3c23bb65bae7a12f8f14d72d8273e16d71",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T18:30:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xF930EBBd05eF8b25B1797b9b2109DDC9B0d43063",
+   "targetLabel": "Stake DAO Treasury Safe (Ethereum)",
+   "page": "https://pacta.wtf/protocols/stake-dao/#stake-dao-treasury-safe-3of5-s22",
+   "sprint": 22,
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

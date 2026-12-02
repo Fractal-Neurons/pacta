@@ -1,0 +1,116 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Rocket Pool (rETH)",
+ "slug": "rocket-pool-reth",
+ "page": "https://pacta.wtf/protocols/rocket-pool-reth/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26422243,
+ "blockHash": "0xbbe80f9ef9966a9d04cea23db216847f8c8fcc8d66f87c215dc7f712f0743410",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-15",
+ "readTimeUtc": "2026-11-15T18:37:11Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "rocket-pool-reth-security-council-leave-time-28d-s19",
+ "finding": "Security council members.leave.time = 28 days (RPIP-33 bound: < 14 days)",
+ "differences": [
+  {
+   "parameter": "Security council members.leave.time = 28 days (RPIP-33 bound: < 14 days)",
+   "onChain": "RocketDAOProtocolSettingsSecurity (0xC9D771AaF504F33bB3C8a7E67eA9f1881F837cFf).getLeaveTime() = 2419200s (28 days).",
+   "documented": "rpips.rocketpool.net RPIP-33 parameter table, members.leave.time: 'How long a member must give notice for before manually leaving the security council' with the bound '< 14 days'",
+   "recordId": "rocket-pool-reth-security-council-leave-time-28d-s19",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xdA1AB39e62E0A5297AF44C7064E501b0613f0D01",
+   "label": "RocketDAONodeTrustedSettingsMembers"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xC9D771AaF504F33bB3C8a7E67eA9f1881F837cFf",
+   "label": "RocketDAOProtocolSettingsSecurity"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "rocket-pool-reth-odao-quorum-51pct-s19",
+   "surface": "Oracle DAO proposal quorum = 51% of members",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26422243,
+   "blockHash": "0xbbe80f9ef9966a9d04cea23db216847f8c8fcc8d66f87c215dc7f712f0743410",
+   "readDate": "2026-11-15",
+   "readTimeUtc": "2026-11-15T18:37:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xdA1AB39e62E0A5297AF44C7064E501b0613f0D01",
+   "targetLabel": "RocketDAONodeTrustedSettingsMembers",
+   "page": "https://pacta.wtf/protocols/rocket-pool-reth/#rocket-pool-reth-odao-quorum-51pct-s19",
+   "sprint": 19,
+   "baseEasUid": "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
+  },
+  {
+   "recordId": "rocket-pool-reth-security-council-leave-time-28d-s19",
+   "surface": "Security council members.leave.time = 28 days (RPIP-33 bound: < 14 days)",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26422243,
+   "blockHash": "0xbbe80f9ef9966a9d04cea23db216847f8c8fcc8d66f87c215dc7f712f0743410",
+   "readDate": "2026-11-15",
+   "readTimeUtc": "2026-11-15T18:37:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xC9D771AaF504F33bB3C8a7E67eA9f1881F837cFf",
+   "targetLabel": "RocketDAOProtocolSettingsSecurity",
+   "page": "https://pacta.wtf/protocols/rocket-pool-reth/#rocket-pool-reth-security-council-leave-time-28d-s19",
+   "sprint": 19,
+   "baseEasUid": "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
+  },
+  {
+   "recordId": "rocket-pool-reth-upgrade-delay-1w-s19",
+   "surface": "oDAO contract upgrades wait a 1-week upgrade delay (security council veto window)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26422243,
+   "blockHash": "0xbbe80f9ef9966a9d04cea23db216847f8c8fcc8d66f87c215dc7f712f0743410",
+   "readDate": "2026-11-15",
+   "readTimeUtc": "2026-11-15T18:37:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xC9D771AaF504F33bB3C8a7E67eA9f1881F837cFf",
+   "targetLabel": "RocketDAOProtocolSettingsSecurity",
+   "page": "https://pacta.wtf/protocols/rocket-pool-reth/#rocket-pool-reth-upgrade-delay-1w-s19",
+   "sprint": 19,
+   "baseEasUid": "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

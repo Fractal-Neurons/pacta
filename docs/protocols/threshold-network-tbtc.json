@@ -1,0 +1,83 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Threshold Network (tBTC)",
+ "slug": "threshold-network-tbtc",
+ "page": "https://pacta.wtf/protocols/threshold-network-tbtc/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26449594,
+ "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-19",
+ "readTimeUtc": "2026-11-19T14:01:59Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "threshold-tbtc-walletregistry-op-0xb667-executed-s30",
+ "finding": "tBTC TimelockController 1d delay — public WalletRegistry upgradeAndCall schedule",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x92f2d8b72a7F6a551Be60b9aa4194248E9B4913D",
+   "label": "Threshold Council TimelockController"
+  }
+ ],
+ "counts": {
+  "records": 2,
+  "currentRecords": 2,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "threshold-tbtc-timelock-1d-walletregistry-op-0xb667",
+   "surface": "tBTC TimelockController 1d delay — public WalletRegistry upgradeAndCall schedule",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26407707,
+   "blockHash": "0x9030abf37638c14a5f9c145f298a0f4cd74b247a99f3dddd119b9c6b09f5dced",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T18:02:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x92f2d8b72a7F6a551Be60b9aa4194248E9B4913D",
+   "targetLabel": "Threshold Council TimelockController",
+   "page": "https://pacta.wtf/protocols/threshold-network-tbtc/#threshold-tbtc-timelock-1d-walletregistry-op-0xb667",
+   "sprint": 15,
+   "baseEasUid": "0x967a4935786194575835d5a46e3e39b1d553225deb6a96c7ff4acf52a34dff22"
+  },
+  {
+   "recordId": "threshold-tbtc-walletregistry-op-0xb667-executed-s30",
+   "surface": "Timelock operation 0xb6671bbb: executed since #26,407,707; getMinDelay() still 86,400 s",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26449594,
+   "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T14:01:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x92f2d8b72a7F6a551Be60b9aa4194248E9B4913D",
+   "targetLabel": "Threshold tBTC TimelockController",
+   "page": "https://pacta.wtf/protocols/threshold-network-tbtc/#threshold-tbtc-walletregistry-op-0xb667-executed-s30",
+   "sprint": 30,
+   "baseEasUid": "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

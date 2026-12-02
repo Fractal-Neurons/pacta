@@ -1,0 +1,97 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Solv Protocol (SolvBTC)",
+ "slug": "solv-protocol-solvbtc",
+ "page": "https://pacta.wtf/protocols/solv-protocol-solvbtc/",
+ "status": "Protective",
+ "statusKey": "protective",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26418060,
+ "blockHash": "0x8914f5134a4488a812b61c1c7f479c3082d80f6fbe2f181abb9e5ef4ff973f3c",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-15",
+ "readTimeUtc": "2026-11-15T04:38:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "solv-solvbtc-upgrade-beacon-3d-timelock-s17",
+ "finding": "SolvBTC beacon upgrades behind a 3d TimelockController (docs: timelock 'will be added')",
+ "differences": [
+  {
+   "parameter": "SolvBTC beacon upgrades behind a 3d TimelockController (docs: timelock 'will be added')",
+   "onChain": "SolvBTC is a beacon proxy: EIP-1967 beacon slot = UpgradeableBeacon 0xFc335FdA7E6a33329A83F4d5F578eC7d8A43DC4A (implementation() = 0xA4b6cf2BAaA235ab7Fe10EADB84b82460165B38F), whose owner() = SolvBTCFactory 0x443628281E…",
+   "documented": "docs.solv.finance/llms-full.txt: 'The admin privileges for upgrades are assigned to a Gnosis Safe multi-signature address ... The timelock mechanism will be added to further enhance security by introducing a delay betwe…'",
+   "recordId": "solv-solvbtc-upgrade-beacon-3d-timelock-s17",
+   "classification": "protective_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x7A56E1C57C7475CCf742a1832B028F0456652F97",
+   "label": "Solv SolvBTC"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xfd4B809AD88db6Ca9dbB295A4B9d23bB0093f497",
+   "label": "Solv TimelockController"
+  }
+ ],
+ "counts": {
+  "records": 2,
+  "currentRecords": 2,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "solv-solvbtc-owner-3of5-safe-s17",
+   "surface": "SolvBTC owner() = 3-of-5 Gnosis Safe (OpenZeppelin Ownable)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26418060,
+   "blockHash": "0x8914f5134a4488a812b61c1c7f479c3082d80f6fbe2f181abb9e5ef4ff973f3c",
+   "readDate": "2026-11-15",
+   "readTimeUtc": "2026-11-15T04:38:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x7A56E1C57C7475CCf742a1832B028F0456652F97",
+   "targetLabel": "Solv SolvBTC",
+   "page": "https://pacta.wtf/protocols/solv-protocol-solvbtc/#solv-solvbtc-owner-3of5-safe-s17",
+   "sprint": 17,
+   "baseEasUid": "0xbeb412dfc350f879f816a5cb001b53257a3ee03c12cf1d8e2c15a070141ed8c7"
+  },
+  {
+   "recordId": "solv-solvbtc-upgrade-beacon-3d-timelock-s17",
+   "surface": "SolvBTC beacon upgrades behind a 3d TimelockController (docs: timelock 'will be added')",
+   "status": "Protective",
+   "classification": "protective_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26418060,
+   "blockHash": "0x8914f5134a4488a812b61c1c7f479c3082d80f6fbe2f181abb9e5ef4ff973f3c",
+   "readDate": "2026-11-15",
+   "readTimeUtc": "2026-11-15T04:38:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xfd4B809AD88db6Ca9dbB295A4B9d23bB0093f497",
+   "targetLabel": "Solv TimelockController",
+   "page": "https://pacta.wtf/protocols/solv-protocol-solvbtc/#solv-solvbtc-upgrade-beacon-3d-timelock-s17",
+   "sprint": 17,
+   "baseEasUid": "0xbeb412dfc350f879f816a5cb001b53257a3ee03c12cf1d8e2c15a070141ed8c7"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

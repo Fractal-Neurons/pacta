@@ -1,0 +1,107 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Grove Finance",
+ "slug": "grove-finance",
+ "page": "https://pacta.wtf/protocols/grove-finance/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26427612,
+ "blockHash": "0x1c5ef52eb0b586e49da2a11dc9f905cae4125008dc814d6781f53a142f6555ac",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T12:32:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "grove-finance-relayer-safe-4of7-s21",
+ "finding": "Role admin over allocator custody: Grove SubProxy (Sky governance)",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x491EDFB0B8b608044e227225C715981a30F3A44E",
+   "label": "Grove ALMProxy (custody of allocator funds)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xfd9dEA9a8D5B955649579Af482DB7198A392A9F5",
+   "label": "Grove MainnetController (rate-limited relayer operations)"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "grove-finance-alm-admin-subproxy-s21",
+   "surface": "Role admin over allocator custody: Grove SubProxy (Sky governance)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26427612,
+   "blockHash": "0x1c5ef52eb0b586e49da2a11dc9f905cae4125008dc814d6781f53a142f6555ac",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x491EDFB0B8b608044e227225C715981a30F3A44E",
+   "targetLabel": "Grove ALMProxy (custody of allocator funds)",
+   "page": "https://pacta.wtf/protocols/grove-finance/#grove-finance-alm-admin-subproxy-s21",
+   "sprint": 21,
+   "baseEasUid": "0xaddd478e0a488405a28720e11fed8d1942853dbb36fc75bb5a0725b83a460ad6"
+  },
+  {
+   "recordId": "grove-finance-freezer-safe-2of5-s21",
+   "surface": "Emergency freeze of relayers: 2-of-5 Freezer Safe",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26427612,
+   "blockHash": "0x1c5ef52eb0b586e49da2a11dc9f905cae4125008dc814d6781f53a142f6555ac",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xfd9dEA9a8D5B955649579Af482DB7198A392A9F5",
+   "targetLabel": "Grove MainnetController (rate-limited relayer operations)",
+   "page": "https://pacta.wtf/protocols/grove-finance/#grove-finance-freezer-safe-2of5-s21",
+   "sprint": 21,
+   "baseEasUid": "0xaddd478e0a488405a28720e11fed8d1942853dbb36fc75bb5a0725b83a460ad6"
+  },
+  {
+   "recordId": "grove-finance-relayer-safe-4of7-s21",
+   "surface": "Day-to-day DeFi execution: 4-of-7 Relayer Safe",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26427612,
+   "blockHash": "0x1c5ef52eb0b586e49da2a11dc9f905cae4125008dc814d6781f53a142f6555ac",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xfd9dEA9a8D5B955649579Af482DB7198A392A9F5",
+   "targetLabel": "Grove MainnetController (rate-limited relayer operations)",
+   "page": "https://pacta.wtf/protocols/grove-finance/#grove-finance-relayer-safe-4of7-s21",
+   "sprint": 21,
+   "baseEasUid": "0xaddd478e0a488405a28720e11fed8d1942853dbb36fc75bb5a0725b83a460ad6"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

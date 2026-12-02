@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Base Bridge",
+ "slug": "base-bridge",
+ "page": "https://pacta.wtf/protocols/base-bridge/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26448221,
+ "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-19",
+ "readTimeUtc": "2026-11-19T09:26:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "base-bridge-l1-proxyadmin-owner-s29",
+ "finding": "L1 ProxyAdmin owner: docs name 0x5a0A…3d2A; owner() is another 2-of-2 Safe",
+ "differences": [
+  {
+   "parameter": "L1 ProxyAdmin owner: docs name 0x5a0A…3d2A; owner() is another 2-of-2 Safe",
+   "onChain": "Base L1 ProxyAdmin 0x0475cBCAebd9CE8AfA5025828d5b98DFb67E059E (Ethereum): owner() = Safe 0x7bB41C3008B3f03FE483B28b8DB90e19Cf07595c with getThreshold() = 2 of getOwners() = 2 owners: 0x9855054731540A48b28990B63DcF4f33d8…",
+   "documented": "'Authorized to update the L1 Proxy Admin.' (docs.base.org/specifications/reference/configuration, row L1 ProxyAdmin Owner: 0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A)",
+   "recordId": "base-bridge-l1-proxyadmin-owner-s29",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x0475cBCAebd9CE8AfA5025828d5b98DFb67E059E",
+   "label": "Base L1 ProxyAdmin"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "base-bridge-l1-proxyadmin-owner-s29",
+   "surface": "L1 ProxyAdmin owner: docs name 0x5a0A…3d2A; owner() is another 2-of-2 Safe",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26448221,
+   "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T09:26:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x0475cBCAebd9CE8AfA5025828d5b98DFb67E059E",
+   "targetLabel": "Base L1 ProxyAdmin",
+   "page": "https://pacta.wtf/protocols/base-bridge/#base-bridge-l1-proxyadmin-owner-s29",
+   "sprint": 29,
+   "baseEasUid": "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

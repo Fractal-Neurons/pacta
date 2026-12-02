@@ -4,7 +4,8 @@
     python3 tools/apply_scorecard_corrections.py            # rewrite the corrected records in place
     python3 tools/apply_scorecard_corrections.py --check    # exit 1 when index.json lacks a correction
 
-It also writes idx["scorecard_status_overrides"] = {record id: {"status": "unresolved" | "recent_change", "label": ...}} for the
+It also writes idx["superseded_records"] (the attested records a later reading supersedes: by, reason, label, read date, change
+block; the records themselves are unchanged) and idx["scorecard_status_overrides"] = {record id: {"status": "unresolved" | "recent_change", "label": ...}} for the
 flagged records of a protocol the registry marks with a neutral status (Unresolved / Changed recently), so the browser (which reads only index.json) shows the neutral status, never "Parameter
 delta". Only the corrected wording fields of the named records change (surface, target_label, category, documented_reference, or the given
 substrings of onchain_observed / documented_reference). Block numbers, block hashes, classifications, summary documents, summary
@@ -30,8 +31,11 @@ def main(argv):
         assert all(a.get(k) == b.get(k) for k in FIXED), f"a correction may not change attested fields: {a['id']}"
     changed = [b["id"] for a, b in zip(idx["entries"], new) if a != b]
     ov = {}
+    sup = CORR.superseded()
     for e in new:
         c = CORR.get(CORR.slug_of(e["protocol"])) or {}
+        if e["id"] in sup:                # a superseded record carries no status of its own (superseded_records below)
+            continue
         if c.get("status") in CORR.NEUTRAL and e["classification"] == "parameter_delta":
             ov[e["id"]] = {"status": c["status"],
                            "label": c.get("statusLabel") or c.get("subPill") or {"unresolved": "Unresolved", "recent_change": "Changed recently",
@@ -43,13 +47,22 @@ def main(argv):
     wo = {}
     for e in new:
         c = CORR.get(CORR.slug_of(e["protocol"])) or {}
-        if (c.get("headline") or c.get("explanatorySentence")) and e["classification"] in ("parameter_delta", "protective_delta"):
+        if (c.get("headline") or c.get("explanatorySentence")) and e["classification"] in ("parameter_delta", "protective_delta") \
+                and e["id"] not in sup:
             wo[e["id"]] = {"headline": c.get("headline"), "pinnedBlock": c["pinnedBlock"], "scope": c.get("explanatorySentence"),
                            "unresolved": c.get("status") == "unresolved", "recentChange": c.get("status") == "recent_change",
                            "docsUpdated": c.get("status") == "docs_updated"}
     wo = dict(sorted(wo.items()))
     if idx.get("scorecard_wording_overrides") != wo:
         changed.append("scorecard_wording_overrides")
+    # 2 Dec 2026: the attested records a later reading supersedes (tools/scorecard_corrections.json supersededRecords), so the browser
+    # and outside readers of index.json label them and derive no status from them; the records themselves are never touched
+    ids = {e["id"] for e in new}
+    so = {rid: {k: sp[k] for k in ("by", "reason", "label", "readDate", "changedAtBlock", "notifiedByPacta")}
+          for rid, sp in sorted(sup.items())}
+    assert set(so) <= ids, sorted(set(so) - ids)
+    if idx.get("superseded_records") != so:
+        changed.append("superseded_records")
     if "--check" in argv:
         if changed:
             print("index.json lacks corrections for", changed)
@@ -60,6 +73,7 @@ def main(argv):
     idx["scorecard_status_source"] = "tools/scorecard_corrections.json"
     idx["scorecard_status_overrides"] = ov
     idx["scorecard_wording_overrides"] = wo
+    idx["superseded_records"] = so
     out = json.dumps(idx, indent=2, ensure_ascii=False) + "\n"
     if raw.endswith("\n") and json.dumps(json.loads(raw), indent=2, ensure_ascii=False) + "\n" != raw:
         raise SystemExit("index.json is not in the canonical indent-2 form; refusing to reformat it")

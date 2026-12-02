@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "DeFi Saver",
+ "slug": "defi-saver",
+ "page": "https://pacta.wtf/protocols/defi-saver/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26441165,
+ "blockHash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-18",
+ "readTimeUtc": "2026-11-18T09:52:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "defi-saver-adminvault-owner-safe-s28",
+ "finding": "AdminVault Owner multisig: docs state 3/5, the Safe is 3-of-6",
+ "differences": [
+  {
+   "parameter": "AdminVault Owner multisig: docs state 3/5, the Safe is 3-of-6",
+   "onChain": "DFSRegistry 0x287778F121F134C66212FB16c9b53eC991D32f5b adminVault() = AdminVault 0xCCf3d848e08b94478Ed8f46fFead3008faF581fD;",
+   "documented": "'Automation contracts are upgradeable, with any upgrades being locked behind a 24h timelock which can be activated by a 2/3 multisig (Admin) with actual upgrades initiable by a different 3/5 multisig (Owner).' (docs.def…",
+   "recordId": "defi-saver-adminvault-owner-safe-s28",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xBc841B0dE0b93205e912CFBBd1D0c160A1ec6F00",
+   "label": "DeFi Saver Owner Safe"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "defi-saver-adminvault-owner-safe-s28",
+   "surface": "AdminVault Owner multisig: docs state 3/5, the Safe is 3-of-6",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26441165,
+   "blockHash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
+   "readDate": "2026-11-18",
+   "readTimeUtc": "2026-11-18T09:52:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xBc841B0dE0b93205e912CFBBd1D0c160A1ec6F00",
+   "targetLabel": "DeFi Saver Owner Safe",
+   "page": "https://pacta.wtf/protocols/defi-saver/#defi-saver-adminvault-owner-safe-s28",
+   "sprint": 28,
+   "baseEasUid": "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

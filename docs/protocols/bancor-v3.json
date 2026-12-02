@@ -1,0 +1,64 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Bancor V3",
+ "slug": "bancor-v3",
+ "page": "https://pacta.wtf/protocols/bancor-v3/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26450616,
+ "blockHash": "0xd2df7ccb74a6772b51a5597c8f144f5cfae362efeabf193ecfc7c80f8ff37c35",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-19",
+ "readTimeUtc": "2026-11-19T17:26:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "bancor-v3-safe-threshold-7e3692-s31",
+ "finding": "MSIG: 5-of-7 Safe, as documented",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x7E3692A6D8c34a762079Fa9057AeD87be7e67cb8",
+   "label": "MSIG Safe"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "bancor-v3-safe-threshold-7e3692-s31",
+   "surface": "MSIG: 5-of-7 Safe, as documented",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26450616,
+   "blockHash": "0xd2df7ccb74a6772b51a5597c8f144f5cfae362efeabf193ecfc7c80f8ff37c35",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T17:26:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x7E3692A6D8c34a762079Fa9057AeD87be7e67cb8",
+   "targetLabel": "MSIG Safe",
+   "page": "https://pacta.wtf/protocols/bancor-v3/#bancor-v3-safe-threshold-7e3692-s31",
+   "sprint": 31,
+   "baseEasUid": "0x63d29eafa88f7e52cc6a596668ae3f03c8132704108794092dc25710fa8bde77"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

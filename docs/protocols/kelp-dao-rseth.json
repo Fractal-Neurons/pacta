@@ -1,0 +1,136 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Kelp DAO (rsETH)",
+ "slug": "kelp-dao-rseth",
+ "page": "https://pacta.wtf/protocols/kelp-dao-rseth/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26451608,
+ "blockHash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-19",
+ "readTimeUtc": "2026-11-19T20:45:11Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "kelp-rseth-oft-adapter-owner-safe-s32",
+ "finding": "ProxyAdmin 10d Timelock & LRTConfig Admin Safe",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+   "label": "KelpTimelockController"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7",
+   "label": "rsETH proxy (EIP-1967 admin slot)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x947Cb49334e6571ccBFEF1f1f1178d8469D65ec7",
+   "label": "Kelp LRTConfig"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+   "label": "Kelp RSETH_OFTAdapter (Ethereum)"
+  }
+ ],
+ "counts": {
+  "records": 4,
+  "currentRecords": 4,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 4,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "kelp-dao-rseth-proxy-admin-and-timelock",
+   "surface": "ProxyAdmin 10d Timelock & LRTConfig Admin Safe",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26402160,
+   "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
+   "readDate": "2026-11-12",
+   "readTimeUtc": "2026-11-12T23:29:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
+   "targetLabel": "KelpTimelockController",
+   "page": "https://pacta.wtf/protocols/kelp-dao-rseth/#kelp-dao-rseth-proxy-admin-and-timelock",
+   "sprint": 9,
+   "baseEasUid": "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea"
+  },
+  {
+   "recordId": "kelp-rseth-proxyadmin-10d-timelock-s14",
+   "surface": "rsETH & LRTDepositPool ProxyAdmin owned by 10d TimelockController",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26406106,
+   "blockHash": "0xcb24dfb0b8af01dff9550fbbf6eb589b30d29b9625f41af56c188ae10d086ecf",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T12:41:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7",
+   "targetLabel": "rsETH proxy (EIP-1967 admin slot)",
+   "page": "https://pacta.wtf/protocols/kelp-dao-rseth/#kelp-rseth-proxyadmin-10d-timelock-s14",
+   "sprint": 14,
+   "baseEasUid": "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
+  },
+  {
+   "recordId": "kelp-lrtconfig-operator-revoked-s30",
+   "surface": "LRTConfig OPERATOR_ROLE: one operator account revoked since #26,406,106",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26449594,
+   "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T14:01:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x947Cb49334e6571ccBFEF1f1f1178d8469D65ec7",
+   "targetLabel": "Kelp LRTConfig",
+   "page": "https://pacta.wtf/protocols/kelp-dao-rseth/#kelp-lrtconfig-operator-revoked-s30",
+   "sprint": 30,
+   "baseEasUid": "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c"
+  },
+  {
+   "recordId": "kelp-rseth-oft-adapter-owner-safe-s32",
+   "surface": "RSETH_OFTAdapter owner(): a 6-of-11 Safe; another address at #26,406,106",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26451608,
+   "blockHash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T20:45:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+   "targetLabel": "Kelp RSETH_OFTAdapter (Ethereum)",
+   "page": "https://pacta.wtf/protocols/kelp-dao-rseth/#kelp-rseth-oft-adapter-owner-safe-s32",
+   "sprint": 32,
+   "baseEasUid": "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

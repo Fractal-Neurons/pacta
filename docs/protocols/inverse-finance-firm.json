@@ -1,0 +1,162 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Inverse Finance (FiRM)",
+ "slug": "inverse-finance-firm",
+ "page": "https://pacta.wtf/protocols/inverse-finance-firm/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26449594,
+ "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-19",
+ "readTimeUtc": "2026-11-19T14:01:59Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "inverse-firm-policy-safe-3of6-s30",
+ "finding": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
+ "differences": [
+  {
+   "parameter": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
+   "onChain": "Inverse Finance Policy Committee Safe 0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7 (Ethereum): getThreshold() = 3 of 6 owners at this pin.",
+   "documented": "'| **Policy Committee** | 5 of 9 | Governance guardian role (can cancel proposals), manages reward rate policies, operates as BondsManager |' (docs.inverse.finance/inverse-finance/inverse-finance/governance/governance-o…",
+   "recordId": "inverse-firm-policy-safe-3of6-s30",
+   "classification": "parameter_delta",
+   "structured": false
+  },
+  {
+   "parameter": "BorrowController stalenessThreshold 0-sentinel — queued 48h fix for sDOLA market",
+   "onChain": "Timelock (0x926dF14a23BE491164dCF93f4c468A50ef659D5B) delay() = 172800s (48h), and the Timelock is BorrowController.operator().",
+   "documented": "Verified BorrowController source (Sourcify exact_match): 'if(marketStalenessThreshold == 0) return false;'.",
+   "recordId": "inverse-firm-borrowcontroller-staleness-sentinel",
+   "classification": "protective_delta",
+   "structured": false
+  },
+  {
+   "parameter": "BorrowController stalenessThreshold (sDOLA market): 86,500 s at the Sprint pin, 0 (check off) at the #26,406,106 pin",
+   "onChain": "FiRM BorrowController 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8 (Ethereum): stalenessThreshold(sDOLA market 0xC45E9c231ab5D9Bd3F1131E7901B100D8D236C4d) = 86500s (24.03 h) at this pin.",
+   "documented": "'Every collateral market on FiRM has a maximum allowed age for price data, typically set between 1-24 hours depending on the asset's oracle characteristics.' (docs.inverse.finance/inverse-finance/inverse-finance/product…",
+   "recordId": "inverse-finance-firm-borrowcontroller-staleness-s28",
+   "classification": "protective_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7",
+   "label": "Policy Committee Safe"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8",
+   "label": "FiRM BorrowController"
+  }
+ ],
+ "counts": {
+  "records": 4,
+  "currentRecords": 3,
+  "supersededRecords": 1,
+  "baseEasAttestedRecords": 4,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "inverse-finance-firm-policy-safe",
+   "surface": "Policy Committee Safe Quorum & GovernorMills Timelock",
+   "status": "Superseded",
+   "classification": "parameter_delta",
+   "current": false,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26399876,
+   "blockHash": "0x8bf896b892683ff3267b88b367ab015a70cf5caf53542eb405f4f648f6bcde8a",
+   "readDate": "2026-11-12",
+   "readTimeUtc": "2026-11-12T15:51:35Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7",
+   "targetLabel": "Policy Committee Safe",
+   "page": "https://pacta.wtf/protocols/inverse-finance-firm/#inverse-finance-firm-policy-safe",
+   "sprint": 1,
+   "baseEasUid": "0x34049a2c64fe3355f8e325481234754c8422a48bb4784fed1d028fa40eb93058",
+   "supersededBy": "inverse-firm-policy-safe-3of6-s30",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": null,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "The Policy Committee Safe went from 4 of 7 to 3 of 6 owners between blocks 26,399,876 and 26,406,106; the protocol's Sprint 30 record holds the current reading (3 of 6, re-read unchanged on 2 December 2026), and the documentation still states 5 of 9."
+   }
+  },
+  {
+   "recordId": "inverse-firm-borrowcontroller-staleness-sentinel",
+   "surface": "BorrowController stalenessThreshold 0-sentinel — queued 48h fix for sDOLA market",
+   "status": "Protective",
+   "classification": "protective_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26406106,
+   "blockHash": "0xcb24dfb0b8af01dff9550fbbf6eb589b30d29b9625f41af56c188ae10d086ecf",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T12:41:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8",
+   "targetLabel": "FiRM BorrowController",
+   "page": "https://pacta.wtf/protocols/inverse-finance-firm/#inverse-firm-borrowcontroller-staleness-sentinel",
+   "sprint": 14,
+   "baseEasUid": "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
+  },
+  {
+   "recordId": "inverse-finance-firm-borrowcontroller-staleness-s28",
+   "surface": "BorrowController stalenessThreshold (sDOLA market): 86,500 s at the Sprint pin, 0 (check off) at the #26,406,106 pin",
+   "status": "Protective",
+   "classification": "protective_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26441165,
+   "blockHash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
+   "readDate": "2026-11-18",
+   "readTimeUtc": "2026-11-18T09:52:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8",
+   "targetLabel": "FiRM BorrowController",
+   "page": "https://pacta.wtf/protocols/inverse-finance-firm/#inverse-finance-firm-borrowcontroller-staleness-s28",
+   "sprint": 28,
+   "baseEasUid": "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768"
+  },
+  {
+   "recordId": "inverse-firm-policy-safe-3of6-s30",
+   "surface": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26449594,
+   "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T14:01:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7",
+   "targetLabel": "Inverse Finance Policy Committee Safe",
+   "page": "https://pacta.wtf/protocols/inverse-finance-firm/#inverse-firm-policy-safe-3of6-s30",
+   "sprint": 30,
+   "baseEasUid": "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
+   "supersedes": "inverse-finance-firm-policy-safe"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

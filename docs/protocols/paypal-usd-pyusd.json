@@ -1,0 +1,102 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "PayPal USD (PYUSD)",
+ "slug": "paypal-usd-pyusd",
+ "page": "https://pacta.wtf/protocols/paypal-usd-pyusd/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26431152,
+ "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-17",
+ "readTimeUtc": "2026-11-17T00:22:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "paypal-usd-pyusd-supply-control-contract-s23",
+ "finding": "Pause and asset-protection roles: one address without contract code, as documented",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+   "label": "PayPal USD (PYUSD) AdminUpgradeabilityProxy"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "paypal-usd-pyusd-pause-asset-protection-single-owner-role-s23",
+   "surface": "Pause and asset-protection roles: one address without contract code, as documented",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26431152,
+   "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T00:22:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+   "targetLabel": "PayPal USD (PYUSD) AdminUpgradeabilityProxy",
+   "page": "https://pacta.wtf/protocols/paypal-usd-pyusd/#paypal-usd-pyusd-pause-asset-protection-single-owner-role-s23",
+   "sprint": 23,
+   "baseEasUid": "0x435a5212e2490cd6024859f474dbbd897752b24985480413301d7573cb195801"
+  },
+  {
+   "recordId": "paypal-usd-pyusd-proxy-admin-upgrade-key-s23",
+   "surface": "Upgrades: AdminUpgradeabilityProxy with a separate proxy admin address",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26431152,
+   "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T00:22:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+   "targetLabel": "PayPal USD (PYUSD) AdminUpgradeabilityProxy",
+   "page": "https://pacta.wtf/protocols/paypal-usd-pyusd/#paypal-usd-pyusd-proxy-admin-upgrade-key-s23",
+   "sprint": 23,
+   "baseEasUid": "0x435a5212e2490cd6024859f474dbbd897752b24985480413301d7573cb195801"
+  },
+  {
+   "recordId": "paypal-usd-pyusd-supply-control-contract-s23",
+   "surface": "Supply: minting and burning through the separately deployed SupplyControl contract",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26431152,
+   "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T00:22:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8",
+   "targetLabel": "PayPal USD (PYUSD) AdminUpgradeabilityProxy",
+   "page": "https://pacta.wtf/protocols/paypal-usd-pyusd/#paypal-usd-pyusd-supply-control-contract-s23",
+   "sprint": 23,
+   "baseEasUid": "0x435a5212e2490cd6024859f474dbbd897752b24985480413301d7573cb195801"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

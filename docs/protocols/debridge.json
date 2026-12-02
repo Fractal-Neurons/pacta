@@ -1,0 +1,64 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "deBridge",
+ "slug": "debridge",
+ "page": "https://pacta.wtf/protocols/debridge/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26452373,
+ "blockHash": "0x63bfaa16f0019d8b37e757265d351bd135ad41e6ffa46207284198917123c55d",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-19",
+ "readTimeUtc": "2026-11-19T23:18:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "debridge-signature-verifier-min-8-of-12-s33",
+ "finding": "SignatureVerifier: at least 8 of 12 oracle signatures required (2/3)",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x949b3B3c098348b879C9e4F15cecc8046d9C8A8c",
+   "label": "deBridge SignatureVerifier (Ethereum)"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "debridge-signature-verifier-min-8-of-12-s33",
+   "surface": "SignatureVerifier: at least 8 of 12 oracle signatures required (2/3)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26452373,
+   "blockHash": "0x63bfaa16f0019d8b37e757265d351bd135ad41e6ffa46207284198917123c55d",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T23:18:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x949b3B3c098348b879C9e4F15cecc8046d9C8A8c",
+   "targetLabel": "deBridge SignatureVerifier (Ethereum)",
+   "page": "https://pacta.wtf/protocols/debridge/#debridge-signature-verifier-min-8-of-12-s33",
+   "sprint": 33,
+   "baseEasUid": "0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

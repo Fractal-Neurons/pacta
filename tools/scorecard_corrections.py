@@ -78,6 +78,24 @@ def record_display(record_id):
     return {}
 
 
+def superseded():
+    """{record id: {"by", "reason", "label", "readDate", "changedAtBlock", "changedAt", "notifiedByPacta", "note"}}: the attested records
+    a later reading supersedes (tools/scorecard_corrections.json supersededRecords, the re-read of 2 December 2026). They stay in
+    index.json as attested and on their pages, labelled; no status, count, finding, factor, badge or feed item is derived from them."""
+    return (data().get("supersededRecords") or {}).get("records") or {}
+
+
+def superseded_by(record_id):
+    """The supersededRecords entry of a record, or None."""
+    return superseded().get(record_id)
+
+
+def current(entries):
+    """A protocol's current records: every record except those a later reading supersedes (the input order is kept)."""
+    sup = superseded()
+    return [e for e in entries if e.get("id") not in sup]
+
+
 def recent_change_rule():
     return data()["recentChangeRule"]["text"]
 
@@ -204,6 +222,15 @@ def check():
             errs.append(f"{s_}: registry status {status(s_)!r} differs from the rulings' {st!r}")
         if st == "delta" and status(s_) not in (None, "delta"):
             errs.append(f"{s_}: the rulings keep it Delta, the registry says {status(s_)!r}")
+    for rid, sp in superseded().items():
+        if sp.get("reason") not in ("closed_on_chain", "still_delta") or not sp.get("by") or sp["by"] == rid:
+            errs.append(f"supersededRecords {rid}: reason / by")
+        if sp["by"] in superseded():
+            errs.append(f"supersededRecords {rid}: superseded by a record that is itself superseded")
+        if sp.get("label") != {"closed_on_chain": "Closed on chain", "still_delta": "Superseded"}.get(sp.get("reason")):
+            errs.append(f"supersededRecords {rid}: label")
+        if any(c.get("leadRecord") == rid for c in data()["protocols"].values()):
+            errs.append(f"supersededRecords {rid}: a correction leads with a superseded record")
     for s, c in data()["protocols"].items():
         if not c.get("leadRecord"):
             errs.append(f"{s}: every correction names its leadRecord")

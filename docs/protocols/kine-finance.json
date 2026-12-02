@@ -1,0 +1,62 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Kine Finance",
+ "slug": "kine-finance",
+ "page": "https://pacta.wtf/protocols/kine-finance/",
+ "status": "Observed",
+ "statusKey": "observed",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26458556,
+ "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-11-20",
+ "readTimeUtc": "2026-11-20T20:00:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "kine-finance-control-plane",
+ "finding": "Unitroller · Non-Proxy Bytecode & Controller",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xbB7D94a423f4978545ecf73161f0678e8AfD1a92",
+   "label": "Unitroller"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 0,
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "kine-finance-control-plane",
+   "surface": "Unitroller · Non-Proxy Bytecode & Controller",
+   "status": "Observed",
+   "classification": "rpc_observed",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26458556,
+   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "readDate": "2026-11-20",
+   "readTimeUtc": "2026-11-20T20:00:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xbB7D94a423f4978545ecf73161f0678e8AfD1a92",
+   "targetLabel": "Unitroller",
+   "page": "https://pacta.wtf/protocols/kine-finance/#kine-finance-control-plane"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

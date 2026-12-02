@@ -830,6 +830,8 @@ return [row, drawer];
 var CLS = { parameter_delta: ["delta", "Parameter delta"], protective_delta: ["protect", "Protective delta"], aligned_baseline: ["", "Aligned baseline"] };
 function badge(c, text, extra) { var k = CLS[c] || CLS.aligned_baseline; return el("span", { "class": ("badge " + (extra || k[0])).trim(), text: text || k[1] }); }
 function recBadge(e) {
+var sup = DATA && DATA.superseded_records ? DATA.superseded_records[e.id] : null;
+if (sup) return el("span", { "class": "badge plain", "data-superseded-by": String(sup.by || ""), text: String(sup.label || "Superseded") });
 var o = DATA && DATA.scorecard_status_overrides ? DATA.scorecard_status_overrides[e.id] : null;
 return o && (o.status === "unresolved" || o.status === "recent_change" || o.status === "docs_updated")
 ? el("span", { "class": "badge " + o.status, text: String(o.label || (o.status === "unresolved" ? "Unresolved" : "Changed recently")) })

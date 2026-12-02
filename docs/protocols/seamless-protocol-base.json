@@ -1,0 +1,64 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Seamless Protocol (Base)",
+ "slug": "seamless-protocol-base",
+ "page": "https://pacta.wtf/protocols/seamless-protocol-base/",
+ "status": "Unresolved",
+ "statusKey": "unresolved",
+ "chain": "base",
+ "chains": [
+  "base"
+ ],
+ "pinnedBlock": 59847352,
+ "blockHash": "0x58e5d7f07aaf27ccbf361f122a24120a821b455bb9dae30f4478a7da1381f3e8",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-20",
+ "readTimeUtc": "2026-11-20T07:30:46Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "seamless-community-guardian-safe-2-of-3-s35",
+ "finding": "Community Guardian Safe: 2-of-3 at the retained Base observation (#59,847,352)",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "base",
+   "address": "0xA1b5f2cc9B407177CD8a4ACF1699fa0b99955A22",
+   "label": "Seamless Community Guardian Safe (Base)"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "seamless-community-guardian-safe-2-of-3-s35",
+   "surface": "Community Guardian Safe: docs state a 3/6 multi-sig; the Safe is 2-of-3",
+   "status": "Unresolved",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 59847352,
+   "blockHash": "0x58e5d7f07aaf27ccbf361f122a24120a821b455bb9dae30f4478a7da1381f3e8",
+   "readDate": "2026-11-20",
+   "readTimeUtc": "2026-11-20T07:30:46Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xA1b5f2cc9B407177CD8a4ACF1699fa0b99955A22",
+   "targetLabel": "Seamless Community Guardian Safe (Base)",
+   "page": "https://pacta.wtf/protocols/seamless-protocol-base/#seamless-community-guardian-safe-2-of-3-s35",
+   "sprint": 35,
+   "baseEasUid": "0xce8821d521758614be8860ac6476e1cec01ae000d81a660644e7bf1260d8cdfd"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

@@ -14,7 +14,11 @@ Anchor nodes (immutable text; changing facts live in edge evidence):
   pacta-ctrl-<chain>-<addr8>     one per distinct primary / controller / surface-target contract (addr8 = address[2:10]; when two
                                  addresses share addr8 (vanity / leading-zero addresses), the one a minted node already names keeps it
                                  and the other gets address[2:18])
-  pacta-gap-<surface id>         one per parameter_delta surface (and per merged bounty gap)
+  pacta-gap-<surface id>         one per parameter_delta surface (and per merged bounty gap); a record that supersedes another
+                                 (tools/scorecard_corrections.json supersededRecords, 2 Dec 2026) gets a text built around the change
+                                 (its reading and the block of the change), not a repeat of the superseded record's observation and
+                                 documentation, so the two anchors stay distinct (U4); the superseded record's gap keeps its text and
+                                 edge, and the edge evidence carries superseded_by
   pacta-eas-sprint-<N>           one per Base EAS sprint attestation
 
 Durable directed relations (the only four labels):
@@ -170,6 +174,10 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
     records = {e["id"]: e for e in idx["entries"]}
     # with the RPC-pinned records of EAS-attested protocols (rpc-pinned.json records_in_attested_protocols, 1 Dec 2026)
     pin_records = {e["id"]: e for e in pinned["entries"] + list((pinned.get("records_in_attested_protocols") or {}).get("entries") or [])}
+    # 2 Dec 2026: the superseding record of each superseded one (by id), with the change the registry dates
+    corr_path = os.path.join(root, "tools", "scorecard_corrections.json")
+    supersedes = {v["by"]: dict(v, old=k) for k, v in ((_load(corr_path).get("supersededRecords") or {}).get("records") or {}).items()} \
+        if os.path.exists(corr_path) else {}
     protocols = sorted(prot["protocols"], key=lambda p: p["slug"])
     slugs = [p["slug"] for p in protocols]
     assert len(slugs) == len(set(slugs)), "duplicate protocol slugs"
@@ -419,10 +427,20 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
             if s.get("classification") != "parameter_delta":
                 continue
             r = records.get(s["id"]) or pin_records.get(s["id"]) or {}
-            text = (f"Control-plane gap {s['id']}: {p['name']} — {prose(s.get('surface'))}. Observed: {prose(r.get('onchain_observed'), 520)} "
-                    f"Documented: {prose(r.get('documented_reference'), 300)} "
-                    f"{'Sprint ' + str(s['sprint']) if s.get('sprint') is not None else 'RPC-pinned, not EAS-attested'}, {CHAIN_LABEL[s.get('chain') or p['chain']]} "
-                    f"block {s.get('blockNumber')}.")
+            basis = 'Sprint ' + str(s['sprint']) if s.get('sprint') is not None else 'RPC-pinned, not EAS-attested'
+            sup = supersedes.get(s["id"])
+            if sup:                               # the current reading after a change on chain: the change, not a repeat
+                when = dt.date.fromisoformat(sup["changedAt"][:10]) if sup.get("changedAt") else None
+                read = dt.date.fromisoformat(r["read_at_utc"][:10]) if r.get("read_at_utc") else None
+                text = (f"Control-plane gap {s['id']}: {p['name']} — {prose(s.get('surface'))}. Current reading"
+                        + (f" of {read.day} {read.strftime('%B %Y')}" if read else "")
+                        + f", {CHAIN_LABEL[s.get('chain') or p['chain']]} block {s.get('blockNumber')} ({basis}), replacing an earlier record"
+                        + (f" after a change on chain at block {sup['changedAtBlock']:,}" if sup.get("changedAtBlock") else "")
+                        + (f" ({when.day} {when.strftime('%B %Y')})" if when else "") + ".")
+            else:
+                text = (f"Control-plane gap {s['id']}: {p['name']} — {prose(s.get('surface'))}. Observed: {prose(r.get('onchain_observed'), 520)} "
+                        f"Documented: {prose(r.get('documented_reference'), 300)} "
+                        f"{basis}, {CHAIN_LABEL[s.get('chain') or p['chain']]} block {s.get('blockNumber')}.")
             add_node(gap_id(s["id"]), "control_plane_gap", prose(text, MAX_TEXT_CHARS))
     for path in subs:                             # merged bounty fixtures: one gap each
         f = _load(path)
@@ -476,7 +494,9 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
                     "block_hash_hex": hex0(s["blockHash"]) if s.get("blockHash") else None, "surface": prose(s.get("surface"), 300),
                     "observed_delay_seconds": r.get("observed_delay_seconds"), "documented_delay_seconds": r.get("documented_delay_seconds"),
                     "summary_sha256_hex": hex0(r["summary_sha256"]) if r.get("summary_sha256") else None,
-                    **({"provenance": "rpc_pinned"} if s.get("provenance") == "rpc_pinned" else {})})
+                    **({"provenance": "rpc_pinned"} if s.get("provenance") == "rpc_pinned" else {}),
+                    # 2 Dec 2026: a superseded record's gap stays (the graph only grows); its evidence names the record that supersedes it
+                    **({"superseded_by": s["supersededBy"]} if s.get("supersededBy") else {})})
         for n in p.get("sprints") or []:
             recs = [e for e in idx["entries"] if e["sprint"] == n and e["protocol"] == p["name"]]
             add_edge("attested_by_base_eas", src, eas_id(n), {

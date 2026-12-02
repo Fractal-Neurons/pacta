@@ -149,7 +149,9 @@ def render(pinned, idx, staged):
     attested = next(e for e in idx["entries"] if e["id"] == ATTESTED_RID)
     rec = compose(staged, attested)
     out = dict(pinned)
-    sec = {"description": SECTION_NOTE, "entries": [rec]}
+    # the section may hold other records of EAS-attested protocols (tools/apply_rpc_reread_20261202.py): they are kept as they are
+    keep = [e for e in ((pinned.get(KEY) or {}).get("entries") or []) if e["id"] != RID]
+    sec = {"description": SECTION_NOTE, "entries": sorted(keep + [rec], key=lambda e: e["id"])}
     # the section sits right after "entries"; the summary counts it on its own key (computed, never typed)
     keys = [k for k in out if k != KEY]
     out = {k: out[k] for k in keys}

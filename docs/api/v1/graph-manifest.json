@@ -14,9 +14,9 @@
  ],
  "sources": {
   "sha256": {
-   "protocols.json": "4b0d670bcd0e01d5bab37b655e56ec6573ff62ce7b7237baec073b77aa50ec63",
-   "index.json": "65e902ff5af7aead2af1f0a1a47169a480454d306f308c2d055255b263eb8c2f",
-   "rpc-pinned.json": "eeb0aa890745b1116ba219f5f35c208f60c14dcafc9dfe1426ed1e1f5b677f4c",
+   "protocols.json": "ff81a082ecb22cff974bd00fba76fd550a88adb972b15e7c4c86716c59b3cb18",
+   "index.json": "4dcbe636554ac1015a19aaae9b1c63410c5b5f8f1f5a8c117b15c7ad85a81515",
+   "rpc-pinned.json": "785a98d26cce772214fa7d0d0b27172c315c85682166e633ab5ce51c2f634752",
    "graph_dependencies.json": "c32f718b692f497f33bd8e50e300b883ae1ce3316215fb5e2d01f2c235bff4fa",
    "graph_controller_facts.json": "2c8f996ca52268e2bb65b65339774b642e5de63153e2f5f90beb69bb0f9b70ff"
   },
@@ -355,17 +355,17 @@
  ],
  "counts": {
   "protocols": 324,
-  "nodes": 1018,
+  "nodes": 1020,
   "nodes_by_kind": {
    "protocol": 324,
    "controller": 590,
-   "control_plane_gap": 67,
+   "control_plane_gap": 69,
    "eas_attestation": 37
   },
-  "edges": 882,
+  "edges": 884,
   "edges_by_relation": {
    "governed_by_controller": 595,
-   "exhibits_control_plane_gap": 67,
+   "exhibits_control_plane_gap": 69,
    "attested_by_base_eas": 213,
    "collateral_contagion_upstream": 7
   },
@@ -3619,6 +3619,11 @@
    "text": "Control-plane gap ethena-admin-timelock-and-dev-safe: Ethena (USDe / sUSDe) — TimelockController MinDelay & Dev Multisig Quorum. Observed: getMinDelay() = 86400s (1 day); Dev Multisig (0x3B0A..1862) getThreshold() = 5, getOwners().length = 10 (5-of-10 Gnosis Safe). Documented: key-trust-assumptions.md lists 7-day time-locks and 7 signatures (key-addresses.md lists 5/11); Risk Committee forum topic 810 (Jul 2026) notes 1-day delay. Sprint 7, Ethereum block 26401638."
   },
   {
+   "id": "pacta-gap-ethena-minting-ops-executed-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap ethena-minting-ops-executed-rpc-20261202: Ethena (USDe / sUSDe) — EthenaTimelockController 1d delay — RLUSD & USAT collateral onboarding executed 16 Nov 2026 (docs: 7-day time-locks). Current reading of 2 December 2026, Ethereum block 26541944 (RPC-pinned, not EAS-attested), replacing an earlier record after a change on chain at block 26,426,239 (16 November 2026)."
+  },
+  {
    "id": "pacta-gap-ethena-minting-rlusd-usat-onboarding-ops",
    "kind": "control_plane_gap",
    "text": "Control-plane gap ethena-minting-rlusd-usat-onboarding-ops: Ethena (USDe / sUSDe) — EthenaTimelockController 1d delay — queued RLUSD & USAT collateral onboarding. Observed: getMinDelay() = 86400s (1d). Operations 0x1fe5..d85b (ETA 1794651635, 2026-11-14 10:20:35 UTC) and 0x0ca0..7a90 (ETA 1794651743, 2026-11-14 10:22:23 UTC) are pending. Both call EthenaMinting (0xe349..62D3).addSupportedAsset (0x7cfbc42f) for RLUSD and USAT as STABLE with 200M / 20M USDe-per-block mint / redeem caps, the same as the USDC / USDT configuration. EthenaMinting.stablesDeltaLimit() = 0. Documented: key-trust-assumptions.md lists 7-day time-locks (see the Sprint 7 record); public brief https://pacta.wtf/briefs/ethena-ops-0x0ca0-0x1fe5/. Sprint 14, Ethereum block 26406106."
@@ -3717,6 +3722,11 @@
    "id": "pacta-gap-pickle-masterchef-owner-safe-no-timelock-s32",
    "kind": "control_plane_gap",
    "text": "Control-plane gap pickle-masterchef-owner-safe-no-timelock-s32: Pickle — MasterChef admin: owner is a 2-of-6 Safe, the documented 24 h timelock is not in the path. Observed: Pickle MasterChef 0xbD17..4b0d (Ethereum, not a proxy): its verified source makes add, set, setPicklePerBlock, setBonusEndBlock, setDevFundDivRate and the PICKLE mint path onlyOwner; MasterChef is owner() of the PICKLE token 0x4298..1Ca5. MasterChef owner() = 0x9d07..db17, a 2-of-6 Safe (the page calls it a 2/5 multisig). The 24-hour Timelock the page links, 0x0040..8416 (delay() = 86,400 s, admin() = the same Safe), does not own MasterChef. Documented: 'All key admin functions on the MasterChef contract, which controls the emission of PICKLEs to the Farms are controlled by a 24 hour timelock contract' (docs.pickle.finance/security/audits-and-timelock/timelocks-and-multisig) Sprint 32, Ethereum block 26451608."
+  },
+  {
+   "id": "pacta-gap-polygon-bridge-mapping-safe-4of12-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap polygon-bridge-mapping-safe-4of12-rpc-20261202: Polygon Bridge — Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8). Current reading of 2 December 2026, Ethereum block 26541848 (RPC-pinned, not EAS-attested), replacing an earlier record after a change on chain at block 26,534,626 (1 December 2026)."
   },
   {
    "id": "pacta-gap-polygon-bridge-mapping-safe-4of13-s30",
@@ -13952,9 +13962,10 @@
     "surface": "Timelock proposers: a 6-of-12 Safe besides the ManyChainMultiSigs (docs: all proposals from an MCMS)",
     "observed_delay_seconds": null,
     "documented_delay_seconds": null,
-    "summary_sha256_hex": "3719c5f2ae685806b428a5dea0b9b62b8969bca591271f484cb97c20cb53a36d"
+    "summary_sha256_hex": "3719c5f2ae685806b428a5dea0b9b62b8969bca591271f484cb97c20cb53a36d",
+    "superseded_by": "chainlink-ccip-timelock-proposers-rpc-20261202"
    },
-   "content_hash": "751acc444ed3497f67b1520397f032909433001b3eb453915c83e57f86e1238c"
+   "content_hash": "074e5578c95ed154b84f0c9f9ff4101239830e11488edaf5cee5709968a945d2"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-cian-yield-layer->pacta-gap-cian-yield-layer-allocation-no-timelock-s31",
@@ -14161,6 +14172,41 @@
    "content_hash": "76ba2debcb3098c4ab2d23ba02dd6e36a5895925334d70ff9d40e34bbdf320dc"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-ethena-usde-susde->pacta-gap-ethena-minting-ops-executed-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-ethena-usde-susde",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-ethena-minting-ops-executed-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-ethena-usde-susde->pacta-gap-ethena-minting-ops-executed-rpc-20261202",
+    "protocol_slug": "ethena-usde-susde",
+    "surface_id": "ethena-minting-ops-executed-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "e8dc0fab349ea169283c48ccfd09d797e6db7c94",
+    "block_number": 26541944,
+    "block_hash_hex": "1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+    "surface": "EthenaTimelockController 1d delay — RLUSD & USAT collateral onboarding executed 16 Nov 2026 (docs: 7-day time-locks)",
+    "observed_delay_seconds": 86400,
+    "documented_delay_seconds": 604800,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "6777b63df07bd48fa615a1697a1f008ba053b8351170f252a8cdf386a9acaf96"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-ethena-usde-susde->pacta-gap-ethena-minting-rlusd-usat-onboarding-ops",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -14190,9 +14236,10 @@
     "surface": "EthenaTimelockController 1d delay — queued RLUSD & USAT collateral onboarding",
     "observed_delay_seconds": 86400,
     "documented_delay_seconds": 604800,
-    "summary_sha256_hex": "3bdb79ac424d55bd31241a04bcc3740ce57061e47512bcc3ee9cb217d2928b1c"
+    "summary_sha256_hex": "3bdb79ac424d55bd31241a04bcc3740ce57061e47512bcc3ee9cb217d2928b1c",
+    "superseded_by": "ethena-minting-ops-executed-rpc-20261202"
    },
-   "content_hash": "120830d8a0ed2a72916dfed4ebf0cabb38b10c2326ba3e56ee5b466651ba3b5e"
+   "content_hash": "4e42879b140a0beacd52219adc977b51ceb92bc822f91f6196d5b2583ec0f6b5"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-f-x-protocol-v2->pacta-gap-f-x-protocol-v2-router-owner-safe-s29",
@@ -14526,9 +14573,10 @@
     "surface": "Policy Committee Safe Quorum & GovernorMills Timelock",
     "observed_delay_seconds": 172800,
     "documented_delay_seconds": 172800,
-    "summary_sha256_hex": "eb97180d687f9f8fb9a1ae341349bd74d3bc7ff95da0e4eb586e6ba4f540cffe"
+    "summary_sha256_hex": "eb97180d687f9f8fb9a1ae341349bd74d3bc7ff95da0e4eb586e6ba4f540cffe",
+    "superseded_by": "inverse-firm-policy-safe-3of6-s30"
    },
-   "content_hash": "21aef82b9905743000888b79b6410b88528dba388491d522807039a3c8dba75e"
+   "content_hash": "9512525d3a41ff856b60567ac27e7f921e001217be5b583e351604f4905f3c83"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-inverse-finance-firm->pacta-gap-inverse-firm-policy-safe-3of6-s30",
@@ -14871,6 +14919,41 @@
    "content_hash": "d5e1f7a2eb223f1aca46e26081b496778abfd27cd0cec18d41447a89ad680b60"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-polygon-bridge->pacta-gap-polygon-bridge-mapping-safe-4of12-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-polygon-bridge",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-polygon-bridge-mapping-safe-4of12-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-polygon-bridge->pacta-gap-polygon-bridge-mapping-safe-4of12-rpc-20261202",
+    "protocol_slug": "polygon-bridge",
+    "surface_id": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "424bde99fcfb68c5a1218fd3215caffd031f19c4",
+    "block_number": 26541848,
+    "block_hash_hex": "0fb119705e7ebfb4d8015ca481fa310fdd13d93669eae1d6d2b430e6895dabae",
+    "surface": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
+    "observed_delay_seconds": null,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "2a5b1a8f7a7175cbfc7fa0a547a12baf9879ba878dbad2ac604273ef601d89c1"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-polygon-bridge->pacta-gap-polygon-bridge-mapping-safe-4of13-s30",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -14900,9 +14983,10 @@
     "surface": "Custom ChildERC20 mapping Safe: 4-of-13 (docs: 4/8)",
     "observed_delay_seconds": null,
     "documented_delay_seconds": null,
-    "summary_sha256_hex": "f51c2033847f5012027468eea28660c59c270c5f2592f06a248483f4c7c040fc"
+    "summary_sha256_hex": "f51c2033847f5012027468eea28660c59c270c5f2592f06a248483f4c7c040fc",
+    "superseded_by": "polygon-bridge-mapping-safe-4of12-rpc-20261202"
    },
-   "content_hash": "20878993d30cab9f34beef855dd8fbfce5af6483ee2059ff864cdf4ac3831596"
+   "content_hash": "1b2a3efb34b4a0a7230248d39d0f3e6cf9b67dd89eddda499afb1f86f0b0bd63"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-polygon-bridge->pacta-gap-polygon-bridge-rootchainmanager-zero-delay-upgrade-s30",
@@ -20006,7 +20090,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "parameter_delta",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26433001,
      "code_bytes": 5941,
@@ -20014,7 +20098,7 @@
      "owner_hex": "6608920e3f6b591ec3cf15ca1ddf66fbe117f56a"
     }
    },
-   "content_hash": "db38489b6af6d378c2f5c82026e039a2900f519ed296e1b87e46cac073e5c7ca"
+   "content_hash": "7668726ced965f01a81bebf980ceb21aee5c619a7468cf6080c466057490fcbe"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-chainlink-ccip->pacta-ctrl-ethereum-44835bbb",
@@ -20045,6 +20129,7 @@
     ],
     "surface_ids": [
      "chainlink-ccip-rbactimelock-op-0x67cd-executed-s32",
+     "chainlink-ccip-timelock-proposers-rpc-20261202",
      "chainlink-ccip-timelock-proposers-s24"
     ],
     "target_labels": [
@@ -20052,7 +20137,7 @@
     ],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "parameter_delta",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26433001,
      "code_bytes": 14124,
@@ -20060,7 +20145,7 @@
      "timelock_delay_seconds": 10800
     }
    },
-   "content_hash": "4da78da24173d684bf9d5acf4a96a47697077de4dfe584705492b70ef91cd8ae"
+   "content_hash": "e9220eb8ea07545880ae16008565d144232d5267e4ca927a5e4320df415e89cf"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-chainlink-ccip->pacta-ctrl-ethereum-80226fc0",
@@ -20097,7 +20182,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "parameter_delta",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26433001,
      "code_bytes": 11130,
@@ -20105,7 +20190,7 @@
      "owner_hex": "44835bbba9d40deda9b64858095ecfb2693c9449"
     }
    },
-   "content_hash": "7fdb542260b9d4ab9c4534b2754fcc753ce79379ed1d3d1049c718d01bbd07d1"
+   "content_hash": "ee8db8f9ec3afceb704d3a85592ffd80b46e5f48b0978d7f8a7333dc80379625"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-chainlink-ccip->pacta-ctrl-ethereum-b22764f9",
@@ -20141,7 +20226,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "parameter_delta",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26433001,
      "code_bytes": 5193,
@@ -20149,7 +20234,7 @@
      "owner_hex": "44835bbba9d40deda9b64858095ecfb2693c9449"
     }
    },
-   "content_hash": "7bdb5f76a510642c440a98516226ac8447b1ec1371c07117188feb21201c08e3"
+   "content_hash": "a32cf672c68bfa72b41faf8844c5e84268f46e6198af471e22bea097161a336a"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-chamber-vaults->pacta-ctrl-ethereum-5a76f841",
@@ -23183,6 +23268,7 @@
     ],
     "surface_ids": [
      "ethena-admin-timelock-and-dev-safe",
+     "ethena-minting-ops-executed-rpc-20261202",
      "ethena-minting-rlusd-usat-onboarding-ops"
     ],
     "target_labels": [
@@ -23198,7 +23284,7 @@
      "timelock_delay_seconds": 86400
     }
    },
-   "content_hash": "c8af334b1f67a44321778235226e01d21a1ae2b5b7eb99bb11b25bd013d2f1db"
+   "content_hash": "43cf1a51416f2a376f6128bf43721111d782d59bde2a6826927a1754ce2e3f5c"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-ethena-usdtb->pacta-ctrl-ethereum-73e35c5c",
@@ -32462,6 +32548,7 @@
      "surface_target"
     ],
     "surface_ids": [
+     "polygon-bridge-mapping-safe-4of12-rpc-20261202",
      "polygon-bridge-mapping-safe-4of13-s30"
     ],
     "target_labels": [
@@ -32480,7 +32567,7 @@
      "safe_owners_digest_hex": "092845498353a9f4f3f8af07f8c58c47db8196876ad8ba7c7d01cfd4be1dc0fd"
     }
    },
-   "content_hash": "7ec5a6f06abec68daeefc64c9b59ecd2f3efc234dfb6b3a20885d5e4d086c923"
+   "content_hash": "73c0f2bafae3613bb296ae3aef09c2f2851d179b24cd1e3c6ada395f42d78cef"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-polygon-bridge->pacta-ctrl-ethereum-a0c68c63",
@@ -41956,5 +42043,5 @@
    "content_hash": "05ef371295b62fdb44d9ca5283d2bb88c8b04b97efbd3cd97341b187a3797141"
   }
  ],
- "manifest_sha256": "2ea433cce8330f404d14711ed29f1978a3d704cfc2083b4a7525e1c0df72d63e"
+ "manifest_sha256": "d01e81bcdd60cde008ce8e58495d410346e86deed009f036ea6a8a8b107ecfa1"
 }

@@ -1,0 +1,64 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Aave V3 / GHO",
+ "slug": "aave-v3-gho",
+ "page": "https://pacta.wtf/protocols/aave-v3-gho/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26402160,
+ "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-12",
+ "readTimeUtc": "2026-11-12T23:29:59Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "aave-v3-gho-acl-manager-and-executor-lvl1",
+ "finding": "ACLManager Admin Role, Executor Lvl1 Delay & Guardian Safe",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xc2aaCf6553D20d1e9d78E365AAba8032af9c85b0",
+   "label": "ACLManager"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "aave-v3-gho-acl-manager-and-executor-lvl1",
+   "surface": "ACLManager Admin Role, Executor Lvl1 Delay & Guardian Safe",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26402160,
+   "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
+   "readDate": "2026-11-12",
+   "readTimeUtc": "2026-11-12T23:29:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xc2aaCf6553D20d1e9d78E365AAba8032af9c85b0",
+   "targetLabel": "ACLManager",
+   "page": "https://pacta.wtf/protocols/aave-v3-gho/#aave-v3-gho-acl-manager-and-executor-lvl1",
+   "sprint": 9,
+   "baseEasUid": "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

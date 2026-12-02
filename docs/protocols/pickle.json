@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Pickle",
+ "slug": "pickle",
+ "page": "https://pacta.wtf/protocols/pickle/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26451608,
+ "blockHash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-19",
+ "readTimeUtc": "2026-11-19T20:45:11Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "pickle-masterchef-owner-safe-no-timelock-s32",
+ "finding": "MasterChef admin: owner is a 2-of-6 Safe, the documented 24 h timelock is not in the path",
+ "differences": [
+  {
+   "parameter": "MasterChef admin: owner is a 2-of-6 Safe, the documented 24 h timelock is not in the path",
+   "onChain": "Pickle MasterChef 0xbD17B1ce622d73bD438b9E658acA5996dc394b0d (Ethereum, not a proxy): its verified source makes add, set, setPicklePerBlock, setBonusEndBlock, setDevFundDivRate and the PICKLE mint path onlyOwner;",
+   "documented": "'All key admin functions on the MasterChef contract, which controls the emission of PICKLEs to the Farms are controlled by a 24 hour timelock contract' (docs.pickle.finance/security/audits-and-timelock/timelocks-and-mul…",
+   "recordId": "pickle-masterchef-owner-safe-no-timelock-s32",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xbD17B1ce622d73bD438b9E658acA5996dc394b0d",
+   "label": "Pickle MasterChef"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "pickle-masterchef-owner-safe-no-timelock-s32",
+   "surface": "MasterChef admin: owner is a 2-of-6 Safe, the documented 24 h timelock is not in the path",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26451608,
+   "blockHash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T20:45:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xbD17B1ce622d73bD438b9E658acA5996dc394b0d",
+   "targetLabel": "Pickle MasterChef",
+   "page": "https://pacta.wtf/protocols/pickle/#pickle-masterchef-owner-safe-no-timelock-s32",
+   "sprint": 32,
+   "baseEasUid": "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

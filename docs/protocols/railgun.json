@@ -1,0 +1,136 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "RAILGUN",
+ "slug": "railgun",
+ "page": "https://pacta.wtf/protocols/railgun/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26434786,
+ "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-17",
+ "readTimeUtc": "2026-11-17T12:32:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "railgun-upgrade-admin-s25",
+ "finding": "Shield and unshield fees: 0.25% each",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
+   "label": "RailgunSmartWallet (proxy)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+   "label": "RAILGUN Delegator"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC",
+   "label": "RAILGUN Voting"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8",
+   "label": "RAILGUN ProxyAdmin"
+  }
+ ],
+ "counts": {
+  "records": 4,
+  "currentRecords": 4,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 4,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "railgun-fees-shield-unshield-s25",
+   "surface": "Shield and unshield fees: 0.25% each",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26434786,
+   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xFA7093CDD9EE6932B4eb2c9e1cde7CE00B1FA4b9",
+   "targetLabel": "RailgunSmartWallet (proxy)",
+   "page": "https://pacta.wtf/protocols/railgun/#railgun-fees-shield-unshield-s25",
+   "sprint": 25,
+   "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  },
+  {
+   "recordId": "railgun-governance-owner-s25",
+   "surface": "Delegator owner: the documented Protocol Request (voting) contract",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26434786,
+   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xB6d513f6222Ee92Fff975E901bd792E2513fB53B",
+   "targetLabel": "RAILGUN Delegator",
+   "page": "https://pacta.wtf/protocols/railgun/#railgun-governance-owner-s25",
+   "sprint": 25,
+   "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  },
+  {
+   "recordId": "railgun-sponsor-window-s25",
+   "surface": "Protocol requests: a 30-day sponsorship window",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26434786,
+   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xc480F68A3dcC3EdD82134FAB45C14A0FcF1dA3CC",
+   "targetLabel": "RAILGUN Voting",
+   "page": "https://pacta.wtf/protocols/railgun/#railgun-sponsor-window-s25",
+   "sprint": 25,
+   "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  },
+  {
+   "recordId": "railgun-upgrade-admin-s25",
+   "surface": "Upgrades and pauses: ProxyAdmin owned by the Delegator, owned by the vote",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26434786,
+   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x4F8E20f55f879beE7Bc010Bd6bD2138B34aC65c8",
+   "targetLabel": "RAILGUN ProxyAdmin",
+   "page": "https://pacta.wtf/protocols/railgun/#railgun-upgrade-admin-s25",
+   "sprint": 25,
+   "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

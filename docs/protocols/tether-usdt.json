@@ -1,0 +1,83 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Tether USDT",
+ "slug": "tether-usdt",
+ "page": "https://pacta.wtf/protocols/tether-usdt/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26431152,
+ "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-17",
+ "readTimeUtc": "2026-11-17T00:22:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "tether-usdt-token-live-blacklist-under-owner-s23",
+ "finding": "Owner: a 3-of-6 MultiSigWallet (multi-signature authorization)",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "label": "Tether USD (TetherToken)"
+  }
+ ],
+ "counts": {
+  "records": 2,
+  "currentRecords": 2,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "tether-usdt-owner-multisig-3of6-s23",
+   "surface": "Owner: a 3-of-6 MultiSigWallet (multi-signature authorization)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26431152,
+   "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T00:22:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "targetLabel": "Tether USD (TetherToken)",
+   "page": "https://pacta.wtf/protocols/tether-usdt/#tether-usdt-owner-multisig-3of6-s23",
+   "sprint": 23,
+   "baseEasUid": "0x435a5212e2490cd6024859f474dbbd897752b24985480413301d7573cb195801"
+  },
+  {
+   "recordId": "tether-usdt-token-live-blacklist-under-owner-s23",
+   "surface": "Token live (not deprecated); blacklisting, pausing and deprecation sit with the owner multisig",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26431152,
+   "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T00:22:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+   "targetLabel": "Tether USD (TetherToken)",
+   "page": "https://pacta.wtf/protocols/tether-usdt/#tether-usdt-token-live-blacklist-under-owner-s23",
+   "sprint": 23,
+   "baseEasUid": "0x435a5212e2490cd6024859f474dbbd897752b24985480413301d7573cb195801"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

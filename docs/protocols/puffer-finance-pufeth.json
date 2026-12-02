@@ -1,0 +1,121 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Puffer Finance (pufETH)",
+ "slug": "puffer-finance-pufeth",
+ "page": "https://pacta.wtf/protocols/puffer-finance-pufeth/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26425374,
+ "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T05:04:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "puffer-community-multisig-3of7-s20",
+ "finding": "Community Multisig threshold: 3-of-7",
+ "differences": [
+  {
+   "parameter": "Community Multisig threshold: 3-of-7",
+   "onChain": "Safe 0x446d4d6b26815f9bA78B5D454E303315D586Cb2a (= Timelock COMMUNITY_MULTISIG()): getThreshold() = 3 with 7 owners (v1.3.0);",
+   "documented": "docs.puffer.fi (multisig): 'Puffer's Community Multisig is a 3-of-6 multisig composed of reputable and aligned Ethereum community members and auditing firms.'",
+   "recordId": "puffer-community-multisig-3of7-s20",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x3C28B7c7Ba1A1f55c9Ce66b263B33B204f2126eA",
+   "label": "Puffer Timelock (AccessManager admin role)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x446d4d6b26815f9bA78B5D454E303315D586Cb2a",
+   "label": "Puffer Community Multisig (upgrader role)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xC0896ab1A8cae8c2C1d27d011eb955Cca955580d",
+   "label": "Puffer Operations Multisig (OPS / DAO roles)"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "puffer-7d-timelock-delay-s20",
+   "surface": "Timelock delay: 7 days",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x3C28B7c7Ba1A1f55c9Ce66b263B33B204f2126eA",
+   "targetLabel": "Puffer Timelock (AccessManager admin role)",
+   "page": "https://pacta.wtf/protocols/puffer-finance-pufeth/#puffer-7d-timelock-delay-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "puffer-community-multisig-3of7-s20",
+   "surface": "Community Multisig threshold: 3-of-7",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x446d4d6b26815f9bA78B5D454E303315D586Cb2a",
+   "targetLabel": "Puffer Community Multisig (upgrader role)",
+   "page": "https://pacta.wtf/protocols/puffer-finance-pufeth/#puffer-community-multisig-3of7-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "puffer-operations-multisig-3of6-s20",
+   "surface": "Operations Multisig threshold: 3-of-6",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xC0896ab1A8cae8c2C1d27d011eb955Cca955580d",
+   "targetLabel": "Puffer Operations Multisig (OPS / DAO roles)",
+   "page": "https://pacta.wtf/protocols/puffer-finance-pufeth/#puffer-operations-multisig-3of6-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

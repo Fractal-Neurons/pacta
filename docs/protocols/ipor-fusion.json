@@ -1,0 +1,64 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "IPOR Fusion",
+ "slug": "ipor-fusion",
+ "page": "https://pacta.wtf/protocols/ipor-fusion/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "base",
+ "chains": [
+  "base"
+ ],
+ "pinnedBlock": 58885628,
+ "blockHash": "0x732b5472c93d5c4bf65f39440097e2b0143d5875cfec028646f7f06123a20094",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-18",
+ "readTimeUtc": "2026-11-18T02:05:01Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "ipor-fusion-upgradeability-s26",
+ "finding": "IPOR Fusion ERC1967Proxy: upgradeable (UUPS), as documented",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "base",
+   "address": "0x1455717668fA96534f675856347A973fA907e922",
+   "label": "IPOR Fusion ERC1967Proxy"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "ipor-fusion-upgradeability-s26",
+   "surface": "IPOR Fusion ERC1967Proxy: upgradeable (UUPS), as documented",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58885628,
+   "blockHash": "0x732b5472c93d5c4bf65f39440097e2b0143d5875cfec028646f7f06123a20094",
+   "readDate": "2026-11-18",
+   "readTimeUtc": "2026-11-18T02:05:01Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x1455717668fA96534f675856347A973fA907e922",
+   "targetLabel": "IPOR Fusion ERC1967Proxy",
+   "page": "https://pacta.wtf/protocols/ipor-fusion/#ipor-fusion-upgradeability-s26",
+   "sprint": 26,
+   "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

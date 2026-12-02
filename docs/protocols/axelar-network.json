@@ -1,0 +1,164 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Axelar Network",
+ "slug": "axelar-network",
+ "page": "https://pacta.wtf/protocols/axelar-network/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26434786,
+ "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-17",
+ "readTimeUtc": "2026-11-17T12:32:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "axelar-network-gateway-auth-module-s25",
+ "finding": "Gateway implementation and auth module differ from the deployment config",
+ "differences": [
+  {
+   "parameter": "Gateway implementation and auth module differ from the deployment config",
+   "onChain": "AxelarGateway 0x4F4495243837681061C4743b74B3eEdf548D56A5: implementation() = 0x16C22cbDD77350b1AC88AdDA344F691c12f41960, authModule() = 0x3d3C73E91B1b0C243f1437F2d8363b1D5B093BD0 (whose owner() is the gateway);",
+   "documented": "axelar-contract-deployments (mainnet config, chains.ethereum, linked from docs.axelar.dev): '\"implementation\": \"0x99B5FA03a5ea4315725c43346e55a6A6fbd94098\"' / '\"authModule\": \"0xE3B83f79Fbf01B25659f8A814945aB82186A8AD0\"'",
+   "recordId": "axelar-network-gateway-auth-module-s25",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x4F4495243837681061C4743b74B3eEdf548D56A5",
+   "label": "AxelarGateway (proxy)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68",
+   "label": "Axelar Multisig (gateway mintLimiter)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525",
+   "label": "AxelarServiceGovernance"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xB5FB4BE02232B1bBA4dC8f81dc24C26980dE9e3C",
+   "label": "InterchainTokenService (proxy)"
+  }
+ ],
+ "counts": {
+  "records": 5,
+  "currentRecords": 5,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 5,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "axelar-network-gateway-auth-module-s25",
+   "surface": "Gateway implementation and auth module differ from the deployment config",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26434786,
+   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x4F4495243837681061C4743b74B3eEdf548D56A5",
+   "targetLabel": "AxelarGateway (proxy)",
+   "page": "https://pacta.wtf/protocols/axelar-network/#axelar-network-gateway-auth-module-s25",
+   "sprint": 25,
+   "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  },
+  {
+   "recordId": "axelar-network-gateway-governance-s25",
+   "surface": "Gateway governed by Axelar governance (AxelarServiceGovernance)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26434786,
+   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x4F4495243837681061C4743b74B3eEdf548D56A5",
+   "targetLabel": "AxelarGateway (proxy)",
+   "page": "https://pacta.wtf/protocols/axelar-network/#axelar-network-gateway-governance-s25",
+   "sprint": 25,
+   "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  },
+  {
+   "recordId": "axelar-network-gateway-mint-limiter-s25",
+   "surface": "Mint limits set by a 3-of-6 multisig, as configured",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26434786,
+   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xCC940AE49C78F20E3F13F3cF37e996b98Ac3EC68",
+   "targetLabel": "Axelar Multisig (gateway mintLimiter)",
+   "page": "https://pacta.wtf/protocols/axelar-network/#axelar-network-gateway-mint-limiter-s25",
+   "sprint": 25,
+   "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  },
+  {
+   "recordId": "axelar-network-governance-timelock-s25",
+   "surface": "Governance timelock: 3 days, plus a documented operator fast path",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26434786,
+   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x7Acbae6CBa67d78AAf69e47000884aE00F9B2525",
+   "targetLabel": "AxelarServiceGovernance",
+   "page": "https://pacta.wtf/protocols/axelar-network/#axelar-network-governance-timelock-s25",
+   "sprint": 25,
+   "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  },
+  {
+   "recordId": "axelar-network-its-owner-s25",
+   "surface": "Interchain Token Service owned by the Axelar governance contract",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26434786,
+   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T12:32:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xB5FB4BE02232B1bBA4dC8f81dc24C26980dE9e3C",
+   "targetLabel": "InterchainTokenService (proxy)",
+   "page": "https://pacta.wtf/protocols/axelar-network/#axelar-network-its-owner-s25",
+   "sprint": 25,
+   "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

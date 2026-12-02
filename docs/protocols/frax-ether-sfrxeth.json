@@ -1,0 +1,112 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Frax Ether (frxETH / sfrxETH)",
+ "slug": "frax-ether-sfrxeth",
+ "page": "https://pacta.wtf/protocols/frax-ether-sfrxeth/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26425374,
+ "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T05:04:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "frax-ether-upgrade-timelock-24h-s20",
+ "finding": "frxETHMinter owner: the documented Comptroller",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xbAFA44EFE7901E04E39Dad13167D089C559c1138",
+   "label": "frxETHMinter"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27",
+   "label": "Frax Ethereum lockbox multisig (LayerZero delegate)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xb898Ad2976b4d8f2E21521C9db16b7497825E503",
+   "label": "Frax Ethereum Admin Timelock (ProxyAdmin owner)"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "frax-ether-comptroller-owns-frxethminter-s20",
+   "surface": "frxETHMinter owner: the documented Comptroller",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xbAFA44EFE7901E04E39Dad13167D089C559c1138",
+   "targetLabel": "frxETHMinter",
+   "page": "https://pacta.wtf/protocols/frax-ether-sfrxeth/#frax-ether-comptroller-owns-frxethminter-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "frax-ether-lockbox-multisig-3of5-s20",
+   "surface": "Ethereum lockbox owner Safe threshold: 3-of-5",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xB1748C79709f4Ba2Dd82834B8c82D4a505003f27",
+   "targetLabel": "Frax Ethereum lockbox multisig (LayerZero delegate)",
+   "page": "https://pacta.wtf/protocols/frax-ether-sfrxeth/#frax-ether-lockbox-multisig-3of5-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "frax-ether-upgrade-timelock-24h-s20",
+   "surface": "Ethereum upgrade Timelock delay: 24 hours",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xb898Ad2976b4d8f2E21521C9db16b7497825E503",
+   "targetLabel": "Frax Ethereum Admin Timelock (ProxyAdmin owner)",
+   "page": "https://pacta.wtf/protocols/frax-ether-sfrxeth/#frax-ether-upgrade-timelock-24h-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Lombard (LBTC)",
+ "slug": "lombard-lbtc",
+ "page": "https://pacta.wtf/protocols/lombard-lbtc/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26407707,
+ "blockHash": "0x9030abf37638c14a5f9c145f298a0f4cd74b247a99f3dddd119b9c6b09f5dced",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-13",
+ "readTimeUtc": "2026-11-13T18:02:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "lombard-lbtc-gmpbascule-zero-validate-threshold-s16",
+ "finding": "Sampled Core ProxyAdmin Wiring & 24h TimelockController",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x055E84e7FE8955E2781010B866f10Ef6E1E77e59",
+   "label": "Lombard TimelockController"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xC3ecFE771564e3f28CFB7a9b203F4d10279338eD",
+   "label": "Lombard GMPBascule"
+  }
+ ],
+ "counts": {
+  "records": 2,
+  "currentRecords": 2,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "lombard-lbtc-core-proxy-upgrade-timelock",
+   "surface": "Sampled Core ProxyAdmin Wiring & 24h TimelockController",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26403523,
+   "blockHash": "0xfc7beaa2338e8054577c0b101b641bc42afca2af39cb85d3fc13cbee32d4681a",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T04:02:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x055E84e7FE8955E2781010B866f10Ef6E1E77e59",
+   "targetLabel": "Lombard TimelockController",
+   "page": "https://pacta.wtf/protocols/lombard-lbtc/#lombard-lbtc-core-proxy-upgrade-timelock",
+   "sprint": 11,
+   "baseEasUid": "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
+  },
+  {
+   "recordId": "lombard-lbtc-gmpbascule-zero-validate-threshold-s16",
+   "surface": "GMPBascule validateThreshold() = 0 — deposit-ID validation on every inbound mint",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26407707,
+   "blockHash": "0x9030abf37638c14a5f9c145f298a0f4cd74b247a99f3dddd119b9c6b09f5dced",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T18:02:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xC3ecFE771564e3f28CFB7a9b203F4d10279338eD",
+   "targetLabel": "Lombard GMPBascule",
+   "page": "https://pacta.wtf/protocols/lombard-lbtc/#lombard-lbtc-gmpbascule-zero-validate-threshold-s16",
+   "sprint": 16,
+   "baseEasUid": "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

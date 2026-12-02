@@ -7,23 +7,23 @@
     "timelock_and_onboarding_briefs": 17,
     "base_eas_attested_protocols": 189,
     "grades_breakdown": {
-      "ALIGNED": 125,
-      "DELTA_adverse_gaps": 43,
+      "ALIGNED": 126,
+      "DELTA_adverse_gaps": 42,
       "CHANGED_RECENTLY": 1,
       "DOCS_UPDATED": 1,
       "UNRESOLVED": 12,
       "PROTECTIVE": 7,
       "OBSERVED_rpc_pinned": 135
     },
-    "graph_nodes": 1018,
-    "graph_edges": 882,
+    "graph_nodes": 1020,
+    "graph_edges": 884,
     "collateral_contagion_upstream_edges": 7,
     "flagged_comparisons_breakdown": {
       "historically_flagged": 56,
-      "reviewed": 57,
-      "delta": 43,
+      "reviewed": 56,
+      "delta": 42,
       "clearWeaker": 16,
-      "realDifference": 16,
+      "realDifference": 15,
       "bookkeeping": 11,
       "recentChange": 1,
       "docsUpdated": 1,
@@ -4816,8 +4816,8 @@
       "rank": 10,
       "slug": "inverse-finance-firm",
       "tvl_impact_tier": "Tier 2 · Fixed-Rate Lending & DOLA/sDOLA Yield Collateral (Ethereum)",
-      "ecosystem_impact_rationale": "Fixed-rate lending market & DOLA/sDOLA issuer; exhibits both Policy Committee Safe quorum drift (4-of-7 vs 5-of-9 docs) and sDOLA feed staleness parameter variance.",
-      "clinical_brief_hook": "At Ethereum block #26,449,594, GovernorMills guardian wrapper references 4-of-7 Policy Committee Safe 0x4b6c…F1B7 (vs 5-of-9 in working-group docs) and sDOLA staleness reads 86,500s (~24.03h vs 1–24h docs); syncing governance docs or Safe/oracle thresholds enables a consolidated 24h Base-EAS re-verification.",
+      "ecosystem_impact_rationale": "Fixed-rate lending market & DOLA/sDOLA issuer; exhibits both Policy Committee Safe quorum drift (3-of-6 vs 5-of-9 docs) and sDOLA feed staleness parameter variance.",
+      "clinical_brief_hook": "At Ethereum block #26,449,594, the Policy Committee Safe 0x4b6c…F1B7 requires 3 of 6 owners (vs 5 of 9 in the governance docs) and sDOLA staleness reads 86,500s (~24.03h vs 1–24h docs); syncing governance docs or Safe/oracle thresholds enables a consolidated 24h Base-EAS re-verification.",
       "name": "Inverse Finance (FiRM)",
       "grade": "DELTA",
       "easAttested": true,
@@ -4840,10 +4840,10 @@
       ],
       "summary_short": "sDOLA staleness limit reads 86,500 s, was 0 (check off); docs say typically 1-24 hours",
       "url": "https://pacta.wtf/protocols/inverse-finance-firm/",
-      "surface": "Policy Committee Safe Quorum & GovernorMills Timelock",
-      "documented_excerpt": "Working-groups governance documentation lists 5-of-9 Policy Committee multisig.",
-      "observed_excerpt": "GovernorMills (0xBeCCB6bb0aa4ab551966A7E4B97cec74bb359Bf6) guardian() wrapper (0x941c2699eC7E55a50Bde030d8E1e70649839259D) references Policy Committee Safe (0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7) with getThreshold() = 4, getOwners().length = 7 (4-of-7 Gnosis Safe); GovernorMills.timelock() (0x926dF14a23BE491164dCF93f4c468A50ef659D5B) delay() = 172800s (48h).",
-      "recordId": "inverse-finance-firm-policy-safe"
+      "surface": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
+      "documented_excerpt": "'| **Policy Committee**   | 5 of 9 | Governance guardian role (can cancel proposals), manages reward rate policies, operates as BondsManager                        |' (docs.inverse.finance/inverse-finance/inverse-finance/governance/governance-overview.md)",
+      "observed_excerpt": "Inverse Finance Policy Committee Safe 0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7 (Ethereum): getThreshold() = 3 of 6 owners at this pin.",
+      "recordId": "inverse-firm-policy-safe-3of6-s30"
     },
     {
       "rank": 11,
@@ -4991,31 +4991,6 @@
   ],
   "institutional_megacap_contagion_companion": [
     {
-      "slug": "chainlink-ccip",
-      "name": "Chainlink CCIP",
-      "grade": "DELTA",
-      "easAttested": true,
-      "chains": [
-        "ethereum"
-      ],
-      "pinnedBlock": 26451608,
-      "primaryContract": "0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
-      "targetLabel": "CCIP Router (Ethereum)",
-      "tokens": [
-        "CCIP",
-        "LINK",
-        "Chainlink"
-      ],
-      "baseEasUids": [
-        "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
-        "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
-      ],
-      "summary_short": "Docs: only the MCMS proposes · chain: a 6-of-12 Safe can also propose",
-      "url": "https://pacta.wtf/protocols/chainlink-ccip/",
-      "contagion_note": "6-of-12 Safe holds direct proposer path alongside documented MCMS",
-      "surface": "Timelock proposers: a 6-of-12 Safe besides the ManyChainMultiSigs (docs: all proposals from an MCMS)"
-    },
-    {
       "slug": "base-bridge",
       "name": "Base Bridge",
       "grade": "DELTA",
@@ -5070,7 +5045,7 @@
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26449594,
+      "pinnedBlock": 26541848,
       "primaryContract": "0xFa7D2a996aC6350f4b56C043112Da0366a59b74c",
       "targetLabel": "Polygon Bridge Safe",
       "tokens": [
@@ -5083,7 +5058,7 @@
       "summary_short": "Polygon's 5-of-9 Safe can upgrade the bridge with no delay; docs say it cannot censor",
       "url": "https://pacta.wtf/protocols/polygon-bridge/",
       "contagion_note": "5-of-9 Safe can upgrade canonical bridge proxy with 0s delay",
-      "surface": "Custom ChildERC20 mapping Safe: 4-of-13 (docs: 4/8)"
+      "surface": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)"
     },
     {
       "slug": "uniswap-governance-timelock",
@@ -5603,32 +5578,6 @@
       "recordId": "cbridge-liquidity-bridge-owner-resets-signers-s33"
     },
     {
-      "slug": "chainlink-ccip",
-      "name": "Chainlink CCIP",
-      "grade": "DELTA",
-      "easAttested": true,
-      "chains": [
-        "ethereum"
-      ],
-      "pinnedBlock": 26451608,
-      "primaryContract": "0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
-      "targetLabel": "CCIP Router (Ethereum)",
-      "tokens": [
-        "CCIP",
-        "LINK",
-        "Chainlink"
-      ],
-      "baseEasUids": [
-        "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
-        "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
-      ],
-      "summary_short": "Docs: only the MCMS proposes · chain: a 6-of-12 Safe can also propose",
-      "url": "https://pacta.wtf/protocols/chainlink-ccip/",
-      "category": "Cross-Chain Messaging & Token Bridge Infrastructure",
-      "surface": "Timelock proposers: a 6-of-12 Safe besides the ManyChainMultiSigs (docs: all proposals from an MCMS)",
-      "recordId": "chainlink-ccip-timelock-proposers-s24"
-    },
-    {
       "slug": "cian-yield-layer",
       "name": "CIAN Yield Layer",
       "grade": "DELTA",
@@ -5963,8 +5912,8 @@
       "summary_short": "sDOLA staleness limit reads 86,500 s, was 0 (check off); docs say typically 1-24 hours",
       "url": "https://pacta.wtf/protocols/inverse-finance-firm/",
       "category": "Fixed-Rate Lending",
-      "surface": "Policy Committee Safe Quorum & GovernorMills Timelock",
-      "recordId": "inverse-finance-firm-policy-safe"
+      "surface": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
+      "recordId": "inverse-firm-policy-safe-3of6-s30"
     },
     {
       "slug": "lagoon",
@@ -6190,7 +6139,7 @@
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26449594,
+      "pinnedBlock": 26541848,
       "primaryContract": "0xFa7D2a996aC6350f4b56C043112Da0366a59b74c",
       "targetLabel": "Polygon Bridge Safe",
       "tokens": [
@@ -6203,8 +6152,9 @@
       "summary_short": "Polygon's 5-of-9 Safe can upgrade the bridge with no delay; docs say it cannot censor",
       "url": "https://pacta.wtf/protocols/polygon-bridge/",
       "category": "Canonical Bridge (sidechain checkpoints) (Ethereum)",
-      "surface": "Custom ChildERC20 mapping Safe: 4-of-13 (docs: 4/8)",
-      "recordId": "polygon-bridge-mapping-safe-4of13-s30"
+      "surface": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
+      "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "puffer-finance-pufeth",
@@ -6966,32 +6916,6 @@
       "recordId": "cbridge-liquidity-bridge-owner-resets-signers-s33"
     },
     {
-      "slug": "chainlink-ccip",
-      "name": "Chainlink CCIP",
-      "grade": "DELTA",
-      "easAttested": true,
-      "chains": [
-        "ethereum"
-      ],
-      "pinnedBlock": 26451608,
-      "primaryContract": "0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
-      "targetLabel": "CCIP Router (Ethereum)",
-      "tokens": [
-        "CCIP",
-        "LINK",
-        "Chainlink"
-      ],
-      "baseEasUids": [
-        "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
-        "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
-      ],
-      "summary_short": "Docs: only the MCMS proposes · chain: a 6-of-12 Safe can also propose",
-      "url": "https://pacta.wtf/protocols/chainlink-ccip/",
-      "category": "Cross-Chain Messaging & Token Bridge Infrastructure",
-      "surface": "Timelock proposers: a 6-of-12 Safe besides the ManyChainMultiSigs (docs: all proposals from an MCMS)",
-      "recordId": "chainlink-ccip-timelock-proposers-s24"
-    },
-    {
       "slug": "cian-yield-layer",
       "name": "CIAN Yield Layer",
       "grade": "DELTA",
@@ -7326,8 +7250,8 @@
       "summary_short": "sDOLA staleness limit reads 86,500 s, was 0 (check off); docs say typically 1-24 hours",
       "url": "https://pacta.wtf/protocols/inverse-finance-firm/",
       "category": "Fixed-Rate Lending",
-      "surface": "Policy Committee Safe Quorum & GovernorMills Timelock",
-      "recordId": "inverse-finance-firm-policy-safe"
+      "surface": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
+      "recordId": "inverse-firm-policy-safe-3of6-s30"
     },
     {
       "slug": "lagoon",
@@ -7553,7 +7477,7 @@
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26449594,
+      "pinnedBlock": 26541848,
       "primaryContract": "0xFa7D2a996aC6350f4b56C043112Da0366a59b74c",
       "targetLabel": "Polygon Bridge Safe",
       "tokens": [
@@ -7566,8 +7490,9 @@
       "summary_short": "Polygon's 5-of-9 Safe can upgrade the bridge with no delay; docs say it cannot censor",
       "url": "https://pacta.wtf/protocols/polygon-bridge/",
       "category": "Canonical Bridge (sidechain checkpoints) (Ethereum)",
-      "surface": "Custom ChildERC20 mapping Safe: 4-of-13 (docs: 4/8)",
-      "recordId": "polygon-bridge-mapping-safe-4of13-s30"
+      "surface": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
+      "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "puffer-finance-pufeth",

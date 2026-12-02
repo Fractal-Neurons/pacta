@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Enzyme Finance",
+ "slug": "enzyme-finance",
+ "page": "https://pacta.wtf/protocols/enzyme-finance/",
+ "status": "Protective",
+ "statusKey": "protective",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26421541,
+ "blockHash": "0xfc2e93c53812cd390b29924a4e217bd4f75d77725bd2882968fb5b087a17150d",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-15",
+ "readTimeUtc": "2026-11-15T16:16:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "enzyme-dispatcher-7d-migration-timelock-s18",
+ "finding": "Dispatcher migration timelock = 7 days (specs: 'no longer used and is set to 0'): 7 d on chain vs 0 s (no delay) in the documentation",
+ "differences": [
+  {
+   "parameter": "Dispatcher migration timelock = 7 days (specs: 'no longer used and is set to 0')",
+   "onChain": "7 d",
+   "documented": "0 s (no delay)",
+   "recordId": "enzyme-dispatcher-7d-migration-timelock-s18",
+   "classification": "protective_delta",
+   "structured": true
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xC3DC853dD716bd5754f421ef94fdCbac3902ab32",
+   "label": "Enzyme Dispatcher"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "enzyme-dispatcher-7d-migration-timelock-s18",
+   "surface": "Dispatcher migration timelock = 7 days (specs: 'no longer used and is set to 0')",
+   "status": "Protective",
+   "classification": "protective_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26421541,
+   "blockHash": "0xfc2e93c53812cd390b29924a4e217bd4f75d77725bd2882968fb5b087a17150d",
+   "readDate": "2026-11-15",
+   "readTimeUtc": "2026-11-15T16:16:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xC3DC853dD716bd5754f421ef94fdCbac3902ab32",
+   "targetLabel": "Enzyme Dispatcher",
+   "page": "https://pacta.wtf/protocols/enzyme-finance/#enzyme-dispatcher-7d-migration-timelock-s18",
+   "sprint": 18,
+   "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

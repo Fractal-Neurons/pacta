@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Gearbox V3 / V3.1",
+ "slug": "gearbox-v3-v3-1",
+ "page": "https://pacta.wtf/protocols/gearbox-v3-v3-1/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26403523,
+ "blockHash": "0xfc7beaa2338e8054577c0b101b641bc42afca2af39cb85d3fc13cbee32d4681a",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-13",
+ "readTimeUtc": "2026-11-13T04:02:59Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "gearbox-v3-legacy-timelock-and-instance-safe",
+ "finding": "LegacyTimelock: 36 hours versus V3.0's two-day wording; InstanceManager owner: 4-of-21 Safe (#26,403,523)",
+ "differences": [
+  {
+   "parameter": "LegacyTimelock Delay & InstanceManager Safe Quorum",
+   "onChain": "36 h",
+   "documented": "2 d",
+   "recordId": "gearbox-v3-legacy-timelock-and-instance-safe",
+   "classification": "parameter_delta",
+   "structured": true
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xa133C9A92Fb8dDB962Af1cbae58b2723A0bdf23b",
+   "label": "Gearbox LegacyTimelock"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "gearbox-v3-legacy-timelock-and-instance-safe",
+   "surface": "LegacyTimelock Delay & InstanceManager Safe Quorum",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26403523,
+   "blockHash": "0xfc7beaa2338e8054577c0b101b641bc42afca2af39cb85d3fc13cbee32d4681a",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T04:02:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xa133C9A92Fb8dDB962Af1cbae58b2723A0bdf23b",
+   "targetLabel": "Gearbox LegacyTimelock",
+   "page": "https://pacta.wtf/protocols/gearbox-v3-v3-1/#gearbox-v3-legacy-timelock-and-instance-safe",
+   "sprint": 11,
+   "baseEasUid": "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

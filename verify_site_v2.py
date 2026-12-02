@@ -51,7 +51,7 @@ RESULTS = []
 EXPECT = {
     "sprints": 37, "records": 309, "eas_attestations": 37,              # index.json sprints_completed / records_indexed; Base EAS sprint UIDs
     "protocols": 324, "eas_protocols": 189, "rpc_protocols": 135,          # /protocols/ pages = EAS-attested + RPC-pinned; badges = protocols
-    "briefs": 18, "badge_tiers": {"aligned": 125, "parameter_delta": 50, "rpc_observed": 135, "unresolved": 12, "docs_updated": 1, "recent_change": 1},
+    "briefs": 18, "badge_tiers": {"aligned": 125, "aligned_rpc_pinned": 1, "parameter_delta": 49, "rpc_observed": 135, "unresolved": 12, "docs_updated": 1, "recent_change": 1},
     "base_records": 38,                                                  # index.json records with chain "base"
     "rpc_by_chain": {"ethereum": 122, "base": 13},                         # rpc-pinned.json records per chain (sum = rpc_protocols)
     "multi_attest_txs": ["1–12", "13–16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37"],                              # attestation_coverage.eas_multi_attest_txs keys
@@ -83,8 +83,8 @@ EXPECT = {
 X = EXPECT
 # sha256 of docs/api/v1/graph-manifest.json: changes only through a deliberate re-pin (a Sprint stage / stamp rewrites it after the
 # rebuild); a merged Wave 2 claim or any site-only change must leave it as is
-GRAPH_MANIFEST_SHA256 = "b374bb9b26002d4fc7ff1a29ed42198c920b3586d1d2e995107215540d7bc0cb"   # re-pinned (1 Dec 2026): Zama Aligned to Delta on an RPC-pinned record (2 nodes and 2 edges added, the token edge's badge tier moves; no minted text changed)
-# before: 19f1fc4cb746d6747a070b6e545f24b1758ccc750f48cadb13e9bd0afae94c1a, re-pinned (1 Dec 2026): the requests of 30 Nov 2026 (Zama and Seamless record wording; index.json and protocols.json digests move, no node or edge added)
+GRAPH_MANIFEST_SHA256 = "db9e09bfa244e788f717b641c1878f0f92240b75a23cdf6022e473fe41da47b8"   # re-pinned (2 Dec 2026): the re-read of the open Delta records (2 gap nodes and 2 edges added for the new RPC-pinned Polygon Bridge and Ethena records; the 4 superseded records' gap edges carry superseded_by; 6 controller edges' evidence moves; no minted text changed)
+# before: b374bb9b26002d4fc7ff1a29ed42198c920b3586d1d2e995107215540d7bc0cb, re-pinned (1 Dec 2026): Zama Aligned to Delta on an RPC-pinned record (2 nodes and 2 edges added, the token edge's badge tier moves; no minted text changed)
 R4_REREAD_HEADS = {"ethereum": (26466974, "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd"),   # wording-35 r4 re-read pins
                    "base": (60576992, "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30")}
 # /watch/ (receipt 8741 #1): the one approved 24-hour sentence family (a person at Pacta emailing about a watched protocol, or confirming
@@ -718,7 +718,7 @@ def graph_manifest_checks(args):
     prot_doc = json.loads(read("docs/api/v1/protocols.json"))
     flip = {"aligned_baseline": "protective_delta", "protective_delta": "aligned_baseline", "parameter_delta": "protective_delta",
             "rpc_observed": "aligned_baseline", "mixed": "aligned_baseline"}
-    tiers = ["aligned", "parameter_delta", "rpc_observed", "unresolved", "docs_updated", "recent_change"]   # every badge tier build_lookup can emit
+    tiers = ["aligned", "aligned_rpc_pinned", "parameter_delta", "rpc_observed", "unresolved", "docs_updated", "recent_change"]   # every badge tier build_lookup can emit
     moved_p = json.loads(json.dumps(prot_doc))
     for q in moved_p["protocols"]:                  # every changing protocol fact moves (an rpc_observed <-> EAS conversion and more)
         q["badge"] = {**(q.get("badge") or {}), "tier": tiers[(tiers.index((q.get("badge") or {}).get("tier", "aligned")) + 1) % len(tiers)]}
@@ -1716,7 +1716,8 @@ def main(argv=None):
     proto_bad, n_al, n_cl = [], 0, 0
     for name_, v in sp_.items():
         pg = pages.get(os.path.join("protocols", v["slug"], "index.html"), "")
-        cls_ = {e["classification"] for e in v["entries"]}
+        # 2 Dec 2026: the current records only (a superseded record carries no status: tools/scorecard_corrections.json supersededRecords)
+        cls_ = {e["classification"] for e in __import__("scorecard_corrections").current(v["entries"])}
         aligned = cls_ == {"aligned_baseline"} and not v["pinned"]
         if aligned:
             n_al += 1
@@ -1732,11 +1733,12 @@ def main(argv=None):
                 ok_ = ok_ and 'id="seal-cta"' not in pg and "Fixed this gap?" not in pg and "Book $99 seal" not in pg
         if not ok_:
             proto_bad.append(v["slug"])
-    every_delta = all(not ({e["classification"] for e in v["entries"]} & {"parameter_delta", "rpc_observed"})
+    every_delta = all(not ({e["classification"] for e in __import__("scorecard_corrections").current(v["entries"])} & {"parameter_delta", "rpc_observed"})
                       or 'id="issuer-clearance"' in pages.get(os.path.join("protocols", v["slug"], "index.html"), "") for v in sp_.values())
     check(f"{X['protocols']} protocol pages: every parameter_delta / rpc_observed page carries the 24h clearance callout (RPC-pinned pages pass their governance URL as &forum=); "
           "only all-aligned_baseline EAS-attested pages get the quiet custom-dossier-by-arrangement callout (the result can still be Delta; no $1,500 / month tag) and never a delta-remediation pitch",
-          len(sp_) == X["protocols"] and not proto_bad and every_delta and n_al + n_cl == X["protocols"] and n_al == X["badge_tiers"]["aligned"], f"aligned {n_al}, clearance {n_cl}; bad {proto_bad[:5]}")
+          len(sp_) == X["protocols"] and not proto_bad and every_delta and n_al + n_cl == X["protocols"]
+          and n_al == X["badge_tiers"]["aligned"] + X["badge_tiers"]["aligned_rpc_pinned"], f"aligned {n_al}, clearance {n_cl}; bad {proto_bad[:5]}")
 
     # ---- P2-GT123-01/02: one post-fix offer site-wide, with no exemption. A re-check after a fix is free (tier=community, no time
     # promise); "by arrangement" stays with the custom dossier for a pre-launch or multi-contract suite. The API's urgency_track notes
@@ -3806,15 +3808,20 @@ def main(argv=None):
             return "docs_updated" if c_.get("subPill") else "unresolved"
         if c_.get("status") in ("recent_change", "docs_updated"):
             return c_["status"]
-        return "aligned" if BS.is_aligned_page(v["entries"]) else "parameter_delta"
+        if BS.is_aligned_page(v["entries"]):
+            return "aligned"
+        # 2 Dec 2026: every current record aligned, at least one RPC-pinned (not EAS-attested)
+        return "aligned_rpc_pinned" if BS.is_aligned_rpc_page(v["entries"]) else "parameter_delta"
     tier_of = {v["slug"]: _tier(v) for v in sp_lk.values()}
     card_bad = []
     for slug_, t in tier_of.items():
         pg = pages.get(os.path.join("protocols", slug_, "index.html"), "")
         md_ = f"[![Pacta Control Plane]({BS.BASE_URL}/badges/{slug_}.svg)]({BS.BASE_URL}/protocols/{slug_}/)"
-        if t == "aligned":
+        if t in ("aligned", "aligned_rpc_pinned"):
             ok_ = 'id="embed-badge"' in pg and html.escape(md_) in pg and f'src="../../badges/{slug_}.svg"' in pg and 'id="badge-status"' not in pg \
                 and f"{API_}/v1/badges/{slug_}.svg" in pg
+            if t == "aligned_rpc_pinned":                 # never the attested label (only in the sentence saying it is not that label)
+                ok_ = ok_ and "Aligned · RPC-Pinned" in pg and "Aligned · Base EAS" not in re.sub(r"not (?:<[^>]+>)?Aligned · Base EAS", "", pg)
         elif t == "parameter_delta":
             ok_ = 'id="badge-status"' in pg and f'href="../../request/?tier=clearance&amp;protocol={slug_}&amp;settlement=invoice"' in pg \
                 and "Aligned · Base EAS" in pg and 'id="embed-badge"' not in pg
@@ -3838,11 +3845,12 @@ def main(argv=None):
         "static badges (one per protocol)": svg_files == sorted(f"{s_}.svg" for s_ in tier_of),
         "== worker badgeSvg (node)": len(js_badges) == X["protocols"] == len(svg_files) and all(js_badges[s_] == read(f"docs/badges/{s_}.svg") for s_ in tier_of),
         "badge tiers (EXPECT)": counts_ == X["badge_tiers"]
-            and all({"aligned": "Aligned · Base EAS", "parameter_delta": "Delta", "rpc_observed": "Observed",
+            and all({"aligned": "Aligned · Base EAS", "aligned_rpc_pinned": "Aligned · RPC-Pinned", "parameter_delta": "Delta", "rpc_observed": "Observed",
                      "unresolved": "Unresolved · Unverified Scope", "docs_updated": "Docs Updated · Pending Re-Read",
                      "recent_change": "Changed Recently · Re-Check Pending"}[t] in read(f"docs/badges/{s_}.svg")
                     for s_, t in tier_of.items()),
         "RPC-observed never implies EAS": not any("EAS" in read(f"docs/badges/{s_}.svg") for s_, t in tier_of.items() if t == "rpc_observed"),
+        "RPC-pinned Aligned never implies EAS": not any("EAS" in read(f"docs/badges/{s_}.svg") for s_, t in tier_of.items() if t == "aligned_rpc_pinned"),
         "cards": not card_bad,
     }
     check(f"C3: {X['protocols']} deterministic /badges/<slug>.svg byte-identical to the worker's /v1/badges/<slug>.svg (badgeSvg); {X['badge_tiers']['aligned']} neutral Aligned · Base EAS, {X['badge_tiers']['parameter_delta']} amber Parameter Delta (protocol-level: any parameter / protective delta), {X['badge_tiers']['rpc_observed']} slate RPC-Observed (no EAS claim); embed card on aligned pages, clearance-to-Aligned explainer on delta pages, slate status card on RPC-observed pages; copyable Markdown / HTML embed on every page",
@@ -4719,7 +4727,7 @@ def main(argv=None):
        "hollow 'u' for every RPC-observed protocol and never 'u' for an attested one; states only g/b/a/n/u; byte-identical rebuild"] = (
         sc_.get("schema") == "pacta.scorecards.v1" and set(cards_) == set(pjp_) and len(cards_) == X["protocols"]
         and all((c_["grade"] == "observed") == (not pjp_[k_]["easAttested"]) for k_, c_ in cards_.items())
-        and all((c_["grade"] in ("delta", "unresolved", "recent_change", "docs_updated")) == any(sf_["classification"] == "parameter_delta" for sf_ in pjp_[k_]["surfaces"])
+        and all((c_["grade"] in ("delta", "unresolved", "recent_change", "docs_updated")) == any(sf_["classification"] == "parameter_delta" and not sf_.get("supersededBy") for sf_ in pjp_[k_]["surfaces"])
                 for k_, c_ in cards_.items())
         # UNRESOLVED <=> tools/scorecard_corrections.json marks the protocol unresolved (a documented breach not established)
         and all((c_["grade"] == "unresolved") == ((__import__("scorecard_corrections").get(k_) or {}).get("status") == "unresolved")
@@ -4894,6 +4902,7 @@ def main(argv=None):
     import build_b2a_feeds as B2AV1
     home_v = read("docs/index.html")
     sp_v = BS.site_protocols(idx_)
+    CURV1 = __import__("scorecard_corrections").current
     v1 = {}
     i_try, i_conn, i_pf = home_v.find('class="hero-try"'), home_v.find('id="connect"'), home_v.find('id="preflight"')
     st_v = next(v for v in sp_v.values() if v["slug"] == "stader-labs-ethx")
@@ -4922,7 +4931,8 @@ def main(argv=None):
     wd_bad = []
     for name_v, v in sp_v.items():
         t = pages[os.path.join("protocols", v["slug"], "index.html")]
-        wd = CDV1.what_differs(v["entries"])
+        # 2 Dec 2026: What differs comes from the current records (a superseded record is listed, never compared)
+        wd = CDV1.what_differs(CURV1(v["entries"]))
         if not wd:
             if "data-what-differs" in t:
                 wd_bad.append(v["slug"] + ": unexpected")
@@ -4945,11 +4955,11 @@ def main(argv=None):
                 want.append("(no generic changed lines)")
         if not (all(w in t for w in want) and t.find("</header>") < t.find("data-what-differs") < t.find("Check it live (free)")):
             wd_bad.append(v["slug"])
-    n_flagged = sum(1 for v in sp_v.values() if CDV1.what_differs(v["entries"]))
+    n_flagged = sum(1 for v in sp_v.values() if CDV1.what_differs(CURV1(v["entries"])))
     v1[f"P1 What differs: every flagged protocol page ({n_flagged}) leads with Changed / discrepant then Matched, right under the title; == tools/control_diff.py; inspector sheet + app.js port agree (harness)"] = (
         not wd_bad and n_flagged >= 20
         and all(("data-what-differs" in BS.sheet(e)) == bool(CDV1.what_differs([e])) for e in idx_["entries"])
-        and all("data-what-differs" in pages[os.path.join("protocols", BS.protocol_slug(e["protocol"]), "index.html")] for e in idx_["entries"] if CDV1.what_differs([e])))
+        and all("data-what-differs" in pages[os.path.join("protocols", BS.protocol_slug(e["protocol"]), "index.html")] for e in idx_["entries"] if CDV1.what_differs(CURV1([e]))))
     v1["P1 discovery: Status x Chain x search filters, Clear all, empty-state recovery (harness)"] = all(res.get(k) is True for k in (
         "pfilter_status_x_chain", "pfilter_empty_prompt", "pfilter_recover_chain", "pfilter_clear_all"))
     css_v = read("docs/styles.css")
@@ -4994,7 +5004,7 @@ def main(argv=None):
     v1["P1 catalog for the Worker / MCP: lookup items carry whatDiffers (== control_diff), pinnedBlock and relatedContracts (the ETHx token links Stader)"] = (
         "0xA35b1B31Ce002FBF2058D22F30f95D405200A15b" in st_item["relatedContracts"] and st_item["pinnedBlock"] == 26403676
         and st_item["whatDiffers"] == CDV1.what_differs(st_v["entries"])
-        and all(x.get("whatDiffers") == CDV1.what_differs(next(v for v in sp_v.values() if v["slug"] == x["slug"])["entries"])
+        and all(x.get("whatDiffers") == CDV1.what_differs(CURV1(next(v for v in sp_v.values() if v["slug"] == x["slug"])["entries"]))
                 for x in lk_v["items"] if x["kind"] == "protocol"))
     v1["P1 live checker shows confidence + catalogMatch next to the score, guards catalog URLs, renders the pinned fallback (harness)"] = all(res.get(k) is True for k in (
         "v_hero_receipts", "v_hero_click_fetches", "v_assessment_next_to_score", "v_catalog_match", "v_catalog_url_guard", "v_fallback_rendered"))

@@ -8,7 +8,7 @@
  "factorCoverage": {
   "emergency": 21,
   "parity": 175,
-  "quorum": 184,
+  "quorum": 183,
   "timelock": 129,
   "upgrade": 94
  },
@@ -37,23 +37,23 @@
  "findingBreakdown": {
   "bookkeeping": 11,
   "clearWeaker": 16,
-  "delta": 43,
+  "delta": 42,
   "docsUpdated": 1,
-  "realDifference": 16,
+  "realDifference": 15,
   "recentChange": 1,
-  "reviewed": 57,
+  "reviewed": 56,
   "unresolved": 12
  },
  "grades": {
   "aligned": {
    "label": "ALIGNED",
    "meaning": "Docs and chain match",
-   "protocols": 125
+   "protocols": 126
   },
   "delta": {
    "label": "DELTA",
    "meaning": "Docs and chain differ",
-   "protocols": 43
+   "protocols": 42
   },
   "docs_updated": {
    "label": "DOCS UPDATED",
@@ -4766,24 +4766,25 @@
    "url": "https://pacta.wtf/protocols/centrifuge-liquidity-pools-base/"
   },
   {
+   "attestedPinnedBlock": 26451608,
    "baskets": [],
    "category": "Cross-Chain Messaging & Token Bridge Infrastructure",
    "chains": [
     "ethereum"
    ],
-   "deltaSubcategory": "real_difference",
-   "deltas": 1,
+   "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6",
-    "block": 26433001,
-    "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+    "baseEasUid": null,
+    "block": 26541944,
+    "blockHash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
     "chain": "ethereum",
-    "documented": "docs.chain.link (CCIP upgradability): 'All proposals originate from a ManyChainMultiSig (MCMS), which requires multiple independent signers to sign off.' / 'For example, you can view the Ethereum mainnet MCMS on Etherscan.'",
-    "observed": "RBACTimelock 0x44835bBBA9D40DEDa9b64858095EcFB2693c9449: getRoleMemberCount(PROPOSER_ROLE) = 3: ManyChainMultiSig 0xE53289F32c8E690b7173aA33affE9B6B0CB0012F (the MCMS the docs link), GnosisSafeProxy 0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf (Safe v1.3.0, 6-of-12; also a canceller) and ManyChainMultiSig 0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e.",
-    "recordId": "chainlink-ccip-timelock-proposers-s24",
-    "sprint": 24,
-    "surface": "Timelock proposers: a 6-of-12 Safe besides the ManyChainMultiSigs (docs: all proposals from an MCMS)",
+    "documented": "'All proposals originate from a ManyChainMultiSig (MCMS), which requires multiple independent signers to sign off.' (docs.chain.link/ccip/evm/concepts/upgradability.md, read on 2 December 2026)",
+    "observed": "RBACTimelock 0x44835bBBA9D40DEDa9b64858095EcFB2693c9449: getRoleMemberCount(PROPOSER_ROLE) = 2: ManyChainMultiSig 0xE53289F32c8E690b7173aA33affE9B6B0CB0012F (the MCMS the docs link) and ManyChainMultiSig 0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e; hasRole(PROPOSER_ROLE) and hasRole(CANCELLER_ROLE) of GnosisSafeProxy 0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf both read false. Read on 2 December 2026 at finalized Ethereum block 26,541,944 (two RPC providers, identical responses). The chain changed at block 26,508,507 (27 November 2026, 19:01:35 UTC; transaction 0x14e183f74b3b063f11f91ba44a092a1ef0493cddc8465cb152d3b401efb76a31): an operation the RBACTimelock executed on itself revoked PROPOSER_ROLE and CANCELLER_ROLE from that Safe, which still reads 6 of 12 owners. At Sprint 24's pin #26,433,001 the Safe was a third proposer and a canceller (record chainlink-ccip-timelock-proposers-s24). Pacta had not notified Chainlink of that record (unnotified by Pacta). Both remaining proposers answer getOpCount() and getConfig(), the ManyChainMultiSig read functions.",
+    "provenance": "rpc_pinned",
+    "recordId": "chainlink-ccip-timelock-proposers-rpc-20261202",
+    "sprint": null,
+    "surface": "Timelock proposers: the 2 ManyChainMultiSigs only, as the docs describe (the 6-of-12 Safe's proposer and canceller roles revoked at block #26,508,507)",
     "target": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449"
    },
    "factors": [
@@ -4806,13 +4807,13 @@
      "value": "0s: a bypasser role can execute without waiting the timelock delay"
     },
     {
-     "evidence": "chainlink-ccip-timelock-proposers-s24: RBACTimelock 0x44835bBBA9D40DEDa9b64858095EcFB2693c9449: getRoleMemberCount(PROPOSER_ROLE) = 3: ManyChainMultiSig 0xE53289F32c8E690b7173aA33affE9B6B0CB0012F …",
-     "evidenceCaption": "Timelock proposers: a 6-of-12 Safe besides the ManyChainMultiSigs (docs: all proposals from an MCMS) — Ethereum block #26,433,001",
-     "evidenceRecordId": "chainlink-ccip-timelock-proposers-s24",
+     "evidence": "chainlink-ccip-timelock-proposers-rpc-20261202: RBACTimelock 0x44835bBBA9D40DEDa9b64858095EcFB2693c9449: getRoleMemberCount(PROPOSER_ROLE) = 2: ManyChainMultiSig 0xE53289F32c8E690b7173aA33affE9B6B0CB0012F …",
+     "evidenceCaption": "Timelock proposers: the 2 ManyChainMultiSigs only, as the docs describe (the 6-of-12 Safe's proposer and canceller roles revoked at block #26,508,507) — Ethereum block #26,541,944",
+     "evidenceRecordId": "chainlink-ccip-timelock-proposers-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "g",
-     "value": "Known controlling quorum: 6-of-12 on one RBACTimelock proposer Safe (ManyChainMultiSig proposer and bypasser thresholds not in records)"
+     "state": "n",
+     "value": "Signer quorum not determined: both RBACTimelock proposers are ManyChainMultiSig contracts whose signer thresholds are not in the records (the 6-of-12 Safe lost its proposer role at block #26,508,507)"
     },
     {
      "evidence": null,
@@ -4825,40 +4826,40 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "a",
-     "value": "Documentation differs from the chain (parameter delta)"
+     "state": "g",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "finding": "Timelock proposers: a 6-of-12 Safe besides the ManyChainMultiSigs (docs: all proposals from an MCMS)",
-   "grade": "delta",
-   "gradeLabel": "DELTA",
+   "finding": "CCIP configuration owner: an RBACTimelock (Router, RMN proxy, TokenAdminRegistry, CCIPHome)",
+   "grade": "aligned",
+   "gradeLabel": "ALIGNED",
    "name": "Chainlink CCIP",
-   "pinnedBlock": 26451608,
+   "pinnedBlock": 26541944,
    "probe": {
     "block_hash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
     "block_number": 26433001,
-    "call_args": [
-     "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"
-    ],
-    "call_signature": "getRoleMemberCount(bytes32)",
+    "call_args": [],
+    "call_signature": "owner()",
     "chain": "ethereum",
     "check_type": "eth_call",
     "extra_calls": [],
-    "id": "chainlink-ccip-timelock-proposers-s24",
-    "repro_calldata": "0xca15c873b09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+    "id": "chainlink-ccip-config-owner-rbac-timelock-s24",
+    "repro_calldata": "0x8da5cb5b",
     "rpc_env_var": "$ETH_RPC_URL",
-    "selector_or_slot": "0xca15c873",
-    "target_contract": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
-    "target_label": "CCIP RBACTimelock (Ethereum)"
+    "selector_or_slot": "0x8da5cb5b",
+    "target_contract": "0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
+    "target_label": "CCIP Router (Ethereum)"
    },
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 5,
-   "rosetteAria": "Chainlink CCIP control-strength graphic: Upgradeability weak; Timelock floor weak; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "records": 6,
+   "rosetteAria": "Chainlink CCIP control-strength graphic: Upgradeability weak; Timelock floor weak; Signer quorum not determined; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
+   "rpcPinnedBlock": 26541944,
+   "rpcPinnedRecords": 1,
    "search": "chainlink ccip chainlink-ccip cross-chain messaging & token bridge infrastructure ccip link chainlink 0x0b047953451a207743fb62541b21199b95190602 0x117ec8ad107976e1dbcc21717ff78407bc36aadc 0x411de17f12d1a34ecc7f45f49844626267c75e81 0x44835bbba9d40deda9b64858095ecfb2693c9449 0x6608920e3f6b591ec3cf15ca1ddf66fbe117f56a 0x80226fc0ee2b096224eeac085bb9a8cba1146f7d 0x8c00cc7cc37396e88bbfe66371341a59d1b5771f 0xb22764f98dd05c789929716d677382df22c05cb6 0xd6597750bf74dcaec57e0f9ad2ec998d837005bf 0xd9757aa52907798d1af2fda7a6c0cc733e5acf7e 0xe53289f32c8e690b7173aa33affe9b6b0cb0012f 0xed3fc513f5888bd65e868ba77d25e8799fffa18e",
    "slug": "chainlink-ccip",
-   "summary_short": "Docs: only the MCMS proposes · chain: a 6-of-12 Safe can also propose",
+   "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
    "tvlUsd": null,
    "url": "https://pacta.wtf/protocols/chainlink-ccip/"
   },
@@ -8840,6 +8841,7 @@
    "url": "https://pacta.wtf/protocols/eth-strategy/"
   },
   {
+   "attestedPinnedBlock": 26406106,
    "baskets": [
     "stable_rwa"
    ],
@@ -8905,7 +8907,7 @@
    "grade": "delta",
    "gradeLabel": "DELTA",
    "name": "Ethena (USDe / sUSDe)",
-   "pinnedBlock": 26406106,
+   "pinnedBlock": 26541944,
    "probe": {
     "block_hash": "0xe62ad2969617ad07c23bec298c3d5e197ea7c3084f7f66c90d2eb51d04c6273e",
     "block_number": 26401638,
@@ -8924,8 +8926,10 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 2,
+   "records": 3,
    "rosetteAria": "Ethena (USDe / sUSDe) control-strength graphic: Upgradeability not determined; Timelock floor moderate; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 26541944,
+   "rpcPinnedRecords": 1,
    "scopeNote": "At Ethereum block 26,401,638, the sampled Ethena admin TimelockController returned a one-day minimum against the key-trust-assumptions statement of seven days for core-function changes; the retained record also cites a July 2026 Risk Committee discussion of one day, so this is not a claim about sUSDe withdrawal cooldown or an undisclosed delay.",
    "search": "ethena (usde / susde) ethena-usde-susde synthetic dollar / basis collateral usde susde ena 0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862 0x4c9edd5852cd905f086c759e8383e09bff1e68b3 0x57e114b691db790c35207b2e685d4a43181e6061 0x9d39a5de30e57443bff2a8307a4256c8797a3497 0xe3490297a08d6fc8da46edb7b6142e4f461b62d3 0xe8dc0fab349ea169283c48ccfd09d797e6db7c94",
    "slug": "ethena-usde-susde",
@@ -13104,18 +13108,18 @@
     "ethereum"
    ],
    "deltaSubcategory": "clear_weaker",
-   "deltas": 2,
+   "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x34049a2c64fe3355f8e325481234754c8422a48bb4784fed1d028fa40eb93058",
-    "block": 26399876,
-    "blockHash": "0x8bf896b892683ff3267b88b367ab015a70cf5caf53542eb405f4f648f6bcde8a",
+    "baseEasUid": "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
+    "block": 26449594,
+    "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
     "chain": "ethereum",
-    "documented": "Working-groups governance documentation lists 5-of-9 Policy Committee multisig.",
-    "observed": "GovernorMills (0xBeCCB6bb0aa4ab551966A7E4B97cec74bb359Bf6) guardian() wrapper (0x941c2699eC7E55a50Bde030d8E1e70649839259D) references Policy Committee Safe (0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7) with getThreshold() = 4, getOwners().length = 7 (4-of-7 Gnosis Safe); GovernorMills.timelock() (0x926dF14a23BE491164dCF93f4c468A50ef659D5B) delay() = 172800s (48h).",
-    "recordId": "inverse-finance-firm-policy-safe",
-    "sprint": 1,
-    "surface": "Policy Committee Safe Quorum & GovernorMills Timelock",
+    "documented": "'| **Policy Committee**   | 5 of 9 | Governance guardian role (can cancel proposals), manages reward rate policies, operates as BondsManager                        |' (docs.inverse.finance/inverse-finance/inverse-finance/governance/governance-overview.md)",
+    "observed": "Inverse Finance Policy Committee Safe 0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7 (Ethereum): getThreshold() = 3 of 6 owners at this pin. It was 4-of-7 at Pacta's surface pin #26,399,876 (record inverse-finance-firm-policy-safe) and already 3-of-6 at #26,406,106 and at the protocol's latest pin #26,441,165: the change falls between #26,399,876 and #26,406,106, not after #26,441,165.",
+    "recordId": "inverse-firm-policy-safe-3of6-s30",
+    "sprint": 30,
+    "surface": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
     "target": "0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7"
    },
    "factors": [
@@ -13127,9 +13131,9 @@
      "value": "Upgrade path not in the published records"
     },
     {
-     "evidence": "inverse-finance-firm-policy-safe: observed_delay_seconds = 172800",
-     "evidenceCaption": "Policy Committee Safe Quorum & GovernorMills Timelock — Ethereum block #26,399,876",
-     "evidenceRecordId": "inverse-finance-firm-policy-safe",
+     "evidence": "inverse-firm-borrowcontroller-staleness-sentinel: observed_delay_seconds = 172800",
+     "evidenceCaption": "BorrowController stalenessThreshold 0-sentinel — queued 48h fix for sDOLA market — Ethereum block #26,406,106",
+     "evidenceRecordId": "inverse-firm-borrowcontroller-staleness-sentinel",
      "key": "timelock",
      "label": "Timelock floor",
      "state": "g",
@@ -13145,16 +13149,13 @@
      "value": "Lowest controlling quorum: 3-of-6 (documented 5-of-9)"
     },
     {
-     "additionalEvidenceRecordIds": [
-      "inverse-firm-policy-safe-3of6-s30"
-     ],
-     "evidence": "inverse-finance-firm-policy-safe: GovernorMills (0xBeCCB6bb0aa4ab551966A7E4B97cec74bb359Bf6) guardian() wrapper (0x941c2699eC7E55a50Bde030d8E1e70649839259D) references Policy Committee Safe …",
-     "evidenceCaption": "Policy Committee Safe Quorum & GovernorMills Timelock (#26,399,876) + Policy Committee Safe: 3-of-6 (#26,449,594) — Ethereum blocks #26,399,876 & #26,449,594",
-     "evidenceRecordId": "inverse-finance-firm-policy-safe",
+     "evidence": "inverse-firm-policy-safe-3of6-s30: Inverse Finance Policy Committee Safe 0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7 (Ethereum): getThreshold() = 3 of 6 owners …",
+     "evidenceCaption": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876 — Ethereum block #26,449,594",
+     "evidenceRecordId": "inverse-firm-policy-safe-3of6-s30",
      "key": "emergency",
      "label": "Emergency / freeze scope",
      "state": "n",
-     "value": "GovernorMills guardian() wrapper is recorded for the Policy Committee Safe (3-of-6 at the later published pins; 4-of-7 at block #26,399,876); pause / freeze capability is not established in the published records"
+     "value": "The documentation gives the Policy Committee a governance guardian role (it can cancel proposals); its Safe is 3-of-6 at block #26,449,594. Pause / freeze capability is not established in the published records"
     },
     {
      "evidence": null,
@@ -13164,25 +13165,25 @@
      "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "Policy Committee Safe Quorum & GovernorMills Timelock",
+   "finding": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
    "grade": "delta",
    "gradeLabel": "DELTA",
    "name": "Inverse Finance (FiRM)",
    "pinnedBlock": 26449594,
    "probe": {
-    "block_hash": "0x8bf896b892683ff3267b88b367ab015a70cf5caf53542eb405f4f648f6bcde8a",
-    "block_number": 26399876,
+    "block_hash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+    "block_number": 26449594,
     "call_args": [],
     "call_signature": "getThreshold()",
     "chain": "ethereum",
     "check_type": "eth_call",
     "extra_calls": [],
-    "id": "inverse-finance-firm-policy-safe",
+    "id": "inverse-firm-policy-safe-3of6-s30",
     "repro_calldata": "0xe75235b8",
     "rpc_env_var": "$ETH_RPC_URL",
     "selector_or_slot": "0xe75235b8",
     "target_contract": "0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7",
-    "target_label": "Policy Committee Safe"
+    "target_label": "Inverse Finance Policy Committee Safe"
    },
    "reconciled": false,
    "reconciledFrom": [],
@@ -19971,6 +19972,7 @@
    "url": "https://pacta.wtf/protocols/pirex/"
   },
   {
+   "attestedPinnedBlock": 26449594,
    "baskets": [],
    "category": "Canonical Bridge (sidechain checkpoints) (Ethereum)",
    "chains": [
@@ -19980,15 +19982,16 @@
    "deltas": 2,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
-    "block": 26449594,
-    "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+    "baseEasUid": null,
+    "block": 26541848,
+    "blockHash": "0x0fb119705e7ebfb4d8015ca481fa310fdd13d93669eae1d6d2b430e6895dabae",
     "chain": "ethereum",
-    "documented": "'4/8 Multisig 0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4' (docs.polygon.technology/pos/reference/commit-chain-multisigs)",
-    "observed": "Polygon custom ChildERC20 mapping Safe 0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4 (Ethereum): getThreshold() = 4 of 13 owners; the multisig page lists it as a 4/8 Multisig.",
-    "recordId": "polygon-bridge-mapping-safe-4of13-s30",
-    "sprint": 30,
-    "surface": "Custom ChildERC20 mapping Safe: 4-of-13 (docs: 4/8)",
+    "documented": "'4/8 Multisig 0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4' (docs.polygon.technology/pos/reference/commit-chain-multisigs, read on 2 December 2026)",
+    "observed": "Polygon custom ChildERC20 mapping Safe 0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4 (Ethereum): getThreshold() = 4 of 12 owners; the multisig page lists it as a 4/8 Multisig. Read on 2 December 2026 at finalized Ethereum block 26,541,848 (two RPC providers, identical responses). At Sprint 30's pin #26,449,594 it was 4 of 13 owners (record polygon-bridge-mapping-safe-4of13-s30); a RemovedOwner event at block 26,534,626 (1 December 2026, 10:19:59 UTC; transaction 0x63b1d73b550321a629772a657bd54797aa4eab3d43eed310795cf878debc4894) removed owner 0x54DFA4B635E7eB98515fEBA81d360A3871739277, leaving 12; the threshold stayed 4.",
+    "provenance": "rpc_pinned",
+    "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+    "sprint": null,
+    "surface": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
     "target": "0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4"
    },
    "factors": [
@@ -20011,11 +20014,13 @@
      "value": "No enforced delay on at least one sampled control surface (0s: bridge proxyOwner TimelockController getMinDelay() = 0)"
     },
     {
-     "evidence": "controller fact: Safe getThreshold()",
+     "evidence": "polygon-bridge-mapping-safe-4of12-rpc-20261202: Polygon custom ChildERC20 mapping Safe 0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4 (Ethereum): getThreshold() = 4 of 12 owners …",
+     "evidenceCaption": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8) — Ethereum block #26,541,848",
+     "evidenceRecordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
-     "value": "Lowest controlling quorum: 4-of-13"
+     "value": "Lowest controlling quorum: 4-of-12"
     },
     {
      "evidence": null,
@@ -20032,20 +20037,25 @@
      "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "Custom ChildERC20 mapping Safe: 4-of-13 (docs: 4/8)",
+   "finding": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
    "grade": "delta",
    "gradeLabel": "DELTA",
    "name": "Polygon Bridge",
-   "pinnedBlock": 26449594,
+   "pinnedBlock": 26541848,
    "probe": {
-    "block_hash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
-    "block_number": 26449594,
+    "block_hash": "0x0fb119705e7ebfb4d8015ca481fa310fdd13d93669eae1d6d2b430e6895dabae",
+    "block_number": 26541848,
     "call_args": [],
     "call_signature": "getThreshold()",
     "chain": "ethereum",
     "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "polygon-bridge-mapping-safe-4of13-s30",
+    "extra_calls": [
+     {
+      "signature": "getOwners()(address[])",
+      "to": "0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4"
+     }
+    ],
+    "id": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
     "repro_calldata": "0xe75235b8",
     "rpc_env_var": "$ETH_RPC_URL",
     "selector_or_slot": "0xe75235b8",
@@ -20055,9 +20065,11 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 3,
+   "records": 4,
    "rosetteAria": "Polygon Bridge control-strength graphic: Upgradeability weak; Timelock floor weak; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
-   "search": "polygon bridge polygon-bridge canonical bridge (sidechain checkpoints) (ethereum) polygon polygon zkevm polygonzkevmbridge 0x2a3dd3eb832af982ec71669e178424b10dca2ede 0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf 0x424bde99fcfb68c5a1218fd3215caffd031f19c4 0x8484ef722627bf18ca5ae6bcf031c23e6e922b30 0xa0c68c638235ee32657e8f720a23cec1bfc77c77 0xcaf0aa768a3ae1297df20072419db8bb8b5c8cef 0xfa7d2a996ac6350f4b56c043112da0366a59b74c",
+   "rpcPinnedBlock": 26541848,
+   "rpcPinnedRecords": 1,
+   "search": "polygon bridge polygon-bridge canonical bridge (sidechain checkpoints) (ethereum) polygon polygon zkevm polygonzkevmbridge 0x2a3dd3eb832af982ec71669e178424b10dca2ede 0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf 0x424bde99fcfb68c5a1218fd3215caffd031f19c4 0x54dfa4b635e7eb98515feba81d360a3871739277 0x8484ef722627bf18ca5ae6bcf031c23e6e922b30 0xa0c68c638235ee32657e8f720a23cec1bfc77c77 0xcaf0aa768a3ae1297df20072419db8bb8b5c8cef 0xfa7d2a996ac6350f4b56c043112da0366a59b74c",
    "slug": "polygon-bridge",
    "summary_short": "Polygon's 5-of-9 Safe can upgrade the bridge with no delay; docs say it cannot censor",
    "tvlUsd": 2147404340,
@@ -30252,6 +30264,6 @@
   }
  ],
  "recentChangeRule": "Any finding observed within 48 hours of an on-chain change carries Changed recently (changed on chain recently; documents not yet updated) and is re-checked after 72 hours before it counts as a Delta. When the 72-hour window elapses, the protocol is due for a fresh chain-and-documentation re-read; expiry never reinstates Delta without that re-read.",
- "reviewedFindingsSentence": "Of 57 reviewed findings, 43 are Deltas (16 weaker protections, 16 other differences and 11 bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; these statuses use retained chain observations.",
+ "reviewedFindingsSentence": "Of 56 reviewed findings, 42 are Deltas (16 weaker protections, 15 other differences and 11 bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; these statuses use retained chain observations.",
  "schema": "pacta.scorecards.v1"
 }

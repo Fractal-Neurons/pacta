@@ -1,0 +1,112 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Lido (stETH / Dual Governance)",
+ "slug": "lido-steth-dual-governance",
+ "page": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26448221,
+ "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-19",
+ "readTimeUtc": "2026-11-19T09:26:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "lido-dual-governance-emergency-execution-safe-s29",
+ "finding": "EmergencyProtectedTimelock Delays, DualGovernance & Committee Safes",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+   "label": "EmergencyProtectedTimelock"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x8B7854488Fde088d686Ea672B6ba1A5242515f45",
+   "label": "Lido Dual Governance Emergency Activation Committee Safe"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF",
+   "label": "Lido Dual Governance Emergency Execution Committee Safe"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "lido-dual-governance-emergency-timelock",
+   "surface": "EmergencyProtectedTimelock Delays, DualGovernance & Committee Safes",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26403121,
+   "blockHash": "0x71acee2313a2c8eacd7d2c87667dc505310b3e9224d84eaebb71d5a890ef9d1c",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T02:42:35Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+   "targetLabel": "EmergencyProtectedTimelock",
+   "page": "https://pacta.wtf/protocols/lido-steth-dual-governance/#lido-dual-governance-emergency-timelock",
+   "sprint": 10,
+   "baseEasUid": "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
+  },
+  {
+   "recordId": "lido-dual-governance-emergency-activation-safe-s29",
+   "surface": "4-of-7 Safe: holds the one-off, time-limited right to activate emergency mode; signers as listed, one replaced since #26,403,121",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26448221,
+   "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T09:26:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x8B7854488Fde088d686Ea672B6ba1A5242515f45",
+   "targetLabel": "Lido Dual Governance Emergency Activation Committee Safe",
+   "page": "https://pacta.wtf/protocols/lido-steth-dual-governance/#lido-dual-governance-emergency-activation-safe-s29",
+   "sprint": 29,
+   "baseEasUid": "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
+  },
+  {
+   "recordId": "lido-dual-governance-emergency-execution-safe-s29",
+   "surface": "5-of-7 Safe: executes scheduled proposals while emergency mode is active; the activation committee's signers, with a stricter quorum",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26448221,
+   "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T09:26:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF",
+   "targetLabel": "Lido Dual Governance Emergency Execution Committee Safe",
+   "page": "https://pacta.wtf/protocols/lido-steth-dual-governance/#lido-dual-governance-emergency-execution-safe-s29",
+   "sprint": 29,
+   "baseEasUid": "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

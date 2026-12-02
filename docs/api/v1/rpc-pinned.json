@@ -1,7 +1,7 @@
 {
   "schema": "pacta.rpc_pinned_records.v1",
   "title": "Pacta RPC-pinned control-plane records",
-  "description": "Read-only control-plane observations of 135 protocols (122 Ethereum, 13 Base), each pinned to a canonical block number and block hash and reproducible with cast. These records are NOT EAS-attested: they have no sprint number, no summary document and no Base EAS UID. The Base-EAS-attested Sprint records are in /api/v1/index.json. Euler V2 (EVK) and Moonwell Lending (Base) were re-scanned in Sprint 18, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Pendle Finance V2 and Rocket Pool (rETH) were re-scanned in Sprint 19, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Frax Ether (frxETH / sfrxETH) and Puffer Finance (pufETH) were re-scanned in Sprint 20, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Aerodrome Finance (Base) and Balancer V2 Vault & TimelockAuthorizer were re-scanned in Sprint 21, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Across Protocol (HubPool) and Beefy Finance (Base) were re-scanned in Sprint 22, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Uniswap V3 & Governance Timelock and Reserve Protocol (eUSD RToken) were re-scanned in Sprint 23, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Synthetix V3 Core and Centrifuge V3 Root (Base) were re-scanned in Sprint 24, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Bedrock (uniETH) and Safe Smart Account (v1.4.1 Singleton) were re-scanned in Sprint 25, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Sprint 26 published 44 further protocols here (bulk harvester v1.3 promotion, documentation not compared) and moved every record to the Sprint 26 pinned heads, each stated fact re-read unchanged. Sprint 27 published 82 further protocols here (bulk harvester v1.3 promotion, documentation not compared) and moved every record to the Sprint 27 pinned heads, each stated fact re-read unchanged. Sprint 28 published 69 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 3 to Base-EAS records (strata-markets, vesper-v1, zircuit-staking) and moved every other record to the Sprint 28 pinned heads, each stated fact re-read (a controller Safe quorum changed: world-chain-bridge 3-of-8 -> 3-of-6). Sprint 29 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 1 to Base-EAS records (flaunch) and moved every other record to the Sprint 29 pinned heads, each stated fact re-read. Sprint 30 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 15 to Base-EAS records (abracadabra-spell, arrakis-modular, exactly, flying-tulip-lend, goldfinch, iaero-protocol, jpy-defi, kpk, makina, meta-pool-eth, nuva, panoptic-v2, shift-defi, spectra-metavaults, vetro) and moved every other record to the Sprint 30 pinned heads, each stated fact re-read. Sprint 31 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 10 to Base-EAS records (alchemix-v3, bancor-v3, cian-yield-layer, decentralized-euro, dolomite, idle, noon, origin-superoeth-base, sonic-gateway, trueo) and moved every other record to the Sprint 31 pinned heads, each stated fact re-read. Sprint 32 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 12 to Base-EAS records (benddao-ape-staking, bio-protocol, dydx-v3, ekubo, hashport, inceptionlrt-isolated-restaking, lista-lending, metric-v1, morpheusai, pickle, superform-v2-base, tori-finance) and moved every other record to the Sprint 32 pinned heads, each stated fact re-read. Sprint 33 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 13 to Base-EAS records (cbridge, cvault-finance, debridge, index-coop, orderly-bridge, parallel-protocol-v3, peapods-finance, pooltogether-v3, sosovalue-basis, synfutures-v3, the-idols, yield-basis, zama) and moved every other record to the Sprint 33 pinned heads, each stated fact re-read. Sprint 34 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 12 to Base-EAS records (aegis-yusd, angstrom, gamma, hakka-finance, hop-protocol, lusd-chickenbonds, piku-finance, sofa-org, stakestone-stone, taiko-bridge, tangent-finance, xdai-stake-bridge) and moved every other record to the Sprint 34 pinned heads, each stated fact re-read. Sprint 35 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (seamless-protocol-base, sushiswap-v3) and moved every other record to the Sprint 35 pinned heads, each stated fact re-read. Sprint 36 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (aura, sommelier) and moved every other record to the Sprint 36 pinned heads, each stated fact re-read. Sprint 37 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (anvil, bitfi-basis) and moved every other record to the Sprint 37 pinned heads, each stated fact re-read. On 25 November 2026, 8 further protocols were published here (WETH9 on Ethereum and Base, four canonical bridges, two Base MetaMorpho vaults; documentation not compared), each read on two independent RPC providers at the re-read heads Ethereum #26,466,974 and Base #60,576,992 and re-read unchanged at a later finalized block. Further RPC-pinned records of EAS-attested protocols: 1 (Zama), listed under records_in_attested_protocols; not EAS-attested and not counted above.",
+  "description": "Read-only control-plane observations of 135 protocols (122 Ethereum, 13 Base), each pinned to a canonical block number and block hash and reproducible with cast. These records are NOT EAS-attested: they have no sprint number, no summary document and no Base EAS UID. The Base-EAS-attested Sprint records are in /api/v1/index.json. Euler V2 (EVK) and Moonwell Lending (Base) were re-scanned in Sprint 18, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Pendle Finance V2 and Rocket Pool (rETH) were re-scanned in Sprint 19, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Frax Ether (frxETH / sfrxETH) and Puffer Finance (pufETH) were re-scanned in Sprint 20, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Aerodrome Finance (Base) and Balancer V2 Vault & TimelockAuthorizer were re-scanned in Sprint 21, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Across Protocol (HubPool) and Beefy Finance (Base) were re-scanned in Sprint 22, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Uniswap V3 & Governance Timelock and Reserve Protocol (eUSD RToken) were re-scanned in Sprint 23, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Synthetix V3 Core and Centrifuge V3 Root (Base) were re-scanned in Sprint 24, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Bedrock (uniETH) and Safe Smart Account (v1.4.1 Singleton) were re-scanned in Sprint 25, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Sprint 26 published 44 further protocols here (bulk harvester v1.3 promotion, documentation not compared) and moved every record to the Sprint 26 pinned heads, each stated fact re-read unchanged. Sprint 27 published 82 further protocols here (bulk harvester v1.3 promotion, documentation not compared) and moved every record to the Sprint 27 pinned heads, each stated fact re-read unchanged. Sprint 28 published 69 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 3 to Base-EAS records (strata-markets, vesper-v1, zircuit-staking) and moved every other record to the Sprint 28 pinned heads, each stated fact re-read (a controller Safe quorum changed: world-chain-bridge 3-of-8 -> 3-of-6). Sprint 29 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 1 to Base-EAS records (flaunch) and moved every other record to the Sprint 29 pinned heads, each stated fact re-read. Sprint 30 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 15 to Base-EAS records (abracadabra-spell, arrakis-modular, exactly, flying-tulip-lend, goldfinch, iaero-protocol, jpy-defi, kpk, makina, meta-pool-eth, nuva, panoptic-v2, shift-defi, spectra-metavaults, vetro) and moved every other record to the Sprint 30 pinned heads, each stated fact re-read. Sprint 31 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 10 to Base-EAS records (alchemix-v3, bancor-v3, cian-yield-layer, decentralized-euro, dolomite, idle, noon, origin-superoeth-base, sonic-gateway, trueo) and moved every other record to the Sprint 31 pinned heads, each stated fact re-read. Sprint 32 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 12 to Base-EAS records (benddao-ape-staking, bio-protocol, dydx-v3, ekubo, hashport, inceptionlrt-isolated-restaking, lista-lending, metric-v1, morpheusai, pickle, superform-v2-base, tori-finance) and moved every other record to the Sprint 32 pinned heads, each stated fact re-read. Sprint 33 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 13 to Base-EAS records (cbridge, cvault-finance, debridge, index-coop, orderly-bridge, parallel-protocol-v3, peapods-finance, pooltogether-v3, sosovalue-basis, synfutures-v3, the-idols, yield-basis, zama) and moved every other record to the Sprint 33 pinned heads, each stated fact re-read. Sprint 34 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 12 to Base-EAS records (aegis-yusd, angstrom, gamma, hakka-finance, hop-protocol, lusd-chickenbonds, piku-finance, sofa-org, stakestone-stone, taiko-bridge, tangent-finance, xdai-stake-bridge) and moved every other record to the Sprint 34 pinned heads, each stated fact re-read. Sprint 35 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (seamless-protocol-base, sushiswap-v3) and moved every other record to the Sprint 35 pinned heads, each stated fact re-read. Sprint 36 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (aura, sommelier) and moved every other record to the Sprint 36 pinned heads, each stated fact re-read. Sprint 37 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (anvil, bitfi-basis) and moved every other record to the Sprint 37 pinned heads, each stated fact re-read. On 25 November 2026, 8 further protocols were published here (WETH9 on Ethereum and Base, four canonical bridges, two Base MetaMorpho vaults; documentation not compared), each read on two independent RPC providers at the re-read heads Ethereum #26,466,974 and Base #60,576,992 and re-read unchanged at a later finalized block. Further RPC-pinned records of EAS-attested protocols: 4 (Chainlink CCIP, Ethena (USDe / sUSDe), Polygon Bridge, Zama), listed under records_in_attested_protocols; not EAS-attested and not counted above.",
   "attestation": {
     "eas_attested": false,
     "base_eas_uid": null,
@@ -28,7 +28,7 @@
     "records": 135,
     "ethereum": 122,
     "base": 13,
-    "records_in_attested_protocols": 1
+    "records_in_attested_protocols": 4
   },
   "source_pack_sha256": "857179d8c3024fae3b2204fcae4b542f96cba9b03777cfb6f56095a607f00950",
   "protocols": [
@@ -7598,6 +7598,209 @@
   "records_in_attested_protocols": {
     "description": "RPC-pinned records of protocols that also have Base-EAS-attested Sprint records in /api/v1/index.json. Like every record in this file they are NOT EAS-attested (no sprint number, no summary document, no Base EAS UID) and are not counted in index.json or in any EAS-attested count; they are also not counted as RPC-pinned protocols. Unlike the entries above, each compares the documentation with the chain (documentation_comparison: compared).",
     "entries": [
+      {
+        "base_eas_uid": null,
+        "block_hash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+        "block_number": 26541944,
+        "block_time_utc": "2026-12-02T10:49:59Z",
+        "caip2": "eip155:1",
+        "call_args": [
+          "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1"
+        ],
+        "call_signature": "getRoleMemberCount(bytes32)",
+        "category": "Cross-Chain Messaging & Token Bridge Infrastructure",
+        "chain": "ethereum",
+        "chain_id": 1,
+        "chain_label": "Ethereum",
+        "check_type": "eth_call",
+        "classification": "aligned_baseline",
+        "controller_address": null,
+        "controller_kind": null,
+        "docs_url": "https://docs.chain.link/ccip/evm/concepts/upgradability.md",
+        "documentation_comparison": "compared",
+        "documented_delay_seconds": null,
+        "documented_reference": "'All proposals originate from a ManyChainMultiSig (MCMS), which requires multiple independent signers to sign off.' (docs.chain.link/ccip/evm/concepts/upgradability.md, read on 2 December 2026)",
+        "eip1967_admin": null,
+        "eip1967_implementation": null,
+        "extra_calls": [
+          {
+            "to": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
+            "signature": "hasRole(bytes32,address)(bool) 0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1 0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
+          },
+          {
+            "to": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
+            "signature": "hasRole(bytes32,address)(bool) 0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783 0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf"
+          }
+        ],
+        "family": "chainlink",
+        "governance_url": null,
+        "id": "chainlink-ccip-timelock-proposers-rpc-20261202",
+        "is_eip1967_proxy": false,
+        "observed_delay_seconds": null,
+        "observed_delay_source": null,
+        "onchain_observed": "RBACTimelock 0x44835bBBA9D40DEDa9b64858095EcFB2693c9449: getRoleMemberCount(PROPOSER_ROLE) = 2: ManyChainMultiSig 0xE53289F32c8E690b7173aA33affE9B6B0CB0012F (the MCMS the docs link) and ManyChainMultiSig 0xD9757aA52907798d1aF2FDa7A6C0cC733E5aCf7e; hasRole(PROPOSER_ROLE) and hasRole(CANCELLER_ROLE) of GnosisSafeProxy 0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf both read false. Read on 2 December 2026 at finalized Ethereum block 26,541,944 (two RPC providers, identical responses). The chain changed at block 26,508,507 (27 November 2026, 19:01:35 UTC; transaction 0x14e183f74b3b063f11f91ba44a092a1ef0493cddc8465cb152d3b401efb76a31): an operation the RBACTimelock executed on itself revoked PROPOSER_ROLE and CANCELLER_ROLE from that Safe, which still reads 6 of 12 owners. At Sprint 24's pin #26,433,001 the Safe was a third proposer and a canceller (record chainlink-ccip-timelock-proposers-s24). Pacta had not notified Chainlink of that record (unnotified by Pacta). Both remaining proposers answer getOpCount() and getConfig(), the ManyChainMultiSig read functions.",
+        "paired_contract": null,
+        "paired_label": null,
+        "protocol": "Chainlink CCIP",
+        "provenance": "rpc_pinned",
+        "read_at_utc": "2026-12-02T11:03:09Z",
+        "repro_calldata": "0xca15c873b09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+        "rpc_env_var": "$ETH_RPC_URL",
+        "safe_quorum": null,
+        "selector_or_slot": "0xca15c873",
+        "slug": "chainlink-ccip",
+        "summary_short": "Timelock proposers are the 2 ManyChainMultiSigs; the 6-of-12 Safe's roles were revoked",
+        "supersedes": "chainlink-ccip-timelock-proposers-s24",
+        "surface": "Timelock proposers: the 2 ManyChainMultiSigs only, as the docs describe (the 6-of-12 Safe's proposer and canceller roles revoked at block #26,508,507)",
+        "target_contract": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
+        "target_label": "CCIP RBACTimelock (Ethereum)",
+        "transition": {
+          "block_number": 26508507,
+          "block_hash": "0xc18c4addef250718fdff74fdbe526d1b7a5bad59fdd3c11efbed32e079a84c6e",
+          "block_time_utc": "2026-11-27T19:01:35Z",
+          "transaction": "0x14e183f74b3b063f11f91ba44a092a1ef0493cddc8465cb152d3b401efb76a31",
+          "change": "PROPOSER_ROLE and CANCELLER_ROLE revoked from GnosisSafeProxy 0xD6597750bf74DCAEC57e0F9aD2ec998D837005bf",
+          "notified_by_pacta": false
+        },
+        "upstream_controller": null,
+        "upstream_kind": null,
+        "verification": "Read once on 2 December 2026 on two independent public RPC providers at the same finalized block (identical answers on every call); the documentation was read the same day. Not re-read by a second seat."
+      },
+      {
+        "base_eas_uid": null,
+        "block_hash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+        "block_number": 26541944,
+        "block_time_utc": "2026-12-02T10:49:59Z",
+        "caip2": "eip155:1",
+        "call_args": [],
+        "call_signature": "getMinDelay()",
+        "category": "Synthetic Dollar",
+        "chain": "ethereum",
+        "chain_id": 1,
+        "chain_label": "Ethereum",
+        "check_type": "eth_call",
+        "classification": "parameter_delta",
+        "controller_address": null,
+        "controller_kind": null,
+        "docs_url": "https://docs.ethena.fi/technical-design/key-trust-assumptions.md",
+        "documentation_comparison": "compared",
+        "documented_delay_seconds": 604800,
+        "documented_reference": "'The time-locked multi-sig ensures that privileged roles cannot be abused by the Ethena Labs team with keys distributed outside of the core contributor team and 7 day time-locks for any change to core functions.' (docs.ethena.fi/technical-design/key-trust-assumptions.md, read on 2 December 2026; the earlier path /solution-design/key-trust-assumptions now leads there)",
+        "eip1967_admin": null,
+        "eip1967_implementation": null,
+        "extra_calls": [
+          {
+            "to": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+            "signature": "isOperationDone(bytes32)(bool) 0x1fe5e3e892708310bbfcf50efc03a1b8e21e0d0042035d7e8315e0cd5f26d85b"
+          },
+          {
+            "to": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+            "signature": "isOperationDone(bytes32)(bool) 0x0ca0fcc4856b87f3df9a74532bd60db58d1310c27c17e7d9bfa8a56846f57a90"
+          }
+        ],
+        "family": "ethena",
+        "governance_url": null,
+        "id": "ethena-minting-ops-executed-rpc-20261202",
+        "is_eip1967_proxy": false,
+        "observed_delay_seconds": 86400,
+        "observed_delay_source": {
+          "contract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+          "selector": "0xf27a0c92",
+          "getter": "getMinDelay()"
+        },
+        "onchain_observed": "EthenaTimelockController 0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94: getMinDelay() = 86400s (1d). Operations 0x1fe5e3e892708310bbfcf50efc03a1b8e21e0d0042035d7e8315e0cd5f26d85b and 0x0ca0fcc4856b87f3df9a74532bd60db58d1310c27c17e7d9bfa8a56846f57a90, pending at Sprint 14's pin #26,406,106 (record ethena-minting-rlusd-usat-onboarding-ops), have executed: isOperationDone = true and isOperationPending = false for both. Their CallExecuted events, each calling EthenaMinting 0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3, are at block 26,426,239 (16 November 2026, 07:57:35 UTC; transaction 0x2b870ce6d0e03567abfa3185a70c04553167db0532e86c9d2fd66b9b1a41bd71) and block 26,426,241 (16 November 2026, 07:57:59 UTC; transaction 0x8610016b525022135d5cd197ccb8b452e616d9b71d148db061e3b03bf89034a3), after their ETAs of 14 November 2026. Read on 2 December 2026 at finalized Ethereum block 26,541,944 (two RPC providers, identical responses).",
+        "paired_contract": null,
+        "paired_label": null,
+        "protocol": "Ethena (USDe / sUSDe)",
+        "provenance": "rpc_pinned",
+        "read_at_utc": "2026-12-02T11:03:09Z",
+        "repro_calldata": "0xf27a0c92",
+        "rpc_env_var": "$ETH_RPC_URL",
+        "safe_quorum": null,
+        "selector_or_slot": "0xf27a0c92",
+        "slug": "ethena-usde-susde",
+        "summary_short": "Timelock minimum is 1 day; docs say 7 days; RLUSD and USAT onboarding executed",
+        "supersedes": "ethena-minting-rlusd-usat-onboarding-ops",
+        "surface": "EthenaTimelockController 1d delay — RLUSD & USAT collateral onboarding executed 16 Nov 2026 (docs: 7-day time-locks)",
+        "target_contract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+        "target_label": "EthenaTimelockController",
+        "transition": {
+          "block_number": 26426239,
+          "block_hash": "0x846a6b777883d8cc25316ad68a0eec518f11964f7f4d1a3a309c7e33a7dc6b88",
+          "block_time_utc": "2026-11-16T07:57:35Z",
+          "transaction": "0x2b870ce6d0e03567abfa3185a70c04553167db0532e86c9d2fd66b9b1a41bd71",
+          "change": "operations 0x1fe5e3e892708310bbfcf50efc03a1b8e21e0d0042035d7e8315e0cd5f26d85b and 0x0ca0fcc4856b87f3df9a74532bd60db58d1310c27c17e7d9bfa8a56846f57a90 executed (second at block 26426241, transaction 0x8610016b525022135d5cd197ccb8b452e616d9b71d148db061e3b03bf89034a3)",
+          "notified_by_pacta": false
+        },
+        "upstream_controller": null,
+        "upstream_kind": null,
+        "verification": "Read once on 2 December 2026 on two independent public RPC providers at the same finalized block (identical answers on every call); the documentation was read the same day. Not re-read by a second seat."
+      },
+      {
+        "base_eas_uid": null,
+        "block_hash": "0x0fb119705e7ebfb4d8015ca481fa310fdd13d93669eae1d6d2b430e6895dabae",
+        "block_number": 26541848,
+        "block_time_utc": "2026-12-02T10:30:47Z",
+        "caip2": "eip155:1",
+        "call_args": [],
+        "call_signature": "getThreshold()",
+        "category": "Canonical Bridge (sidechain checkpoints) (Ethereum)",
+        "chain": "ethereum",
+        "chain_id": 1,
+        "chain_label": "Ethereum",
+        "check_type": "eth_call",
+        "classification": "parameter_delta",
+        "controller_address": null,
+        "controller_kind": null,
+        "docs_url": "https://docs.polygon.technology/pos/reference/commit-chain-multisigs",
+        "documentation_comparison": "compared",
+        "documented_delay_seconds": null,
+        "documented_reference": "'4/8 Multisig 0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4' (docs.polygon.technology/pos/reference/commit-chain-multisigs, read on 2 December 2026)",
+        "eip1967_admin": null,
+        "eip1967_implementation": null,
+        "extra_calls": [
+          {
+            "to": "0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4",
+            "signature": "getOwners()(address[])"
+          }
+        ],
+        "family": "polygon",
+        "governance_url": null,
+        "id": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+        "is_eip1967_proxy": false,
+        "observed_delay_seconds": null,
+        "observed_delay_source": null,
+        "onchain_observed": "Polygon custom ChildERC20 mapping Safe 0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4 (Ethereum): getThreshold() = 4 of 12 owners; the multisig page lists it as a 4/8 Multisig. Read on 2 December 2026 at finalized Ethereum block 26,541,848 (two RPC providers, identical responses). At Sprint 30's pin #26,449,594 it was 4 of 13 owners (record polygon-bridge-mapping-safe-4of13-s30); a RemovedOwner event at block 26,534,626 (1 December 2026, 10:19:59 UTC; transaction 0x63b1d73b550321a629772a657bd54797aa4eab3d43eed310795cf878debc4894) removed owner 0x54DFA4B635E7eB98515fEBA81d360A3871739277, leaving 12; the threshold stayed 4.",
+        "paired_contract": null,
+        "paired_label": null,
+        "protocol": "Polygon Bridge",
+        "provenance": "rpc_pinned",
+        "read_at_utc": "2026-12-02T10:50:45Z",
+        "repro_calldata": "0xe75235b8",
+        "rpc_env_var": "$ETH_RPC_URL",
+        "safe_quorum": {
+          "threshold": 4,
+          "owners": 12
+        },
+        "selector_or_slot": "0xe75235b8",
+        "slug": "polygon-bridge",
+        "summary_short": "Polygon's token-mapping Safe is 4-of-12; the docs list it as 4/8",
+        "supersedes": "polygon-bridge-mapping-safe-4of13-s30",
+        "surface": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
+        "target_contract": "0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4",
+        "target_label": "Polygon commitchain token-mapping multisig",
+        "transition": {
+          "block_number": 26534626,
+          "block_hash": "0x75773cd1495e4fe3e0fe4f2cfc2374bd65828b054b33d8b3f967e18b71c5d77b",
+          "block_time_utc": "2026-12-01T10:19:59Z",
+          "transaction": "0x63b1d73b550321a629772a657bd54797aa4eab3d43eed310795cf878debc4894",
+          "change": "owner 0x54DFA4B635E7eB98515fEBA81d360A3871739277 removed (4 of 13 -> 4 of 12)",
+          "notified_by_pacta": false
+        },
+        "upstream_controller": null,
+        "upstream_kind": null,
+        "verification": "Read once on 2 December 2026 on two independent public RPC providers at the same finalized block (identical answers on every call); the documentation was read the same day. Not re-read by a second seat."
+      },
       {
         "base_eas_uid": null,
         "block_hash": "0x93da0de7de3d1f62351c99491aea6725942b0392fa8f4220b57abb45dc8ce821",

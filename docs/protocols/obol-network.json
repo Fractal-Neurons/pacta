@@ -1,0 +1,145 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Obol Network",
+ "slug": "obol-network",
+ "page": "https://pacta.wtf/protocols/obol-network/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26433001,
+ "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-17",
+ "readTimeUtc": "2026-11-17T06:33:59Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "obol-network-token-supply-cap-s24",
+ "finding": "OBOL minting has no enforced 500-million cap; minter authority is held by a 2-of-3 Safe (#26,433,001)",
+ "differences": [
+  {
+   "parameter": "OBOL supply: documented cap of 500M, no cap on-chain; a 2-of-3 Safe holds MINTER_ROLE",
+   "onChain": "ObolToken 0x0B010000b7624eb9B3DfBC279673C76E9D29D5F7 (Sourcify exact match): totalSupply() = 500000000000000103303500000 (500,000,000.0000001033035 OBOL);",
+   "documented": "docs.obol.org (token distribution; OBOL token): 'The total supply is capped at 500 million tokens.' / 'The official token contract address of the OBOL Token is 0x0B010000b7624eb9B3DfBC279673C76E9D29D5F7'",
+   "recordId": "obol-network-token-supply-cap-s24",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xCdBf527842Ab04Da548d33EB09d03DB831381Fb0",
+   "label": "Obol TimelockController"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xcB1622185A0c62A80494bEde05Ba95ef29Fbf85c",
+   "label": "ObolGovernor"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x4094C8D36e40795Ca25BFe9451f158D30614666A",
+   "label": "stOBOL WithdrawGate"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x0B010000b7624eb9B3DfBC279673C76E9D29D5F7",
+   "label": "ObolToken"
+  }
+ ],
+ "counts": {
+  "records": 4,
+  "currentRecords": 4,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 4,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "obol-network-governance-timelock-delay-s24",
+   "surface": "Obol TimelockController: 5-day on-chain delay (Token House governance paused in v1.11 docs)",
+   "status": "Observed",
+   "classification": "observed_uncompared",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26433001,
+   "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xCdBf527842Ab04Da548d33EB09d03DB831381Fb0",
+   "targetLabel": "Obol TimelockController",
+   "page": "https://pacta.wtf/protocols/obol-network/#obol-network-governance-timelock-delay-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  },
+  {
+   "recordId": "obol-network-governor-thresholds-s24",
+   "surface": "ObolGovernor: 30,000 OBOL proposal threshold, 0.84% quorum (Token House governance paused in v1.11 docs)",
+   "status": "Observed",
+   "classification": "observed_uncompared",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26433001,
+   "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xcB1622185A0c62A80494bEde05Ba95ef29Fbf85c",
+   "targetLabel": "ObolGovernor",
+   "page": "https://pacta.wtf/protocols/obol-network/#obol-network-governor-thresholds-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  },
+  {
+   "recordId": "obol-network-stobol-withdraw-delay-s24",
+   "surface": "stOBOL unstaking: no withdrawal delay (WithdrawGate delay 0)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26433001,
+   "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x4094C8D36e40795Ca25BFe9451f158D30614666A",
+   "targetLabel": "stOBOL WithdrawGate",
+   "page": "https://pacta.wtf/protocols/obol-network/#obol-network-stobol-withdraw-delay-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  },
+  {
+   "recordId": "obol-network-token-supply-cap-s24",
+   "surface": "OBOL supply: documented cap of 500M, no cap on-chain; a 2-of-3 Safe holds MINTER_ROLE",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26433001,
+   "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x0B010000b7624eb9B3DfBC279673C76E9D29D5F7",
+   "targetLabel": "ObolToken",
+   "page": "https://pacta.wtf/protocols/obol-network/#obol-network-token-supply-cap-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

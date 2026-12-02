@@ -898,6 +898,9 @@
   // a record of a protocol whose comparison does not establish a documented breach (index.json scorecard_status_overrides, from
   // tools/scorecard_corrections.json) shows the neutral status, never "Parameter delta"
   function recBadge(e) {
+    // a record a later reading supersedes (index.json superseded_records): its label ("Superseded" / "Closed on chain"), never its old class
+    var sup = DATA && DATA.superseded_records ? DATA.superseded_records[e.id] : null;
+    if (sup) return el("span", { "class": "badge plain", "data-superseded-by": String(sup.by || ""), text: String(sup.label || "Superseded") });
     var o = DATA && DATA.scorecard_status_overrides ? DATA.scorecard_status_overrides[e.id] : null;
     return o && (o.status === "unresolved" || o.status === "recent_change" || o.status === "docs_updated")
       ? el("span", { "class": "badge " + o.status, text: String(o.label || (o.status === "unresolved" ? "Unresolved" : "Changed recently")) })

@@ -1,0 +1,121 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Treehouse (TREE / tETH)",
+ "slug": "treehouse-tree-teth",
+ "page": "https://pacta.wtf/protocols/treehouse-tree-teth/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26440048,
+ "blockHash": "0x2c6e70ac6ce978ce5c457208ea6d953e60e92ebf2151578f46cbdd070baa54c6",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-18",
+ "readTimeUtc": "2026-11-18T06:08:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "treehouse-tree-teth-tree-blacklister-safe-s27",
+ "finding": "TREE transfer blacklisting: no enforced delay; TREE and tETH owner paths retain five-day timelocks (#26,440,048)",
+ "differences": [
+  {
+   "parameter": "TREE token: a 5-of-7 Safe can blacklist holders with no delay; docs state a 5-day timelock on every contract",
+   "onChain": "0 s (no delay)",
+   "documented": "5 d",
+   "recordId": "treehouse-tree-teth-tree-blacklister-safe-s27",
+   "classification": "parameter_delta",
+   "structured": true
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x2225DAbFfC7F862c99477381E971E8B1FDaB467e",
+   "label": "Treehouse TimelockController"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xD11c452fc99cF405034ee446803b6F6c1F6d5ED8",
+   "label": "Treehouse tETH"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x77146784315Ba81904d654466968e3a7c196d1f3",
+   "label": "TreehouseToken (TREE)"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "treehouse-tree-timelock-op-0x2f11",
+   "surface": "TREE UUPS owner = 5d TimelockController — queued Blacklistable upgrade",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26406106,
+   "blockHash": "0xcb24dfb0b8af01dff9550fbbf6eb589b30d29b9625f41af56c188ae10d086ecf",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T12:41:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x2225DAbFfC7F862c99477381E971E8B1FDaB467e",
+   "targetLabel": "Treehouse TimelockController",
+   "page": "https://pacta.wtf/protocols/treehouse-tree-teth/#treehouse-tree-timelock-op-0x2f11",
+   "sprint": 14,
+   "baseEasUid": "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
+  },
+  {
+   "recordId": "treehouse-teth-owner-5d-timelock-s16",
+   "surface": "tETH owner() = 5d TimelockController",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26407707,
+   "blockHash": "0x9030abf37638c14a5f9c145f298a0f4cd74b247a99f3dddd119b9c6b09f5dced",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T18:02:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xD11c452fc99cF405034ee446803b6F6c1F6d5ED8",
+   "targetLabel": "Treehouse tETH",
+   "page": "https://pacta.wtf/protocols/treehouse-tree-teth/#treehouse-teth-owner-5d-timelock-s16",
+   "sprint": 16,
+   "baseEasUid": "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58"
+  },
+  {
+   "recordId": "treehouse-tree-teth-tree-blacklister-safe-s27",
+   "surface": "TREE token: a 5-of-7 Safe can blacklist holders with no delay; docs state a 5-day timelock on every contract",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26440048,
+   "blockHash": "0x2c6e70ac6ce978ce5c457208ea6d953e60e92ebf2151578f46cbdd070baa54c6",
+   "readDate": "2026-11-18",
+   "readTimeUtc": "2026-11-18T06:08:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x77146784315Ba81904d654466968e3a7c196d1f3",
+   "targetLabel": "TreehouseToken (TREE)",
+   "page": "https://pacta.wtf/protocols/treehouse-tree-teth/#treehouse-tree-teth-tree-blacklister-safe-s27",
+   "sprint": 27,
+   "baseEasUid": "0x5c12867816bee7d00c13412cf7ec67c00b7d42f3020643ab2a2ca577a28de424"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

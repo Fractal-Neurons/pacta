@@ -1,0 +1,183 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Chainlink CCIP",
+ "slug": "chainlink-ccip",
+ "page": "https://pacta.wtf/protocols/chainlink-ccip/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26541944,
+ "blockHash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T11:03:09Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "chainlink-ccip-timelock-proposers-rpc-20261202",
+ "finding": "CCIP configuration owner: an RBACTimelock (Router, RMN proxy, TokenAdminRegistry, CCIPHome)",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
+   "label": "CCIP Router (Ethereum)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x0B047953451A207743fB62541B21199b95190602",
+   "label": "CCIP RMN (Ethereum)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
+   "label": "CCIP RBACTimelock (Ethereum)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xb22764f98dD05c789929716D677382Df22C05Cb6",
+   "label": "CCIP TokenAdminRegistry (Ethereum)"
+  }
+ ],
+ "counts": {
+  "records": 6,
+  "currentRecords": 5,
+  "supersededRecords": 1,
+  "baseEasAttestedRecords": 5,
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "chainlink-ccip-config-owner-rbac-timelock-s24",
+   "surface": "CCIP configuration owner: an RBACTimelock (Router, RMN proxy, TokenAdminRegistry, CCIPHome)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26433001,
+   "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x80226fc0Ee2b096224EeAc085Bb9a8cba1146f7D",
+   "targetLabel": "CCIP Router (Ethereum)",
+   "page": "https://pacta.wtf/protocols/chainlink-ccip/#chainlink-ccip-config-owner-rbac-timelock-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  },
+  {
+   "recordId": "chainlink-ccip-rmn-uncurse-owner-s24",
+   "surface": "RMN: uncurse is owner-only and the owner is an RBACTimelock; curse also by authorized callers",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26433001,
+   "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x0B047953451A207743fB62541B21199b95190602",
+   "targetLabel": "CCIP RMN (Ethereum)",
+   "page": "https://pacta.wtf/protocols/chainlink-ccip/#chainlink-ccip-rmn-uncurse-owner-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  },
+  {
+   "recordId": "chainlink-ccip-timelock-proposers-s24",
+   "surface": "Timelock proposers: a 6-of-12 Safe besides the ManyChainMultiSigs (docs: all proposals from an MCMS)",
+   "status": "Closed on chain",
+   "classification": "parameter_delta",
+   "current": false,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26433001,
+   "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
+   "targetLabel": "CCIP RBACTimelock (Ethereum)",
+   "page": "https://pacta.wtf/protocols/chainlink-ccip/#chainlink-ccip-timelock-proposers-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6",
+   "supersededBy": "chainlink-ccip-timelock-proposers-rpc-20261202",
+   "supersession": {
+    "reason": "closed_on_chain",
+    "label": "Closed on chain",
+    "readDate": "2026-12-02",
+    "changedAtBlock": 26508507,
+    "changedAt": "2026-11-27T19:01:35Z",
+    "notifiedByPacta": false,
+    "note": "The chain changed at block 26,508,507 (27 November 2026): the 6-of-12 Safe lost its proposer and canceller roles, so from that block every timelock proposal comes from a ManyChainMultiSig, as the documentation says. Pacta had not notified Chainlink of this record."
+   }
+  },
+  {
+   "recordId": "chainlink-ccip-timelock-proposers-rpc-20261202",
+   "surface": "Timelock proposers: the 2 ManyChainMultiSigs only, as the docs describe (the 6-of-12 Safe's proposer and canceller roles revoked at block #26,508,507)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26541944,
+   "blockHash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T11:03:09Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
+   "targetLabel": "CCIP RBACTimelock (Ethereum)",
+   "page": "https://pacta.wtf/protocols/chainlink-ccip/#chainlink-ccip-timelock-proposers-rpc-20261202",
+   "supersedes": "chainlink-ccip-timelock-proposers-s24"
+  },
+  {
+   "recordId": "chainlink-ccip-token-admin-registry-owner-s24",
+   "surface": "CCIP Directory addresses resolve on-chain; TokenAdminRegistry owned by the RBACTimelock",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26433001,
+   "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xb22764f98dD05c789929716D677382Df22C05Cb6",
+   "targetLabel": "CCIP TokenAdminRegistry (Ethereum)",
+   "page": "https://pacta.wtf/protocols/chainlink-ccip/#chainlink-ccip-token-admin-registry-owner-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  },
+  {
+   "recordId": "chainlink-ccip-rbactimelock-op-0x67cd-executed-s32",
+   "surface": "RBACTimelock operation 0x67cdd78a: scheduled and executed since #26,433,001",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26451608,
+   "blockHash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T20:45:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
+   "targetLabel": "CCIP RBACTimelock (Ethereum)",
+   "page": "https://pacta.wtf/protocols/chainlink-ccip/#chainlink-ccip-rbactimelock-op-0x67cd-executed-s32",
+   "sprint": 32,
+   "baseEasUid": "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

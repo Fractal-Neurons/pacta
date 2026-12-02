@@ -350,7 +350,9 @@ def protocol_facts(H, idx, sp, cards):
     """slug -> the facts the pages use, each with the record (or controller fact) and block it was read at."""
     out = {}
     for name, v in sp.items():
-        slug, es = v["slug"], v["entries"]
+        # 2 Dec 2026: every fact comes from the current records; a record a later reading supersedes (tools/scorecard_corrections.json
+        # supersededRecords) stays listed on its page and never decides a row here
+        slug, es = v["slug"], H.CORR.current(v["entries"])
         card = cards[slug]
         by_id = {e["id"]: e for e in es}
 

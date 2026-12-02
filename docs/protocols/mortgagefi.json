@@ -1,0 +1,62 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "MortgageFi",
+ "slug": "mortgagefi",
+ "page": "https://pacta.wtf/protocols/mortgagefi/",
+ "status": "Observed",
+ "statusKey": "observed",
+ "chain": "base",
+ "chains": [
+  "base"
+ ],
+ "pinnedBlock": 60576992,
+ "blockHash": "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-11-22",
+ "readTimeUtc": "2026-11-22T00:02:54Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "mortgagefi-control-plane",
+ "finding": "mortgagefi-earn-usdc-weth (mortgagefipoolusdcweth) · Non-Proxy Bytecode & Controller",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "base",
+   "address": "0x1bE87D273d47C3832Ab7853812E9A995A4DE9EEA",
+   "label": "mortgagefi-earn-usdc-weth (mortgagefipoolusdcweth)"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 0,
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "mortgagefi-control-plane",
+   "surface": "mortgagefi-earn-usdc-weth (mortgagefipoolusdcweth) · Non-Proxy Bytecode & Controller",
+   "status": "Observed",
+   "classification": "rpc_observed",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "base",
+   "pinnedBlock": 60576992,
+   "blockHash": "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30",
+   "readDate": "2026-11-22",
+   "readTimeUtc": "2026-11-22T00:02:54Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x1bE87D273d47C3832Ab7853812E9A995A4DE9EEA",
+   "targetLabel": "mortgagefi-earn-usdc-weth (mortgagefipoolusdcweth)",
+   "page": "https://pacta.wtf/protocols/mortgagefi/#mortgagefi-control-plane"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

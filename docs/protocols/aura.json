@@ -1,0 +1,64 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Aura",
+ "slug": "aura",
+ "page": "https://pacta.wtf/protocols/aura/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26455787,
+ "blockHash": "0x4fa7e0b166d674666a68121cfde1ecd9d61d03f101c4fe20f2081610e9f91316",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-20",
+ "readTimeUtc": "2026-11-20T10:43:35Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "aura-protocol-multisig-4-of-7-s36",
+ "finding": "AuraLocker owner = Protocol Multisig, 4-of-7 (docs: 4/7); 2 vetted keeper modules",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x3Fa73f1E5d8A792C80F426fc8F84FBF7Ce9bBCAC",
+   "label": "AuraLocker (vlAURA)"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "aura-protocol-multisig-4-of-7-s36",
+   "surface": "AuraLocker owner = Protocol Multisig, 4-of-7 (docs: 4/7); 2 vetted keeper modules",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26455787,
+   "blockHash": "0x4fa7e0b166d674666a68121cfde1ecd9d61d03f101c4fe20f2081610e9f91316",
+   "readDate": "2026-11-20",
+   "readTimeUtc": "2026-11-20T10:43:35Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x3Fa73f1E5d8A792C80F426fc8F84FBF7Ce9bBCAC",
+   "targetLabel": "AuraLocker (vlAURA)",
+   "page": "https://pacta.wtf/protocols/aura/#aura-protocol-multisig-4-of-7-s36",
+   "sprint": 36,
+   "baseEasUid": "0xe16008e972c9b16353100f32e3a2d4ae61152f26d34e600ca205723c77602edf"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

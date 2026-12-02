@@ -253,6 +253,13 @@ def _rpc_flag(e, pinned):
     return {"provenance": "rpc_pinned", "easAttested": False} if _rpc_pinned(e) and not pinned else {}
 
 
+def _sup_flag(e):
+    """2 Dec 2026: a record a later reading supersedes names that reading (tools/scorecard_corrections.json supersededRecords); its
+    classification then feeds no protocol classification, what-differs pair or badge."""
+    s = CORR.superseded_by(e["id"])
+    return {"supersededBy": s["by"]} if s else {}
+
+
 def _corrected_status(slug, pinned):
     """{"scorecardStatus": "unresolved" | "recent_change"} for a protocol tools/scorecard_corrections.json marks with a neutral
     status (unresolved: the comparison does not establish a documented breach; recent_change: observed within 48 hours of an
@@ -266,9 +273,10 @@ def _corrected_status(slug, pinned):
 
 def _protocol_item(name, v):
     es, first = v["entries"], v["entries"][0]
+    cur = CORR.current(es)   # the protocol's classification and what-differs come from the records no later reading supersedes
     pinned = v["pinned"]
     chain = first.get("chain", "ethereum")
-    classes = sorted({e["classification"] for e in es})
+    classes = sorted({e["classification"] for e in cur})
     if pinned:
         assert classes == ["rpc_observed"], (name, classes)
         ctrl, ctrl_kind = _addr(first.get("controller_address")), first.get("controller_kind")
@@ -300,11 +308,11 @@ def _protocol_item(name, v):
             **_corrected_status(v["slug"], pinned),
             "surfaces": [{"id": e["id"], "surface": e["surface"], "classification": CORR.surface_class(e),
                           "targetContract": _addr(e["target_contract"]), "targetLabel": e["target_label"], "chain": e.get("chain", "ethereum"),
-                          "blockNumber": int(e["block_number"]), **_rpc_flag(e, pinned)} for e in es],
+                          "blockNumber": int(e["block_number"]), **_rpc_flag(e, pinned), **_sup_flag(e)} for e in es],
             "pinnedBlock": max(int(e["block_number"]) for e in es),
             "relatedContracts": _related(es, {a.lower() for a in [primary, ctrl] + [e["target_contract"] for e in es] if isinstance(a, str)},
                                          v["slug"]),
-            "whatDiffers": CD.what_differs(es),
+            "whatDiffers": CD.what_differs(cur),
             "url": f"{BASE}/protocols/{v['slug']}/", "preflightArgs": {"chain": chain, "address": primary},
             **({"aliasAddresses": [_addr(a) for a in ADDRESS_ALIASES[v["slug"]]]} if v["slug"] in ADDRESS_ALIASES else {})}
 
@@ -407,6 +415,8 @@ BADGE_TITLE = "Pacta Control Plane"
 # v4.5.1 R3-01: Aligned is neutral (gray-700, white text 10.3:1), never safety-green; amber stays reserved for Parameter Delta
 BADGE_TIERS = {"aligned": ("Aligned · Base EAS", "#374151"), "parameter_delta": ("Delta", "#b45309"),
                "rpc_observed": ("Observed", "#475569"),
+               # 2 Dec 2026: an attested protocol whose current records all match, at least one RPC-pinned (not EAS-attested)
+               "aligned_rpc_pinned": ("Aligned · RPC-Pinned", "#374151"),
                # neutral slate tiers for a protocol whose comparison does not establish a documented breach
                # (tools/scorecard_corrections.json status "unresolved"): never the amber Parameter Delta, never Aligned
                "unresolved": ("Unresolved · Unverified Scope", "#475569"), "docs_updated": ("Docs Updated · Pending Re-Read", "#475569"),
@@ -425,7 +435,11 @@ def badge_tier(item):
         return "docs_updated"
     if item.get("scorecardStatus") == "unresolved":         # neutral: a documented breach is not established
         return "docs_updated" if item.get("scorecardStatusNote") else "unresolved"
-    return "aligned" if item.get("classification") == "aligned_baseline" else "parameter_delta"
+    if item.get("classification") != "aligned_baseline":
+        return "parameter_delta"
+    # Aligned on a current record that is RPC-pinned (not EAS-attested): never "Aligned · Base EAS"
+    rpc = any(s_.get("provenance") == "rpc_pinned" and not s_.get("supersededBy") for s_ in item.get("surfaces") or [])
+    return "aligned_rpc_pinned" if rpc else "aligned"
 
 
 def _num(x):
@@ -481,7 +495,8 @@ def protocols_json(sp, items):
         for e in v["entries"]:
             surf.append({"id": e["id"], "surface": e["surface"], "classification": CORR.surface_class(e), "targetContract": _addr(e["target_contract"]),
                          "targetLabel": e["target_label"], "chain": e.get("chain", "ethereum"), "blockNumber": int(e["block_number"]),
-                         "blockHash": e["block_hash"], "baseEasUid": e.get("base_eas_uid"), "sprint": e.get("sprint"), **_rpc_flag(e, v["pinned"])})
+                         "blockHash": e["block_hash"], "baseEasUid": e.get("base_eas_uid"), "sprint": e.get("sprint"), **_rpc_flag(e, v["pinned"]),
+                         **_sup_flag(e)})
         out.append({"slug": x["slug"], "name": name, "category": x["category"], "chain": x["chain"], "chainId": x["chainId"],
                     "url": x["url"], "evidenceBasis": x["evidenceBasis"], "easAttested": x["easAttested"],
                     "documentationComparison": x["documentationComparison"], "classification": x["classification"],

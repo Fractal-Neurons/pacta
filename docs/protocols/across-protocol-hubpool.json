@@ -1,0 +1,88 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Across Protocol (HubPool)",
+ "slug": "across-protocol-hubpool",
+ "page": "https://pacta.wtf/protocols/across-protocol-hubpool/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26429396,
+ "blockHash": "0x3fb83aa053c26ac6b98d634858da1b3c23bb65bae7a12f8f14d72d8273e16d71",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T18:30:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "across-protocol-hubpool-bond-045-abt-s22",
+ "finding": "Root-bundle proposals: only allow-listed ABT proposers",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xee1DC6BCF1Ee967a350e9aC6CaaAA236109002ea",
+   "label": "Across Bond Token (ABT)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xc186fA914353c44b2E33eBE05f21846F1048bEda",
+   "label": "AcrossHubPool"
+  }
+ ],
+ "counts": {
+  "records": 2,
+  "currentRecords": 2,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "across-protocol-hubpool-abt-proposer-allowlist-s22",
+   "surface": "Root-bundle proposals: only allow-listed ABT proposers",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26429396,
+   "blockHash": "0x3fb83aa053c26ac6b98d634858da1b3c23bb65bae7a12f8f14d72d8273e16d71",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T18:30:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xee1DC6BCF1Ee967a350e9aC6CaaAA236109002ea",
+   "targetLabel": "Across Bond Token (ABT)",
+   "page": "https://pacta.wtf/protocols/across-protocol-hubpool/#across-protocol-hubpool-abt-proposer-allowlist-s22",
+   "sprint": 22,
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  },
+  {
+   "recordId": "across-protocol-hubpool-bond-045-abt-s22",
+   "surface": "Root-bundle bond: 0.45 ABT",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26429396,
+   "blockHash": "0x3fb83aa053c26ac6b98d634858da1b3c23bb65bae7a12f8f14d72d8273e16d71",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T18:30:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xc186fA914353c44b2E33eBE05f21846F1048bEda",
+   "targetLabel": "AcrossHubPool",
+   "page": "https://pacta.wtf/protocols/across-protocol-hubpool/#across-protocol-hubpool-bond-045-abt-s22",
+   "sprint": 22,
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

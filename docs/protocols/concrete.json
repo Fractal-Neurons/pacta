@@ -1,0 +1,107 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Concrete",
+ "slug": "concrete",
+ "page": "https://pacta.wtf/protocols/concrete/",
+ "status": "Unresolved",
+ "statusKey": "unresolved",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26425374,
+ "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T05:04:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "concrete-vault-owner-safe-1of2-s20",
+ "finding": "ctDeltaWeETH: owner and manager roles share a 1-of-2 Safe; single-key full control or draining is not established (#26,425,374)",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xB9DC54c8261745CB97070CeFBE3D3d815aee8f20",
+   "label": "Concrete ctDeltaWeETH vault (Concrete Delta WeETH)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x8F5f1d40243b259cEB7aB44bA421Ff191bCD3381",
+   "label": "Concrete Delta WeETH owner multisig"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "concrete-vault-default-admin-unassigned-s20",
+   "surface": "Vault DEFAULT_ADMIN_ROLE: unassigned",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xB9DC54c8261745CB97070CeFBE3D3d815aee8f20",
+   "targetLabel": "Concrete ctDeltaWeETH vault (Concrete Delta WeETH)",
+   "page": "https://pacta.wtf/protocols/concrete/#concrete-vault-default-admin-unassigned-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "concrete-vault-owner-safe-1of2-s20",
+   "surface": "ctDeltaWeETH: owner, VAULT_MANAGER and factory-manager roles share a 1-of-2 Safe; single-key full control or draining is not established",
+   "status": "Unresolved",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x8F5f1d40243b259cEB7aB44bA421Ff191bCD3381",
+   "targetLabel": "Concrete Delta WeETH owner multisig",
+   "page": "https://pacta.wtf/protocols/concrete/#concrete-vault-owner-safe-1of2-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "concrete-vault-proxy-admin-factory-s20",
+   "surface": "Vault proxy admin: the factory",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xB9DC54c8261745CB97070CeFBE3D3d815aee8f20",
+   "targetLabel": "Concrete ctDeltaWeETH vault (Concrete Delta WeETH)",
+   "page": "https://pacta.wtf/protocols/concrete/#concrete-vault-proxy-admin-factory-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

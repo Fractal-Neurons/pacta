@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Curve Finance (crvUSD)",
+ "slug": "curve-finance-crvusd",
+ "page": "https://pacta.wtf/protocols/curve-finance-crvusd/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26403523,
+ "blockHash": "0xfc7beaa2338e8054577c0b101b641bc42afca2af39cb85d3fc13cbee32d4681a",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-13",
+ "readTimeUtc": "2026-11-13T04:02:59Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "curve-crvusd-factory-lending-owner-proxy",
+ "finding": "ControllerFactory Admin Proxy & EmergencyDAO Debt-Ceiling Guard",
+ "differences": [
+  {
+   "parameter": "ControllerFactory Admin Proxy & EmergencyDAO Debt-Ceiling Guard",
+   "onChain": "ControllerFactory (0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC) admin() = LendingOwnerProxy (0xeDA020b067872717901916a3B8C724C21f6080d1), where dao() = CurveOwnershipAgent (0x40907540d8a6C65c637785e8f8B742ae6b0b9968, Ara…",
+   "documented": "curvefi/docs docs/developer/crvusd/factory.md states 'Only its admin, the CurveOwnershipAgent, can call to add a market';",
+   "recordId": "curve-crvusd-factory-lending-owner-proxy",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC",
+   "label": "crvUSD ControllerFactory"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "curve-crvusd-factory-lending-owner-proxy",
+   "surface": "ControllerFactory Admin Proxy & EmergencyDAO Debt-Ceiling Guard",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26403523,
+   "blockHash": "0xfc7beaa2338e8054577c0b101b641bc42afca2af39cb85d3fc13cbee32d4681a",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T04:02:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xC9332fdCB1C491Dcc683bAe86Fe3cb70360738BC",
+   "targetLabel": "crvUSD ControllerFactory",
+   "page": "https://pacta.wtf/protocols/curve-finance-crvusd/#curve-crvusd-factory-lending-owner-proxy",
+   "sprint": 11,
+   "baseEasUid": "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

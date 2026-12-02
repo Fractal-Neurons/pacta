@@ -8,7 +8,9 @@ shows the token's receipt as proof of the Delta. An attested lead finding gets n
 UID). Checked here:
   - an INVENTED fixture (one protocol: an attested matched token record + a distinct, unattested RPC-pinned Delta at a later block,
     and the control with an attested Delta) through the build functions;
-  - the built catalog and data/wallet-multicall-catalog.json for Zama, the one such protocol;
+  - the built catalog and data/wallet-multicall-catalog.json for Zama and Polygon Bridge, the two such protocols (Polygon Bridge's
+    lead finding is RPC-pinned since the re-read of 2 December 2026: the 4-of-12 mapping Safe record supersedes the attested 4-of-13
+    one, and its attested matched record keeps its own block and UID);
   - the /request/ resolutions wrap each long address (and only addresses) inside its cell and never hide overflow;
   - a Sprint apply (apply_sprint28_attestation.publish_pinned, which Sprints 29-37 import) keeps the records_in_attested_protocols
     section and its summary count, on a temporary copy of rpc-pinned.json (the old behaviour fails build_site.load_pinned).
@@ -35,6 +37,8 @@ UID_TOKEN = "0x" + "a1" * 32           # invented
 UID_OTHER = "0x" + "b2" * 32           # invented
 ZAMA_RPC, ZAMA_TOKEN = "zama-operator-staking-upgradeable-rpc-20261201", "zama-token-not-upgradeable-s33"
 ZAMA_UID = "0x897aa17688d627e9d4fdd7a49c8f4c3a9d4b1943e24e03d7c744563895d9d03c"
+POLY_RPC, POLY_ATT = "polygon-bridge-mapping-safe-4of12-rpc-20261202", "polygon-bridge-safe-threshold-s26"
+POLY_UID = "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
 
 
 def j(*p):
@@ -115,13 +119,27 @@ class BuiltCatalog(unittest.TestCase):
         with_ev = sorted(s for s, p in self.wt["protocols"].items() if "gapEvidence" in p)
         rpc_lead = sorted(s for s, p in self.wt["protocols"].items()
                           if (((p.get("whatDiffers") or {}).get("changed") or [{}])[0].get("recordId")) in self.rec)
-        self.assertEqual(with_ev, ["zama"])
-        self.assertEqual(rpc_lead, ["zama"])
+        self.assertEqual(with_ev, ["polygon-bridge", "zama"])
+        self.assertEqual(rpc_lead, ["polygon-bridge", "zama"])
         flagged = sorted(c["recordId"] for p in self.wt["protocols"].values() for k in ("changed", "matched", "uncompared")
                          for c in (p.get("whatDiffers") or {}).get(k) or [] if c.get("provenance") == "rpc_pinned")
         self.assertEqual(flagged, sorted(r for r in self.rec if any(r == c.get("recordId") for p in self.wt["protocols"].values()
                                                                   for k in ("changed", "matched", "uncompared")
                                                                   for c in (p.get("whatDiffers") or {}).get(k) or [])))
+
+    def test_polygon_gap_evidence_is_the_rpc_record(self):
+        p = self.wt["protocols"]["polygon-bridge"]
+        rpc, att = self.rec[POLY_RPC], self.idx[POLY_ATT]
+        self.assertEqual((rpc["block_number"], rpc["base_eas_uid"], att["block_number"], att["base_eas_uid"]), (26541848, None, 26438867, POLY_UID))
+        self.assertEqual(p["gapEvidence"], {"recordId": POLY_RPC, "provenance": "rpc_pinned", "easAttested": False, "chain": "ethereum",
+                                            "blockNumber": 26541848, "baseEasUid": None,
+                                            "attestedRecord": {"recordId": POLY_ATT, "chain": "ethereum", "blockNumber": 26438867,
+                                                               "baseEasUid": POLY_UID}})
+        c0 = p["whatDiffers"]["changed"][0]
+        self.assertEqual((c0["recordId"], c0["provenance"], c0["easAttested"], c0["blockNumber"]), (POLY_RPC, "rpc_pinned", False, 26541848))
+        self.assertNotIn(POLY_UID, json.dumps({k: v for k, v in p["gapEvidence"].items() if k != "attestedRecord"}))
+        # the superseded attested 4-of-13 record is no finding of the wallet catalog
+        self.assertNotIn("polygon-bridge-mapping-safe-4of13-s30", json.dumps(p))
 
     def test_multicall_catalog_row_keeps_the_two_records_apart(self):
         rows = [r for ch in ("ethereum", "base") for r in self.cat[ch] if r["slug"] == "zama"]
@@ -131,7 +149,13 @@ class BuiltCatalog(unittest.TestCase):
         self.assertEqual((r["address"], r["grade"], r["easAttested"], r["pinnedBlock"], r["baseEasUids"]),
                          ("0xA12CC123ba206d4031D1c7f6223D1C2Ec249f4f3", "DELTA", True, 26452373, [ZAMA_UID]))
         self.assertEqual(r["gapEvidence"], self.wt["protocols"]["zama"]["gapEvidence"])
-        self.assertEqual(sorted(x["slug"] for ch in ("ethereum", "base") for x in self.cat[ch] if "gapEvidence" in x), ["zama"])
+        poly = [x for ch in ("ethereum", "base") for x in self.cat[ch] if x["slug"] == "polygon-bridge"]
+        self.assertEqual(len(poly), 4)
+        for x in poly:
+            self.assertEqual(x["grade"], "DELTA")
+            self.assertEqual(x["gapEvidence"], self.wt["protocols"]["polygon-bridge"]["gapEvidence"])
+        self.assertEqual(sorted({x["slug"] for ch in ("ethereum", "base") for x in self.cat[ch] if "gapEvidence" in x}), ["polygon-bridge", "zama"])
+        self.assertEqual(sum("gapEvidence" in x for ch in ("ethereum", "base") for x in self.cat[ch]), 5)
 
 
 class RequestEvidenceWrap(unittest.TestCase):
@@ -154,15 +178,15 @@ class RequestEvidenceWrap(unittest.TestCase):
         addr = re.compile(r"0x[0-9a-fA-F]{40}")
         with open(os.path.join(DOCS, "api", "v1", "request-resolutions.json"), encoding="utf-8") as fh:
             items = json.load(fh)["items"]
-        want = [a for it in items for k in ("action_taken", "verified_finding") for a in addr.findall(it[k])]
+        want = [a for it in items for k in ("action_taken", "finding") for a in addr.findall(it[k])]
         self.assertEqual(len(want), 8)
-        sec = page[page.index('id="verified-resolutions"'):page.index("</section>", page.index('id="verified-resolutions"'))]
+        sec = page[page.index('id="resolutions"'):page.index("</section>", page.index('id="resolutions"'))]
         # every address of the resolutions is printed once, inside its own span, in data order
         self.assertEqual(re.findall(r'<span class="rr-addr">(0x[0-9a-fA-F]{40})</span>', sec), want)
         self.assertEqual(addr.findall(re.sub(r'<span class="rr-addr">0x[0-9a-fA-F]{40}</span>', "", sec)), [])
         # the span adds no character: without its tags each text is the escaped JSON text
         for it in items:
-            for k in ("action_taken", "verified_finding"):
+            for k in ("action_taken", "finding"):
                 out = BS.rr_text(it[k])
                 self.assertEqual(out.replace('<span class="rr-addr">', "").replace("</span>", ""), BS.E(it[k]))
                 self.assertIn(out, sec)

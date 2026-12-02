@@ -1,0 +1,97 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Aerodrome Finance (Base)",
+ "slug": "aerodrome-finance-base",
+ "page": "https://pacta.wtf/protocols/aerodrome-finance-base/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "base",
+ "chains": [
+  "base"
+ ],
+ "pinnedBlock": 58203774,
+ "blockHash": "0x619b45ca763563ff11fc3246da1d039a7d0ab2780bedff6cb0428c9290a2cb10",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T12:12:10Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "aerodrome-finance-base-emergency-council-migration-s21",
+ "finding": "Voter emergency council and epoch governor: the AerodromeMigration contract",
+ "differences": [
+  {
+   "parameter": "Voter emergency council and epoch governor: the AerodromeMigration contract",
+   "onChain": "Voter 0x16613524e02ad97eDfeF371bC883F2F5d6C480A5: emergencyCouncil() = epochGovernor() = AerodromeMigration 0x22a2F7340a3fB4C7C389D91eE954766B12476721 (Sourcify match; MIGRATION_OPEN() = 1792620000), owned by Safe 0x422…",
+   "documented": "github.com/aerodrome-finance/contracts (README): 'EpochGovernor.sol A simple epoch-based governance contract used exclusively for adjusting emissions.' / SPECIFICATION.md: 'Managed NFTs can be deactivated, a process whi…'",
+   "recordId": "aerodrome-finance-base-emergency-council-migration-s21",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "base",
+   "address": "0x16613524e02ad97eDfeF371bC883F2F5d6C480A5",
+   "label": "AerodromeVoter"
+  },
+  {
+   "chain": "base",
+   "address": "0x420DD381b31aEf6683db6B902084cB0FFECe40Da",
+   "label": "AerodromePoolFactory"
+  }
+ ],
+ "counts": {
+  "records": 2,
+  "currentRecords": 2,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "aerodrome-finance-base-emergency-council-migration-s21",
+   "surface": "Voter emergency council and epoch governor: the AerodromeMigration contract",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58203774,
+   "blockHash": "0x619b45ca763563ff11fc3246da1d039a7d0ab2780bedff6cb0428c9290a2cb10",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T12:12:10Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x16613524e02ad97eDfeF371bC883F2F5d6C480A5",
+   "targetLabel": "AerodromeVoter",
+   "page": "https://pacta.wtf/protocols/aerodrome-finance-base/#aerodrome-finance-base-emergency-council-migration-s21",
+   "sprint": 21,
+   "baseEasUid": "0xaddd478e0a488405a28720e11fed8d1942853dbb36fc75bb5a0725b83a460ad6"
+  },
+  {
+   "recordId": "aerodrome-finance-base-poolfactory-max-fee-3pct-s21",
+   "surface": "Custom pool fee cap: 3%; pauser and fee manager: the 3-of-7 Safe",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58203774,
+   "blockHash": "0x619b45ca763563ff11fc3246da1d039a7d0ab2780bedff6cb0428c9290a2cb10",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T12:12:10Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x420DD381b31aEf6683db6B902084cB0FFECe40Da",
+   "targetLabel": "AerodromePoolFactory",
+   "page": "https://pacta.wtf/protocols/aerodrome-finance-base/#aerodrome-finance-base-poolfactory-max-fee-3pct-s21",
+   "sprint": 21,
+   "baseEasUid": "0xaddd478e0a488405a28720e11fed8d1942853dbb36fc75bb5a0725b83a460ad6"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

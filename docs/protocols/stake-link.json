@@ -1,0 +1,112 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "stake.link",
+ "slug": "stake-link",
+ "page": "https://pacta.wtf/protocols/stake-link/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26425374,
+ "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T05:04:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "stake-link-operator-strategy-fees-s20",
+ "finding": "GovernanceTimelock delay: 48 hours",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xb72d8F5213b3E52FAf13Aa074b03C4788e78349F",
+   "label": "stake.link GovernanceTimelock (owner of StakingPool, PriorityPool, WithdrawalPool)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xB351EC0FEaF4B99FdFD36b484d9EC90D0422493D",
+   "label": "stake.link Gnosis Safe (timelock proposer / canceller, treasury)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x4852e48215A4785eE99B640CACED5378Cc39D2A4",
+   "label": "stake.link OperatorVCS (Node Operator Pool strategy)"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "stake-link-governance-timelock-48h-s20",
+   "surface": "GovernanceTimelock delay: 48 hours",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xb72d8F5213b3E52FAf13Aa074b03C4788e78349F",
+   "targetLabel": "stake.link GovernanceTimelock (owner of StakingPool, PriorityPool, WithdrawalPool)",
+   "page": "https://pacta.wtf/protocols/stake-link/#stake-link-governance-timelock-48h-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "stake-link-multisig-6of8-s20",
+   "surface": "Gnosis Safe signer threshold: 6-of-8",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xB351EC0FEaF4B99FdFD36b484d9EC90D0422493D",
+   "targetLabel": "stake.link Gnosis Safe (timelock proposer / canceller, treasury)",
+   "page": "https://pacta.wtf/protocols/stake-link/#stake-link-multisig-6of8-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "stake-link-operator-strategy-fees-s20",
+   "surface": "Node Operator strategy fees: SDL stakers 15%, node operators 5%",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x4852e48215A4785eE99B640CACED5378Cc39D2A4",
+   "targetLabel": "stake.link OperatorVCS (Node Operator Pool strategy)",
+   "page": "https://pacta.wtf/protocols/stake-link/#stake-link-operator-strategy-fees-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

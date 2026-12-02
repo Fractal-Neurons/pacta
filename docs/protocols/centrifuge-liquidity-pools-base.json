@@ -1,0 +1,102 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Centrifuge V3 Root (Base)",
+ "slug": "centrifuge-liquidity-pools-base",
+ "page": "https://pacta.wtf/protocols/centrifuge-liquidity-pools-base/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "base",
+ "chains": [
+  "base"
+ ],
+ "pinnedBlock": 58534152,
+ "blockHash": "0x7b884f4d029427b5d15f71c50b128bd69ac7c6da6962ced946ca87b0b4e6e843",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-17",
+ "readTimeUtc": "2026-11-17T06:33:26Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "centrifuge-liquidity-pools-base-root-timelock-s24",
+ "finding": "OpsGuardian: not a ward of Root (no pause authority), run by the Ops Safe",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "base",
+   "address": "0x7Ed48C31f2fdC40d37407cBaBf0870B2b688368f",
+   "label": "Centrifuge Root (Base)"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 3,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "centrifuge-liquidity-pools-base-ops-guardian-s24",
+   "surface": "OpsGuardian: not a ward of Root (no pause authority), run by the Ops Safe",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58534152,
+   "blockHash": "0x7b884f4d029427b5d15f71c50b128bd69ac7c6da6962ced946ca87b0b4e6e843",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:26Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x7Ed48C31f2fdC40d37407cBaBf0870B2b688368f",
+   "targetLabel": "Centrifuge Root (Base)",
+   "page": "https://pacta.wtf/protocols/centrifuge-liquidity-pools-base/#centrifuge-liquidity-pools-base-ops-guardian-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  },
+  {
+   "recordId": "centrifuge-liquidity-pools-base-protocol-guardian-s24",
+   "surface": "ProtocolGuardian: a ward of Root, controlled by the Protocol Safe",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58534152,
+   "blockHash": "0x7b884f4d029427b5d15f71c50b128bd69ac7c6da6962ced946ca87b0b4e6e843",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:26Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x7Ed48C31f2fdC40d37407cBaBf0870B2b688368f",
+   "targetLabel": "Centrifuge Root (Base)",
+   "page": "https://pacta.wtf/protocols/centrifuge-liquidity-pools-base/#centrifuge-liquidity-pools-base-protocol-guardian-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  },
+  {
+   "recordId": "centrifuge-liquidity-pools-base-root-timelock-s24",
+   "surface": "Root timelock: 48 hours before a scheduled permission takes effect",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58534152,
+   "blockHash": "0x7b884f4d029427b5d15f71c50b128bd69ac7c6da6962ced946ca87b0b4e6e843",
+   "readDate": "2026-11-17",
+   "readTimeUtc": "2026-11-17T06:33:26Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x7Ed48C31f2fdC40d37407cBaBf0870B2b688368f",
+   "targetLabel": "Centrifuge Root (Base)",
+   "page": "https://pacta.wtf/protocols/centrifuge-liquidity-pools-base/#centrifuge-liquidity-pools-base-root-timelock-s24",
+   "sprint": 24,
+   "baseEasUid": "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

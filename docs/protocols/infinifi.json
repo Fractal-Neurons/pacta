@@ -1,0 +1,131 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "infiniFi",
+ "slug": "infinifi",
+ "page": "https://pacta.wtf/protocols/infinifi/",
+ "status": "Unresolved",
+ "statusKey": "unresolved",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26425374,
+ "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T05:04:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "infinifi-pause-role-admin-minor-roles-s20",
+ "finding": "PAUSE and UNPAUSE role administration: MINOR_ROLES_MANAGER at the retained pin (#26,425,374)",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x3D18480CC32B6AB3B833dCabD80E76CfD41c48a9",
+   "label": "infiniFi Long Timelock (GOVERNOR)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490",
+   "label": "InfiniFiCore role registry"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x80608f852D152024c0a2087b16939235fEc2400c",
+   "label": "infiniFi Team Multisig (timelock proposer)"
+  }
+ ],
+ "counts": {
+  "records": 4,
+  "currentRecords": 4,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 4,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "infinifi-long-timelock-7d-s20",
+   "surface": "Long governance timelock delay: 7 days (Short timelock: 1 day)",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x3D18480CC32B6AB3B833dCabD80E76CfD41c48a9",
+   "targetLabel": "infiniFi Long Timelock (GOVERNOR)",
+   "page": "https://pacta.wtf/protocols/infinifi/#infinifi-long-timelock-7d-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "infinifi-pause-role-admin-minor-roles-s20",
+   "surface": "PAUSE / UNPAUSE role admin: MINOR_ROLES_MANAGER, not GOVERNOR",
+   "status": "Unresolved",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490",
+   "targetLabel": "InfiniFiCore role registry",
+   "page": "https://pacta.wtf/protocols/infinifi/#infinifi-pause-role-admin-minor-roles-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "infinifi-team-multisig-4of7-s20",
+   "surface": "Team Multisig threshold: 4-of-7",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26425374,
+   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T05:04:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x80608f852D152024c0a2087b16939235fEc2400c",
+   "targetLabel": "infiniFi Team Multisig (timelock proposer)",
+   "page": "https://pacta.wtf/protocols/infinifi/#infinifi-team-multisig-4of7-s20",
+   "sprint": 20,
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+  },
+  {
+   "recordId": "infinifi-core-governance-token-roles-rotated-s30",
+   "surface": "InfiniFiCore GOVERNANCE_TOKEN_* roles: membership moved to a new holder since #26,425,374",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26449594,
+   "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T14:01:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490",
+   "targetLabel": "InfiniFiCore",
+   "page": "https://pacta.wtf/protocols/infinifi/#infinifi-core-governance-token-roles-rotated-s30",
+   "sprint": 30,
+   "baseEasUid": "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

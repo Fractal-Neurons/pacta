@@ -1,0 +1,88 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Pendle Finance V2",
+ "slug": "pendle-finance-v2",
+ "page": "https://pacta.wtf/protocols/pendle-finance-v2/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26422243,
+ "blockHash": "0xbbe80f9ef9966a9d04cea23db216847f8c8fcc8d66f87c215dc7f712f0743410",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-15",
+ "readTimeUtc": "2026-11-15T18:37:11Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "pendle-finance-v2-yt-interest-fee-5pct-s19",
+ "finding": "Market factory sends 80% of swap fees to the treasury, leaving 20% to LPs",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x6d247b1c044fA1E22e6B04fA9F71Baf99EB29A9f",
+   "label": "PendleMarketFactory (V7Upg)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x3E6EBa46AbC5ab18ED95F6667d8B2fd4020E4637",
+   "label": "PendleYieldContractFactory"
+  }
+ ],
+ "counts": {
+  "records": 2,
+  "currentRecords": 2,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "pendle-finance-v2-reserve-fee-80-lp-20-s19",
+   "surface": "Market factory sends 80% of swap fees to the treasury, leaving 20% to LPs",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26422243,
+   "blockHash": "0xbbe80f9ef9966a9d04cea23db216847f8c8fcc8d66f87c215dc7f712f0743410",
+   "readDate": "2026-11-15",
+   "readTimeUtc": "2026-11-15T18:37:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x6d247b1c044fA1E22e6B04fA9F71Baf99EB29A9f",
+   "targetLabel": "PendleMarketFactory (V7Upg)",
+   "page": "https://pacta.wtf/protocols/pendle-finance-v2/#pendle-finance-v2-reserve-fee-80-lp-20-s19",
+   "sprint": 19,
+   "baseEasUid": "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
+  },
+  {
+   "recordId": "pendle-finance-v2-yt-interest-fee-5pct-s19",
+   "surface": "Yield contract factory takes a 5% fee on YT yield",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26422243,
+   "blockHash": "0xbbe80f9ef9966a9d04cea23db216847f8c8fcc8d66f87c215dc7f712f0743410",
+   "readDate": "2026-11-15",
+   "readTimeUtc": "2026-11-15T18:37:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x3E6EBa46AbC5ab18ED95F6667d8B2fd4020E4637",
+   "targetLabel": "PendleYieldContractFactory",
+   "page": "https://pacta.wtf/protocols/pendle-finance-v2/#pendle-finance-v2-yt-interest-fee-5pct-s19",
+   "sprint": 19,
+   "baseEasUid": "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

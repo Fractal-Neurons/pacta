@@ -1,0 +1,145 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Beefy Finance (Base)",
+ "slug": "beefy-finance-base",
+ "page": "https://pacta.wtf/protocols/beefy-finance-base/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "base",
+ "chains": [
+  "base"
+ ],
+ "pinnedBlock": 58315414,
+ "blockHash": "0x5092b494a9f8555faecfaa0f49202536e0edcf26f2bdc6e25a563442258119cd",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-16",
+ "readTimeUtc": "2026-11-16T18:24:18Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "beefy-finance-base-vault-owner-timelock-zero-delay-s22",
+ "finding": "Base vault-owner timelock: zero delay; strategy-owner changes retain six hours (#58,315,414)",
+ "differences": [
+  {
+   "parameter": "Vault owner timelock: no delay (0 seconds)",
+   "onChain": "0 s (no delay)",
+   "documented": "6 h",
+   "recordId": "beefy-finance-base-vault-owner-timelock-zero-delay-s22",
+   "classification": "parameter_delta",
+   "structured": true
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "base",
+   "address": "0xfc69704cC3cAac545cC7577009Ea4AA04F1a61Eb",
+   "label": "BeefyFeeConfig_Base"
+  },
+  {
+   "chain": "base",
+   "address": "0x3B60F7f25b09E71356cdFFC6475c222A466a2AC9",
+   "label": "BeefyStrategyOwnerTimelock_Base"
+  },
+  {
+   "chain": "base",
+   "address": "0x09D19184F46A32213DF06b981122e06882B61309",
+   "label": "BeefyVaultOwnerTimelock_Base"
+  },
+  {
+   "chain": "base",
+   "address": "0x03f6AFbcbf398E2362c93DDC846619f1b1b860d2",
+   "label": "Beefy CLM strategy cowAeroBaseUSDC-VVV"
+  }
+ ],
+ "counts": {
+  "records": 4,
+  "currentRecords": 4,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 4,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "beefy-finance-base-fee-config-owner-dev-multisig-s22",
+   "surface": "BeefyFeeConfig owner: the 3-of-6 dev multisig",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58315414,
+   "blockHash": "0x5092b494a9f8555faecfaa0f49202536e0edcf26f2bdc6e25a563442258119cd",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T18:24:18Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xfc69704cC3cAac545cC7577009Ea4AA04F1a61Eb",
+   "targetLabel": "BeefyFeeConfig_Base",
+   "page": "https://pacta.wtf/protocols/beefy-finance-base/#beefy-finance-base-fee-config-owner-dev-multisig-s22",
+   "sprint": 22,
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  },
+  {
+   "recordId": "beefy-finance-base-strategy-owner-timelock-6h-s22",
+   "surface": "Strategy owner and upgrades: 6-hour timelock",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58315414,
+   "blockHash": "0x5092b494a9f8555faecfaa0f49202536e0edcf26f2bdc6e25a563442258119cd",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T18:24:18Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x3B60F7f25b09E71356cdFFC6475c222A466a2AC9",
+   "targetLabel": "BeefyStrategyOwnerTimelock_Base",
+   "page": "https://pacta.wtf/protocols/beefy-finance-base/#beefy-finance-base-strategy-owner-timelock-6h-s22",
+   "sprint": 22,
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  },
+  {
+   "recordId": "beefy-finance-base-vault-owner-timelock-zero-delay-s22",
+   "surface": "Vault owner timelock: no delay (0 seconds)",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58315414,
+   "blockHash": "0x5092b494a9f8555faecfaa0f49202536e0edcf26f2bdc6e25a563442258119cd",
+   "readDate": "2026-11-16",
+   "readTimeUtc": "2026-11-16T18:24:18Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x09D19184F46A32213DF06b981122e06882B61309",
+   "targetLabel": "BeefyVaultOwnerTimelock_Base",
+   "page": "https://pacta.wtf/protocols/beefy-finance-base/#beefy-finance-base-vault-owner-timelock-zero-delay-s22",
+   "sprint": 22,
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  },
+  {
+   "recordId": "beefy-finance-base-clm-deviation-executed-s26",
+   "surface": "CLM USDC-VVV strategy: the queued setDeviation(25) executed through the 6-hour timelock",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 58885628,
+   "blockHash": "0x732b5472c93d5c4bf65f39440097e2b0143d5875cfec028646f7f06123a20094",
+   "readDate": "2026-11-18",
+   "readTimeUtc": "2026-11-18T02:05:01Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x03f6AFbcbf398E2362c93DDC846619f1b1b860d2",
+   "targetLabel": "Beefy CLM strategy cowAeroBaseUSDC-VVV",
+   "page": "https://pacta.wtf/protocols/beefy-finance-base/#beefy-finance-base-clm-deviation-executed-s26",
+   "sprint": 26,
+   "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

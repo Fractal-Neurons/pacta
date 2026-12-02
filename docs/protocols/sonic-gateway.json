@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Sonic Gateway",
+ "slug": "sonic-gateway",
+ "page": "https://pacta.wtf/protocols/sonic-gateway/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26450616,
+ "blockHash": "0xd2df7ccb74a6772b51a5597c8f144f5cfae362efeabf193ecfc7c80f8ff37c35",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-19",
+ "readTimeUtc": "2026-11-19T17:26:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "sonic-gateway-fail-safe-200-days-s31",
+ "finding": "Fail-safe recovery: bridge declared dead after 200 days offline (docs: 14 days, immutable)",
+ "differences": [
+  {
+   "parameter": "Fail-safe recovery: bridge declared dead after 200 days offline (docs: 14 days, immutable)",
+   "onChain": "Sonic Gateway TokenDeposit 0xa1E2481a9CD0Cb0447EeB1cbc26F1b3fff3bec20 (Ethereum): UUPS proxy, implementation 0xAdE2eF0101278fe11490F2EE2aaD7915a094ADe9.",
+   "documented": "'In the highly unlikely event that the Gateway or the Sonic chain is down for 14 consecutive days, users are able to reclaim their bridged assets on Ethereum.' (docs.soniclabs.com/llms-full.txt)",
+   "recordId": "sonic-gateway-fail-safe-200-days-s31",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xa1E2481a9CD0Cb0447EeB1cbc26F1b3fff3bec20",
+   "label": "Sonic Gateway TokenDeposit (Ethereum)"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "sonic-gateway-fail-safe-200-days-s31",
+   "surface": "Fail-safe recovery: bridge declared dead after 200 days offline (docs: 14 days, immutable)",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26450616,
+   "blockHash": "0xd2df7ccb74a6772b51a5597c8f144f5cfae362efeabf193ecfc7c80f8ff37c35",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T17:26:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xa1E2481a9CD0Cb0447EeB1cbc26F1b3fff3bec20",
+   "targetLabel": "Sonic Gateway TokenDeposit (Ethereum)",
+   "page": "https://pacta.wtf/protocols/sonic-gateway/#sonic-gateway-fail-safe-200-days-s31",
+   "sprint": 31,
+   "baseEasUid": "0x63d29eafa88f7e52cc6a596668ae3f03c8132704108794092dc25710fa8bde77"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

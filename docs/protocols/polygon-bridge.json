@@ -1,0 +1,157 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Polygon Bridge",
+ "slug": "polygon-bridge",
+ "page": "https://pacta.wtf/protocols/polygon-bridge/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26541848,
+ "blockHash": "0x0fb119705e7ebfb4d8015ca481fa310fdd13d93669eae1d6d2b430e6895dabae",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T10:50:45Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+ "finding": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
+ "differences": [
+  {
+   "parameter": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
+   "onChain": "Polygon custom ChildERC20 mapping Safe 0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4 (Ethereum): getThreshold() = 4 of 12 owners;",
+   "documented": "'4/8 Multisig 0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4' (docs.polygon.technology/pos/reference/commit-chain-multisigs, read on 2 December 2026)",
+   "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": false
+  },
+  {
+   "parameter": "RootChainManager + predicates: upgrades via a 0 s timelock run by the 5-of-9 Safe",
+   "onChain": "Polygon RootChainManagerProxy 0xA0c68C638235ee32657e8f720a23ceC1bFc77C77, ERC20PredicateProxy 0x40ec5B33f54e0E8A33A975908C5BA1c14e5BbbDf and EtherPredicateProxy 0x8484Ef722627bf18ca5Ae6BcF031c23E6e922B30 (Ethereum): pro…",
+   "documented": "'The existing multisigs do not have the capability to censor transactions, including bridge transactions.' (docs.polygon.technology/pos/reference/commit-chain-multisigs)",
+   "recordId": "polygon-bridge-rootchainmanager-zero-delay-upgrade-s30",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xFa7D2a996aC6350f4b56C043112Da0366a59b74c",
+   "label": "Polygon Bridge Safe"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4",
+   "label": "Polygon commitchain token-mapping multisig"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xA0c68C638235ee32657e8f720a23ceC1bFc77C77",
+   "label": "Polygon RootChainManagerProxy"
+  }
+ ],
+ "counts": {
+  "records": 4,
+  "currentRecords": 3,
+  "supersededRecords": 1,
+  "baseEasAttestedRecords": 3,
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 2
+ },
+ "findings": [
+  {
+   "recordId": "polygon-bridge-safe-threshold-s26",
+   "surface": "Polygon Bridge multisig: 5-of-9 Safe, as documented",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26438867,
+   "blockHash": "0x6c477521320837df8611249a255cb7142052874937cddb9fe568f685763458ff",
+   "readDate": "2026-11-18",
+   "readTimeUtc": "2026-11-18T02:11:35Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xFa7D2a996aC6350f4b56C043112Da0366a59b74c",
+   "targetLabel": "Polygon Bridge Safe",
+   "page": "https://pacta.wtf/protocols/polygon-bridge/#polygon-bridge-safe-threshold-s26",
+   "sprint": 26,
+   "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
+  },
+  {
+   "recordId": "polygon-bridge-mapping-safe-4of13-s30",
+   "surface": "Custom ChildERC20 mapping Safe: 4-of-13 (docs: 4/8)",
+   "status": "Superseded",
+   "classification": "parameter_delta",
+   "current": false,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26449594,
+   "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T14:01:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4",
+   "targetLabel": "Polygon commitchain token-mapping multisig",
+   "page": "https://pacta.wtf/protocols/polygon-bridge/#polygon-bridge-mapping-safe-4of13-s30",
+   "sprint": 30,
+   "baseEasUid": "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
+   "supersededBy": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": 26534626,
+    "changedAt": "2026-12-01T10:19:59Z",
+    "notifiedByPacta": false,
+    "note": "The chain changed at block 26,534,626 (1 December 2026): the mapping Safe went from 4 of 13 to 4 of 12 owners; the documentation still lists a 4/8 Multisig."
+   }
+  },
+  {
+   "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+   "surface": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26541848,
+   "blockHash": "0x0fb119705e7ebfb4d8015ca481fa310fdd13d93669eae1d6d2b430e6895dabae",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T10:50:45Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4",
+   "targetLabel": "Polygon commitchain token-mapping multisig",
+   "page": "https://pacta.wtf/protocols/polygon-bridge/#polygon-bridge-mapping-safe-4of12-rpc-20261202",
+   "supersedes": "polygon-bridge-mapping-safe-4of13-s30"
+  },
+  {
+   "recordId": "polygon-bridge-rootchainmanager-zero-delay-upgrade-s30",
+   "surface": "RootChainManager + predicates: upgrades via a 0 s timelock run by the 5-of-9 Safe",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26449594,
+   "blockHash": "0xbe263d5b378dcb7c3c4e18bd8e388f0cb2dab1adacd83de2be58c9408b377287",
+   "readDate": "2026-11-19",
+   "readTimeUtc": "2026-11-19T14:01:59Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xA0c68C638235ee32657e8f720a23ceC1bFc77C77",
+   "targetLabel": "Polygon RootChainManagerProxy",
+   "page": "https://pacta.wtf/protocols/polygon-bridge/#polygon-bridge-rootchainmanager-zero-delay-upgrade-s30",
+   "sprint": 30,
+   "baseEasUid": "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

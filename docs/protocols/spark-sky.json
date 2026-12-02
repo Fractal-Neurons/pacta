@@ -1,0 +1,89 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Spark / Sky",
+ "slug": "spark-sky",
+ "page": "https://pacta.wtf/protocols/spark-sky/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "base",
+ "chains": [
+  "base",
+  "ethereum"
+ ],
+ "pinnedBlock": 59903224,
+ "blockHash": "0xaa2914dfd5a622683bab79cf60de172e5d03b3c572aa19dc567689173d59bbd3",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-20",
+ "readTimeUtc": "2026-11-20T10:37:00Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "spark-susdc-base-uups-as-documented-s36",
+ "finding": "Sampled PoolAddressesProvider Owner & GSM Delay",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xbE286431454714F511008713973d3B053A2d38f3",
+   "label": "GSM_PAUSE_PROXY"
+  },
+  {
+   "chain": "base",
+   "address": "0x3128a0F7f0ea68E7B7c9B00AFa7E41045828e858",
+   "label": "Spark USDC Vault (sUSDC, Base)"
+  }
+ ],
+ "counts": {
+  "records": 2,
+  "currentRecords": 2,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "spark-sky-gsm-pause-delay",
+   "surface": "Sampled PoolAddressesProvider Owner & GSM Delay",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26401638,
+   "blockHash": "0xe62ad2969617ad07c23bec298c3d5e197ea7c3084f7f66c90d2eb51d04c6273e",
+   "readDate": "2026-11-12",
+   "readTimeUtc": "2026-11-12T21:45:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xbE286431454714F511008713973d3B053A2d38f3",
+   "targetLabel": "GSM_PAUSE_PROXY",
+   "page": "https://pacta.wtf/protocols/spark-sky/#spark-sky-gsm-pause-delay",
+   "sprint": 7,
+   "baseEasUid": "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779"
+  },
+  {
+   "recordId": "spark-susdc-base-uups-as-documented-s36",
+   "surface": "Base sUSDC: ERC-1967 UUPS proxy (UsdcVaultL2, upgrades by wards), as documented",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "base",
+   "pinnedBlock": 59903224,
+   "blockHash": "0xaa2914dfd5a622683bab79cf60de172e5d03b3c572aa19dc567689173d59bbd3",
+   "readDate": "2026-11-20",
+   "readTimeUtc": "2026-11-20T10:37:00Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x3128a0F7f0ea68E7B7c9B00AFa7E41045828e858",
+   "targetLabel": "Spark USDC Vault (sUSDC, Base)",
+   "page": "https://pacta.wtf/protocols/spark-sky/#spark-susdc-base-uups-as-documented-s36",
+   "sprint": 36,
+   "baseEasUid": "0xe16008e972c9b16353100f32e3a2d4ae61152f26d34e600ca205723c77602edf"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

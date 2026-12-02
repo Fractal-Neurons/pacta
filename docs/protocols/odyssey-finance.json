@@ -1,0 +1,64 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Odyssey Finance",
+ "slug": "odyssey-finance",
+ "page": "https://pacta.wtf/protocols/odyssey-finance/",
+ "status": "Unresolved",
+ "statusKey": "unresolved",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26458556,
+ "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-20",
+ "readTimeUtc": "2026-11-20T20:00:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+ "finding": "Six Ethereum ProxyAdmins share a 2-of-4 owner Safe; current governor documentation unverified (#26,458,556)",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D",
+   "label": "PositionRegistry ProxyAdmin (Ethereum)"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+   "surface": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base)",
+   "status": "Unresolved",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26458556,
+   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "readDate": "2026-11-20",
+   "readTimeUtc": "2026-11-20T20:00:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D",
+   "targetLabel": "PositionRegistry ProxyAdmin (Ethereum)",
+   "page": "https://pacta.wtf/protocols/odyssey-finance/#odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+   "sprint": 37,
+   "baseEasUid": "0xa20a0fa97ac80abb3d3f9d4de615018ff3a07f42eb4f124375dc26a216f896a5"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Mellow Protocol / Lido Earn",
+ "slug": "mellow-protocol-lido-earn",
+ "page": "https://pacta.wtf/protocols/mellow-protocol-lido-earn/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26401312,
+ "blockHash": "0x95866ea3ef8f9a0567ce000bc8075f6dc5fb0f1e80cb4e9999ae624a2f0dc109",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-12",
+ "readTimeUtc": "2026-11-12T20:39:47Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "mellow-lido-earn-curator-quorum",
+ "finding": "Curator Safe Quorum & Lazy Admin Signer Overlap",
+ "differences": [
+  {
+   "parameter": "Curator Safe Quorum & Lazy Admin Signer Overlap",
+   "onChain": "getThreshold() = 3, getOwners().length = 5 (3-of-5 Gnosis Safe);",
+   "documented": "lidofinance/docs (earn/deployment-contracts.md line 199) lists 3/6 multisig;",
+   "recordId": "mellow-lido-earn-curator-quorum",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xe5abcc40196174Ae0d12153dE286F0D8E401769d",
+   "label": "Mellow Curator Safe"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "mellow-lido-earn-curator-quorum",
+   "surface": "Curator Safe Quorum & Lazy Admin Signer Overlap",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26401312,
+   "blockHash": "0x95866ea3ef8f9a0567ce000bc8075f6dc5fb0f1e80cb4e9999ae624a2f0dc109",
+   "readDate": "2026-11-12",
+   "readTimeUtc": "2026-11-12T20:39:47Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xe5abcc40196174Ae0d12153dE286F0D8E401769d",
+   "targetLabel": "Mellow Curator Safe",
+   "page": "https://pacta.wtf/protocols/mellow-protocol-lido-earn/#mellow-lido-earn-curator-quorum",
+   "sprint": 4,
+   "baseEasUid": "0xa26f81b0e68248c7f286527286b3d2e6b299502d53f4dfbc4397df7d22262986"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

@@ -2014,14 +2014,14 @@
       "symbol_hint": "CCIP",
       "slug": "chainlink-ccip",
       "protocolName": "Chainlink CCIP",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
         "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
       ],
-      "summary_short": "Docs: only the MCMS proposes \u00b7 chain: a 6-of-12 Safe can also propose",
+      "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
       "url": "https://pacta.wtf/protocols/chainlink-ccip/",
       "source": "lookup_primary"
     },
@@ -2030,14 +2030,14 @@
       "symbol_hint": "CCIP",
       "slug": "chainlink-ccip",
       "protocolName": "Chainlink CCIP",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
         "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
       ],
-      "summary_short": "Docs: only the MCMS proposes \u00b7 chain: a 6-of-12 Safe can also propose",
+      "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
       "url": "https://pacta.wtf/protocols/chainlink-ccip/",
       "source": "lookup_related"
     },
@@ -2046,14 +2046,14 @@
       "symbol_hint": "CCIP",
       "slug": "chainlink-ccip",
       "protocolName": "Chainlink CCIP",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
         "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
       ],
-      "summary_short": "Docs: only the MCMS proposes \u00b7 chain: a 6-of-12 Safe can also propose",
+      "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
       "url": "https://pacta.wtf/protocols/chainlink-ccip/",
       "source": "lookup_related"
     },
@@ -2062,14 +2062,14 @@
       "symbol_hint": "CCIP",
       "slug": "chainlink-ccip",
       "protocolName": "Chainlink CCIP",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
         "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
       ],
-      "summary_short": "Docs: only the MCMS proposes \u00b7 chain: a 6-of-12 Safe can also propose",
+      "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
       "url": "https://pacta.wtf/protocols/chainlink-ccip/",
       "source": "lookup_related"
     },
@@ -2078,14 +2078,14 @@
       "symbol_hint": "CCIP",
       "slug": "chainlink-ccip",
       "protocolName": "Chainlink CCIP",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
         "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
       ],
-      "summary_short": "Docs: only the MCMS proposes \u00b7 chain: a 6-of-12 Safe can also propose",
+      "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
       "url": "https://pacta.wtf/protocols/chainlink-ccip/",
       "source": "lookup_related"
     },
@@ -2094,14 +2094,14 @@
       "symbol_hint": "CCIP",
       "slug": "chainlink-ccip",
       "protocolName": "Chainlink CCIP",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
         "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
       ],
-      "summary_short": "Docs: only the MCMS proposes \u00b7 chain: a 6-of-12 Safe can also propose",
+      "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
       "url": "https://pacta.wtf/protocols/chainlink-ccip/",
       "source": "lookup_related"
     },
@@ -2110,14 +2110,14 @@
       "symbol_hint": "CCIP",
       "slug": "chainlink-ccip",
       "protocolName": "Chainlink CCIP",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
         "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
       ],
-      "summary_short": "Docs: only the MCMS proposes \u00b7 chain: a 6-of-12 Safe can also propose",
+      "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
       "url": "https://pacta.wtf/protocols/chainlink-ccip/",
       "source": "lookup_related"
     },
@@ -2126,14 +2126,14 @@
       "symbol_hint": "CCIP",
       "slug": "chainlink-ccip",
       "protocolName": "Chainlink CCIP",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
         "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
       ],
-      "summary_short": "Docs: only the MCMS proposes \u00b7 chain: a 6-of-12 Safe can also propose",
+      "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
       "url": "https://pacta.wtf/protocols/chainlink-ccip/",
       "source": "lookup_related"
     },
@@ -2142,14 +2142,14 @@
       "symbol_hint": "CCIP",
       "slug": "chainlink-ccip",
       "protocolName": "Chainlink CCIP",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
         "0x61c2970c176b85ab604e6b565c5f050a7176b62e725d449e8d27d700365283d6"
       ],
-      "summary_short": "Docs: only the MCMS proposes \u00b7 chain: a 6-of-12 Safe can also propose",
+      "summary_short": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
       "url": "https://pacta.wtf/protocols/chainlink-ccip/",
       "source": "lookup_related"
     },
@@ -8026,6 +8026,20 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
       ],
+      "gapEvidence": {
+        "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+        "provenance": "rpc_pinned",
+        "easAttested": false,
+        "chain": "ethereum",
+        "blockNumber": 26541848,
+        "baseEasUid": null,
+        "attestedRecord": {
+          "recordId": "polygon-bridge-safe-threshold-s26",
+          "chain": "ethereum",
+          "blockNumber": 26438867,
+          "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
+        }
+      },
       "summary_short": "Polygon's 5-of-9 Safe can upgrade the bridge with no delay; docs say it cannot censor",
       "url": "https://pacta.wtf/protocols/polygon-bridge/",
       "source": "lookup_primary"
@@ -8042,6 +8056,20 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
       ],
+      "gapEvidence": {
+        "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+        "provenance": "rpc_pinned",
+        "easAttested": false,
+        "chain": "ethereum",
+        "blockNumber": 26541848,
+        "baseEasUid": null,
+        "attestedRecord": {
+          "recordId": "polygon-bridge-safe-threshold-s26",
+          "chain": "ethereum",
+          "blockNumber": 26438867,
+          "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
+        }
+      },
       "summary_short": "Polygon's 5-of-9 Safe can upgrade the bridge with no delay; docs say it cannot censor",
       "url": "https://pacta.wtf/protocols/polygon-bridge/",
       "source": "lookup_related"
@@ -8058,6 +8086,20 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
       ],
+      "gapEvidence": {
+        "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+        "provenance": "rpc_pinned",
+        "easAttested": false,
+        "chain": "ethereum",
+        "blockNumber": 26541848,
+        "baseEasUid": null,
+        "attestedRecord": {
+          "recordId": "polygon-bridge-safe-threshold-s26",
+          "chain": "ethereum",
+          "blockNumber": 26438867,
+          "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
+        }
+      },
       "summary_short": "Polygon's 5-of-9 Safe can upgrade the bridge with no delay; docs say it cannot censor",
       "url": "https://pacta.wtf/protocols/polygon-bridge/",
       "source": "lookup_related"
@@ -8074,6 +8116,20 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
       ],
+      "gapEvidence": {
+        "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+        "provenance": "rpc_pinned",
+        "easAttested": false,
+        "chain": "ethereum",
+        "blockNumber": 26541848,
+        "baseEasUid": null,
+        "attestedRecord": {
+          "recordId": "polygon-bridge-safe-threshold-s26",
+          "chain": "ethereum",
+          "blockNumber": 26438867,
+          "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
+        }
+      },
       "summary_short": "Polygon's 5-of-9 Safe can upgrade the bridge with no delay; docs say it cannot censor",
       "url": "https://pacta.wtf/protocols/polygon-bridge/",
       "source": "lookup_related"

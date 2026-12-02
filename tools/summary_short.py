@@ -70,7 +70,7 @@ SUMMARY = {
     "cap": "Access-control admin is a Timelock, not the multisig the docs name",
     "cbridge": "3 cBridge governance keys can replace the pool signers after 7 days; docs: 2/3 stake",
     "centrifuge-liquidity-pools-base": "OpsGuardian has no pause authority over Root, as documented",
-    "chainlink-ccip": "Docs: only the MCMS proposes · chain: a 6-of-12 Safe can also propose",
+    "chainlink-ccip": "Only the two MCMS contracts propose timelock changes (chain read 2 Dec 2026)",
     "chamber-vaults": "Upgradeable proxy controlled by a 3-of-5 Safe; docs not assessed",
     "cian-yield-layer": "CIAN's stETH vault settings change via a Safe directly; the docs say they are time-locked",
     "circle-gateway": "One key can pause Gateway withdrawals, another can upgrade it; docs say trustless",

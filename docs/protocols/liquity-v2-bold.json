@@ -1,0 +1,64 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Liquity V2 (BOLD)",
+ "slug": "liquity-v2-bold",
+ "page": "https://pacta.wtf/protocols/liquity-v2-bold/",
+ "status": "Aligned",
+ "statusKey": "aligned",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26401540,
+ "blockHash": "0x49324aaf84b0ffd4e21026c5345272788bff377f0f86fcdb74280cdfc32a9641",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-12",
+ "readTimeUtc": "2026-11-12T21:25:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "liquity-v2-bold-immutability",
+ "finding": "Sampled Owner & EIP-1967 Slot Alignment",
+ "differences": [],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+   "label": "BOLD Token"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "liquity-v2-bold-immutability",
+   "surface": "Sampled Owner & EIP-1967 Slot Alignment",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26401540,
+   "blockHash": "0x49324aaf84b0ffd4e21026c5345272788bff377f0f86fcdb74280cdfc32a9641",
+   "readDate": "2026-11-12",
+   "readTimeUtc": "2026-11-12T21:25:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x6440f144b7e50D6a8439336510312d2F54beB01D",
+   "targetLabel": "BOLD Token",
+   "page": "https://pacta.wtf/protocols/liquity-v2-bold/#liquity-v2-bold-immutability",
+   "sprint": 6,
+   "baseEasUid": "0x749d96e1a3d214a4ab66c528ca12c84dce085fa138dc370dd0eb817d890f09fa"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

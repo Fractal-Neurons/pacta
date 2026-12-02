@@ -9483,14 +9483,6 @@
       "recentChange": false,
       "docsUpdated": false
     },
-    "ethena-minting-rlusd-usat-onboarding-ops": {
-      "headline": "Admin timelock: one-day minimum observed; core-function documentation says seven days",
-      "pinnedBlock": 26401638,
-      "scope": "At Ethereum block 26,401,638, the sampled Ethena admin TimelockController returned a one-day minimum against the key-trust-assumptions statement of seven days for core-function changes; the retained record also cites a July 2026 Risk Committee discussion of one day, so this is not a claim about sUSDe withdrawal cooldown or an undisclosed delay.",
-      "unresolved": false,
-      "recentChange": false,
-      "docsUpdated": false
-    },
     "f-x-protocol-v2-router-owner-safe-s29": {
       "headline": "V2 Router owner is the operational Safe; the separate timelock retains three days",
       "pinnedBlock": 26448221,
@@ -9674,6 +9666,40 @@
       "unresolved": true,
       "recentChange": false,
       "docsUpdated": false
+    }
+  },
+  "superseded_records": {
+    "chainlink-ccip-timelock-proposers-s24": {
+      "by": "chainlink-ccip-timelock-proposers-rpc-20261202",
+      "reason": "closed_on_chain",
+      "label": "Closed on chain",
+      "readDate": "2026-12-02",
+      "changedAtBlock": 26508507,
+      "notifiedByPacta": false
+    },
+    "ethena-minting-rlusd-usat-onboarding-ops": {
+      "by": "ethena-minting-ops-executed-rpc-20261202",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": 26426239,
+      "notifiedByPacta": false
+    },
+    "inverse-finance-firm-policy-safe": {
+      "by": "inverse-firm-policy-safe-3of6-s30",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": null,
+      "notifiedByPacta": false
+    },
+    "polygon-bridge-mapping-safe-4of13-s30": {
+      "by": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": 26534626,
+      "notifiedByPacta": false
     }
   }
 }

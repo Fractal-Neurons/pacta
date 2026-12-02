@@ -2825,10 +2825,10 @@
   },
   {
    "badge": {
-    "label": "Delta",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/chainlink-ccip.svg",
     "svg": "https://pacta.wtf/badges/chainlink-ccip.svg",
-    "tier": "parameter_delta"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [
     "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
@@ -2837,7 +2837,7 @@
    "category": "Cross-Chain Messaging & Token Bridge Infrastructure",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "mixed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
    "controllerKind": "timelock",
    "documentationComparison": "compared",
@@ -2897,7 +2897,22 @@
      "classification": "parameter_delta",
      "id": "chainlink-ccip-timelock-proposers-s24",
      "sprint": 24,
+     "supersededBy": "chainlink-ccip-timelock-proposers-rpc-20261202",
      "surface": "Timelock proposers: a 6-of-12 Safe besides the ManyChainMultiSigs (docs: all proposals from an MCMS)",
+     "targetContract": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
+     "targetLabel": "CCIP RBACTimelock (Ethereum)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+     "blockNumber": 26541944,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "easAttested": false,
+     "id": "chainlink-ccip-timelock-proposers-rpc-20261202",
+     "provenance": "rpc_pinned",
+     "sprint": null,
+     "surface": "Timelock proposers: the 2 ManyChainMultiSigs only, as the docs describe (the 6-of-12 Safe's proposer and canceller roles revoked at block #26,508,507)",
      "targetContract": "0x44835bBBA9D40DEDa9b64858095EcFB2693c9449",
      "targetLabel": "CCIP RBACTimelock (Ethereum)"
     },
@@ -5271,7 +5286,22 @@
      "classification": "parameter_delta",
      "id": "ethena-minting-rlusd-usat-onboarding-ops",
      "sprint": 14,
+     "supersededBy": "ethena-minting-ops-executed-rpc-20261202",
      "surface": "EthenaTimelockController 1d delay — queued RLUSD & USAT collateral onboarding",
+     "targetContract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+     "targetLabel": "EthenaTimelockController"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+     "blockNumber": 26541944,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "easAttested": false,
+     "id": "ethena-minting-ops-executed-rpc-20261202",
+     "provenance": "rpc_pinned",
+     "sprint": null,
+     "surface": "EthenaTimelockController 1d delay — RLUSD & USAT collateral onboarding executed 16 Nov 2026 (docs: 7-day time-locks)",
      "targetContract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
      "targetLabel": "EthenaTimelockController"
     }
@@ -7790,6 +7820,7 @@
      "classification": "parameter_delta",
      "id": "inverse-finance-firm-policy-safe",
      "sprint": 1,
+     "supersededBy": "inverse-firm-policy-safe-3of6-s30",
      "surface": "Policy Committee Safe Quorum & GovernorMills Timelock",
      "targetContract": "0x4b6c63E6a94ef26E2dF60b89372db2d8e211F1B7",
      "targetLabel": "Policy Committee Safe"
@@ -11904,6 +11935,7 @@
    },
    "primaryContract": "0xFa7D2a996aC6350f4b56C043112Da0366a59b74c",
    "relatedContracts": [
+    "0x54DFA4B635E7eB98515fEBA81d360A3871739277",
     "0x40ec5B33f54e0E8A33A975908C5BA1c14e5BbbDf",
     "0x8484Ef722627bf18ca5Ae6BcF031c23E6e922B30",
     "0xCaf0aa768A3AE1297DF20072419Db8Bb8b5C8cEf",
@@ -11935,7 +11967,22 @@
      "classification": "parameter_delta",
      "id": "polygon-bridge-mapping-safe-4of13-s30",
      "sprint": 30,
+     "supersededBy": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
      "surface": "Custom ChildERC20 mapping Safe: 4-of-13 (docs: 4/8)",
+     "targetContract": "0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4",
+     "targetLabel": "Polygon commitchain token-mapping multisig"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x0fb119705e7ebfb4d8015ca481fa310fdd13d93669eae1d6d2b430e6895dabae",
+     "blockNumber": 26541848,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "easAttested": false,
+     "id": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+     "provenance": "rpc_pinned",
+     "sprint": null,
+     "surface": "Custom ChildERC20 mapping Safe: 4-of-12 (docs: 4/8)",
      "targetContract": "0x424bDE99FCfB68c5a1218fd3215caFfD031f19C4",
      "targetLabel": "Polygon commitchain token-mapping multisig"
     },
@@ -18241,8 +18288,9 @@
  "totals": {
   "badgeTiers": {
    "aligned": 125,
+   "aligned_rpc_pinned": 1,
    "docs_updated": 1,
-   "parameter_delta": 50,
+   "parameter_delta": 49,
    "recent_change": 1,
    "rpc_observed": 135,
    "unresolved": 12
@@ -18250,6 +18298,6 @@
   "easAttested": 189,
   "protocols": 324,
   "rpcObserved": 135,
-  "surfaces": 445
+  "surfaces": 448
  }
 }

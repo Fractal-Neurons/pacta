@@ -1,0 +1,128 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Ethena (USDe / sUSDe)",
+ "slug": "ethena-usde-susde",
+ "page": "https://pacta.wtf/protocols/ethena-usde-susde/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26541944,
+ "blockHash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T11:03:09Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "ethena-minting-ops-executed-rpc-20261202",
+ "finding": "Admin timelock: one-day minimum observed; core-function documentation says seven days (#26,401,638)",
+ "differences": [
+  {
+   "parameter": "TimelockController MinDelay & Dev Multisig Quorum",
+   "onChain": "1 d",
+   "documented": "7 d",
+   "recordId": "ethena-admin-timelock-and-dev-safe",
+   "classification": "parameter_delta",
+   "structured": true
+  },
+  {
+   "parameter": "EthenaTimelockController 1d delay — RLUSD & USAT collateral onboarding executed 16 Nov 2026 (docs: 7-day time-locks)",
+   "onChain": "1 d",
+   "documented": "7 d",
+   "recordId": "ethena-minting-ops-executed-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": true
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+   "label": "EthenaTimelockController"
+  }
+ ],
+ "counts": {
+  "records": 3,
+  "currentRecords": 2,
+  "supersededRecords": 1,
+  "baseEasAttestedRecords": 2,
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 2
+ },
+ "findings": [
+  {
+   "recordId": "ethena-admin-timelock-and-dev-safe",
+   "surface": "TimelockController MinDelay & Dev Multisig Quorum",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26401638,
+   "blockHash": "0xe62ad2969617ad07c23bec298c3d5e197ea7c3084f7f66c90d2eb51d04c6273e",
+   "readDate": "2026-11-12",
+   "readTimeUtc": "2026-11-12T21:45:11Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+   "targetLabel": "EthenaTimelockController",
+   "page": "https://pacta.wtf/protocols/ethena-usde-susde/#ethena-admin-timelock-and-dev-safe",
+   "sprint": 7,
+   "baseEasUid": "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779"
+  },
+  {
+   "recordId": "ethena-minting-rlusd-usat-onboarding-ops",
+   "surface": "EthenaTimelockController 1d delay — queued RLUSD & USAT collateral onboarding",
+   "status": "Superseded",
+   "classification": "parameter_delta",
+   "current": false,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26406106,
+   "blockHash": "0xcb24dfb0b8af01dff9550fbbf6eb589b30d29b9625f41af56c188ae10d086ecf",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T12:41:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+   "targetLabel": "EthenaTimelockController",
+   "page": "https://pacta.wtf/protocols/ethena-usde-susde/#ethena-minting-rlusd-usat-onboarding-ops",
+   "sprint": 14,
+   "baseEasUid": "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8",
+   "supersededBy": "ethena-minting-ops-executed-rpc-20261202",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": 26426239,
+    "changedAt": "2026-11-16T07:57:35Z",
+    "notifiedByPacta": false,
+    "note": "The two queued operations executed on 16 November 2026 (blocks 26,426,239 and 26,426,241); the timelock's minimum delay is still one day against the documented seven days."
+   }
+  },
+  {
+   "recordId": "ethena-minting-ops-executed-rpc-20261202",
+   "surface": "EthenaTimelockController 1d delay — RLUSD & USAT collateral onboarding executed 16 Nov 2026 (docs: 7-day time-locks)",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26541944,
+   "blockHash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T11:03:09Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xE8Dc0Fab349EA169283C48Ccfd09d797E6DB7c94",
+   "targetLabel": "EthenaTimelockController",
+   "page": "https://pacta.wtf/protocols/ethena-usde-susde/#ethena-minting-ops-executed-rpc-20261202",
+   "supersedes": "ethena-minting-rlusd-usat-onboarding-ops"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

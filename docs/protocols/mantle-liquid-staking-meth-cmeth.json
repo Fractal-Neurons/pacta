@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Mantle Liquid Staking (mETH / cmETH)",
+ "slug": "mantle-liquid-staking-meth-cmeth",
+ "page": "https://pacta.wtf/protocols/mantle-liquid-staking-meth-cmeth/",
+ "status": "Protective",
+ "statusKey": "protective",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26403121,
+ "blockHash": "0x71acee2313a2c8eacd7d2c87667dc505310b3e9224d84eaebb71d5a890ef9d1c",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-13",
+ "readTimeUtc": "2026-11-13T02:42:35Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "mantle-lsp-meth-upgrade-timelock",
+ "finding": "Core Proxy EIP-1967 Admin Slot & 3-Day UpgradeTimelock: 3 d on chain vs 0 s (no delay) in the documentation",
+ "differences": [
+  {
+   "parameter": "Core Proxy EIP-1967 Admin Slot & 3-Day UpgradeTimelock",
+   "onChain": "3 d",
+   "documented": "0 s (no delay)",
+   "recordId": "mantle-lsp-meth-upgrade-timelock",
+   "classification": "protective_delta",
+   "structured": true
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+   "label": "Mantle UpgradeTimelock"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 0
+ },
+ "findings": [
+  {
+   "recordId": "mantle-lsp-meth-upgrade-timelock",
+   "surface": "Core Proxy EIP-1967 Admin Slot & 3-Day UpgradeTimelock",
+   "status": "Protective",
+   "classification": "protective_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26403121,
+   "blockHash": "0x71acee2313a2c8eacd7d2c87667dc505310b3e9224d84eaebb71d5a890ef9d1c",
+   "readDate": "2026-11-13",
+   "readTimeUtc": "2026-11-13T02:42:35Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+   "targetLabel": "Mantle UpgradeTimelock",
+   "page": "https://pacta.wtf/protocols/mantle-liquid-staking-meth-cmeth/#mantle-lsp-meth-upgrade-timelock",
+   "sprint": 10,
+   "baseEasUid": "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "pacta.protocol_status.v1",
+ "fields": "status: the protocol's status word (Aligned, Delta, Protective, Observed, Unresolved, Changed recently or Docs updated; statusKey is its machine key). chain, pinnedBlock, blockHash, readMethod (Base-EAS-attested or RPC-pinned) and readDate describe the reading the status rests on: the most recent read among the current records of the kind the status rests on (the differing records for Delta, Unresolved, Changed recently and Docs updated; the protective records for Protective; every current record otherwise). readDate is the UTC date of readTimeUtc: an RPC-pinned record's stated read time where it has one (readTimeBasis read_at_utc), else the UTC time of the pinned block (readTimeBasis block_time). differences (Delta and Protective only; empty otherwise): every differing parameter of the current records, as the protocol page's What differs box lists it; structured is true when the record states both sides as a Safe threshold or a delay (onChain and documented are then those values), else onChain and documented are the record's first verbatim sentences. A superseded record stays listed with supersededBy and is not current: no status, count or difference is derived from it.",
+ "protocol": "Fluid / Instadapp",
+ "slug": "fluid-instadapp",
+ "page": "https://pacta.wtf/protocols/fluid-instadapp/",
+ "status": "Delta",
+ "statusKey": "delta",
+ "chain": "ethereum",
+ "chains": [
+  "ethereum"
+ ],
+ "pinnedBlock": 26401405,
+ "blockHash": "0x26e155e1569d436406a52ecee31c94d8d8ef2ca4c45d82211a84c8c802be1510",
+ "readMethod": "Base-EAS-attested",
+ "readDate": "2026-11-12",
+ "readTimeUtc": "2026-11-12T20:58:23Z",
+ "readTimeBasis": "block_time",
+ "statusRecordId": "fluid-instadapp-vault-factory-auth",
+ "finding": "VaultFactory.isVaultAuth Migration Scope",
+ "differences": [
+  {
+   "parameter": "VaultFactory.isVaultAuth Migration Scope",
+   "onChain": "isVaultAuth(vault, 0x4F6F977aCDD1177DCD81aB83074855EcB9C2D49e) returns true on Vault 76 (0x7FE0B032cB5982Af72498F96be3DD6566F7B7de8), Vault 110 (0xee327311D8640156E87eC33ea55FcbF2309e0ce6), Vault 111 (0x984636a30ed2B4A6…",
+   "documented": "fluid-permissions-and-mutability.md describes narrow fee/reward/magnifier team multisig scope outside migration grants.",
+   "recordId": "fluid-instadapp-vault-factory-auth",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
+ "contracts": [
+  {
+   "chain": "ethereum",
+   "address": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+   "label": "VaultFactory"
+  }
+ ],
+ "counts": {
+  "records": 1,
+  "currentRecords": 1,
+  "supersededRecords": 0,
+  "baseEasAttestedRecords": 1,
+  "rpcPinnedRecords": 0,
+  "openDeltaRecords": 1
+ },
+ "findings": [
+  {
+   "recordId": "fluid-instadapp-vault-factory-auth",
+   "surface": "VaultFactory.isVaultAuth Migration Scope",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "Base-EAS-attested",
+   "chain": "ethereum",
+   "pinnedBlock": 26401405,
+   "blockHash": "0x26e155e1569d436406a52ecee31c94d8d8ef2ca4c45d82211a84c8c802be1510",
+   "readDate": "2026-11-12",
+   "readTimeUtc": "2026-11-12T20:58:23Z",
+   "readTimeBasis": "block_time",
+   "targetContract": "0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d",
+   "targetLabel": "VaultFactory",
+   "page": "https://pacta.wtf/protocols/fluid-instadapp/#fluid-instadapp-vault-factory-auth",
+   "sprint": 5,
+   "baseEasUid": "0x804289d4357b0a8d5a360911ec450c13ca36c4422d1e811c4c7040ef7d2628e5"
+  }
+ ],
+ "sources": {
+  "baseEasAttestedRecords": "https://pacta.wtf/api/v1/index.json",
+  "rpcPinnedRecords": "https://pacta.wtf/api/v1/rpc-pinned.json",
+  "scorecard": "https://pacta.wtf/api/v1/scorecards.json",
+  "index": "https://pacta.wtf/protocols/index.json"
+ }
+}
