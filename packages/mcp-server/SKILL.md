@@ -13,7 +13,7 @@ Disambiguation: Pacta, by Fractal Neurons (`https://pacta.wtf`, `pacta.base.eth`
 - Coverage: 324 DeFi protocols on Ethereum Mainnet and Base Mainnet (189 Base-EAS-attested with documentation comparisons + 135 RPC-observed) and 18 governance & timelock briefs.
 - Static machine-readable JSON feeds (`$0.00`, CDN-served, no rate key):
   - `https://pacta.wtf/api/v1/index.json`: block-pinned control-plane check records (`aligned_baseline`, `parameter_delta`, `protective_delta`) and Base EAS batch attestation UIDs.
-  - `https://pacta.wtf/api/v1/rpc-pinned.json`: 135 RPC-pinned control-plane records on Ethereum and Base (`documentationComparison: "not_assessed"`).
+  - `https://pacta.wtf/api/v1/rpc-pinned.json`: 136 RPC-pinned control-plane records on Ethereum and Base (`documentation_comparison`: 135 `"not_assessed"`, 1 `"compared"` with the protocol's documentation).
   - `https://pacta.wtf/api/v1/protocols.json` & `https://pacta.wtf/api/v1/scorecards.json`: protocol-level rollups (`Aligned`, `Delta`, `Protective`, `Unresolved`, `Observed`).
   - `https://pacta.wtf/protocols/<slug>.json`: per-protocol static JSON record for direct single-slug agent fetches without downloading the full index.
   - `https://pacta.wtf/api/v1/lookup.json`: name, token symbol, slug, and `0x` address lookup catalog (`324` protocols + `18` briefs).
@@ -41,14 +41,14 @@ registry_remote: io.github.Fractal-Neurons/pacta is published in the official MC
 
 11 core tools (`10` read-only inspection tools + `1` opt-in request tool; legacy tool names remain accepted as aliases on `tools/call`):
 - `pacta_lookup_protocol` (free, `$0.00`, 0 RPC): resolve a protocol or token name, symbol, slug, or `0x` address to Pacta's block-pinned record and `{chain, address}` inputs.
-- `pacta_inspect_controls` (free: 100 calls/day keyless; `GET /v1/check`; aliases `who_controls`, `pacta_who_controls_contract`, `pacta_scan_control_plane`): raw block-pinned proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors, and Foundry `cast` commands across 2 independent RPCs (no opinion or score).
+- `pacta_inspect_controls` (free: 100 calls/day keyless; `GET /v1/check`; aliases `who_controls`, `pacta_who_controls_contract`): raw block-pinned proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors, and Foundry `cast` commands across 2 independent RPCs (no opinion or score).
 - `pacta_trace_dependencies` (free: 100 calls/day keyless; `GET /v1/trace-dependencies`; alias `trace_dependencies`): multi-hop dependency graph (`depth 1..3`) of collateral tokens, minters, price oracles, and bridge verifiers.
 - `pacta_get_verdict` (free: 100 calls/day keyless, then `$0.02` Base USDC via x402; aliases `pacta_verdict`, `pacta_check_preflight`): deterministic pre-execution control-plane verdict, `0-100` `riskScore`, `A-F` grade, capability flags, and controller summary at one pinned block.
 - `pacta_get_dossier` (free: 100 calls/day keyless, then `$0.05` Base USDC via x402; alias `pacta_dossier`): protocol-wide Gnosis Safe signers & Safe threshold, cross-protocol Safe signer overlap, documented-vs-observed `Aligned`/`Delta` comparison, and Base EAS attestation UIDs.
 - `pacta_scan_wallet_exposure` (free: 100 calls/day keyless, then `$0.01` on `/v1/check/wallet-exposure` or `$0.05` on `/v1/x402/wallet-exposure`): read-only Multicall3 + Gnosis Safe account portfolio scan across 324 Ethereum & Base DeFi protocols (0 wallet-address logging).
 - `pacta_get_live_timelocks` (free, `$0.00`; alias `pacta_live_timelocks`): queued and ready operations across tracked `TimelockController` contracts with live ETAs.
-- `pacta_inspect_timelock_op` (free, `$0.00`; alias `pacta_scan_timelock_op`): pinned-block OpenZeppelin `TimelockController` state (`pending`, `ready`, `done`) and minimum delay for `{timelock, opId}`.
-- `pacta_diff_proposal` (free, `$0.00`; alias `pacta_scan_proposal_diff`): re-run a tracked Aave, Euler, Morpho, or Sky governance proposal's pinned chain reads live and return diffs.
+- `pacta_inspect_timelock_op` (free: 100 calls/day keyless, then `$0.01` Base USDC via x402; alias `pacta_scan_timelock_op`): pinned-block OpenZeppelin `TimelockController` state (`pending`, `ready`, `done`) and minimum delay for `{timelock, opId}`.
+- `pacta_diff_proposal` (free: 100 calls/day keyless, then `$0.01` Base USDC via x402; alias `pacta_scan_proposal_diff`): re-run a tracked Aave, Euler, Morpho, or Sky governance proposal's pinned chain reads live and return diffs.
 - `pacta_list_commitments` (free, `$0.00`, static feed): filter `/api/v1/index.json` records and Base EAS batch attestation UIDs offline (`pacta_list_proposals`, `pacta_get_anchoring`, and `pacta_x402_discover` also remain callable on `tools/call`).
 - `pacta_submit_request` (free, 5/hour, opt-in write tool; alias `request_feature`): ask the user first, then queue or upvote a missing protocol, chain, check surface, discrepancy, or MCP/API feature (`POST /v1/requests`; never opens a public GitHub issue; never send secrets, personal data, or IP literals).
 
@@ -63,7 +63,7 @@ Environment (local stdio server only; all optional, none secret):
 ## x402 & Free Daily Tier (`https://api.pacta.wtf`)
 - Live gateway: `https://api.pacta.wtf` (discovery `https://api.pacta.wtf/.well-known/x402`; OpenAPI 3.1 `https://api.pacta.wtf/openapi.json`; free `/health`, `/v1/sample/control-plane`, `/v1/sample/preflight`).
 - Privacy: MCP and REST calls require no API key, no account, and no caller identity metadata; location is never requested (only the aggregate Cloudflare edge country is counted; no IP is stored).
-- Free keyless daily tier (per caller per UTC day, `X-Meter-Limit` / `X-Meter-Remaining` / `X-Meter-Reset` headers): `GET /v1/check`, `GET /v1/trace-dependencies`, `/v1/check/preflight`, `/v1/check/wallet-exposure`, `/v1/check/verdict`, and `/v1/check/dossier` each include up to 100 free calls/day (no key, no wallet). Only `/v1/x402/calldata-sim` (`$0.25`) and `/v1/x402/deep-scan` (`$9.00`) charge from the first call.
+- Free keyless daily tier (per caller per UTC day, `X-Meter-Limit` / `X-Meter-Remaining` / `X-Meter-Reset` headers): `GET /v1/check`, `GET /v1/trace-dependencies`, `/v1/check/preflight`, `/v1/check/wallet-exposure`, `/v1/check/verdict`, `/v1/check/dossier`, `/v1/scan/control-plane`, `/v1/scan/timelock-op`, and `/v1/scan/proposal-diff` each include up to 100 free calls/day (no key, no wallet). Only `/v1/x402/calldata-sim` (`$0.25`) and `/v1/x402/deep-scan` (`$9.00`) charge from the first call.
 - The local stdio MCP server enables gateway tools by default (`PACTA_X402_URL=https://api.pacta.wtf`); set `PACTA_X402_URL=""` for offline static feeds only.
 - Base (`8453`), scheme `exact`, Base USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`, `maxTimeoutSeconds` `60`. Pacta Treasury `0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14` is an EOA (externally owned account): the `payTo` of every `/v1/x402/*` route and `$0.01` overflow. Never sign for any other `payTo`.
 - Gateway routes (`GET` query or `POST` JSON body; default stdio client cap `$1.00`):
@@ -74,7 +74,8 @@ Environment (local stdio server only; all optional, none secret):
   - `https://api.pacta.wtf/v1/x402/wallet-exposure` (`$0.05` = `50000` atomic USDC; free keyless door `POST /v1/check/wallet-exposure`, 100/day)
   - `https://api.pacta.wtf/v1/x402/calldata-sim` (`$0.25` = `250000` atomic USDC from first call)
   - `https://api.pacta.wtf/v1/x402/deep-scan` (`$9.00` = `9000000` atomic USDC from first call)
-  - `https://api.pacta.wtf/v1/scan/control-plane`, `/v1/scan/timelock-op`, `/v1/scan/proposal-diff`, `/v1/briefs/live-timelocks` (`$0.00` free, 60 req/min)
+  - `https://api.pacta.wtf/v1/scan/control-plane` (tool `pacta_scan_control_plane`), `/v1/scan/timelock-op`, `/v1/scan/proposal-diff` (Free, up to 100/day keyless per route, REST and MCP together; `$0.01` USDC via x402 above daily allowance: `10000` atomic USDC)
+  - `https://api.pacta.wtf/v1/briefs/live-timelocks` (`$0.00` free, 60 req/min)
 - `x402Versions: [1, 2]`, `networks: ["base", "eip155:8453"]`:
   - x402 v1: `402` JSON body (`x402Version: 1`, `network: "base"`, `maxAmountRequired`), pay with `X-PAYMENT`, receipt `X-PAYMENT-RESPONSE`.
   - x402 v2: `PAYMENT-REQUIRED` header (base64 JSON, `x402Version: 2`, `network: "eip155:8453"`, `amount`, `extensions.bazaar`), pay with `PAYMENT-SIGNATURE`, receipt `PAYMENT-RESPONSE`.

@@ -275,7 +275,8 @@ def block_times(root, radar=None):
     """{(chain, block): unix time} from the pinned data in the repository: the controller-fact pins (tools/
     graph_controller_facts.json), the radar's finalized pins, and the header lines of the audit summaries every Base-EAS-attested
     record names (audits/**/*.md: "Block Timestamp" or "... Mainnet pin ... timestamp ... (`T`)"), the block_time_utc of each
-    RPC-pinned record of an EAS-attested protocol (rpc-pinned.json records_in_attested_protocols) and every pin of
+    RPC-pinned record of an EAS-attested protocol (rpc-pinned.json records_in_attested_protocols) or of an RPC-pinned protocol that
+    states one (rpc-pinned.json entries) and every pin of
     tools/staged/block-times.json. Two sources for one block must agree, and on each chain a later block never has an earlier time."""
     out = {}
 
@@ -291,9 +292,11 @@ def block_times(root, radar=None):
         r = (radar or {}).get(key) or {}
         if r.get("block_number") and r.get("block_timestamp"):
             put(ch, r["block_number"], r["block_timestamp"], "radar " + key)
-    # an RPC-pinned record of an EAS-attested protocol carries its block's time (rpc-pinned.json records_in_attested_protocols)
+    # an RPC-pinned record of an EAS-attested protocol carries its block's time (rpc-pinned.json records_in_attested_protocols), and so
+    # does an RPC-pinned protocol's record that compares the documentation (rpc-pinned.json entries with block_time_utc, 3 Dec 2026)
     rp = json.load(open(os.path.join(root, "docs", "api", "v1", "rpc-pinned.json"), encoding="utf-8"))
-    for e in ((rp.get("records_in_attested_protocols") or {}).get("entries") or []):
+    for e in ([e for e in rp["entries"] if e.get("block_time_utc")]
+              + ((rp.get("records_in_attested_protocols") or {}).get("entries") or [])):
         t_ = dt.datetime.strptime(e["block_time_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
         put(e["chain"], e["block_number"], int(t_.timestamp()), e["id"])
     # every published record's block header, read on two public RPC providers (tools/staged/block-times.json): the blocks of the two
@@ -1317,8 +1320,8 @@ def prices(H):
          "pacta_scan_wallet_exposure": ("GET /v1/check/wallet-exposure", F_(B.FREE_X402_DAILY_QUOTA),
                                         f"{met['/v1/check/wallet-exposure']} {above} (POST /v1/x402/wallet-exposure: ${x['/v1/x402/wallet-exposure']})"),
          "pacta_get_live_timelocks": ("GET /v1/briefs/live-timelocks", rl, "$0.00"),
-         "pacta_inspect_timelock_op": ("GET /v1/scan/timelock-op", rl, "$0.00"),
-         "pacta_diff_proposal": ("GET /v1/scan/proposal-diff", rl, "$0.00"),
+         "pacta_inspect_timelock_op": ("GET /v1/scan/timelock-op", F_(B.FREE_SCAN_DAILY_QUOTA), f"${B.SCAN_OVERFLOW_USD} {above}"),
+         "pacta_diff_proposal": ("GET /v1/scan/proposal-diff", F_(B.FREE_SCAN_DAILY_QUOTA), f"${B.SCAN_OVERFLOW_USD} {above}"),
          "pacta_list_commitments": ("GET /api/v1/index.json (static feed)", rl, "$0.00"),
          "pacta_submit_request": ("POST /v1/requests", f"Free, no daily limit ({int(per_h.group(1))} an hour)",
                                   "none: free only, a refused call gives the wait in seconds (Retry-After)")}
@@ -1640,7 +1643,7 @@ def listed_page(H, idx):
 CHANGED = "@@CHANGED@@"
 TEXT_PINS = {"learn/who-can-upgrade/": ("2026-12-02", "7d91b40b3fe3d6b9"),
              "learn/check-before-deposit/": ("2026-12-02", "24aad7a661a77603"),
-             "learn/connect-mcp-agent/": ("2026-12-02", "9878cc09f7b8c6b1"),
+             "learn/connect-mcp-agent/": ("2026-12-03", "5f57fe2c2a88d644"),   # 3 Dec 2026: the two scan tools show the 100/day meter and $0.01 overflow
              "listed/": ("2026-12-02", "c1465f0aed43dc76")}
 
 

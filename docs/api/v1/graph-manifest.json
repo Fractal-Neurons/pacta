@@ -14,9 +14,9 @@
  ],
  "sources": {
   "sha256": {
-   "protocols.json": "ffb96ce853a7571abaccaf572aa33e853a842cb9a50a23150ba3449a14eafaad",
+   "protocols.json": "a8eba86a06ab0300f84ee22cdb7f7b42c54ec69cc3e30ddf955965b1447bc49a",
    "index.json": "4dcbe636554ac1015a19aaae9b1c63410c5b5f8f1f5a8c117b15c7ad85a81515",
-   "rpc-pinned.json": "f7a8045f9e9b4384705994dc28eabdde2a60874571087a5f3205f593fbc9e886",
+   "rpc-pinned.json": "4409ebfb6f4f6f246a614d456a0684d06792179eae7ddbb351231a0b886e1bd3",
    "graph_dependencies.json": "c32f718b692f497f33bd8e50e300b883ae1ce3316215fb5e2d01f2c235bff4fa",
    "graph_controller_facts.json": "2c8f996ca52268e2bb65b65339774b642e5de63153e2f5f90beb69bb0f9b70ff"
   },
@@ -355,17 +355,17 @@
  ],
  "counts": {
   "protocols": 324,
-  "nodes": 1021,
+  "nodes": 1023,
   "nodes_by_kind": {
    "protocol": 324,
-   "controller": 591,
-   "control_plane_gap": 69,
+   "controller": 592,
+   "control_plane_gap": 70,
    "eas_attestation": 37
   },
-  "edges": 885,
+  "edges": 887,
   "edges_by_relation": {
-   "governed_by_controller": 596,
-   "exhibits_control_plane_gap": 69,
+   "governed_by_controller": 597,
+   "exhibits_control_plane_gap": 70,
    "attested_by_base_eas": 213,
    "collateral_contagion_upstream": 7
   },
@@ -1984,6 +1984,11 @@
    "text": "ArrakisMetaVaultFactory 0x820F..3982 [Ethereum 1, primary/checked of Arrakis Modular] owner(); documented at docs.arrakis.finance."
   },
   {
+   "id": "pacta-ctrl-ethereum-827e8607",
+   "kind": "controller",
+   "text": "STEAKHOUSE Co-Signer Gnosis Safe (on 3F_PM_OWNER) 0x827e..eCdB [Ethereum 1, checked] getThreshold()."
+  },
+  {
    "id": "pacta-ctrl-ethereum-8290333c",
    "kind": "controller",
    "text": "Ankr Network 0x8290..EDD4 [Ethereum 1, primary/checked] owner(); documented at www.ankr.com/docs."
@@ -3512,6 +3517,11 @@
    "id": "pacta-eas-sprint-9",
    "kind": "eas_attestation",
    "text": "Sprint 9 Base EAS attestation 0x0e01..6eea in tx 0x8c53..001b: Ethereum block 26402160 0xd04a..82dc, summary 0x0a4b..2ef4, 4 records (4 aligned baseline) for Aave V3 / GHO; Compound V3 (Comet); EigenLayer Core; Kelp DAO (rsETH) (AAVE, COMP, Comet, EIGEN, GHO, cUSDCv3, rsETH)."
+  },
+  {
+   "id": "pacta-gap-3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap 3f-pm-owner-steakhouse-safe-quorum-rpc-20261202: 3F — Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e..eCdB versus published Signers table. Observed: Read on 3 December 2026 at finalized Ethereum block 26,545,835 (two independent RPC providers, identical responses) and at historical block 26,545,384 (two independent archive RPC providers, identical responses): 3F_PM_OWNER 0xA0f6..FD26 (171 bytes, Gnosis Safe v1.4.1 singleton 0x4167..461a) returns getThreshold() = 2 with 3 owners [0xe8B5..C14e, 0x827e..eCdB, 0xC820..5d60] (a 2-of-3 Safe). On co-signer Gnosis Safe STEAKHOUSE 0x827e..eCdB (171 bytes, singleton 0x4167..461a), getThreshold() (0xe75235b8) returns 3 (0x3) and getOwners() (0xa0e67e2b) returns 9 owners [0x1710..04f6, 0x44e6..5871, 0xfB3e..Ce3c, 0x7307..6E4B, 0x1936..F16d, 0xd824..B2Db, 0x4c23..27DE, 0x5868..488d, 0x1Dc4..35A3] — a 3-of-9 Gnosis Safe rather than the published 'Safe (2 of 7)'. Documented: '| 3F_PM_OWNER | 0xA0f6..FD26 | 2 of 3 | 3F_OWNER, ARAGON, STEAKHOUSE | None |' (docs.3f.xyz/llms-full.txt L8918) and '| STEAKHOUSE | 0x827e..eCdB | Safe (2 of 7) | 3F_PM_OWNER |' (docs.3f.xyz/llms-full.txt L8946, read on 2-3 December 2026) RPC-pinned, not EAS-attested, Ethereum block 26545835."
   },
   {
    "id": "pacta-gap-40-acres-base-upgradeability-s28",
@@ -13564,6 +13574,40 @@
    "content_hash": "28e3362e695edf7c7006e59bc69728c3a14e2cc791889670aed834cebfd2778b"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-3f->pacta-gap-3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-3f",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-3f->pacta-gap-3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+    "protocol_slug": "3f",
+    "surface_id": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "827e86072b06674a077f592a531dce4590adecdb",
+    "block_number": 26545835,
+    "block_hash_hex": "16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+    "surface": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e..eCdB versus published Signers table",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": 0,
+    "summary_sha256_hex": null
+   },
+   "content_hash": "685416e267c1da5fd0b1897dac13cb8ece0242c27ff3cfb61c1256485a5acf5d"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-40-acres-base->pacta-gap-40-acres-base-upgradeability-s28",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -15935,14 +15979,53 @@
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 1887,
      "code_keccak_hex": "4690b1cca8e819c6cf7d976ae8e296e41138d1a2d722c8d07b3394d431fc226e"
     }
    },
-   "content_hash": "f60b03bb45c25d9a765198af2c7c27c3f752502ff814eed3bd519bf1f9d6f782"
+   "content_hash": "be539835a99a66b0d4eb859db1b39a4bbf408cae94746790970c04608a2b9810"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-3f->pacta-ctrl-ethereum-827e8607",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-3f",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-827e8607",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-3f->pacta-ctrl-ethereum-827e8607",
+    "protocol_slug": "3f",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "827e86072b06674a077f592a531dce4590adecdb",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"
+    ],
+    "target_labels": [
+     "STEAKHOUSE Co-Signer Gnosis Safe (on 3F_PM_OWNER)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "parameter_delta",
+    "observed_controller": null
+   },
+   "content_hash": "102268eff08c6cd28d66322523d12966b9f51e913ba26b61abbc04c08388fb89"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-3jane-lending->pacta-ctrl-ethereum-3d3c4141",
@@ -42083,5 +42166,5 @@
    "content_hash": "05ef371295b62fdb44d9ca5283d2bb88c8b04b97efbd3cd97341b187a3797141"
   }
  ],
- "manifest_sha256": "a15a4de72d8b66509d0bb3edb7ef2450828b9e86a7c144db057b2452082515d3"
+ "manifest_sha256": "ee58d6554a651c1b3df3ce98d623a2cbe617caf1f5f6c4775bda69bbaae1bb85"
 }

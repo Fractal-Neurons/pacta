@@ -71,9 +71,10 @@ export const X402_DEFAULTS = Object.freeze({
 });
 
 // Gateway routes. maxAmountRequired is the per-route ceiling this client will ever sign for a 402 challenge on that route (a limit, not a
-// price). Today the four scan routes (control-plane, live-timelocks, timelock-op, proposal-diff) are free ($0.00) and answer without a
-// challenge; /v1/check/preflight gives 50 and /v1/check/wallet-exposure 100 free calls per caller per UTC day, then $0.01 Base USDC via
-// x402; /v1/x402/verdict ($0.02) and /v1/x402/dossier ($0.05) give 100 free calls per caller per UTC day each, then x402.
+// price). Today /v1/briefs/live-timelocks is free ($0.00) and answers without a challenge; /v1/check/preflight, /v1/check/wallet-exposure
+// and each of /v1/scan/control-plane, /v1/scan/timelock-op and /v1/scan/proposal-diff give 100 free calls per caller per UTC day, then
+// $0.01 Base USDC via x402 (within the ceilings below); /v1/x402/verdict ($0.02) and /v1/x402/dossier ($0.05) give 100 free calls per
+// caller per UTC day each, then x402.
 export const PAID_ROUTES = Object.freeze({
   checkPreflight: Object.freeze({
     path: "/v1/check/preflight",

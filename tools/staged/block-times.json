@@ -1,6 +1,6 @@
 {
  "schema": "pacta.staged_block_times.v1",
- "description": "The UTC timestamp of the pinned block of every published record (Base-EAS-attested Sprint records in docs/api/v1/index.json, RPC-pinned records in docs/api/v1/rpc-pinned.json), read on 2 December 2026 with eth_getBlockByNumber on two public RPC providers per chain: both answers carry the record's block hash and the same timestamp. Where a Sprint summary document states the pin's timestamp, it equals the chain's (summary_states_time true). A block header is immutable; no state is read.",
+ "description": "The UTC timestamp of the pinned block of every published record (Base-EAS-attested Sprint records in docs/api/v1/index.json, RPC-pinned records in docs/api/v1/rpc-pinned.json), read on 2 December 2026 with eth_getBlockByNumber on two public RPC providers per chain: both answers carry the record's block hash and the same timestamp. Where a Sprint summary document states the pin's timestamp, it equals the chain's (summary_states_time true). A block header is immutable; no state is read. The pin of Ethereum #26,545,835 (3F's second RPC-pinned record) was read on 3 December 2026 the same way.",
  "read_at_utc": "2026-12-02T16:09:01Z",
  "pins": [
   {
@@ -1058,6 +1058,30 @@
      "url": "https://rpc.mevblocker.io",
      "hash": "0xbb74d945e70b02b76f3111a2beeca6fcadfb444bfb69e2d630dd353664420782",
      "timestamp": "0x6b107ed7"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "block_number": 26545835,
+   "block_hash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+   "timestamp": 1796255447,
+   "block_time_utc": "2026-12-02T23:50:47Z",
+   "records": [
+    "rpc_pinned"
+   ],
+   "sprints": [],
+   "summary_states_time": false,
+   "providers": [
+    {
+     "url": "https://ethereum-rpc.publicnode.com",
+     "hash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "timestamp": "0x6b10aed7"
+    },
+    {
+     "url": "https://eth.blockrazor.xyz",
+     "hash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "timestamp": "0x6b10aed7"
     }
    ]
   },

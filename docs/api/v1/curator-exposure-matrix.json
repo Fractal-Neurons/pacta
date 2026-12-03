@@ -8,22 +8,22 @@
     "base_eas_attested_protocols": 189,
     "grades_breakdown": {
       "ALIGNED": 126,
-      "DELTA_adverse_gaps": 42,
+      "DELTA_adverse_gaps": 43,
       "CHANGED_RECENTLY": 1,
       "DOCS_UPDATED": 1,
       "UNRESOLVED": 12,
       "PROTECTIVE": 7,
-      "OBSERVED_rpc_pinned": 135
+      "OBSERVED_rpc_pinned": 134
     },
-    "graph_nodes": 1021,
-    "graph_edges": 885,
+    "graph_nodes": 1023,
+    "graph_edges": 887,
     "collateral_contagion_upstream_edges": 7,
     "flagged_comparisons_breakdown": {
       "historically_flagged": 56,
-      "reviewed": 56,
-      "delta": 42,
+      "reviewed": 57,
+      "delta": 43,
       "clearWeaker": 16,
-      "realDifference": 15,
+      "realDifference": 16,
       "bookkeeping": 11,
       "recentChange": 1,
       "docsUpdated": 1,
@@ -5320,6 +5320,28 @@
   ],
   "all_55_verified_adverse_gaps": [
     {
+      "slug": "3f",
+      "name": "3F",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26545835,
+      "primaryContract": "0x54F862fa0612A8709F6Dec4A7B39AF015CD4E82E",
+      "targetLabel": "ERC1967Factory",
+      "tokens": [
+        "3F"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs list STEAKHOUSE co-signer Safe as 2-of-7; Ethereum Safe is 3-of-9",
+      "url": "https://pacta.wtf/protocols/3f/",
+      "category": "Leveraged exposure vaults over tokenized real-world assets, built on Morpho (Ethereum)",
+      "surface": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table",
+      "recordId": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
+    },
+    {
       "slug": "40-acres-base",
       "name": "40 Acres (Base)",
       "grade": "UNRESOLVED",
@@ -6657,6 +6679,28 @@
     }
   ],
   "all_56_reviewed_comparisons": [
+    {
+      "slug": "3f",
+      "name": "3F",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26545835,
+      "primaryContract": "0x54F862fa0612A8709F6Dec4A7B39AF015CD4E82E",
+      "targetLabel": "ERC1967Factory",
+      "tokens": [
+        "3F"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs list STEAKHOUSE co-signer Safe as 2-of-7; Ethereum Safe is 3-of-9",
+      "url": "https://pacta.wtf/protocols/3f/",
+      "category": "Leveraged exposure vaults over tokenized real-world assets, built on Morpho (Ethereum)",
+      "surface": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table",
+      "recordId": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
+    },
     {
       "slug": "40-acres-base",
       "name": "40 Acres (Base)",

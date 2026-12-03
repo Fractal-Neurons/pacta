@@ -10,7 +10,8 @@ changed: {"parameter", "observed", "documented", "recordId", "classification"} -
 matched: {"parameter", "value", "recordId"}                                   -- what agrees with the documentation
 
 Only structured facts are paired: Safe thresholds ("k-of-n") and timelock delays (observed_delay_seconds vs
-documented_delay_seconds). A flagged record with no structured pair still lists its surface with the shortest
+documented_delay_seconds). A Safe threshold pairs when both texts share its k or its n; else (3 Dec 2026) a record's own
+safe_quorum pairs with the one threshold its documentation quotes in the same quoted row as the record's target address. A flagged record with no structured pair still lists its surface with the shortest
 verbatim observed / documented sentences, so nothing is invented.
 """
 
@@ -83,6 +84,21 @@ def first_sentence(text):
     return t + "…" + (_OPEN_Q[q] if q else "")
 
 
+_QUOTED = re.compile(r"'([^']*)'")
+
+
+def _row_threshold(e):
+    """(observed, documented) Safe thresholds of a record whose documentation quotes its target's row: the record's own safe_quorum
+    (read on chain for its target) and the single k-of-n inside the one quoted passage that names the target address; else None."""
+    sq = thresholds(e["safe_quorum"]) if isinstance(e.get("safe_quorum"), str) else []
+    tgt = (e.get("target_contract") or "").lower()
+    if len(sq) != 1 or not re.fullmatch(r"0x[0-9a-f]{40}", tgt):
+        return None
+    rows = [q for q in _QUOTED.findall(e.get("documented_reference") or "") if tgt in q.lower()]
+    doc = thresholds(rows[0]) if len(rows) == 1 else []
+    return (sq[0], doc[0]) if len(doc) == 1 and doc[0] != sq[0] else None
+
+
 def _label(e, generic):
     """The record's own scope (its surface, else its target label); the bare generic label only when the record names neither,
     so a specific contract / role / path is never reduced to "Timelock delay" or "Safe threshold"."""
@@ -121,6 +137,11 @@ def what_differs(entries):
                 changed.append({"parameter": _label(e, "Timelock delay"), "observed": od, "documented": dd, "recordId": e["id"],
                                 "classification": e["classification"], "paired": True})
                 paired = True
+        rt = None if paired else _row_threshold(e)
+        if rt:
+            changed.append({"parameter": _label(e, "Safe threshold"), "observed": fmt_threshold(rt[0]), "documented": fmt_threshold(rt[1]),
+                            "recordId": e["id"], "classification": e["classification"], "paired": True})
+            paired = True
         if not paired:
             changed.append({"parameter": e.get("surface") or e["id"], "observed": first_sentence(e.get("onchain_observed")),
                             "documented": first_sentence(e.get("documented_reference")), "recordId": e["id"], "classification": e["classification"]})

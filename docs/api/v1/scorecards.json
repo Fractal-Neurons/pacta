@@ -7,9 +7,9 @@
  "description": "One canonical grade per published protocol (DELTA / CHANGED RECENTLY / UNRESOLVED / PROTECTIVE / ALIGNED / OBSERVED) and a 5-factor control-plane rosette derived deterministically from Pacta's published records (index.json, rpc-pinned.json) and controller facts. A factor the published evidence does not decide is 'n' (not determined); docs-vs-chain parity is 'u' (uncompared) for every RPC-observed protocol. States: g strong, b moderate, a weak, n not determined, u uncompared.",
  "factorCoverage": {
   "emergency": 22,
-  "parity": 175,
-  "quorum": 185,
-  "timelock": 129,
+  "parity": 176,
+  "quorum": 186,
+  "timelock": 130,
   "upgrade": 94
  },
  "factors": [
@@ -37,11 +37,11 @@
  "findingBreakdown": {
   "bookkeeping": 11,
   "clearWeaker": 16,
-  "delta": 42,
+  "delta": 43,
   "docsUpdated": 1,
-  "realDifference": 15,
+  "realDifference": 16,
   "recentChange": 1,
-  "reviewed": 56,
+  "reviewed": 57,
   "unresolved": 12
  },
  "grades": {
@@ -53,7 +53,7 @@
   "delta": {
    "label": "DELTA",
    "meaning": "Docs and chain differ",
-   "protocols": 42
+   "protocols": 43
   },
   "docs_updated": {
    "label": "DOCS UPDATED",
@@ -63,7 +63,7 @@
   "observed": {
    "label": "OBSERVED",
    "meaning": "Chain pinned; docs not assessed",
-   "protocols": 135
+   "protocols": 134
   },
   "protective": {
    "label": "PROTECTIVE",
@@ -90,19 +90,21 @@
    "chains": [
     "ethereum"
    ],
-   "deltas": 0,
+   "deltaSubcategory": "real_difference",
+   "deltas": 1,
    "easAttested": false,
    "evidence": {
     "baseEasUid": null,
-    "block": 26458556,
-    "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+    "block": 26545835,
+    "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
     "chain": "ethereum",
-    "documented": "3F documentation is linked for reference (https://docs.3f.xyz/). This RPC-pinned record does not compare documentation parameters with the on-chain state.",
-    "observed": "ERC1967Factory (0x54F862fa0612A8709F6Dec4A7B39AF015CD4E82E) verified on Ethereum Mainnet at canonical block #26,458,556 (1,887 bytes runtime code). EIP-1967 implementation and admin storage slots are both zero (non-EIP-1967 contract). No owner(), admin(), authority(), curator() or AccessControl admin was readable on the contract.",
-    "recordId": "3f-control-plane",
+    "documented": "'| 3F_PM_OWNER | 0xA0f6CbC8dBa8B106473E5F70fe04a3ea6c3bFD26 | 2 of 3 | 3F_OWNER, ARAGON, STEAKHOUSE | None |' (docs.3f.xyz/llms-full.txt L8918) and '| STEAKHOUSE | 0x827e86072B06674a077f592A531dcE4590aDeCdB | Safe (2 of 7) | 3F_PM_OWNER |' (docs.3f.xyz/llms-full.txt L8946, read on 2-3 December 2026)",
+    "observed": "Read on 3 December 2026 at finalized Ethereum block 26,545,835 (two independent RPC providers, identical responses) and at historical block 26,545,384 (two independent archive RPC providers, identical responses): 3F_PM_OWNER 0xA0f6CbC8dBa8B106473E5F70fe04a3ea6c3bFD26 (171 bytes, Gnosis Safe v1.4.1 singleton 0x41675C099F32341bf84BFc5382aF534df5C7461a) returns getThreshold() = 2 with 3 owners [0xe8B545678da773d2E865dc28e40566b07445C14e, 0x827e86072B06674a077f592A531dcE4590aDeCdB, 0xC82003FC812F8eFE93cdA63d9f8Ee8c0A3EF5d60] (a 2-of-3 Safe). On co-signer Gnosis Safe STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB (171 bytes, singleton 0x41675C099F32341bf84BFc5382aF534df5C7461a), getThreshold() (0xe75235b8) returns 3 (0x3) and getOwners() (0xa0e67e2b) returns 9 owners [0x1710932cf538F38E7bcFC30AAae389B24dD004f6, 0x44e6E4152a60D594c175BFeD42E68ad62FFB5871, 0xfB3e98B5d59505Ceb259E9874b4553fD27FCCe3c, 0x7307Bf07641a794fdBc2391d0983a7f1cFa36E4B, 0x1936552B58Be97fFD9c7c1DD28E675b7B022F16d, 0xd824031D4A115590e6Ff26e4e23fC346ab4cB2Db, 0x4c23E86A9D8506a43046C15Be1b7fA0B6F3427DE, 0x5868aaa8d66023137365ADAe9634A9D8834d488d, 0x1Dc4354B39554251d4a2C4b571906e7EbAe535A3] — a 3-of-9 Gnosis Safe rather than the published 'Safe (2 of 7)'.",
+    "provenance": "rpc_pinned",
+    "recordId": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
     "sprint": null,
-    "surface": "ERC1967Factory · Non-Proxy Bytecode & Controller",
-    "target": "0x54F862fa0612A8709F6Dec4A7B39AF015CD4E82E"
+    "surface": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table",
+    "target": "0x827e86072B06674a077f592A531dcE4590aDeCdB"
    },
    "factors": [
     {
@@ -113,18 +115,22 @@
      "value": "Upgrade path not in the published records"
     },
     {
-     "evidence": null,
+     "evidence": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202: observed_delay_seconds = 0",
+     "evidenceCaption": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table — Ethereum block #26,545,835",
+     "evidenceRecordId": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
-     "evidence": null,
+     "evidence": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202: … 0xC82003FC812F8eFE93cdA63d9f8Ee8c0A3EF5d60] (a 2-of-3 Safe). On co-signer Gnosis Safe STEAKHOUSE …",
+     "evidenceCaption": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table — Ethereum block #26,545,835",
+     "evidenceRecordId": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "value": "No signer quorum in the published records"
+     "state": "b",
+     "value": "Lowest controlling quorum: 2-of-3"
     },
     {
      "evidence": null,
@@ -137,38 +143,51 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "ERC1967Factory · Non-Proxy Bytecode & Controller",
-   "grade": "observed",
-   "gradeLabel": "OBSERVED",
+   "finding": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table: 3-of-9 on chain vs 2-of-7 in the documentation",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "3F",
-   "pinnedBlock": 26458556,
+   "pinnedBlock": 26545835,
    "probe": {
-    "block_hash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
-    "block_number": 26458556,
+    "block_hash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+    "block_number": 26545835,
     "call_args": [],
-    "call_signature": "owner()",
+    "call_signature": "getThreshold()",
     "chain": "ethereum",
     "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "3f-control-plane",
-    "repro_calldata": "0x8da5cb5b",
+    "extra_calls": [
+     {
+      "signature": "getOwners()(address[])",
+      "to": "0x827e86072B06674a077f592A531dcE4590aDeCdB"
+     },
+     {
+      "signature": "getThreshold()(uint256)",
+      "to": "0xA0f6CbC8dBa8B106473E5F70fe04a3ea6c3bFD26"
+     },
+     {
+      "signature": "getOwners()(address[])",
+      "to": "0xA0f6CbC8dBa8B106473E5F70fe04a3ea6c3bFD26"
+     }
+    ],
+    "id": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+    "repro_calldata": "0xe75235b8",
     "rpc_env_var": "$ETH_RPC_URL",
-    "selector_or_slot": "0x8da5cb5b",
-    "target_contract": "0x54F862fa0612A8709F6Dec4A7B39AF015CD4E82E",
-    "target_label": "ERC1967Factory"
+    "selector_or_slot": "0xe75235b8",
+    "target_contract": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+    "target_label": "STEAKHOUSE Co-Signer Gnosis Safe (on 3F_PM_OWNER)"
    },
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
-   "rosetteAria": "3F control-strength graphic: Upgradeability not determined; Timelock floor not determined; Signer quorum not determined; Emergency / freeze scope not determined; Docs-vs-chain parity uncompared",
-   "search": "3f 3f leveraged exposure vaults over tokenized real-world assets, built on morpho (ethereum) 3f 0x54f862fa0612a8709f6dec4a7b39af015cd4e82e",
+   "records": 2,
+   "rosetteAria": "3F control-strength graphic: Upgradeability not determined; Timelock floor weak; Signer quorum moderate; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "search": "3f 3f leveraged exposure vaults over tokenized real-world assets, built on morpho (ethereum) 3f 0x1710932cf538f38e7bcfc30aaae389b24dd004f6 0x1936552b58be97ffd9c7c1dd28e675b7b022f16d 0x1dc4354b39554251d4a2c4b571906e7ebae535a3 0x41675c099f32341bf84bfc5382af534df5c7461a 0x44e6e4152a60d594c175bfed42e68ad62ffb5871 0x4c23e86a9d8506a43046c15be1b7fa0b6f3427de 0x54f862fa0612a8709f6dec4a7b39af015cd4e82e 0x5868aaa8d66023137365adae9634a9d8834d488d 0x7307bf07641a794fdbc2391d0983a7f1cfa36e4b 0x827e86072b06674a077f592a531dce4590adecdb 0xa0f6cbc8dba8b106473e5f70fe04a3ea6c3bfd26 0xc82003fc812f8efe93cda63d9f8ee8c0a3ef5d60 0xd824031d4a115590e6ff26e4e23fc346ab4cb2db 0xe8b545678da773d2e865dc28e40566b07445c14e 0xfb3e98b5d59505ceb259e9874b4553fd27fcce3c",
    "slug": "3f",
-   "summary_short": "Non-proxy contract no readable owner or admin; docs not assessed",
+   "summary_short": "Docs list STEAKHOUSE co-signer Safe as 2-of-7; Ethereum Safe is 3-of-9",
    "tvlUsd": 38370897,
    "url": "https://pacta.wtf/protocols/3f/"
   },
@@ -30292,6 +30311,6 @@
   }
  ],
  "recentChangeRule": "Any finding observed within 48 hours of an on-chain change carries Changed recently (changed on chain recently; documents not yet updated) and is re-checked after 72 hours before it counts as a Delta. When the 72-hour window elapses, the protocol is due for a fresh chain-and-documentation re-read; expiry never reinstates Delta without that re-read.",
- "reviewedFindingsSentence": "Of 56 reviewed findings, 42 are Deltas (16 weaker protections, 15 other differences and 11 bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; these statuses use retained chain observations.",
+ "reviewedFindingsSentence": "Of 57 reviewed findings, 43 are Deltas (16 weaker protections, 16 other differences and 11 bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; these statuses use retained chain observations.",
  "schema": "pacta.scorecards.v1"
 }

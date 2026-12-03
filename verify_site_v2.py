@@ -51,9 +51,12 @@ RESULTS = []
 EXPECT = {
     "sprints": 37, "records": 309, "eas_attestations": 37,              # index.json sprints_completed / records_indexed; Base EAS sprint UIDs
     "protocols": 324, "eas_protocols": 189, "rpc_protocols": 135,          # /protocols/ pages = EAS-attested + RPC-pinned; badges = protocols
-    "briefs": 18, "badge_tiers": {"aligned": 125, "aligned_rpc_pinned": 1, "parameter_delta": 49, "rpc_observed": 135, "unresolved": 12, "docs_updated": 1, "recent_change": 1},
+    "briefs": 18, "badge_tiers": {"aligned": 125, "aligned_rpc_pinned": 1, "parameter_delta": 50, "rpc_observed": 134, "unresolved": 12, "docs_updated": 1, "recent_change": 1},
+    # 3 Dec 2026: 3F's second record compares the documentation (parameter_delta, RPC-pinned, not EAS-attested): 136 RPC-pinned records
+    # of the 135 RPC-pinned protocols; 3F's badge is Delta, so 134 stay Observed
+    "rpc_records": 136, "rpc_compared_records": ["3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"],
     "base_records": 38,                                                  # index.json records with chain "base"
-    "rpc_by_chain": {"ethereum": 122, "base": 13},                         # rpc-pinned.json records per chain (sum = rpc_protocols)
+    "rpc_by_chain": {"ethereum": 122, "base": 13},                         # rpc-pinned.json protocols per chain (sum = rpc_protocols)
     "multi_attest_txs": ["1–12", "13–16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37"],                              # attestation_coverage.eas_multi_attest_txs keys
     "summaries": {"15": "61c0cc292cfa1fc3840277cf312383d24a6c81af56afac303afdbd84e7316cf6",
                   "16": "91b8e29301ef0e625c4ddc9eadaf5388115812f5958f90b6e0ed53a4808ba8ae",
@@ -83,7 +86,7 @@ EXPECT = {
 X = EXPECT
 # sha256 of docs/api/v1/graph-manifest.json: changes only through a deliberate re-pin (a Sprint stage / stamp rewrites it after the
 # rebuild); a merged Wave 2 claim or any site-only change must leave it as is
-GRAPH_MANIFEST_SHA256 = "f8be59ce757d47975625f7dfc3543710962473533a9d3d55367ca3b5e02f66b9"   # re-pinned (2 Dec 2026): the controller re-reads of the harvest-finance and spark-usdc-vault-base RPC-pinned records (1 controller node and 1 edge added for the Harvest governance() Safe, minted in tools/graph_minted.json; the rpc-pinned.json and protocols.json source hashes and those records' edge evidence move; no minted text changed). Before: db9e09bfa244e788f717b641c1878f0f92240b75a23cdf6022e473fe41da47b8 (the re-read of the open Delta records)
+GRAPH_MANIFEST_SHA256 = "b490293623c1781a1323f015e67f2c7cf187683a3186d52de2897192973efa28"   # re-pinned (3 Dec 2026): 3F's RPC-pinned record that compares the documentation with the chain (STEAKHOUSE co-signer Safe, parameter_delta): 1 controller node, 1 gap node and their 2 edges added, minted in tools/graph_minted.json; the 3F factory edge's badge_tier moves rpc_observed -> parameter_delta and the rpc-pinned.json and protocols.json source hashes move; no minted text changed. Before: f8be59ce757d47975625f7dfc3543710962473533a9d3d55367ca3b5e02f66b9 (the controller re-reads of the harvest-finance and spark-usdc-vault-base RPC-pinned records)
 # before: b374bb9b26002d4fc7ff1a29ed42198c920b3586d1d2e995107215540d7bc0cb, re-pinned (1 Dec 2026): Zama Aligned to Delta on an RPC-pinned record (2 nodes and 2 edges added, the token edge's badge tier moves; no minted text changed)
 R4_REREAD_HEADS = {"ethereum": (26466974, "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd"),   # wording-35 r4 re-read pins
                    "base": (60576992, "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30")}
@@ -1128,11 +1131,11 @@ def main(argv=None):
                   (("parameter_delta", "parameter_deltas"), ("protective_delta", "protective_deltas"), ("aligned_baseline", "aligned_baselines"))))
     # Batch D3 (receipt/1818): the coverage line names protocols, EAS-attested Sprint records (and their Sprints) and RPC-observed records
     n_pin = len(json.load(open(os.path.join(DOCS, "api", "v1", "rpc-pinned.json")))["entries"])
-    # M4 (v4): one noun per number: "N protocols (E Base-EAS attested + O RPC-observed) · C attested checks across B Base EAS batch attestations"
+    # M4 (v4): one noun per number: "N protocols (E Base-EAS attested + P RPC-pinned) · C attested checks across B Base EAS batch attestations"
     sc_cards = json.load(open(os.path.join(DOCS, "api", "v1", "scorecards.json")))["protocols"]
     n_eas_p = sum(1 for c in sc_cards if c["easAttested"])
     n_batches = len(idx["onchain_anchoring"]["sprint_eas_attestations"])
-    line = (f"{X['protocols']} protocols ({n_eas_p} Base-EAS attested + {X['protocols'] - n_eas_p} Observed) · {n} attested checks across "
+    line = (f"{X['protocols']} protocols ({n_eas_p} Base-EAS attested + {X['protocols'] - n_eas_p} RPC-pinned) · {n} attested checks across "
             f"{n_batches} Base EAS batch attestations")
     for f in ("docs/index.html", "docs/llms.txt", "README.md"):
         t = read(f)
@@ -1145,7 +1148,10 @@ def main(argv=None):
     # number (RPC-observed / RPC-pinned protocols, Base-EAS attested protocols, attested checks, protocols). Per-protocol drawer counts
     # ("N attested checks · pinned block") and the verbatim closed Wave 1 slot scopes (historic, data-bounty-slots) are not site-wide counts.
     n_rpc_c = X["rpc_protocols"]
-    count_rules = [(r"\b(\d[\d,]*) RPC-(?:observed|Observed|pinned)\b", n_rpc_c),
+    # 3 Dec 2026 (F3): 3F holds two RPC-pinned records, so "N RPC-pinned (control-plane) records" counts records (X["rpc_records"]),
+    # never protocols; every other "N RPC-pinned / RPC-observed" is still the protocol count
+    count_rules = [(r"\b(\d[\d,]*) RPC-(?:observed|Observed|pinned)\b(?! (?:control-plane )?records\b)", n_rpc_c),
+                   (r"\b(\d[\d,]*) RPC-pinned (?:control-plane )?records\b", X["rpc_records"]),
                    (r"\b(\d[\d,]*) Base-EAS[- ]attested\b", X["protocols"] - n_rpc_c),
                    (r"\b(\d[\d,]*) attested checks?\b(?! · pinned block)", n),
                    (r"\b(\d[\d,]*) (?:indexed |published |DeFi |scored )?protocols\b", X["protocols"])]
@@ -1159,7 +1165,7 @@ def main(argv=None):
                 if int(m.group(1).replace(",", "")) != want and not (want == X["protocols"] and int(m.group(1).replace(",", "")) in own)]
     probes = {"999 RPC-Observed": f"{X['protocols']} protocols · 999 RPC-Observed", "7 RPC-observed": "7 RPC-observed protocols",
               "79 Base-EAS attested": "79 Base-EAS attested", "158 attested checks": "158 attested checks across 24",
-              "85 protocols": "Search 85 protocols"}
+              "85 protocols": "Search 85 protocols", "135 RPC-pinned control-plane records": "135 RPC-pinned control-plane records"}
     probe_ok = all([h[0] for h in count_contradictions(t_)] == [k_] for k_, t_ in probes.items()) and not count_contradictions(
         f"{X['protocols']} protocols ({X['protocols'] - n_rpc_c} Base-EAS attested + {n_rpc_c} RPC-observed) · {n} attested checks · 3 attested checks · pinned block #1")
     cc_files = sorted(glob.glob(os.path.join(DOCS, "**", "*.html"), recursive=True)) + [os.path.join(ROOT, f) for f in ("docs/llms.txt", "docs/llms-full.txt", "docs/SKILL.md", "README.md")]
@@ -1331,6 +1337,8 @@ def main(argv=None):
     check("security.txt (RFC 9116): Contact, future Expires, Canonical", "Contact: mailto:pacta@dri.network" in sec and exp_ok
           and f"Canonical: {base}/.well-known/security.txt" in sec)
     check(".nojekyll present (so /.well-known/ is served by GitHub Pages)", os.path.exists(os.path.join(DOCS, ".nojekyll")))
+    x4l = open(os.path.join(DOCS, ".well-known", "x402list.txt"), "rb").read() if os.path.exists(os.path.join(DOCS, ".well-known", "x402list.txt")) else b""
+    check("/.well-known/x402list.txt: the exact x402-list.com ownership token, one line, LF", x4l == b"x402list-verify-MqOoO8v9eaaZ6QKcYAun6fUVawLSJfW_UDRaYNFtqj8\n", repr(x4l[:80]))
 
     # briefs
     for p in glob.glob(os.path.join(DOCS, "briefs", "*", "index.html")):
@@ -1636,7 +1644,7 @@ def main(argv=None):
     hiwS = hiwS.group(0) if hiwS else ""
     # v4 (V2): "Protocol docs drift." alone on line 1 (<br>, each sentence unbreakable); M1/M6 subhead with the data-derived count
     hero_ok = ('<h1><span class="l">Protocol docs drift.</span><br><span class="l">The chain doesn’t.</span></h1>' in heroS
-               and html.escape(BS.HOME_SUB.format(n=X["protocols"]), quote=False) in heroS
+               and html.escape(BS.HOME_SUB.format(n=X["protocols"], n_eas=X["eas_protocols"]), quote=False) in heroS
                and len(re.findall(r'class="receipt"[^>]*data-receipt data-pf-chain="(?:ethereum|base)" data-pf-address="0x[0-9a-fA-F]{40}"', heroS)) == 4
                and f"claude mcp add --transport http pacta {MCP_}" in hiwS
                and "&quot;url&quot;: &quot;" + MCP_ + "&quot;" in hiwS
@@ -1907,8 +1915,12 @@ def main(argv=None):
             pin_bad.append(f'{e["id"]}: attestation fields')
         # wording-35 r4 re-read 32 records at one later head per chain (code byte count + keccak equal at both pins); every other record
         # stays on the chain's pinned head
-        if ((e["block_number"], e["block_hash"]) not in {(h.get("block_number"), h.get("block_hash")), R4_REREAD_HEADS.get(e["chain"]),
-                                                         CONTROLLER_REREAD_HEADS.get(e["id"])}
+        # 3 Dec 2026: a record that compares the documentation (documentation_comparison compared) is a later read at its own finalized
+        # block, which it states with its time (block_time_utc, read_at_utc), as the records of attested protocols do
+        own_blk = (e.get("documentation_comparison") == "compared" and e["classification"] != "rpc_observed" and e.get("block_time_utc")
+                   and e.get("read_at_utc") and int(e["block_number"]) > int(h.get("block_number") or 0))
+        if (not own_blk and (e["block_number"], e["block_hash"]) not in {(h.get("block_number"), h.get("block_hash")), R4_REREAD_HEADS.get(e["chain"]),
+                                                                          CONTROLLER_REREAD_HEADS.get(e["id"])}
                 or e["chain_id"] != h.get("chain_id")):
             pin_bad.append(f'{e["id"]}: block != pinned head')
         if not all(eip55_ok(a) for a in (e["target_contract"], e.get("controller_address"), e.get("upstream_controller"), e.get("paired_contract")) if a):
@@ -1922,6 +1934,10 @@ def main(argv=None):
         if ("not EAS-attested" not in pt or "/api/v1/rpc-pinned.json" not in pt or "· sprint" in pt or "easscan" in pt
                 or ld0["distribution"][0]["contentUrl"] != f"{BS.BASE_URL}/api/v1/rpc-pinned.json" or f'--rpc-url &quot;{e["rpc_env_var"]}&quot;' not in pt):
             pin_bad.append(f'{e["id"]}: page provenance')
+        # 3 Dec 2026: a Delta resting on an RPC-pinned protocol's own compared record never names an attested surface
+        if own_blk and e["classification"] == "parameter_delta" and (
+                "at least one Base-EAS-attested surface of" in pt or "an RPC-pinned record read on" not in pt or "has no Base-EAS-attested record" not in pt):
+            pin_bad.append(f'{e["id"]}: badge basis')
     # 1 Dec 2026: RPC-pinned records of EAS-attested protocols (records_in_attested_protocols): same provenance rules, documentation
     # compared, the protocol's page carries them beside its attested records; never an index.json record or an RPC-pinned protocol
     mixed_ = pinned_.get(BS.PINNED_IN_ATTESTED, {}).get("entries", [])
@@ -1949,20 +1965,31 @@ def main(argv=None):
             pin_bad.append(f'{e["id"]}: badge basis')
     sum_ = dict(pinned_.get("summary", {}))
     n_mixed_ = sum_.pop(BS.PINNED_IN_ATTESTED, 0)
-    check(f"rpc-pinned.json (pacta.rpc_pinned_records.v1): {X['rpc_protocols']} records ({X['rpc_by_chain']['ethereum']} Ethereum + {X['rpc_by_chain']['base']} Base), NOT EAS-attested (attestation.eas_attested false, base_eas_uid null, no sprint / summary fields), every block = the chain's pinned head (number + hash), EIP-55 addresses, selector = keccak(signature), slugs disjoint from index.json; each page says not EAS-attested, links rpc-pinned.json (Dataset distribution too), uses the chain's RPC variable; index.json untouched ({X['records']} records)",
+    check(f"rpc-pinned.json (pacta.rpc_pinned_records.v1): {X['rpc_protocols']} protocols ({X['rpc_by_chain']['ethereum']} Ethereum + {X['rpc_by_chain']['base']} Base), {X['rpc_records']} records, NOT EAS-attested (attestation.eas_attested false, base_eas_uid null, no sprint / summary fields), every block = the chain's pinned head (number + hash) or, for a record that compares the documentation, its own later finalized block, EIP-55 addresses, selector = keccak(signature), slugs disjoint from index.json; each page says not EAS-attested, links rpc-pinned.json (Dataset distribution too), uses the chain's RPC variable; index.json untouched ({X['records']} records)",
           pinned_.get("schema") == "pacta.rpc_pinned_records.v1" and pinned_.get("attestation", {}).get("eas_attested") is False
-          and sum_ == {"protocols": X["rpc_protocols"], "records": X["rpc_protocols"], **X["rpc_by_chain"]} and n_mixed_ == len(mixed_)
-          and len(pinned_.get("entries", [])) == X["rpc_protocols"] == sum(X["rpc_by_chain"].values())
+          and sum_ == {"protocols": X["rpc_protocols"], "records": X["rpc_records"], **X["rpc_by_chain"]} and n_mixed_ == len(mixed_)
+          and len({e["slug"] for e in pinned_.get("entries", [])}) == X["rpc_protocols"] == sum(X["rpc_by_chain"].values())
+          and len(pinned_.get("entries", [])) == X["rpc_records"]
           and not pin_bad and len(idx_["entries"]) == X["records"], f"bad {pin_bad[:4]}; {len(mixed_)} in attested protocols")
 
     pv_ = json.loads(read("docs/api/v1/rpc-pinned.json"))
-    w2_pages = {e["slug"]: read(f'docs/protocols/{e["slug"]}/index.html') for e in pv_["entries"]}
+    # 3 Dec 2026: an RPC-pinned protocol with a record that compares the documentation (3F) shows that record's status; the checks
+    # below hold for every other entry and every other RPC-pinned protocol page
+    pv_cmp = [e for e in pv_["entries"] if e.get("documentation_comparison") == "compared"]
+    pv_cmp_slugs = {e["slug"] for e in pv_cmp}
+    pv_obs = [e for e in pv_["entries"] if e.get("documentation_comparison") != "compared"]
+    w2_pages = {e["slug"]: read(f'docs/protocols/{e["slug"]}/index.html') for e in pv_["entries"] if e["slug"] not in pv_cmp_slugs}
     hub_ = read("docs/protocols/index.html")
     hub_rows = {sl: re.search(rf'<tr[^>]*><td><a href="{sl}/">.*?</tr>', hub_).group(0) for sl in w2_pages}
     f1_ok = {
-        "all rpc_observed": [e["classification"] for e in pv_["entries"]] == ["rpc_observed"] * X["rpc_protocols"],
+        "all rpc_observed": [e["classification"] for e in pv_obs] == ["rpc_observed"] * X["rpc_protocols"]
+                            and sorted(e["id"] for e in pv_cmp) == sorted(X["rpc_compared_records"])
+                            and all(e["classification"] in ("parameter_delta", "protective_delta", "aligned_baseline") for e in pv_cmp),
         "documentation not compared": all(e.get("documentation_comparison") == "not_assessed" and e["documented_delay_seconds"] is None
-                                          and "publishes" not in e["documented_reference"] and "does not compare" in e["documented_reference"] for e in pv_["entries"]),
+                                          and "publishes" not in e["documented_reference"] and "does not compare" in e["documented_reference"] for e in pv_obs),
+        "compared RPC-pinned protocols: status from the compared record, RPC-pinned, never EAS-attested": all(
+            "<b>not EAS-attested</b>" in t and "Base EAS attested" not in t and "badge observed" not in t.split('id="provenance"')[0]
+            and 'data-status="' in t for t in (read(f"docs/protocols/{sl}/index.html") for sl in pv_cmp_slugs)),
         # v4 (M3): one vocabulary: the record badge and the /protocols/ status read "Observed" (RPC-observed baseline); never Aligned / Delta
         "pages: RPC-observed badge only": all('<span class="badge observed">Observed</span>' in t and '<span class="badge aligned">' not in t
                                               and '<span class="badge delta">' not in t and '<span class="badge protect">' not in t and "not assessed" in t
@@ -2284,6 +2311,9 @@ def main(argv=None):
         # an RPC-pinned record of an EAS-attested protocol (rpc-pinned.json records_in_attested_protocols, 1 Dec 2026) can be the
         # compared record: its row links the record, contract and block and no Base attestation (base_eas_uid null)
         ents_.update({e_["id"]: e_ for e_ in json.loads(read("docs/api/v1/rpc-pinned.json")).get(BS.PINNED_IN_ATTESTED, {}).get("entries", [])})
+        # 3 Dec 2026: so can an RPC-pinned protocol's own record that compares the documentation (rpc-pinned.json entries, compared)
+        ents_.update({e_["id"]: e_ for e_ in json.loads(read("docs/api/v1/rpc-pinned.json"))["entries"]
+                      if e_.get("documentation_comparison") == "compared"})
 
         def rule_(c_):
             st_ = next(f_ for f_ in c_["factors"] if f_["key"] == "parity")["state"]
@@ -2447,6 +2477,11 @@ def main(argv=None):
     lk = json.loads(lk_run.stdout) if lk_run and lk_run.returncode == 0 else {}
     sp_lk = BS.site_protocols(json.loads(read("docs/api/v1/index.json")))
     idx_lk, pin_lk = json.loads(read("docs/api/v1/index.json")), json.loads(read("docs/api/v1/rpc-pinned.json"))
+    cmp_lk = {}   # 3 Dec 2026: an RPC-pinned protocol's classification from its own records that compare the documentation
+    for e in pin_lk["entries"]:
+        if e.get("documentation_comparison") == "compared":
+            cmp_lk.setdefault(e["slug"], set()).add(e["classification"])
+    cmp_lk = {k: (min(v) if len(v) == 1 else "mixed") for k, v in cmp_lk.items()}
     onb_lk, rad_lk = json.loads(read("docs/api/v1/onboarding.json")), json.loads(read("docs/api/v1/radar.json"))
     items_lk = lk_doc.get("items", [])
     by_lk = {x["slug"]: x for x in items_lk}
@@ -2475,10 +2510,12 @@ def main(argv=None):
                 for e in mix_recs),
         "every rpc-pinned record: rpc_observed, not EAS, not_assessed": all(
             e["slug"] in by_lk and by_lk[e["slug"]]["primaryContract"] == e["target_contract"] and by_lk[e["slug"]]["controllerAddress"] == e["controller_address"]
-            and (by_lk[e["slug"]]["classification"], by_lk[e["slug"]]["easAttested"], by_lk[e["slug"]]["documentationComparison"]) == ("rpc_observed", False, "not_assessed")
-            for e in pin_lk["entries"]),
-        "rpc_observed never aligned / parameter_delta": not [x["slug"] for x in items_lk if not x.get("easAttested") and x["classification"] in
-                                                             ("aligned_baseline", "parameter_delta", "protective_delta", "mixed")],
+            and (by_lk[e["slug"]]["classification"], by_lk[e["slug"]]["easAttested"], by_lk[e["slug"]]["documentationComparison"]) == (
+                ("rpc_observed", False, "not_assessed") if e["slug"] not in cmp_lk else (cmp_lk[e["slug"]], False, "compared"))
+            for e in pin_lk["entries"] if e.get("documentation_comparison") != "compared"),
+        "rpc_observed never aligned / parameter_delta (unless its own record compares the documentation)": not [
+            x["slug"] for x in items_lk if not x.get("easAttested") and x["classification"] in ("aligned_baseline", "parameter_delta", "protective_delta", "mixed")
+            and x["slug"] not in cmp_lk],
         f"{X['briefs']} briefs (onboarding + radar)": sorted(x["slug"] for x in items_lk if x["kind"] == "brief") == sorted(
             [b["slug"] for b in onb_lk["briefs"]] + [i["brief"].rstrip("/").split("/")[-1] for i in rad_lk["items"] if i.get("brief")]),
         "EIP-55 + preflightArgs": all(eip55_ok(x["primaryContract"]) and (x["controllerAddress"] is None or eip55_ok(x["controllerAddress"]))
@@ -3271,8 +3308,8 @@ def main(argv=None):
             and "Custom Control-Plane Dossier" in readme45 and "Custom Control-Plane Dossier" in remed45
             and not re.search(r"custom webhook alerts|re-verification within 7 days", readme45 + remed45, re.I)
             and not any(x in readme45 + remed45 for x in ("$2,500–$5,000", "$500–$2,500", "24h SLA"))
-            and f'**{nums45["protocols"]} protocols ({nums45["eas_protocols"]} Base-EAS attested + {nums45["observed"]} Observed)' in readme45
-            and f'**{nums45["protocols"]} protocols ({nums45["eas_protocols"]} Base-EAS attested + {nums45["observed"]} Observed)**' in remed45
+            and f'**{nums45["protocols"]} protocols ({nums45["eas_protocols"]} Base-EAS attested + {nums45["rpc_protocols"]} RPC-pinned)' in readme45
+            and f'**{nums45["protocols"]} protocols ({nums45["eas_protocols"]} Base-EAS attested + {nums45["rpc_protocols"]} RPC-pinned)**' in remed45
             and "flat" not in remed45 and "$5,000 USDC` flat" not in readme45,
         "OpenAPI: the published snapshot (docs/api/v1/openapi.json) carries the Worker's /v1/x-feed":
             "/v1/x-feed" in json.loads(read("docs/api/v1/openapi.json"))["paths"],
@@ -3693,11 +3730,15 @@ def main(argv=None):
 
     # Part 5 (receipts 7147 / 7152): only wallet-report-9 is sold; zero retired SKU ids in HTML or OpenAPI; the four scan routes are
     # free ($0.00) today in llms*, SKILL.md and the MCP server's descriptions
+    # 3 Dec 2026 (scan meter): the three scan routes (control plane, timelock operation, proposal diff) are free up to 100 calls per
+    # caller per UTC day each (REST and MCP together), then $0.01 Base USDC via x402; live timelocks stay free ($0.00). No line that
+    # names a scan route carries the paid-mode x402 prices ($0.10 / $0.15 / $0.25).
     retired5 = ("instant-scan-19", "radar-webhook-49", "reverify-seal-99", "rapid-500", "dossier-2500")
     oa5 = [json.loads(read(f_)) for f_ in ("docs/openapi.json", "docs/api/v1/openapi.json")]
     ov5 = [o_["paths"]["/v1/orders/verify"]["post"] for o_ in oa5]
     html5 = [k_ for k_, t_ in pages.items() if not k_.startswith(os.path.join("demos", "swapio-x402")) and any(r_ in t_ for r_ in retired5)]
-    free5 = ("pacta_get_live_timelocks", "pacta_inspect_timelock_op", "pacta_diff_proposal")   # listed names (MCP 0.1.9) of the free scan tools
+    free5 = ("pacta_get_live_timelocks",)                                  # listed name (MCP 0.1.9) of the free scan tool
+    metered5 = ("pacta_inspect_timelock_op", "pacta_diff_proposal")         # listed names of the metered scan tools (100/day, then $0.01)
     skill5, full5, srv5 = read("docs/SKILL.md"), read("docs/llms-full.txt"), read("packages/mcp-server/src/server.mjs")
     price5 = re.compile(r"\$0\.(?:10|15|25)\b")
     p5_bad = {
@@ -3706,16 +3747,21 @@ def main(argv=None):
                           or any(r_ in json.dumps(o_) for r_ in retired5) for o_ in ov5) or read("docs/openapi.json") != read("docs/api/v1/openapi.json") else [],
         "html": html5,
         "miniapp": [x_ for x_ in ("$19", "$99", "instant-scan-19", "eth_sendTransaction") if x_ in pages.get(os.path.join("miniapp", "index.html"), "")],
-        "tools": [n_ for n_ in free5 if f"- `{n_}` (free, `$0.00`" not in skill5 or f"  - {n_} (free, $0.00):" not in full5],
+        "tools": [n_ for n_ in free5 if f"- `{n_}` (free, `$0.00`" not in skill5 or f"  - {n_} (free, $0.00):" not in full5]
+                 + [n_ for n_ in metered5 if f"- `{n_}` (free: 100 calls/day keyless, then `$0.01` Base USDC via x402;" not in skill5
+                    or f"  - {n_} (Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance):" not in full5],
         "routes": [l_ for l_ in (skill5 + full5 + read("docs/llms.txt")).splitlines()
                    if any(r_ in l_ for r_ in ("/v1/scan/control-plane", "/v1/scan/timelock-op", "/v1/scan/proposal-diff", "/v1/briefs/live-timelocks"))
                    and price5.search(l_) and "/v1/x402/" not in l_],
         "mcp": [x_ for x_ in ("when metered", "FREE_LAUNCH_HINT") if x_ in srv5] + price5.findall(srv5)
-               # the metered hint is per tool (preflight, wallet exposure, verdict, dossier: 100/day each), each used exactly once
-               + ([] if srv5.count("FREE_ROUTE_HINT,") == 4 and "METERED_HINT" not in srv5
+               # the metered hint is per tool (preflight, wallet exposure, verdict, dossier: 100/day each), each used exactly once; the
+               # three scan tools share SCAN_HINT (100/day each, then $0.01); live timelocks alone keeps FREE_ROUTE_HINT
+               + ([] if srv5.count("FREE_ROUTE_HINT,") == 1 and "METERED_HINT" not in srv5
+                  and srv5.count("SCAN_HINT,") == 3 and len(re.findall(r"\bSCAN_HINT\b", srv5)) == 4
+                  and 'const SCAN_HINT = "Free: 100 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.";' in srv5
                   and all(srv5.count(h_ + ",") == 1 for h_ in ("PREFLIGHT_HINT", "WALLET_HINT", "VERDICT_HINT", "DOSSIER_HINT")) else ["hints"]),
     }
-    check("Part 5: only wallet-report-9 in OpenAPI (both copies) and the mini app; zero retired SKU ids in HTML; the four scan routes / tools free ($0.00) in SKILL.md, llms*, MCP",
+    check("Part 5: only wallet-report-9 in OpenAPI (both copies) and the mini app; zero retired SKU ids in HTML; live timelocks free ($0.00) and the three scan routes / tools free up to 100/day, then $0.01 via x402, in SKILL.md, llms*, MCP",
           not any(p5_bad.values()), json.dumps(p5_bad)[:600])
 
     ads_expected = (
@@ -3830,7 +3876,7 @@ def main(argv=None):
     svg_files = sorted(f for f in os.listdir(os.path.join(DOCS, "badges")) if f.endswith(".svg")) if os.path.isdir(os.path.join(DOCS, "badges")) else []
     import scorecard_corrections as CORR_
     def _tier(v):    # the neutral tiers for a protocol tools/scorecard_corrections.json marks unresolved (no documented breach established)
-        if v["pinned"]:
+        if v["pinned"] and not BS.pinned_compared(v["entries"]):   # 3 Dec 2026: an RPC-pinned protocol with a compared record (3F) is rated
             return "rpc_observed"
         c_ = CORR_.get(v["slug"]) or {}
         if c_.get("status") == "unresolved":
@@ -3894,7 +3940,11 @@ def main(argv=None):
             and pj["totals"]["rpcObserved"] == X["rpc_protocols"] and pj["totals"]["badgeTiers"] == counts_
             and BLC.protocols_json(sp_lk, BLC.build_items(sp_lk, onb_lk, rad_lk, BS.BRIEF_PROTOCOL)) == read("docs/api/v1/protocols.json")
             and all((p_["evidenceBasis"] == "rpc_observed") == (not p_["easAttested"]) and (p_["easAttested"] or (p_["documentationComparison"] == "not_assessed"
-                     and p_["baseEasUids"] == [] and p_["classification"] == "rpc_observed")) for p_ in pj["protocols"]),
+                     and p_["baseEasUids"] == [] and p_["classification"] == "rpc_observed")
+                     # 3 Dec 2026 (F3): an RPC-pinned protocol whose record compares the documentation takes that record's classification
+                     or (p_["documentationComparison"] == "compared" and p_["baseEasUids"] == [] and p_["sprints"] == []
+                         and p_["classification"] in {s_["classification"] for s_ in p_["surfaces"]})) for p_ in pj["protocols"])
+            and [p_["slug"] for p_ in pj["protocols"] if not p_["easAttested"] and p_["documentationComparison"] == "compared"] == ["3f"],
         "vault-factories page": bool(vf) and all(x in vf for x in ("Morpho Vault V2", "Euler EVK", "Veda (BoringVault), Lagoon, Upshift, Mellow", "PactaSentinelGuard",
             "../../api/v1/protocols.json", "never blocks a decrease", "not audited")) and 'rel="canonical" href="https://pacta.wtf/integrations/vault-factories/"' in vf,
         "sentinel-guard package": bool(sg) and "if (newCap <= currentCap) return;" in sg and "0x7ff485bc1159dff3c70eefcb9dff2d65be990301760c2d53799e5a45e3badf83" in sg
@@ -3905,7 +3955,7 @@ def main(argv=None):
                                                            for f in ("docs/llms.txt", "docs/llms-full.txt", "docs/llms/index.html", "docs/sitemap.xml")),
         "robots.txt exact": read("docs/robots.txt") == "User-agent: *\nAllow: /\n\nSitemap: https://pacta.wtf/sitemap.xml\n" and len(read("docs/robots.txt").encode()) == 63,
     }
-    check(f"C5: api/v1/protocols.json ({X['protocols']}: {X['eas_protocols']} eas_attested / {X['rpc_protocols']} rpc_observed not_assessed, badge tiers, Sprint ids + EAS UIDs, pinned surfaces) regenerates byte-identically; /integrations/vault-factories/; packages/sentinel-guard (never blocks a decrease); linked in llms.txt, llms-full.txt, /llms/, sitemap; robots.txt 63 B",
+    check(f"C5: api/v1/protocols.json ({X['protocols']}: {X['eas_protocols']} eas_attested / {X['rpc_protocols']} rpc_observed ({X['badge_tiers']['rpc_observed']} not_assessed, 3F compared), badge tiers, Sprint ids + EAS UIDs, pinned surfaces) regenerates byte-identically; /integrations/vault-factories/; packages/sentinel-guard (never blocks a decrease); linked in llms.txt, llms-full.txt, /llms/, sitemap; robots.txt 63 B",
           all(c5.values()), str([k for k, v in c5.items() if not v]))
 
     # ================= Sprint 17 (task-6ea8c50607d1): multi-chain index.json records =================
@@ -4000,7 +4050,7 @@ def main(argv=None):
             and B2AV.SKILL_DISAMBIGUATION in read("docs/SKILL.md") and "dependency inspection registry" in B2AV.SKILL_DISAMBIGUATION,
         "Organization JSON-LD disambiguatingDescription (home + /llms/)": bool(org) and all(o["disambiguatingDescription"] == B2AV.DISAMBIGUATION for o in org)
             and '"disambiguatingDescription"' in read("docs/index.html") and '"disambiguatingDescription"' in read("docs/llms/index.html"),
-        "coverage line from the data": cov == (f"{X['protocols']} protocols ({X['protocols'] - X['rpc_protocols']} Base-EAS attested + {X['rpc_protocols']} Observed) · "
+        "coverage line from the data": cov == (f"{X['protocols']} protocols ({X['protocols'] - X['rpc_protocols']} Base-EAS attested + {X['rpc_protocols']} RPC-pinned) · "
                                                f"{X['records']} attested checks across {len(idx_['onchain_anchoring']['sprint_eas_attestations'])} Base EAS batch attestations")
             and cov in read("README.md") and all(cov in t for r, t in pages.items() if 'class="ftr"' in t) and f"{cov}." in read("docs/llms.txt"),
         "0 stale 'Indexed Records' lines": not [r for r, t in pages.items() if "Indexed Records" in t] and "Indexed Records" not in read("README.md")
@@ -4207,7 +4257,8 @@ def main(argv=None):
     n_claims = len([f_ for f_ in os.listdir(os.path.join(ROOT, "bounties", "wave-2")) if f_.endswith(".json")])
     prots_all_ = json.loads(read("docs/api/v1/protocols.json"))["protocols"]
     n_prot = len(prots_all_)
-    n_rpc_obs_ = sum(1 for p_ in prots_all_ if not p_.get("easAttested"))
+    # unassessed on-chain records: RPC-pinned and the documentation not compared (3 Dec 2026: 3F's documentation is compared)
+    n_rpc_obs_ = sum(1 for p_ in prots_all_ if not p_.get("easAttested") and p_.get("documentationComparison") == "not_assessed")
     lbp = read("docs/leaderboard/index.html")
     master = read("bounties/WAVE2-MASTER-ISSUE.md")
     master3 = read("bounties/WAVE3-MASTER-ISSUE.md")
@@ -4602,7 +4653,7 @@ def main(argv=None):
         and res.get("pp2_baskets_protocols") is True and res.get("e3_filter_basket") is True)
     i_h1, i_pf, i_proof = home_p.find("<h1>"), home_p.find('id="pf-form"'), home_p.find("data-proof>")
     pp[f"V01 + Edge v3: the contract checker sits in the hero under the h1 (before the proof bar: {X['protocols']} protocols · {X['eas_protocols']} Base-EAS attested · {X['records']} block-pinned checks); radar counts never say 'queued' for executed operations"] = (
-        0 < i_h1 < i_pf < i_proof and f'class="stat" data-slot="card"><b>{X["protocols"]}</b><span>Protocols scored</span><small>{X["eas_protocols"]} Base-EAS attested · {X["rpc_protocols"]} Observed</small>' in home_p
+        0 < i_h1 < i_pf < i_proof and f'class="stat" data-slot="card"><b>{X["protocols"]}</b><span>Protocols scored</span><small>{X["eas_protocols"]} Base-EAS attested · {X["rpc_protocols"]} RPC-pinned</small>' in home_p
         and f'class="stat" data-slot="card"><b>{X["records"]}</b><span>Attested checks</span>' in home_p
         and f'data-radar-counts>{html.escape(BS.radar_counts_text({**rad_p, "items": [it for it in rad_p["items"] if BS.item_state(it) != "executed"]}))}</span>' in home_p
         and "timelock operations queued" not in home_p)
@@ -4664,6 +4715,8 @@ def main(argv=None):
         # the three Wave 4 tracks while every issue is open; once one closes: the open ones, then the full and closed ones
         st_ = {k_: v_["state"] for k_, v_ in json.load(open(os.path.join(ROOT, "tools", "bounty_wave4_issues.json"))).items()}
         nm_ = (("158", "Observed Catalogue"), ("159", "Control-Plane Watch"), ("161", "Documents Changed"))
+        if BS.wave4_deadline_passed():   # 3 Dec 2026: re-checked after the published deadline, every track is closed
+            return f"Wave 4 closed on {BS.WAVE4_DEADLINE}"
         if all(st_[k_] == "open" for k_, _ in nm_):
             return "Wave 4 open · 3 tracks · Observed Catalogue, Control-Plane Watch, Documents Changed"
         return (f"Wave 4 open · {', '.join(n_ for k_, n_ in nm_ if st_[k_] == 'open')} · "
@@ -4733,7 +4786,9 @@ def main(argv=None):
     e3["scorecards.json: one card per published protocol; grade OBSERVED <=> rpc_observed; DELTA <=> a parameter-delta record; slice 5 (docs-vs-chain parity) "
        "hollow 'u' for every RPC-observed protocol and never 'u' for an attested one; states only g/b/a/n/u; byte-identical rebuild"] = (
         sc_.get("schema") == "pacta.scorecards.v1" and set(cards_) == set(pjp_) and len(cards_) == X["protocols"]
-        and all((c_["grade"] == "observed") == (not pjp_[k_]["easAttested"]) for k_, c_ in cards_.items())
+        # 3 Dec 2026 (F3): Observed <=> the documentation is not compared (every RPC-pinned protocol but 3F, whose second record compares it)
+        and all((c_["grade"] == "observed") == (pjp_[k_]["documentationComparison"] == "not_assessed") for k_, c_ in cards_.items())
+        and sorted(k_ for k_, p_ in pjp_.items() if not p_["easAttested"] and p_["documentationComparison"] == "compared") == ["3f"]
         and all((c_["grade"] in ("delta", "unresolved", "recent_change", "docs_updated")) == any(sf_["classification"] == "parameter_delta" and not sf_.get("supersededBy") for sf_ in pjp_[k_]["surfaces"])
                 for k_, c_ in cards_.items())
         # UNRESOLVED <=> tools/scorecard_corrections.json marks the protocol unresolved (a documented breach not established)
@@ -4748,8 +4803,8 @@ def main(argv=None):
         and all(cards_[k_]["grade"] == st_ for k_, st_ in __import__("scorecard_corrections").reviewed()["partition"].items())
         and sum(1 for c_ in cards_.values() if c_.get("deltaSubcategory")) == sc_["findingBreakdown"]["delta"]
         and {g_: v_["protocols"] for g_, v_ in sc_["grades"].items()} == __import__("scorecard_corrections").reviewed()["fullCatalogueCounts"]
-        and all((c_["factors"][4]["state"] == "u") == (not c_["easAttested"]) for c_ in cards_.values())
-        and sum(c_["factors"][4]["state"] == "u" for c_ in cards_.values()) == X["rpc_protocols"]
+        and all((c_["factors"][4]["state"] == "u") == (pjp_[c_["slug"]]["documentationComparison"] == "not_assessed") for c_ in cards_.values())
+        and sum(c_["factors"][4]["state"] == "u" for c_ in cards_.values()) == X["badge_tiers"]["rpc_observed"]
         and all(f_["state"] in ("g", "b", "a", "n", "u") and [x_["key"] for x_ in c_["factors"]] == ["upgrade", "timelock", "quorum", "emergency", "parity"]
                 for c_ in cards_.values() for f_ in c_["factors"])
         and read("docs/api/v1/scorecards.json") == BS.scorecards_json(BS.scorecards(json.loads(read("docs/api/v1/index.json")))))
@@ -4759,7 +4814,7 @@ def main(argv=None):
         m_ = re.search(r'<svg class="rosette[^"]*"[^>]*aria-label="([^"]+)"', pg_)
         if not (m_ and 'id="scorecard"' in pg_ and all(lbl_ in m_.group(1) for lbl_ in ("Upgradeability", "Timelock floor", "Signer quorum", "Emergency / freeze scope", "Docs-vs-chain parity"))
                 and pg_.count("data-factor=") == 5 and f'class="grade g-{c_["grade"]}"' in pg_
-                and (c_["easAttested"] or ('data-factor="parity" data-state="u"' in pg_ and 'class="r-u"' in pg_))):
+                and (c_["grade"] != "observed" or ('data-factor="parity" data-state="u"' in pg_ and 'class="r-u"' in pg_))):
             ro_bad.append(k_)
     e3[f"every /protocols/<slug>/ page ({X['protocols']}): grade pill, 5-slice rosette whose aria-label names all 5 factors, the 5-factor breakdown; hollow uncompared parity on RPC-observed pages"] = not ro_bad
     fp_ = pages.get(os.path.join("for-protocols", "index.html"), "")
@@ -5146,8 +5201,14 @@ def main(argv=None):
                    if cks_w4[k_] else f"Its status line at {ats_w4[k_]}: ") for k_ in ("158", "159", "161")}
     ok_st_w4 = all(v_ is not None and v_[0] + v_[3] == v_[1] == int(pools_w4[k_].group(1).split()[0]) for k_, v_ in sts_w4.items())
     cl_w4 = {k_: iss_all_w4[k_]["state"] == "closed" for k_ in ("158", "159", "161")}
+    # 3 Dec 2026: the published deadline (Sunday 29 November 2026, 23:59 UTC) passed before the re-check; a track still open on GitHub
+    # then reads "Closed on <deadline>: S won, O open at the close" (the open awards were not won before the close; none can be now)
+    past_w4 = BS_w4.wave4_deadline_passed()
+    dl_w4 = BS_w4.WAVE4_DEADLINE
     exp_h_w4 = {k_: (f"Wave 4 — $2.00 USDC {nm_} Bounty ({sts_w4[k_][1]} Awards · Full and closed: {sts_w4[k_][3]} won, 0 open as of {ats_w4[k_]})"
-                     if cl_w4[k_] else f"Wave 4 — $2.00 USDC {nm_} Bounty ({sts_w4[k_][1]} Awards · {sts_w4[k_][0]} Open as of {cks_w4[k_] or ats_w4[k_]})")
+                     if cl_w4[k_] else
+                     f"Wave 4 — $2.00 USDC {nm_} Bounty ({sts_w4[k_][1]} Awards · Closed on {dl_w4}: {sts_w4[k_][3]} won, {sts_w4[k_][0]} open at the close)"
+                     if past_w4 else f"Wave 4 — $2.00 USDC {nm_} Bounty ({sts_w4[k_][1]} Awards · {sts_w4[k_][0]} Open as of {cks_w4[k_] or ats_w4[k_]})")
                 if ok_st_w4 else None for k_, nm_ in (("159", "Control-Plane Watch"), ("161", "Documents Changed"))}
     prs_ahead_w4 = sorted(BS_w4.WAVE4_MERGED_AFTER_ISSUE)
     t_ = dt.datetime.strptime(max(BS_w4.WAVE4_MERGED_AFTER_ISSUE.values()) if ahead_w4 else iss_w4["updated_at"], "%Y-%m-%dT%H:%M:%SZ")
@@ -5248,15 +5309,24 @@ def main(argv=None):
                                     sec_w4.split(f'data-wave4-status="{k_}">', 1)[1].split("</p>", 1)[0] + "</p>"
                                     and f"GitHub closed the issue at {cla_w4[k_]}, with all {sts_w4[k_][1]} awards settled. Live status:" in sec_w4)
                   for k_ in ("159", "161"))
-          and sec_w4.count("An award can be won at any time, so check the live issue before paying.") == sum(not cl_w4[k_] for k_ in ("159", "161"))
-          and ck_ok_w4 and (not cks_w4["161"] or (
+          and sec_w4.count("An award can be won at any time, so check the live issue before paying.") == sum(not cl_w4[k_] and not past_w4 for k_ in ("159", "161"))
+          and ck_ok_w4 and (not cks_w4["161"] or past_w4 or (
               f"(5 Awards · {sts_w4['161'][0]} Open as of {cks_w4['161']})</h3>" in sec_w4
               and f"{stl_w4['161']}<b>{sts_w4['161'][0]} of 5 awards open, {sts_w4['161'][3]} settled</b>. An award can be won at any time" in sec_w4))
+          # 3 Dec 2026: past the deadline, the open #161 track says so in its heading and status line, with no rules list to act on
+          and (not past_w4 or cl_w4["161"] or (
+              f"(5 Awards · Closed on {dl_w4}: {sts_w4['161'][3]} won, {sts_w4['161'][0]} open at the close)</h3>" in sec_w4
+              and f"{stl_w4['161']}<b>{sts_w4['161'][0]} of 5 awards open, {sts_w4['161'][3]} settled</b>. Closed at its deadline, {dl_w4}: the issue "
+                  f"is still open on GitHub, but the track takes no new entries, so do not pay for an entry call.</p>" in sec_w4
+              and lede_w4.startswith(f"Wave 4 closed on {dl_w4}: its three tracks, each from its live GitHub issue, take no new entries, so do not "
+                                     f"pay for an entry call.")))
           and (all(not v_ for v_ in cl_w4.values()) or (
               f"Across the three tracks, {nw_} of {nw_ + no_} awards are settled ({u_(cw_)} of {u_(cw_ + co_)} USDC) and {no_} "
-              f"{'is' if no_ == 1 else 'are'} open ({u_(co_)} USDC), as re-checked against the three live GitHub issues at {ck_all_w4} "
+              + (f"{'was' if no_ == 1 else 'were'} open at the close" if past_w4 else f"{'is' if no_ == 1 else 'are'} open")
+              + f" ({u_(co_)} USDC), as re-checked against the three live GitHub issues at {ck_all_w4} "
               f"(newest issue update {newest_w4})." in lede_w4
               and all((f'#{k_}</a>, {sts_w4[k_][3]} of {sts_w4[k_][1]} awards won)' if cl_w4[k_] else
+                       f'#{k_}</a>, {sts_w4[k_][3]} of {sts_w4[k_][1]} awards won, {sts_w4[k_][0]} open at the close)' if past_w4 else
                        f'#{k_}</a>, {sts_w4[k_][0]} of {sts_w4[k_][1]} awards open)') in lede_w4 for k_ in ("159", "161")))),
           f"closed {cla_w4}; totals {nw_} won / {no_} open, {u_(cw_)} / {u_(co_)} USDC; newest {newest_w4}")
 

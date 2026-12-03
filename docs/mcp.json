@@ -99,7 +99,7 @@
   },
   {
    "access": "free",
-   "description": "Raw block-pinned EVM control-plane facts (proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors, cast commands) confirmed across 2 RPCs (100/day free keyless; aliases: who_controls, pacta_who_controls_contract, pacta_scan_control_plane)",
+   "description": "Raw block-pinned EVM control-plane facts (proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors, cast commands) confirmed across 2 RPCs (100/day free keyless; aliases: who_controls, pacta_who_controls_contract)",
    "effectivePriceUsd": "0.00",
    "name": "pacta_inspect_controls",
    "price": null,
@@ -146,19 +146,19 @@
    "readOnly": true
   },
   {
-   "access": "free",
+   "access": "metered_100_per_day_then_x402_0.01",
    "description": "Block-pinned OpenZeppelin TimelockController operation state (pending, ready, done) and minimum delay for {timelock, opId} (alias: pacta_scan_timelock_op)",
    "effectivePriceUsd": "0.00",
    "name": "pacta_inspect_timelock_op",
-   "price": null,
+   "price": "$0.01",
    "readOnly": true
   },
   {
-   "access": "free",
+   "access": "metered_100_per_day_then_x402_0.01",
    "description": "Re-run a tracked Aave / Euler / Morpho / Sky governance proposal's pinned reads live and return pinned-vs-live diffs (alias: pacta_scan_proposal_diff)",
    "effectivePriceUsd": "0.00",
    "name": "pacta_diff_proposal",
-   "price": null,
+   "price": "$0.01",
    "readOnly": true
   },
   {
@@ -184,6 +184,9 @@
   "pricingModes": {
    "/v1/check/preflight": "metered_100_per_day_then_x402_0.01",
    "/v1/check/wallet-exposure": "metered_100_per_day_then_x402_0.01",
+   "/v1/scan/control-plane": "metered_100_per_day_then_x402_0.01",
+   "/v1/scan/proposal-diff": "metered_100_per_day_then_x402_0.01",
+   "/v1/scan/timelock-op": "metered_100_per_day_then_x402_0.01",
    "/v1/x402/*": "x402_paid",
    "reads": "free_read"
   },

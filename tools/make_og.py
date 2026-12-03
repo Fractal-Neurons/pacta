@@ -108,7 +108,7 @@ def cards(fonts):
         "og-preview.png": og(fonts),
         "cards/x-card-scorecards-1200x628.png": offer(
             fonts, "PROTOCOL SCORECARDS", ("Who can upgrade, pause or change", f"{n} DeFi protocols?"),
-            "Docs vs. chain for every protocol: proxy admins, Safes, timelocks and roles, block-pinned and attested on Base.",
+            "Docs vs. chain for every protocol: proxy admins, Safes, timelocks and roles, all block-pinned.",
             "pacta.wtf/scorecards"),
         # file names kept so the published og:image URLs stay valid; the copy is the $9 report and the free re-check after a fix
         "cards/x-card-scan19-1200x628.png": offer(

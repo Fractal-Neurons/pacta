@@ -19,6 +19,9 @@ Anchor nodes (immutable text; changing facts live in edge evidence):
                                  (its reading and the block of the change), not a repeat of the superseded record's observation and
                                  documentation, so the two anchors stay distinct (U4); the superseded record's gap keeps its text and
                                  edge, and the edge evidence carries superseded_by
+                                 (3 Dec 2026) an RPC-pinned gap (a record that compares the documentation with the chain, no Sprint)
+                                 quotes up to 900 characters of its reading, which opens with its own two-provider read line; its
+                                 controller node then leaves the documentation pointer to the gap, as for attested deltas
   pacta-eas-sprint-<N>           one per Base EAS sprint attestation
 
 Durable directed relations (the only four labels):
@@ -320,7 +323,7 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
             if str(ds.get("contract") or "").lower() == a and ds.get("getter") and ds["getter"] != e.get("call_signature"):
                 facts.append(f"also reads {ds['getter']}")
             if e.get("provenance") == "rpc_pinned":
-                if url_words(e.get("docs_url")):
+                if e.get("classification") != "parameter_delta" and url_words(e.get("docs_url")):   # a compared delta's documentation lives in its gap node
                     facts.append("documented at " + url_words(e["docs_url"]))
             elif e.get("classification") != "parameter_delta" and e.get("documented_reference"):    # delta quotes live in gap nodes
                 q = prose(drop_values(e["documented_reference"]), 200)
@@ -438,7 +441,8 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
                         + (f" after a change on chain at block {sup['changedAtBlock']:,}" if sup.get("changedAtBlock") else "")
                         + (f" ({when.day} {when.strftime('%B %Y')})" if when else "") + ".")
             else:
-                text = (f"Control-plane gap {s['id']}: {p['name']} — {prose(s.get('surface'))}. Observed: {prose(r.get('onchain_observed'), 520)} "
+                obs_chars = 520 if s.get("sprint") is not None else 900   # an RPC-pinned reading opens with its own two-provider read line
+                text = (f"Control-plane gap {s['id']}: {p['name']} — {prose(s.get('surface'))}. Observed: {prose(r.get('onchain_observed'), obs_chars)} "
                         f"Documented: {prose(r.get('documented_reference'), 300)} "
                         f"{basis}, {CHAIN_LABEL[s.get('chain') or p['chain']]} block {s.get('blockNumber')}.")
             add_node(gap_id(s["id"]), "control_plane_gap", prose(text, MAX_TEXT_CHARS))

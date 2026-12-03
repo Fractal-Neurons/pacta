@@ -58,8 +58,9 @@ class Grades(unittest.TestCase):
     def test_totals(self):
         from collections import Counter
         self.assertEqual(Counter(c["grade"] for c in CARDS.values()),
-                         Counter({"aligned": 126, "protective": 7, "delta": 42, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "observed": 135}))
+                         Counter({"aligned": 126, "protective": 7, "delta": 43, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "observed": 134}))
         # 2 Dec 2026: chainlink-ccip Delta -> Aligned (the chain changed at block 26,508,507; RPC-pinned re-read, not EAS-attested)
+        # 3 Dec 2026 (F3): 3f Observed -> Delta (its RPC-pinned record compares the documentation with the chain; not EAS-attested)
 
     def test_unresolved_is_neither_delta_nor_aligned(self):
         for s in UNRES:
@@ -105,11 +106,12 @@ class Breakdown(unittest.TestCase):
     def test_the_four_way_breakdown_of_the_56_reviewed_findings(self):
         # 1 Dec 2026: zama joins as a weaker protection (its 1 December 2026 RPC-pinned record); 56 -> 57 reviewed, 42 -> 43 Deltas
         # 2 Dec 2026: chainlink-ccip (a real difference) leaves on its re-read (Aligned); 57 -> 56 reviewed, 43 -> 42 Deltas
-        self.assertEqual(CORR.breakdown(), {"reviewed": 56, "delta": 42, "clearWeaker": 16, "realDifference": 15, "bookkeeping": 11,
+        # 3 Dec 2026 (F3): 3f joins as a real difference (its RPC-pinned record: a 3-of-9 Safe documented as 2 of 7); 56 -> 57, 42 -> 43
+        self.assertEqual(CORR.breakdown(), {"reviewed": 57, "delta": 43, "clearWeaker": 16, "realDifference": 16, "bookkeeping": 11,
                                             "recentChange": 1, "docsUpdated": 1, "unresolved": 12})
         self.assertEqual(j("api", "v1", "scorecards.json")["findingBreakdown"], CORR.breakdown())
         deltas = sorted(s for s, c in CARDS.items() if c.get("deltaSubcategory"))
-        self.assertEqual(len(deltas), 42)
+        self.assertEqual(len(deltas), 43)
         self.assertTrue(all(CARDS[s]["grade"] == "delta" for s in deltas))
 
     def test_no_adverse_claim_on_home_radar_scorecards_scan_curators(self):
@@ -305,6 +307,9 @@ class V5(unittest.TestCase):
                              (r.get("sprint"), int(r["block_number"]), r["block_hash"], r.get("base_eas_uid")), s)
             n += 1
         self.assertEqual(n, 189)
+        # 3 Dec 2026 (F3): a protocol with no Base EAS record (3f) may carry a Delta item that cites its own RPC-pinned record comparing
+        # the documentation (rpc-pinned.json entries, documentation_comparison compared): no sprint, no Base EAS UID
+        idx.update({e["id"]: e for e in j("api", "v1", "rpc-pinned.json")["entries"] if e.get("documentation_comparison") == "compared"})
         for i in j("api", "v1", "x-feed.json")["items"]:
             if i["kind"] in ("radar_timelock", "rpc_observed"):
                 continue
@@ -341,7 +346,7 @@ class V6(unittest.TestCase):
 
     def test_c13_tabs_equal_row_counts(self):
         import re
-        want = {"delta": 42, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "protective": 7, "aligned": 126, "observed": 135}
+        want = {"delta": 43, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "protective": 7, "aligned": 126, "observed": 134}   # 3 Dec 2026 (F3): 3f
         hub = _read(os.path.join(ROOT, "docs", "protocols", "index.html"), encoding="utf-8")
         rows = Counter_(re.findall(r'<tr data-ptier="([a-z_]+)"', hub))
         tabs = {k: int(n) for k, n in re.findall(r'data-pfilter-status="([a-z_]+)"[^>]*>[^<]+ <span class="num">\((\d+)\)', hub) if k != "all"}
@@ -351,7 +356,7 @@ class V6(unittest.TestCase):
             t = _read(os.path.join(ROOT, "docs", *page_), encoding="utf-8")
             got = {k: int(n) for k, n in re.findall(r'data-sc-f="([a-z_]+)"[^>]*>[^<]+ <span class="num">\((\d+)\)', t) if k != "all"}
             self.assertEqual(got, want, page_)
-        for label in ("Deltas (42)", "Changed recently (1)", "Docs updated (1)", "Unresolved (12)"):
+        for label in ("Deltas (43)", "Changed recently (1)", "Docs updated (1)", "Unresolved (12)"):
             self.assertIn(label, visible(hub).replace("  ", " "))
 
     def test_c13_neutral_pages_carry_no_delta_or_seal(self):
@@ -520,7 +525,7 @@ class V6(unittest.TestCase):
             has = "parity is <i>uncompared</i> for Observed protocols" in _read(f, encoding="utf-8")   # merged candidate (Item 11): Observed
             self.assertEqual(has, CARDS[s]["grade"] == "observed", s)
             n_rated += CARDS[s]["grade"] != "observed"
-        self.assertEqual(n_rated, 189)
+        self.assertEqual(n_rated, 190)                       # 3 Dec 2026 (F3): the 189 Base-EAS attested protocols and 3f (RPC-pinned, compared)
 
 
 
@@ -596,13 +601,17 @@ class V7(unittest.TestCase):
         from collections import Counter
         m = _load(os.path.join(ROOT, "data", "curator-exposure-matrix.json"), encoding="utf-8")
         rows = m["all_55_verified_adverse_gaps"]
-        self.assertEqual(len(rows), 56)
+        self.assertEqual(len(rows), 57)                      # 3 Dec 2026 (F3): 3f joins
         self.assertEqual(sorted(r["slug"] for r in rows), sorted(RULINGS["partition"]))
-        self.assertEqual(Counter(r["grade"] for r in rows), Counter({"DELTA": 42, "UNRESOLVED": 12, "CHANGED RECENTLY": 1, "DOCS UPDATED": 1}))
+        self.assertEqual(Counter(r["grade"] for r in rows), Counter({"DELTA": 43, "UNRESOLVED": 12, "CHANGED RECENTLY": 1, "DOCS UPDATED": 1}))
         # 1 Dec 2026: zama's row cites its RPC-pinned record and says so (the listed Base EAS UIDs are the protocol's Sprint 33 attestation)
         # 2 Dec 2026: polygon-bridge's row likewise (its 4-of-12 re-read); chainlink-ccip has left (Aligned); every row and the Inverse
         # Finance priority entry cite the protocol's current evidence record, never a superseded one
-        self.assertEqual([r["slug"] for r in rows if r.get("recordProvenance") == "rpc_pinned"], ["polygon-bridge", "zama"])
+        # 3 Dec 2026 (F3): 3f's row cites its RPC-pinned record (no Base EAS UID: easAttested false, baseEasUids empty)
+        self.assertEqual([r["slug"] for r in rows if r.get("recordProvenance") == "rpc_pinned"], ["3f", "polygon-bridge", "zama"])
+        f3 = next(r for r in rows if r["slug"] == "3f")
+        self.assertEqual((f3["grade"], f3["easAttested"], f3["baseEasUids"], f3["recordId"]),
+                         ("DELTA", False, [], "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"))
         sup = CORR.data()["supersededRecords"]["records"]
         for r in rows + m["top_15_priority_flagged_protocols"] + m["institutional_megacap_contagion_companion"]:
             self.assertNotIn(r.get("recordId"), sup, r["slug"])
@@ -1066,6 +1075,20 @@ class Scorecard87(unittest.TestCase):
                                                      "extra_calls", "onchain_observed", "repro_calldata", "safe_quorum", "selector_or_slot"}}
     CTRL02_FEED = "finding:harvest-finance:rpc-ethereum-26458556:rpc_observed"
     CTRL02_FEED_FIELDS = {"blockHash", "mainPostText", "pinnedBlock"}
+    # 3 Dec 2026 (F3, REQ-2026-600f33ba): 3F's second RPC-pinned record, the one that compares the protocol's documentation with the
+    # chain (tools/apply_rpc_record_3f_20261203.py: 3f-pm-owner-steakhouse-safe-quorum-rpc-20261202, parameter_delta, Ethereum
+    # #26,545,835), is inserted after its factory record (which stays as it was). Against BASE that adds exactly: 3F's timelock and quorum
+    # slices (the new record's evidence) and its parity slice (Delta), 3F's page and card, and its feed item, which takes the new
+    # record's kind (rpc_observed -> adverse_delta) and so a new feedId, keeping its priority. The footer's catalogue line names the 135
+    # RPC-pinned protocols as such (134 of them are Observed now): FOOTER_NOUN_MOVE, once per page.
+    F3_SLICES = {"3f:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                 "3f:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                 "3f:parity": {"state", "value"}}
+    F3_PAGES = {"3f"}
+    F3_CARDS = {"3f"}
+    F3_RPC = "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"
+    F3_FEED = ("finding:3f:rpc-ethereum-26458556:rpc_observed", "finding:3f:rpc-ethereum-26545835:adverse_delta")
+    FOOTER_NOUN_MOVE = ("324 protocols (189 Base-EAS attested + 135 Observed)", "324 protocols (189 Base-EAS attested + 135 RPC-pinned)")
 
     @staticmethod
     def _unheaded(b):
@@ -1109,6 +1132,9 @@ class Scorecard87(unittest.TestCase):
         # the quick batch moves the footer's catalogue line (316 -> 324 protocols, 127 -> 135 Observed) on every page
         self.assertGreaterEqual(t.count(self.QB_COUNT_MOVE[0]), 1, slug)
         t = t.replace(*self.QB_COUNT_MOVE)
+        # 3 Dec 2026 (F3): ... and names the 135 RPC-pinned protocols as such, once per page
+        self.assertEqual(t.count(self.FOOTER_NOUN_MOVE[0]), 1, slug)
+        t = t.replace(*self.FOOTER_NOUN_MOVE)
         # MCP 0.1.9 (2 Dec 2026): the direct Workers origin leaves every page's CSP connect-src, once per page
         self.assertEqual(t.count(self.CSP_WORKERS_MOVE[0]), 1, slug)
         t = t.replace(*self.CSP_WORKERS_MOVE)
@@ -1192,12 +1218,27 @@ class Scorecard87(unittest.TestCase):
     def test_exactly_the_130_slices_change(self):
         self.assertEqual(len(self.N), 1580)
         self.assertEqual(set(self.B), set(self.N))
-        self.assertEqual(self.changed, set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES) | set(self.CTRL02_SLICES))
+        self.assertEqual(self.changed, set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES) | set(self.CTRL02_SLICES)
+                         | set(self.F3_SLICES))
         # 1 Dec 2026 (REQ30): 1441 -> 1439 unchanged slices, Zama's upgrade and parity
         # 2 Dec 2026 (DEC02): 1439 -> 1436, chainlink-ccip's parity, inverse-finance-firm's timelock and polygon-bridge's quorum (the other
         # two are reference slices)
         # 2 Dec 2026 (CTRL02): 1436 -> 1435, harvest-finance's quorum
-        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1435))
+        # 3 Dec 2026 (F3): 1435 -> 1432, 3F's timelock, quorum and parity
+        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1432))
+        self.assertFalse(set(self.F3_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)
+                                                | set(self.CTRL02_SLICES)))
+        for sid, moved in self.F3_SLICES.items():
+            s, k = sid.rsplit(":", 1)
+            f, b = self.N[(s, k)], self.B[(s, k)]
+            self.assertEqual({x for x in set(f) | set(b) if f.get(x) != b.get(x)}, moved, sid)
+        got = {k: (self.B[("3f", k)]["state"], self.N[("3f", k)]["state"], self.N[("3f", k)]["value"]) for k in ("timelock", "quorum", "parity")}
+        self.assertEqual(got, {"timelock": ("n", "a", "No enforced delay on at least one sampled control surface (0s)"),
+                               "quorum": ("n", "b", "Lowest controlling quorum: 2-of-3"),
+                               "parity": ("u", "a", "Documentation differs from the chain (parameter delta)")})
+        for k in ("timelock", "quorum"):
+            self.assertEqual(self.N[("3f", k)]["evidenceRecordId"], self.F3_RPC, k)
+            self.assertTrue(self.N[("3f", k)]["evidenceCaption"].endswith(" — Ethereum block #26,545,835"), k)
         self.assertFalse(set(self.CTRL02_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)))
         for sid, moved in self.CTRL02_SLICES.items():
             s, k = sid.rsplit(":", 1)
@@ -1314,9 +1355,9 @@ class Scorecard87(unittest.TestCase):
             if key[0] in QUICK_BATCH_SLUGS:
                 continue                                       # published after BASE: no BASE slice (test_only_the_quick_batch_protocols_are_new)
             if f"{key[0]}:{key[1]}" in self.A40_SLICES or f"{key[0]}:{key[1]}" in self.REQ30_SLICES or \
-                    f"{key[0]}:{key[1]}" in self.CTRL02_SLICES or \
+                    f"{key[0]}:{key[1]}" in self.CTRL02_SLICES or f"{key[0]}:{key[1]}" in self.F3_SLICES or \
                     (f"{key[0]}:{key[1]}" in self.DEC02_SLICES and f"{key[0]}:{key[1]}" not in self.EXP):
-                self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone; REQ30, CTRL02: the new record
+                self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone; REQ30, CTRL02, F3: the new record
             elif f"{key[0]}:{key[1]}" not in self.EXP:
                 self.assertEqual(f, self.B[key], key)
 
@@ -1328,8 +1369,12 @@ class Scorecard87(unittest.TestCase):
     REDRAWN = {"aave-v3-gho"}
 
     def test_clean_pages_and_cards_byte_identical_and_every_feed_rosette_follows_its_scorecard(self):
-        clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS - self.REQ30_PAGES - self.DEC02_PAGES - self.CTRL02_PAGES)
-        self.assertEqual(len(clean), 224)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02)
+        clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS - self.REQ30_PAGES - self.DEC02_PAGES - self.CTRL02_PAGES
+                       - self.F3_PAGES)
+        self.assertEqual(len(clean), 223)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02); 3 Dec 2026: less 3f (F3)
+        for s in sorted(self.F3_PAGES):                           # F3: the page reads the new record (Delta); its card is redrawn
+            for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
+                self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
         for s in sorted(self.CTRL02_PAGES):                       # CTRL02: the page reads the re-read record; its card is redrawn
             for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
                 self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
@@ -1364,8 +1409,10 @@ class Scorecard87(unittest.TestCase):
         self.assertNotIn(self.REQ30_FEED[0], feed)
         self.assertIn(self.DEC02_FEED[0], base_feed)
         self.assertNotIn(self.DEC02_FEED[0], feed)
-        self.assertEqual(set(base_feed) - {self.A40_FEED[0], self.REQ30_FEED[0], self.DEC02_FEED[0]},
-                         set(feed) - {self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1]} - qb)
+        self.assertIn(self.F3_FEED[0], base_feed)
+        self.assertNotIn(self.F3_FEED[0], feed)
+        self.assertEqual(set(base_feed) - {self.A40_FEED[0], self.REQ30_FEED[0], self.DEC02_FEED[0], self.F3_FEED[0]},
+                         set(feed) - {self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1]} - qb)
         # DEC02: chainlink-ccip's item keeps its priority number; the other two moved items keep feedId, kind and priority
         self.assertEqual((feed[self.DEC02_FEED[1]]["priority"], feed[self.DEC02_FEED[1]]["kind"]), (base_feed[self.DEC02_FEED[0]]["priority"], "aligned_baseline"))
         for fid in self.DEC02_MOVED_ITEMS:
@@ -1407,6 +1454,26 @@ class Scorecard87(unittest.TestCase):
                         if r["key"] not in moved_keys and r[k] != rb[k]:
                             repaired[(r["key"], k)] += 1
                             items.add(fid)
+            elif fid == self.F3_FEED[1]:
+                # F3: the item takes the new record's kind (rpc_observed -> adverse_delta, so a new feedId) and keeps its priority number;
+                # it cites the RPC-pinned record (no sprint, no Base EAS UID, no attestation link); the fields that name the record and
+                # what it found follow it, every other field stays BASE
+                b = base_feed[self.F3_FEED[0]]
+                self.assertEqual({k for k in set(it) | set(b) if k != "rosette" and it.get(k) != b.get(k)},
+                                 {"feedId", "kind", "recordId", "pinnedBlock", "blockHash", "summaryShort", "docsSay", "chainSays", "mainPostText"}, fid)
+                self.assertEqual((it["kind"], it["recordId"], it["sprint"], it["easUid"], it["attestationUrl"], it["pinnedBlock"], it["priority"]),
+                                 ("adverse_delta", self.F3_RPC, None, None, None, 26545835, b["priority"]), fid)
+                self.assertNotIn("easscan", it["replyPostText"], fid)
+                for k in ("docsSay", "chainSays", "mainPostText"):
+                    self.assertNotRegex(it[k], self.FORBIDDEN, fid)
+                self.assertLessEqual(len(it["mainPostText"]), 270, fid)
+                moved_keys = {sid.rsplit(":", 1)[1] for sid in self.F3_SLICES}
+                for r, rb in zip(it["rosette"], b["rosette"]):   # its other rosette entries count with the x-feed repair below
+                    for k in ("state", "cue", "value"):
+                        if r["key"] not in moved_keys and r[k] != rb[k]:
+                            repaired[(r["key"], k)] += 1
+                            items.add(fid)
+                f3_parity = next(rb for rb in b["rosette"] if rb["key"] == "parity")["value"]
             elif it["slug"] in QUICK_BATCH_SLUGS:
                 continue                                       # new item: its rosette is checked above
             elif it["slug"] not in self.pages:
@@ -1422,8 +1489,11 @@ class Scorecard87(unittest.TestCase):
                 if it["slug"] in ("layerzero-v2", "m0-protocol-m", "flokifi-locker"):
                     prose = " ".join(str(it.get(k, "")) for k in ("summaryShort", "docsSay", "chainSays", "mainPostText"))
                     self.assertNotRegex(prose, self.FORBIDDEN, fid)
-        self.assertEqual(dict(repaired), self.REPAIRED)
-        self.assertEqual(len(items), 111)
+        # F3: 3F's BASE parity entry was one of the 110 repaired parity values ("(RPC-observed)"); the new record moves it (Delta), so
+        # 109 of them count here, on 110 items
+        self.assertEqual(f3_parity, "Uncompared: documentation not assessed (RPC-observed)")
+        self.assertEqual(dict(repaired), {**self.REPAIRED, ("parity", "value"): self.REPAIRED[("parity", "value")] - 1})
+        self.assertEqual(len(items), 110)
 
     def test_cards_rerendered_only_where_a_state_changed(self):
         import struct
@@ -1434,24 +1504,26 @@ class Scorecard87(unittest.TestCase):
         base_feed = {i["feedId"]: i for i in json.loads(self._git("docs/api/v1/x-feed.json"))["items"]}
         feed = j("api", "v1", "x-feed.json")["items"]
         feed = [i for i in feed if i["slug"] not in QUICK_BATCH_SLUGS]   # new cards: rendered once, checked below with the rest
-        texted = {i["slug"] for i in feed if i["feedId"] not in (self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1])
+        texted = {i["slug"] for i in feed if i["feedId"] not in (self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1])
                   and any(i.get(k) != base_feed[i["feedId"]].get(k) for k in ("docsSay", "chainSays"))}
         self.assertTrue(texted <= self.pages, sorted(texted - self.pages))
         # x-feed repair: a clean protocol's card is redrawn only where a drawn rosette field (cue / state word) moved: aave-v3-gho alone
         redrawn = {i["slug"] for i in feed if i["slug"] not in self.pages and i["slug"] != self.A40 and i["feedId"] != self.REQ30_FEED[1]
-                   and i["slug"] not in self.CTRL02_CARDS
+                   and i["slug"] not in self.CTRL02_CARDS and i["feedId"] != self.F3_FEED[1]
                    and any((r["state"], r["cue"]) != (rb["state"], rb["cue"]) for r, rb in zip(i["rosette"], base_feed[i["feedId"]]["rosette"]))}
         self.assertEqual(redrawn, self.REDRAWN)
         # the /seal/ social card (make_og.py, 1200 x 628) is redrawn once: its copy now offers the free re-check after a fix and keeps
-        # "by arrangement" for custom dossiers. It is the only social card that moved; every other changed card is a protocol card.
+        # "by arrangement" for custom dossiers. The /scorecards/ social card is redrawn once too (4 Dec 2026): its sub-line no longer says
+        # every protocol is "attested on Base" (only Base-EAS-attested findings are), and its headline prints today's protocol count.
+        # Every other changed card is a protocol card.
         social = {s for s in diff if s.startswith("x-card-")}
-        self.assertEqual(social, {"x-card-seal99-1200x628"})
+        self.assertEqual(social, {"x-card-seal99-1200x628", "x-card-scorecards-1200x628"})
         for s in social:
             b = _read(os.path.join(ROOT, "docs", "cards", f"{s}.png"), "rb")
             self.assertEqual((b[:8], struct.unpack(">II", b[16:24])), (b"\x89PNG\r\n\x1a\n", (1200, 628)), s)
         diff -= social
-        want = moved | texted | redrawn | {self.A40} | QUICK_BATCH_SLUGS | self.REQ30_CARDS | self.DEC02_CARDS | self.CTRL02_CARDS
-        self.assertEqual(diff, want, sorted(diff ^ want))   # + A40 + the quick batch's 8 new cards + REQ30 (Zama) + DEC02 (three) + CTRL02 (Harvest)
+        want = moved | texted | redrawn | {self.A40} | QUICK_BATCH_SLUGS | self.REQ30_CARDS | self.DEC02_CARDS | self.CTRL02_CARDS | self.F3_CARDS
+        self.assertEqual(diff, want, sorted(diff ^ want))   # + A40 + the quick batch's 8 new cards + REQ30 (Zama) + DEC02 (three) + CTRL02 (Harvest) + F3 (3F)
         for s in diff:
             b = _read(os.path.join(ROOT, "docs", "cards", f"{s}.png"), "rb")
             self.assertEqual(b[:8], b"\x89PNG\r\n\x1a\n", s)
@@ -1511,6 +1583,17 @@ class Scorecard87(unittest.TestCase):
         # rpc-pinned.json: BASE plus the quick batch's 8 appended records / protocol rows, its summary counts and one appended
         # sentence each in description and verification; every BASE record and protocol row byte-equal
         b_p, n_p = json.loads(self._git("docs/api/v1/rpc-pinned.json")), j("api", "v1", "rpc-pinned.json")
+        # 3 Dec 2026 (F3): 3F's second record (47 keys: the 43 plus block_time_utc, read_at_utc, summary_short and verification; the only
+        # parameter_delta / compared entry) sits right after its factory record, which stays BASE; 3F's protocol row lists both records
+        ids = [e["id"] for e in n_p["entries"]]
+        f3 = n_p["entries"].pop(ids.index(self.F3_RPC))
+        self.assertEqual(ids[ids.index(self.F3_RPC) - 1], "3f-control-plane")
+        self.assertEqual((f3["slug"], f3["chain"], f3["classification"], f3["documentation_comparison"], f3["block_number"], len(f3)),
+                         ("3f", "ethereum", "parameter_delta", "compared", 26545835, 47))
+        self.assertEqual([e["id"] for e in n_p["entries"] if e.get("documentation_comparison") != "not_assessed" or e["classification"] != "rpc_observed"], [])
+        row = next(x for x in n_p["protocols"] if x["slug"] == "3f")
+        self.assertEqual(row["record_ids"], ["3f-control-plane", self.F3_RPC])
+        row["record_ids"] = ["3f-control-plane"]
         # 2 Dec 2026 (CTRL02): a re-read record keeps its place, id, 43 keys, key order and classification; only CTRL02_RPC moves
         for i, (b, n) in enumerate(zip(b_p["entries"], n_p["entries"])):
             if b["id"] in self.CTRL02_RPC:
@@ -1532,9 +1615,11 @@ class Scorecard87(unittest.TestCase):
         self.assertEqual((sorted(e["id"] for e in sec["entries"]), n_p["summary"]["records_in_attested_protocols"]),
                          (sorted([self.REQ30_RPC] + self.DEC02_RPC), 4))
         self.assertTrue(all(e["provenance"] == "rpc_pinned" and e["base_eas_uid"] is None and "sprint" not in e for e in sec["entries"]))
+        # F3: records counts every entry (136, 3F's second record included); protocols, ethereum and base count the protocol rows
         self.assertEqual({k: v for k, v in n_p["summary"].items() if k != "records_in_attested_protocols"},
-                         {"protocols": len(n_p["entries"]), "records": len(n_p["entries"]),
-                          "ethereum": sum(e["chain"] == "ethereum" for e in n_p["entries"]), "base": sum(e["chain"] == "base" for e in n_p["entries"])})
+                         {"protocols": len(n_p["protocols"]), "records": len(n_p["entries"]) + 1,
+                          "ethereum": sum(x["chain"] == "ethereum" for x in n_p["protocols"]), "base": sum(x["chain"] == "base" for x in n_p["protocols"])})
+        self.assertEqual((len(n_p["protocols"]), len(n_p["entries"])), (135, 135))
         paths = ["docs/api/v1/onboarding.json", "docs/api/v1/radar.json", "audits/",
                  "tools/pacta_x402_call.py", ".github/workflows/", ":(exclude).github/workflows/publish-mcp.yml"]
         # publish-mcp.yml: BASE + PUBLISH_WORKFLOW_MOVES, byte for byte

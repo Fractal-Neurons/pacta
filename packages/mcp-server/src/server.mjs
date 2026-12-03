@@ -272,9 +272,11 @@ export const FREE_TOOLS = Object.freeze([
 ].map(readOnlyTool));
 
 const BLOCK_RE = /^(latest|0x[0-9a-fA-F]{1,14}|0|[1-9][0-9]{0,15})$/;
-// Pricing text goes LAST in every description. The four scan tools are free ($0.00) today; preflight, wallet exposure, verdict
-// and dossier (100/day each) carry a free daily quota per caller, then their x402 price; who-controls and the trace are free (100/day).
+// Pricing text goes LAST in every description. Live timelocks is free ($0.00) today; preflight, wallet exposure, verdict, dossier and
+// the three scans (control-plane, timelock-op, proposal-diff; 100/day each) carry a free daily quota per caller, then their x402 price;
+// who-controls and the trace are free (100/day).
 const FREE_ROUTE_HINT = "Free ($0.00) today: rate-limited, no wallet or payment required.";
+const SCAN_HINT = "Free: 100 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.";
 const PREFLIGHT_HINT = "Free: 100 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.";
 const WALLET_HINT = "Free: 100 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.";
 const VERDICT_HINT = "Free: 100 calls per caller per UTC day (no key, no payment), then $0.02 Base USDC per call via x402.";
@@ -367,7 +369,7 @@ export const PAID_TOOLS = Object.freeze([
     name: "pacta_scan_control_plane",
     description:
       "Who can upgrade or control this contract: pinned-block EVM control-plane scan (EIP-1967 proxy admin, Ownable owner, Safe multisig, TimelockController). " +
-      FREE_ROUTE_HINT,
+      SCAN_HINT,
     inputSchema: gatewaySchema({ chain: CHAIN_PROP, address: { type: "string" } }, ["chain", "address"]),
   },
   {
@@ -379,14 +381,14 @@ export const PAID_TOOLS = Object.freeze([
   },
   {
     name: "pacta_scan_timelock_op",
-    description: "Timelock operation status and delay: pinned-block OpenZeppelin TimelockController operation state (pending, ready, done). " + FREE_ROUTE_HINT,
+    description: "Timelock operation status and delay: pinned-block OpenZeppelin TimelockController operation state (pending, ready, done). " + SCAN_HINT,
     inputSchema: gatewaySchema({ chain: CHAIN_PROP, timelock: { type: "string" }, opId: { type: "string" } }, ["timelock", "opId"]),
   },
   {
     name: "pacta_scan_proposal_diff",
     description:
       "Governance proposal check: re-run a tracked proposal's pinned control-plane reads live and return pinned-vs-live diffs. The proposal must be listed in https://pacta.wtf/api/v1/proposals.json as <forum>-<topicId>. " +
-      FREE_ROUTE_HINT,
+      SCAN_HINT,
     inputSchema: gatewaySchema(
       {
         forum: { type: "string", enum: [...PROPOSAL_FORUMS] },
@@ -515,11 +517,11 @@ export const LISTED_TOOLS = Object.freeze([
     inputSchema: {"type": "object", "additionalProperties": false, "properties": {}},
     annotations: Object.freeze({"title": "Get Queued Live Timelock Operations", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "live_timelock_operations", "ttlMs": 60000, "cacheScope": "public"}) }),
   Object.freeze({ name: "pacta_inspect_timelock_op", title: "Inspect Specific Timelock Operation State",
-    description: `Read the block-pinned on-chain state (pending, ready, done, or unset), minimum delay, and ready timestamp of a specific OpenZeppelin TimelockController operation {timelock, opId} on Ethereum or Base. When to call: checking a known bytes32 operation ID on a specific TimelockController contract. When NOT to call: to browse all queued operations without knowing an opId, call pacta_get_live_timelocks instead. Read-only; free ($0.00, no API key, 60 req/min).`,
+    description: `Read the block-pinned on-chain state (pending, ready, done, or unset), minimum delay, and ready timestamp of a specific OpenZeppelin TimelockController operation {timelock, opId} on Ethereum or Base. When to call: checking a known bytes32 operation ID on a specific TimelockController contract. When NOT to call: to browse all queued operations without knowing an opId, call pacta_get_live_timelocks instead. Read-only; free: 100 calls/day (no key), then $0.01 Base USDC via x402.`,
     inputSchema: {"type": "object", "additionalProperties": false, "required": ["timelock", "opId"], "properties": {"chain": {"type": "string", "enum": ["ethereum", "base"], "description": "Target EVM chain: 'ethereum' (chainId 1) or 'base' (chainId 8453)."}, "timelock": {"type": "string", "pattern": "^0x[0-9a-fA-F]{40}$", "description": "40-hex-character 0x contract or token address."}, "opId": {"type": "string", "pattern": "^0x[0-9a-fA-F]{64}$", "description": "32-byte 0x-prefixed TimelockController operation ID."}}},
     annotations: Object.freeze({"title": "Inspect Specific Timelock Operation State", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "timelock_operation_state", "ttlMs": 60000, "cacheScope": "public"}) }),
   Object.freeze({ name: "pacta_diff_proposal", title: "Diff Governance Proposal Against Live Chain State",
-    description: `Re-run the pinned control-plane chain reads for a tracked Aave, Euler, Morpho, or Sky governance forum proposal live on-chain and return any pinned-vs-live controller, Safe quorum, or timelock diffs. Proposal must exist in https://pacta.wtf/api/v1/proposals.json as <forum>-<topicId>. When to call: checking whether contracts touched by a tracked governance proposal changed since snapshot block. When NOT to call: for arbitrary contracts outside tracked proposals, call pacta_inspect_controls. Read-only; free ($0.00, no API key, 60 req/min).`,
+    description: `Re-run the pinned control-plane chain reads for a tracked Aave, Euler, Morpho, or Sky governance forum proposal live on-chain and return any pinned-vs-live controller, Safe quorum, or timelock diffs. Proposal must exist in https://pacta.wtf/api/v1/proposals.json as <forum>-<topicId>. When to call: checking whether contracts touched by a tracked governance proposal changed since snapshot block. When NOT to call: for arbitrary contracts outside tracked proposals, call pacta_inspect_controls. Read-only; free: 100 calls/day (no key), then $0.01 Base USDC via x402.`,
     inputSchema: {"type": "object", "additionalProperties": false, "required": ["forum", "topicId"], "properties": {"forum": {"type": "string", "enum": ["aave", "euler", "morpho", "sky"], "description": "Governance forum namespace."}, "topicId": {"type": ["string", "integer"], "description": "Positive integer governance forum topic ID from proposals.json."}}},
     annotations: Object.freeze({"title": "Diff Governance Proposal Against Live Chain State", "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false}), _meta: Object.freeze({"resultType": "proposal_diff", "ttlMs": 60000, "cacheScope": "public"}) }),
   Object.freeze({ name: "pacta_list_commitments", title: "List Static Attested Control-Plane Records",

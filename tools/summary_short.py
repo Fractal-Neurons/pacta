@@ -20,7 +20,7 @@ R4_LONG = frozenset([
 ])
 
 SUMMARY = {
-    "3f": "Non-proxy contract no readable owner or admin; docs not assessed",
+    "3f": "Docs list STEAKHOUSE co-signer Safe as 2-of-7; Ethereum Safe is 3-of-9",
     "3jane-lending": "3Jane Lending's Upgrades admin acts through a 7-day timelock, as documented",
     "40-acres-base": "Base AERO USDC Loan UUPS proxy (2-of-3 Safe); prior upgradeability line removed by 25 Nov",
     "aave-v3-base": "Pause and unpause admin is the Aave Guardian 4-of-7 Safe, as documented",

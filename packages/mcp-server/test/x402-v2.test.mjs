@@ -216,8 +216,9 @@ test("callX402Resource v2: 402 -> PAYMENT-SIGNATURE template; paid call forwards
 
 test("pacta_scan_proposal_diff: listed with the Worker contract, GET /v1/scan/proposal-diff?forum=&topicId=, $0.15 challenge, v2 payment", async () => {
   const tool = PAID_TOOLS.find((t) => t.name === "pacta_scan_proposal_diff");
-  // free ($0.00) today: the description carries no metered figure; the client still answers a $0.15 challenge if one is ever issued
-  assert.ok(tool && /Free \(\$0\.00\) today/.test(tool.description) && !/\$0\.1[05]|\$0\.25|when metered/.test(tool.description));
+  // free 100/day, then the $0.01 overflow; the description names no x402_paid price, and the client still answers a $0.15 challenge
+  assert.ok(tool && tool.description.endsWith(" Free: 100 calls per caller per UTC day (no key, no payment), then $0.01 Base USDC per call via x402.")
+    && !/\$0\.1[05]|\$0\.25|when metered/.test(tool.description));
   assert.deepEqual(tool.inputSchema.required, ["forum", "topicId"]);
   assert.deepEqual(Object.keys(tool.inputSchema.properties), ["forum", "topicId"], "clean schema: caller and payment fields accepted, never listed");
   assert.deepEqual(tool.inputSchema.properties.forum.enum, ["aave", "euler", "morpho", "sky"]);

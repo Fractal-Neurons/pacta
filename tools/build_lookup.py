@@ -13,8 +13,10 @@ pacta-core keeps packages/mcp-server/src/lookup.mjs byte-identical and embeds it
 packages/x402-edge-worker/worker.mjs (scripts/sync-lookup-catalog.py), so the hosted gateway answers lookups in memory.
 
 Scoped truthfulness: index.json protocols are evidenceBasis "eas_attested" (on-chain compared with the documentation,
-Base EAS UIDs); rpc-pinned protocols are evidenceBasis "rpc_observed" with documentationComparison "not_assessed" and
-are never labelled aligned or parameter_delta; briefs are block-pinned verification briefs. An RPC-pinned record of an
+Base EAS UIDs); rpc-pinned protocols are evidenceBasis "rpc_observed" (read over JSON-RPC, never EAS-attested) with
+documentationComparison "not_assessed" and classification "rpc_observed", unless a current record of theirs compares the
+documentation with the chain (documentation_comparison "compared", 3 Dec 2026: 3F): documentationComparison is then "compared" and
+the classification and badge come from those records, never labelled Base EAS; briefs are block-pinned verification briefs. An RPC-pinned record of an
 eas_attested protocol (rpc-pinned.json records_in_attested_protocols, 1 Dec 2026) is one of its surfaces, flagged
 provenance "rpc_pinned" / easAttested false; it adds no sprint and no Base EAS UID to the protocol.
 """
@@ -280,10 +282,14 @@ def _protocol_item(name, v):
     chain = first.get("chain", "ethereum")
     classes = sorted({e["classification"] for e in cur})
     if pinned:
-        assert classes == ["rpc_observed"], (name, classes)
+        # 3 Dec 2026: an RPC-pinned protocol whose current records include one that compares the documentation with the chain takes
+        # its classification from those records (never EAS-attested: no UID, no sprint); otherwise it is Observed only
+        comp = sorted({e["classification"] for e in cur if e.get("documentation_comparison") == "compared"})
+        assert all(e["classification"] == "rpc_observed" for e in cur if e.get("documentation_comparison") != "compared"), (name, classes)
+        assert "rpc_observed" not in comp, (name, comp)
         ctrl, ctrl_kind = _addr(first.get("controller_address")), first.get("controller_kind")
-        basis = {"classification": "rpc_observed", "evidenceBasis": "rpc_observed", "easAttested": False, "baseEasUids": [],
-                 "documentationComparison": "not_assessed"}
+        basis = {"classification": (comp[0] if len(comp) == 1 else "mixed") if comp else "rpc_observed", "evidenceBasis": "rpc_observed",
+                 "easAttested": False, "baseEasUids": [], "documentationComparison": "compared" if comp else "not_assessed"}
     else:
         src = first.get("observed_delay_source") or {}
         ctrl = _addr(src.get("contract")) if src.get("contract") else None
@@ -433,7 +439,7 @@ BADGE_TIERS = {"aligned": ("Aligned · Base EAS", "#374151"), "parameter_delta":
 def badge_tier(item):
     if not item or item.get("kind") != "protocol":
         return None
-    if item.get("evidenceBasis") == "rpc_observed":
+    if item.get("evidenceBasis") == "rpc_observed" and item.get("documentationComparison") != "compared":
         return "rpc_observed"
     if item.get("scorecardStatus") == "recent_change":      # info: changed on chain recently; documents not yet updated
         return "recent_change"
@@ -443,8 +449,9 @@ def badge_tier(item):
         return "docs_updated" if item.get("scorecardStatusNote") else "unresolved"
     if item.get("classification") != "aligned_baseline":
         return "parameter_delta"
-    # Aligned on a current record that is RPC-pinned (not EAS-attested): never "Aligned · Base EAS"
-    rpc = any(s_.get("provenance") == "rpc_pinned" and not s_.get("supersededBy") for s_ in item.get("surfaces") or [])
+    # Aligned on a current record that is RPC-pinned (not EAS-attested), or an RPC-pinned protocol's own comparison: never "Aligned · Base EAS"
+    rpc = item.get("easAttested") is False or any(s_.get("provenance") == "rpc_pinned" and not s_.get("supersededBy")
+                                                  for s_ in item.get("surfaces") or [])
     return "aligned_rpc_pinned" if rpc else "aligned"
 
 
@@ -520,7 +527,7 @@ def protocols_json(sp, items):
                                                   "rpcObserved": sum(r["evidenceBasis"] == "rpc_observed" for r in out),
                                                   "surfaces": sum(len(r["surfaces"]) for r in out), "badgeTiers": dict(sorted(tiers.items()))},
            "evidence": {"eas_attested": "Base-EAS-attested Sprint records: on-chain control plane compared with the protocol's documentation.",
-                        "rpc_observed": "RPC-pinned records: on-chain control plane pinned at an archive block; documentation not assessed (documentationComparison: not_assessed); not EAS-attested.",
+                        "rpc_observed": "RPC-pinned records: on-chain control plane pinned at an archive block; not EAS-attested. Documentation not assessed (documentationComparison: not_assessed) unless a current record compares it with the chain (documentationComparison: compared; the classification and badge then come from that record).",
                         "rpc_pinned_surface": "A surface with provenance rpc_pinned inside an eas_attested protocol: an RPC-pinned record (rpc-pinned.json records_in_attested_protocols) compared with the documentation; not EAS-attested, no sprint and no Base EAS UID, and not in the protocol's sprints or baseEasUids."},
            "sentinelGuard": {"package": "packages/sentinel-guard (PactaSentinelGuard.sol)", "registry": REGISTRY, "eas": EAS_BASE, "schemaUid": EAS_SCHEMA_UID,
                              "bind": "bind(collateral, sprintId, easUid) with a Sprint id from `sprints` and its UID from `baseEasUids` (eas_attested protocols only; an unbound collateral can never have its cap increased)",

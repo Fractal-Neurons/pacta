@@ -341,7 +341,9 @@ def publish_pinned(staged):
     p["protocols"].sort(key=lambda x: x["slug"])
     if {x["slug"] for x in p["protocols"]} != {e["slug"] for e in p["entries"]} or not before <= {e["slug"] for e in p["entries"]}:
         fail("rpc-pinned.json: protocols list and records disagree", 1)
-    by = {c: sum(e["chain"] == c for e in p["entries"]) for c in ("ethereum", "base")}
+    # ethereum / base count the protocol rows per chain, as the description's first sentence does (3 Dec 2026: 3F holds two records, so
+    # records and protocols differ by one; until then every protocol held one record and both counts were the same)
+    by = {c: sum(x["chain"] == c for x in p["protocols"]) for c in ("ethereum", "base")}
     p["summary"] = {"protocols": len(p["protocols"]), "records": len(p["entries"]), **by}
     # the RPC-pinned records of EAS-attested protocols (records_in_attested_protocols, 1 Dec 2026) are not this Sprint's RPC-pinned
     # protocols: their section stays exactly as published (never re-pinned, converted or dropped here) and keeps its summary count

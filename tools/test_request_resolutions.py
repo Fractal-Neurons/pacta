@@ -3,7 +3,8 @@ the allowed keys, and nothing that identifies a caller: no "@" (e-mail or handle
 time promise. 1 Dec 2026 rulings: each status is a code plus the label /request/ prints (dated by the checked day), no sliding
 "now", no "staged"; the /request/ page prints every item in its "Reports from outside" table (section "Resolved Reports & Record
 Closures") and says the queue is unscheduled. 2 Dec 2026 (v2): the keys checked_date / finding replace verified_date / verified_finding,
-the Seamless status code is checked_unresolved_canonical_docs, and no key or value carries the word "verified".
+the Seamless status code is checked_unresolved_canonical_docs, and no key or value carries the word "verified". 3 Dec 2026: the third
+report from outside (REQ-2026-600f33ba, 3F, submitted 2 Dec 2026, checked 3 Dec 2026, record updated) is appended.
 
     python3 -m pytest tools/test_request_resolutions.py   (or: python3 tools/test_request_resolutions.py)
 """
@@ -18,7 +19,10 @@ TOP = {"schema", "updated_at", "note", "items"}
 ITEM = ["request_id", "submitted_date", "checked_date", "protocol_slug", "protocol_name", "protocol_path", "chain", "request_type",
         "submitted_claim_summary", "finding", "status", "status_label", "action_taken"]
 STATUS = {"REQ-2026-d4da343e": ("checked_record_updated", "Checked 1 Dec 2026, record updated"),
-          "REQ-2026-41721446": ("checked_unresolved_canonical_docs", "Checked 1 Dec 2026, unresolved (canonical docs not established)")}
+          "REQ-2026-41721446": ("checked_unresolved_canonical_docs", "Checked 1 Dec 2026, unresolved (canonical docs not established)"),
+          "REQ-2026-600f33ba": ("checked_record_updated", "Checked 3 Dec 2026, record updated")}
+DATES = {"REQ-2026-d4da343e": ("2026-11-30", "2026-12-01"), "REQ-2026-41721446": ("2026-11-30", "2026-12-01"),
+         "REQ-2026-600f33ba": ("2026-12-02", "2026-12-03")}
 REQUEST_PAGE = os.path.join(HERE, "..", "docs", "request", "index.html")
 
 
@@ -53,7 +57,7 @@ class RequestResolutions(unittest.TestCase):
         self.assertEqual(set(self.d), TOP)
         self.assertEqual(self.d["schema"], "pacta.request_resolutions.v2")
         self.assertRegex(self.d["updated_at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
-        self.assertEqual(len(self.d["items"]), 2)
+        self.assertEqual(len(self.d["items"]), 3)
         for it in self.d["items"]:
             self.assertEqual(list(it), ITEM, it.get("request_id"))
             self.assertRegex(it["request_id"], r"^REQ-\d{4}-[0-9a-f]{8}$")
@@ -62,14 +66,14 @@ class RequestResolutions(unittest.TestCase):
             self.assertEqual(it["protocol_path"], f'/protocols/{it["protocol_slug"]}/')
             self.assertEqual(it["request_type"], "doc_or_data_discrepancy")
             self.assertEqual((it["status"], it["status_label"]), STATUS[it["request_id"]])
-            self.assertEqual((it["submitted_date"], it["checked_date"]), ("2026-11-30", "2026-12-01"))
+            self.assertEqual((it["submitted_date"], it["checked_date"]), DATES[it["request_id"]])
             for k in ITEM:
                 self.assertIsInstance(it[k], str, k)
                 self.assertTrue(it[k].strip(), k)
 
-    def test_the_two_requests(self):
+    def test_the_three_requests(self):
         self.assertEqual([(i["request_id"], i["protocol_slug"]) for i in self.d["items"]],
-                         [("REQ-2026-d4da343e", "zama"), ("REQ-2026-41721446", "seamless-protocol-base")])
+                         [("REQ-2026-d4da343e", "zama"), ("REQ-2026-41721446", "seamless-protocol-base"), ("REQ-2026-600f33ba", "3f")])
 
     def test_nothing_that_identifies_a_caller(self):
         for s in strings(self.d):

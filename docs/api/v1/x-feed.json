@@ -14,14 +14,14 @@
   "radarBlockBase": 59999187
  },
  "counts": {
-  "adverse_delta": 42,
+  "adverse_delta": 43,
   "recent_change": 1,
   "docs_updated": 1,
   "unresolved_scope": 12,
   "protective_delta": 7,
   "radar_timelock": 3,
   "aligned_baseline": 126,
-  "rpc_observed": 135
+  "rpc_observed": 134
  },
  "items": [
   {
@@ -11563,19 +11563,19 @@
    "priority": 192
   },
   {
-   "feedId": "finding:3f:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:3f:rpc-ethereum-26545835:adverse_delta",
    "slug": "3f",
    "protocolName": "3F",
    "xHandle": "@3f_xyz",
    "xUrl": "https://x.com/3f_xyz",
-   "kind": "rpc_observed",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
    "easUid": null,
    "sprint": null,
-   "recordId": "3f-control-plane",
-   "summaryShort": "Non-proxy contract no readable owner or admin; docs not assessed",
+   "recordId": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+   "summaryShort": "Docs list STEAKHOUSE co-signer Safe as 2-of-7; Ethereum Safe is 3-of-9",
    "rosette": [
     {
      "key": "upgrade",
@@ -11587,16 +11587,16 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "b",
+     "cue": "M",
+     "value": "Lowest controlling quorum: 2-of-3"
     },
     {
      "key": "emergency",
@@ -11608,14 +11608,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract no readable owner or admin",
-   "mainPostText": "3F @3f_xyz. On-chain at Ethereum block #26,458,556: Non-proxy contract no readable owner or admin. Not yet compared with the docs. Receipt below.",
+   "docsSay": "a 2-of-7 co-signer Safe",
+   "chainSays": "a 3-of-9 Safe",
+   "mainPostText": "3F @3f_xyz. Docs say: A 2-of-7 co-signer Safe. On-chain at Ethereum block #26,545,835: A 3-of-9 Safe. Docs and chain differ. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/3f/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "3f.png",
    "receiptUrl": "https://pacta.wtf/protocols/3f/",

@@ -41,11 +41,17 @@ X402_URL = "https://api.pacta.wtf"              # canonical live x402 edge Worke
 X402_FREE = ["/health", "/.well-known/x402", "/v1/sample/control-plane"]
 MCP_REMOTE_URL = X402_URL + "/mcp"                               # remote MCP (Streamable HTTP), zero install
 OPENAPI_URL = X402_URL + "/openapi.json"
-PRICING_MODE = "free_read"                                       # catalogue, feeds, lookups, scans and MCP read tools: $0, no key, no wallet
+PRICING_MODE = "free_read"                                       # catalogue, feeds, lookups, live-timelocks and MCP read tools: $0, no key, no wallet
 METERED_MODE = "metered_100_per_day_then_x402_0.01"               # /v1/check/preflight + /v1/check/wallet-exposure (REST and MCP)
 PAID_MODE = "x402_paid"                                           # the five /v1/x402/* routes ($0.02 to $9.00 USDC on Base)
 METERED_PATHS = ("/v1/check/preflight", "/v1/check/wallet-exposure")
-PRICING_MODES = {"reads": PRICING_MODE, "/v1/check/preflight": METERED_MODE, "/v1/check/wallet-exposure": METERED_MODE, "/v1/x402/*": PAID_MODE}
+# 3 Dec 2026: the three live scans are metered too (the Worker's SCAN_METERED_PATHS / FREE_SCAN_DAILY_QUOTA): 100 answered calls per caller,
+# route and UTC day, REST and MCP together, then $0.01 USDC via x402 (OVERFLOW_PRICE); their x402_paid prices in X402_ROUTES are unchanged
+SCAN_METERED_PATHS = ("/v1/scan/control-plane", "/v1/scan/timelock-op", "/v1/scan/proposal-diff")
+FREE_SCAN_DAILY_QUOTA = 100
+SCAN_OVERFLOW_ATOMIC, SCAN_OVERFLOW_USD = "10000", "0.01"
+PRICING_MODES = {"reads": PRICING_MODE, "/v1/check/preflight": METERED_MODE, "/v1/check/wallet-exposure": METERED_MODE,
+                 **{p_: METERED_MODE for p_ in SCAN_METERED_PATHS}, "/v1/x402/*": PAID_MODE}
 RATE_LIMIT_PER_MIN = 60
 # The remote MCP (POST /mcp tools/list on the Worker) and the stdio package list the same 11 tools (MCP 0.1.9, 2 Dec 2026):
 # 10 read-only inspection tools + 1 opt-in request tool, in tools/list order. Earlier tool names still answer on tools/call.
@@ -58,7 +64,12 @@ REMOTE_TOOLS = REMOTE_READ_ONLY_TOOLS + [REQUEST_TOOL]
 ACCEPTED_ALIASES = ["pacta_check_preflight", "pacta_dossier", "pacta_get_anchoring", "pacta_list_proposals", "pacta_live_timelocks",
                     "pacta_request_feature", "pacta_scan_control_plane", "pacta_scan_proposal_diff", "pacta_scan_timelock_op", "pacta_verdict",
                     "pacta_who_controls_contract", "pacta_x402_discover", "request_feature", "trace_dependencies", "who_controls"]
+# P3 (3 Dec 2026): pacta_scan_control_plane is the 0.1.8 name of the raw scan tool, kept on tools/call; it was never renamed to
+# pacta_inspect_controls and still routes to GET /v1/scan/control-plane (no controller chain)
+LEGACY_SCAN_NOTE = ("pacta_scan_control_plane is the 0.1.8 name of the raw scan, not an earlier name of pacta_inspect_controls: it still "
+                    "returns the raw block-pinned scan of GET /v1/scan/control-plane (a past block allowed), without the controller chain.")
 REQUESTS_URL = "https://api.pacta.wtf/v1/requests"
+REQUEST_RESOLUTIONS_URL = REQUESTS_URL + "/resolutions"     # GET, keyless, optional ?request_id=REQ-YYYY-xxxxxxxx (the Worker's resolutions_url)
 REMOTE_TOOLS_DOC = "10 read-only inspection tools + 1 opt-in request tool"
 STDIO_TOOLS_DOC = REMOTE_TOOLS_DOC
 TOOL_SUMMARY_DOC = ("10 read-only DeFi control-plane & dependency inspection tools + 1 opt-in coverage/feature request tool "
@@ -69,11 +80,9 @@ DISAMBIGUATION = ("Disambiguation: Pacta, by Fractal Neurons (https://pacta.wtf,
                   "control-plane, Gnosis Safe multisig, and timelock inspection registry — unrelated to pactaprotocol.org (commercial escrow) or RMI PACTA "
                   "(climate assessment).")
 BOUNTIES_URL = "https://pacta.wtf/bounties/"
-BOUNTIES_DOC = ("Bounties Wave 4 (OPEN through Sunday 29 November 2026, 23:59 UTC): issue #158 Observed Catalogue, 24 awards of $1.00 USDC; "
-                "issue #159 Control-Plane Watch, 15 awards of $2.00 USDC; issue #161 Documents Changed, 5 awards of $2.00 USDC; each paid on Base "
-                "within 48 hours of the merged, checked entry. Paid-call rule: every entry needs one settled x402 call on https://api.pacta.wtf "
-                "($0.02 POST /v1/x402/verdict for #158 and #159, $0.05 POST /v1/x402/dossier for #161; helper tools/pacta_x402_call.py) and "
-                "its Base USDC payment_tx_hash; the call fee is never returned: " + BOUNTIES_URL + "#wave-4")
+BOUNTIES_DOC = ("Bounties Wave 4 closed on 29 Nov 2026, 23:59 UTC (no new entries; do not pay for an entry call): issue #158 Observed "
+                "Catalogue, 24 awards of $1.00 USDC; issue #159 Control-Plane Watch, 15 awards of $2.00 USDC; issue #161 Documents Changed, "
+                "5 awards of $2.00 USDC; 40 of the 44 awards were won and paid on Base (24 of 24, 15 of 15 and 1 of 5): " + BOUNTIES_URL + "#wave-4")
 _W2 = _json_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bounty_wave2.json"))
 _W3 = _json_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bounty_wave3.json"))
 _W2_TVL = {k: f"${v['minTvlUsd'] // 1_000_000}M" for k, v in _W2["categories"].items() if v["minTvlUsd"]}
@@ -102,6 +111,12 @@ REQUEST_DOC_FMT = ("Opt-in demand intake: when a result carries coverage_gap_hin
                    "upvotes the existing one. Free in every pricing mode, 5 per hour; never opens a GitHub issue. contact_handle only when the user "
                    "explicitly asks for follow-up or an invoice: it is stored privately and never published.")
 REQUEST_DOC = REQUEST_DOC_FMT.format(urgency=URGENCY_DOC)
+# 3 Dec 2026: one concrete request body, and where the published answer to a request ID is read (the receipt's resolutions_url)
+REQUEST_EXAMPLE_JSON = ('{"request_type":"unsupported_chain","target_subject":"arbitrum","requested_capability":"Index the upgrade and admin '
+                        'controls of the largest Arbitrum lending markets.","urgency_track":"community_queue_free"}')
+REQUEST_EXAMPLE_DOC = ("Example: POST " + REQUESTS_URL + " with Content-Type: application/json and the body `" + REQUEST_EXAMPLE_JSON + "`. "
+                       "Published answers, by request ID: GET " + REQUEST_RESOLUTIONS_URL + "?request_id=REQ-2026-xxxxxxxx (free, keyless; the "
+                       "receipt's resolutions_url) and https://pacta.wtf/request/#resolutions. The public request queue is unscheduled.")
 
 
 # Copy-paste MCP recipes (receipt/1818): Claude Code, OpenAI Agents SDK, LangChain (each <= 10 lines).
@@ -144,13 +159,22 @@ def paid_first(usd):
 METER_NOTE = ("Each daily allowance is counted per caller and UTC day in each server isolate separately, so the count is approximate: "
               "it is not a hard global cap.")
 PAID_FROM_FIRST = "Only /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) charge from the first call."
+# 4 Dec 2026, scan pricing: the three scans are metered (the Worker's SCAN_METERED_PATHS / FREE_SCAN_DAILY_QUOTA / OVERFLOW_PRICE), never $0.00
+SCAN_METER_NOTE = (f"The control-plane, timelock-op and proposal-diff scans (GET /v1/scan/control-plane, /v1/scan/timelock-op and "
+                   f"/v1/scan/proposal-diff) each include up to {FREE_SCAN_DAILY_QUOTA} answered calls per caller per UTC day, REST and MCP "
+                   f"together; above it a scan is ${SCAN_OVERFLOW_USD} USDC ({SCAN_OVERFLOW_ATOMIC} atomic) via x402 on Base, and over MCP it "
+                   "answers free_quota_exhausted with that x402 overflow.")
+# the answers that carry upgrade_x402 (worker.mjs freePreflight / the MCP metered branch / the lookup tool; scans are excluded there)
+UPGRADE_X402_NOTE = ("Pre-flight and wallet-exposure answers (REST and MCP, and their MCP quota errors) and pacta_lookup_protocol results "
+                     "carry an upgrade_x402 object listing the paid routes; scan answers carry their meter, not upgrade_x402.")
 FREE_LAUNCH_NOTE = ("No API key. Free first: GET /v1/check (pacta_inspect_controls / who_controls), GET /v1/trace-dependencies "
                     "(pacta_trace_dependencies), /v1/check/preflight, /v1/check/wallet-exposure, /v1/check/verdict and /v1/check/dossier each include "
                     "up to 100 free calls per caller per UTC day (keyless, no wallet); above daily allowance, preflight and wallet-exposure are $0.01 "
                     "USDC via x402, and /v1/x402/verdict ($0.02), /v1/x402/dossier ($0.05) and /v1/x402/wallet-exposure ($0.05) settle per call. "
+                    f"{SCAN_METER_NOTE} "
                     f"{PAID_FROM_FIRST} Every x402 payment is Base USDC to the Pacta Treasury EOA {PAY_TO} (x402 v1 X-PAYMENT or v2 PAYMENT-SIGNATURE). "
-                    "Every other route (protocol lookup, control-plane, timelock-op and proposal-diff scans, live-timelocks briefs, static feeds and "
-                    f"remote MCP read tools) is $0.00 ({RATE_LIMIT_PER_MIN} requests / minute per caller).")
+                    "Every other route (protocol lookup, live-timelocks briefs, static feeds and the other remote MCP read tools) is $0.00 "
+                    f"({RATE_LIMIT_PER_MIN} requests / minute per caller).")
 X402_NETWORK_V2 = "eip155:8453"                                  # CAIP-2 Base mainnet (x402 v2); v1 uses "base"
 X402_MAX_TIMEOUT_S = 60                                          # live Worker MAX_TIMEOUT_S (v1 and v2 requirements)
 JSON_SCHEMA_2020_12 = "https://json-schema.org/draft/2020-12/schema"
@@ -303,6 +327,7 @@ def _catalog_counts():
     eas = len({e["protocol"] for e in rd("index.json")["entries"]})
     rpc = len({e["slug"] for e in rd("rpc-pinned.json")["entries"]})
     return {"protocols": eas + rpc, "eas": eas, "rpc": rpc, "rpc_records": len(rd("rpc-pinned.json")["entries"]),
+            "rpc_compared": sum(1 for e in rd("rpc-pinned.json")["entries"] if e.get("documentation_comparison") == "compared"),
             "briefs": len(rd("onboarding.json")["briefs"]) + sum(1 for it in rd("radar.json")["items"] if it.get("brief"))}
 
 
@@ -335,7 +360,7 @@ MCP_TOOLS = [
      f"protocols ({CAT['eas']} Base-EAS-attested) and {CAT['briefs']} briefs (0 RPC calls)"),
     ("pacta_inspect_controls", "free", None, "Free, up to 100/day (keyless)",
      "Raw block-pinned EVM control-plane facts (proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors, "
-     "cast commands) confirmed across 2 RPCs (100/day free keyless; aliases: who_controls, pacta_who_controls_contract, pacta_scan_control_plane)"),
+     "cast commands) confirmed across 2 RPCs (100/day free keyless; aliases: who_controls, pacta_who_controls_contract)"),
     ("pacta_trace_dependencies", "free", None, "Free, up to 100/day (keyless)",
      "Multi-hop dependency graph (depth 1..3) of an Ethereum or Base vault, market, or token: collateral tokens, minters, price oracles, and "
      "bridge verifiers (100/day free keyless; alias: trace_dependencies)"),
@@ -350,10 +375,10 @@ MCP_TOOLS = [
      "keyless, 0 wallet-address logging)"),
     ("pacta_get_live_timelocks", "free", None, "free, $0.00",
      "Queued and ready governance operations across tracked TimelockController contracts with live ETAs (alias: pacta_live_timelocks)"),
-    ("pacta_inspect_timelock_op", "free", None, "free, $0.00",
+    ("pacta_inspect_timelock_op", _metered("0.01"), "$0.01", "Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance",
      "Block-pinned OpenZeppelin TimelockController operation state (pending, ready, done) and minimum delay for {timelock, opId} "
      "(alias: pacta_scan_timelock_op)"),
-    ("pacta_diff_proposal", "free", None, "free, $0.00",
+    ("pacta_diff_proposal", _metered("0.01"), "$0.01", "Free, up to 100/day (keyless); $0.01 USDC via x402 above daily allowance",
      "Re-run a tracked Aave / Euler / Morpho / Sky governance proposal's pinned reads live and return pinned-vs-live diffs "
      "(alias: pacta_scan_proposal_diff)"),
     ("pacta_list_commitments", "free", None, "free, static feed",
@@ -425,7 +450,7 @@ def llms_full(idx, radar, prop, onb, pinned=None):
          "catalog record (`source: pinned_catalog_fallback`) instead of a 502.",
          f"- {protocols_line(idx, pinned)}",
          f"- {LOOKUP_DOC}",
-         f"- {REQUEST_DOC}",
+         f"- {REQUEST_DOC} {REQUEST_EXAMPLE_DOC}",
          f"- {BOUNTIES_DOC}",
          f"- {WAVE3_DOC}",
          f"- {WAVE2_DOC}",
@@ -451,7 +476,9 @@ def llms_full(idx, radar, prop, onb, pinned=None):
          f"- Gateway settlement guard: {X402_GATEWAY_GUARD_NOTE}",
          "- Gateway GET routes (GET query or POST JSON body with the same names):"] + [
              (f"  - GET {X402_URL}{r}: {free_first(FREE_X402_DAILY_QUOTA if r.split('?')[0] == '/v1/check/wallet-exposure' else FREE_DAILY_QUOTA, usd[1:])} ({atomic} atomic USDC per call)"
-              if r.split("?")[0] in METERED_PATHS else f"  - GET {X402_URL}{r}: free ($0.00) today, no wallet or payment ({RATE_LIMIT_PER_MIN} requests / minute per caller)")
+              if r.split("?")[0] in METERED_PATHS else
+              f"  - GET {X402_URL}{r}: {free_first(FREE_SCAN_DAILY_QUOTA, SCAN_OVERFLOW_USD)} per route, REST and MCP together ({SCAN_OVERFLOW_ATOMIC} atomic USDC per call)"
+              if r.split("?")[0] in SCAN_METERED_PATHS else f"  - GET {X402_URL}{r}: free ($0.00) today, no wallet or payment ({RATE_LIMIT_PER_MIN} requests / minute per caller)")
              for r, atomic, usd in X402_ROUTES] + [
          "- Free: " + ", ".join(f"GET {X402_URL}{p}" for p in X402_FREE) + " (/.well-known/x402 is the Bazaar discovery manifest, discoverable: true).", "",
          "## On-chain anchoring (Base, chain id 8453)",
@@ -610,8 +637,9 @@ def agent_card(prop, onb, idx):
                  "free": [f"{X402_URL}{p}" for p in X402_FREE],
                  "routes": [{"path": r.split("?")[0], "url": X402_URL + r.split("?")[0], "methods": ["GET", "POST"],
                              "query": (r.split("?")[1] if "?" in r else ""), "maxAmountRequired": atomic, "amount": atomic, "priceUsd": usd,
-                             "pricingMode": METERED_MODE if r.split("?")[0] in METERED_PATHS else PRICING_MODE, "effectivePriceUsd": "0.00",
-                             **({"freeDailyQuota": FREE_DAILY_QUOTA, "afterFreeQuotaUsd": usd[1:]} if r.split("?")[0] in METERED_PATHS else {})}
+                             "pricingMode": METERED_MODE if r.split("?")[0] in METERED_PATHS + SCAN_METERED_PATHS else PRICING_MODE, "effectivePriceUsd": "0.00",
+                             **({"freeDailyQuota": FREE_DAILY_QUOTA, "afterFreeQuotaUsd": usd[1:]} if r.split("?")[0] in METERED_PATHS else
+                                {"freeDailyQuota": FREE_SCAN_DAILY_QUOTA, "afterFreeQuotaUsd": SCAN_OVERFLOW_USD} if r.split("?")[0] in SCAN_METERED_PATHS else {})}
                             for r, atomic, usd in X402_ROUTES],
                  "x402Endpoints": x402_endpoints()},
         "anchoring": {"chainId": 8453, "registry": REGISTRY, "easSchema": EAS_SCHEMA, "attester": idx["onchain_anchoring"]["attester_eoa"],
@@ -670,9 +698,13 @@ FREE_TIER_DOC = ("Free daily tiers, per caller and UTC day (REST and MCP share e
                  f"headers): pacta_inspect_controls (GET /v1/check) and pacta_trace_dependencies (GET /v1/trace-dependencies): "
                  f"{free_first(100)} each, with no paid overflow; pre-flight (GET /v1/check/preflight): {free_first(FREE_DAILY_QUOTA, '0.01')}; "
                  f"pacta_scan_wallet_exposure: {free_first(100, '0.01')}; pacta_get_verdict: {free_first(100, '0.02')}; pacta_get_dossier: "
-                 f"{free_first(100, '0.05')}. Above an allowance the route answers HTTP 402 with the x402 price (USDC on Base); the two "
-                 f"doors with no paid overflow answer 429 daily_limit_reached. {METER_NOTE} Lookups, scans and live timelocks are free. "
-                 f"{PAID_FROM_FIRST} Free responses carry an upgrade_x402 object listing the paid routes.")
+                 f"{free_first(100, '0.05')}; the three scans, pacta_scan_control_plane (GET /v1/scan/control-plane), "
+                 f"pacta_inspect_timelock_op (GET /v1/scan/timelock-op) and pacta_diff_proposal (GET /v1/scan/proposal-diff): "
+                 f"{free_first(FREE_SCAN_DAILY_QUOTA, SCAN_OVERFLOW_USD)} each ({SCAN_OVERFLOW_ATOMIC} atomic USDC per call). Above an "
+                 "allowance the route answers HTTP 402 with the x402 price (USDC on Base); over MCP, pacta_check_preflight, "
+                 "pacta_scan_wallet_exposure and the scan tools answer free_quota_exhausted with that x402 overflow, and the two "
+                 f"doors with no paid overflow answer 429 daily_limit_reached. {METER_NOTE} Lookups, live timelocks and the static "
+                 f"feeds (pacta_list_commitments) are free with no daily allowance ($0.00). {PAID_FROM_FIRST} {UPGRADE_X402_NOTE}")
 X402_DOC = "x402 routes (USDC on Base, POST JSON, X-PAYMENT v1 or PAYMENT-SIGNATURE v2), free tier first: " + "; ".join(
     f"{X402_PUBLIC}{p}: {x402_price_words(p, usd)} ({what})" for p, usd, what in X402_ENDPOINTS) + "."
 # The free tier of three x402 routes (the Worker's FREE_X402_ROUTES / FREE_X402_DAILY_QUOTA), as stated by llms.txt, /llms/ and llms-full.txt.
@@ -708,11 +740,13 @@ FREE_X402_DOC = (f"Free x402 tier: {X402_PUBLIC}/v1/x402/verdict, /v1/x402/dossi
                  "with the requirements). /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) stay paid on every call. A request with no input "
                  "(bare GET, empty or {} POST) is the x402 discovery probe and answers 402.")
 LLMS_FREE_TIER_DOC = ("Free keyless daily tier, per caller and UTC day (X-Meter-Limit / X-Meter-Remaining / X-Meter-Reset headers): GET /v1/check, "
-                      "GET /v1/trace-dependencies, /v1/check/preflight, /v1/check/wallet-exposure, /v1/check/verdict, and /v1/check/dossier each "
-                      f"include up to {FREE_DAILY_QUOTA} free calls/day (keyless, no wallet); above daily allowance, preflight and /v1/check/wallet-exposure "
-                      "are $0.01 USDC via x402 on Base, and /v1/x402/verdict ($0.02), /v1/x402/dossier ($0.05), and /v1/x402/wallet-exposure ($0.05) "
-                      f"settle per call. {PAID_FROM_FIRST} All other read routes (/v1/protocols/lookup, /v1/scan/control-plane, /v1/scan/timelock-op, "
-                      "/v1/scan/proposal-diff, /v1/briefs/live-timelocks, /api/v1/*.json, /protocols/<slug>.json, /request/resolutions.json) are $0.00 "
+                      "GET /v1/trace-dependencies, /v1/check/preflight, /v1/check/wallet-exposure, /v1/check/verdict, /v1/check/dossier, "
+                      "/v1/scan/control-plane, /v1/scan/timelock-op, and /v1/scan/proposal-diff each "
+                      f"include up to {FREE_DAILY_QUOTA} free calls/day (keyless, no wallet; each scan route counts REST and MCP together); above daily "
+                      "allowance, preflight, /v1/check/wallet-exposure and the three /v1/scan/* routes are $0.01 USDC via x402 on Base, and "
+                      "/v1/x402/verdict ($0.02), /v1/x402/dossier ($0.05), and /v1/x402/wallet-exposure ($0.05) "
+                      f"settle per call. {PAID_FROM_FIRST} All other read routes (/v1/protocols/lookup, /v1/briefs/live-timelocks, "
+                      "/v1/requests/resolutions, /api/v1/*.json, /protocols/<slug>.json, /request/resolutions.json) are $0.00 "
                       f"({RATE_LIMIT_PER_MIN} requests / minute per caller). {METER_NOTE}")
 
 
@@ -745,7 +779,7 @@ homepage: {BASE}/
 - Coverage: {CAT['protocols']} DeFi protocols on Ethereum Mainnet and Base Mainnet ({CAT['eas']} Base-EAS-attested with documentation comparisons + {CAT['rpc']} RPC-observed) and {CAT['briefs']} governance & timelock briefs.
 - Static machine-readable JSON feeds (`$0.00`, CDN-served, no rate key):
   - `{BASE}/api/v1/index.json`: block-pinned control-plane check records (`aligned_baseline`, `parameter_delta`, `protective_delta`) and Base EAS batch attestation UIDs.
-  - `{BASE}/api/v1/rpc-pinned.json`: {CAT['rpc_records']} RPC-pinned control-plane records on Ethereum and Base (`documentationComparison: "not_assessed"`).
+  - `{BASE}/api/v1/rpc-pinned.json`: {CAT['rpc_records']} RPC-pinned control-plane records on Ethereum and Base (`documentation_comparison`: {CAT['rpc_records'] - CAT['rpc_compared']} `"not_assessed"`, {CAT['rpc_compared']} `"compared"` with the protocol's documentation).
   - `{BASE}/api/v1/protocols.json` & `{BASE}/api/v1/scorecards.json`: protocol-level rollups (`Aligned`, `Delta`, `Protective`, `Unresolved`, `Observed`).
   - `{BASE}/protocols/<slug>.json`: per-protocol static JSON record for direct single-slug agent fetches without downloading the full index.
   - `{BASE}/api/v1/lookup.json`: name, token symbol, slug, and `0x` address lookup catalog (`{CAT['protocols']}` protocols + `{CAT['briefs']}` briefs).
@@ -773,14 +807,14 @@ Use EIP-1898 `{{"blockHash": "<hash>", "requireCanonical": true}}` when calling 
 
 {len(REMOTE_TOOLS)} core tools (`{len(REMOTE_READ_ONLY_TOOLS)}` read-only inspection tools + `1` opt-in request tool; legacy tool names remain accepted as aliases on `tools/call`):
 - `pacta_lookup_protocol` (free, `$0.00`, 0 RPC): resolve a protocol or token name, symbol, slug, or `0x` address to Pacta's block-pinned record and `{{chain, address}}` inputs.
-- `pacta_inspect_controls` (free: {WHO_CONTROLS_DAILY_QUOTA} calls/day keyless; `GET /v1/check`; aliases `who_controls`, `pacta_who_controls_contract`, `pacta_scan_control_plane`): raw block-pinned proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors, and Foundry `cast` commands across 2 independent RPCs (no opinion or score).
+- `pacta_inspect_controls` (free: {WHO_CONTROLS_DAILY_QUOTA} calls/day keyless; `GET /v1/check`; aliases `who_controls`, `pacta_who_controls_contract`): raw block-pinned proxy, owner, Gnosis Safe multisig signers & Safe threshold, timelock delay, mint/pause selectors, and Foundry `cast` commands across 2 independent RPCs (no opinion or score).
 - `pacta_trace_dependencies` (free: {TRACE_DAILY_QUOTA} calls/day keyless; `GET /v1/trace-dependencies`; alias `trace_dependencies`): multi-hop dependency graph (`depth 1..3`) of collateral tokens, minters, price oracles, and bridge verifiers.
 - `pacta_get_verdict` (free: {FREE_X402_DAILY_QUOTA} calls/day keyless, then `$0.02` Base USDC via x402; aliases `pacta_verdict`, `pacta_check_preflight`): deterministic pre-execution control-plane verdict, `0-100` `riskScore`, `A-F` grade, capability flags, and controller summary at one pinned block.
 - `pacta_get_dossier` (free: {FREE_X402_DAILY_QUOTA} calls/day keyless, then `$0.05` Base USDC via x402; alias `pacta_dossier`): protocol-wide Gnosis Safe signers & Safe threshold, cross-protocol Safe signer overlap, documented-vs-observed `Aligned`/`Delta` comparison, and Base EAS attestation UIDs.
 - `pacta_scan_wallet_exposure` (free: {FREE_X402_DAILY_QUOTA} calls/day keyless, then `$0.01` on `/v1/check/wallet-exposure` or `$0.05` on `/v1/x402/wallet-exposure`): read-only Multicall3 + Gnosis Safe account portfolio scan across {CAT['protocols']} Ethereum & Base DeFi protocols (0 wallet-address logging).
 - `pacta_get_live_timelocks` (free, `$0.00`; alias `pacta_live_timelocks`): queued and ready operations across tracked `TimelockController` contracts with live ETAs.
-- `pacta_inspect_timelock_op` (free, `$0.00`; alias `pacta_scan_timelock_op`): pinned-block OpenZeppelin `TimelockController` state (`pending`, `ready`, `done`) and minimum delay for `{{timelock, opId}}`.
-- `pacta_diff_proposal` (free, `$0.00`; alias `pacta_scan_proposal_diff`): re-run a tracked Aave, Euler, Morpho, or Sky governance proposal's pinned chain reads live and return diffs.
+- `pacta_inspect_timelock_op` (free: {FREE_SCAN_DAILY_QUOTA} calls/day keyless, then `${SCAN_OVERFLOW_USD}` Base USDC via x402; alias `pacta_scan_timelock_op`): pinned-block OpenZeppelin `TimelockController` state (`pending`, `ready`, `done`) and minimum delay for `{{timelock, opId}}`.
+- `pacta_diff_proposal` (free: {FREE_SCAN_DAILY_QUOTA} calls/day keyless, then `${SCAN_OVERFLOW_USD}` Base USDC via x402; alias `pacta_scan_proposal_diff`): re-run a tracked Aave, Euler, Morpho, or Sky governance proposal's pinned chain reads live and return diffs.
 - `pacta_list_commitments` (free, `$0.00`, static feed): filter `/api/v1/index.json` records and Base EAS batch attestation UIDs offline (`pacta_list_proposals`, `pacta_get_anchoring`, and `pacta_x402_discover` also remain callable on `tools/call`).
 - `pacta_submit_request` (free, 5/hour, opt-in write tool; alias `request_feature`): ask the user first, then queue or upvote a missing protocol, chain, check surface, discrepancy, or MCP/API feature (`POST /v1/requests`; never opens a public GitHub issue; never send secrets, personal data, or IP literals).
 
@@ -795,13 +829,14 @@ Environment (local stdio server only; all optional, none secret):
 ## x402 & Free Daily Tier (`{X402_URL}`)
 - Live gateway: `{X402_URL}` (discovery `{X402_URL}/.well-known/x402`; OpenAPI 3.1 `{OPENAPI_URL}`; free `/health`, `/v1/sample/control-plane`, `/v1/sample/preflight`).
 - Privacy: MCP and REST calls require no API key, no account, and no caller identity metadata; location is never requested (only the aggregate Cloudflare edge country is counted; no IP is stored).
-- Free keyless daily tier (per caller per UTC day, `X-Meter-Limit` / `X-Meter-Remaining` / `X-Meter-Reset` headers): `GET /v1/check`, `GET /v1/trace-dependencies`, `/v1/check/preflight`, `/v1/check/wallet-exposure`, `/v1/check/verdict`, and `/v1/check/dossier` each include up to {FREE_DAILY_QUOTA} free calls/day (no key, no wallet). Only `/v1/x402/calldata-sim` (`$0.25`) and `/v1/x402/deep-scan` (`$9.00`) charge from the first call.
+- Free keyless daily tier (per caller per UTC day, `X-Meter-Limit` / `X-Meter-Remaining` / `X-Meter-Reset` headers): `GET /v1/check`, `GET /v1/trace-dependencies`, `/v1/check/preflight`, `/v1/check/wallet-exposure`, `/v1/check/verdict`, `/v1/check/dossier`, `/v1/scan/control-plane`, `/v1/scan/timelock-op`, and `/v1/scan/proposal-diff` each include up to {FREE_DAILY_QUOTA} free calls/day (no key, no wallet). Only `/v1/x402/calldata-sim` (`$0.25`) and `/v1/x402/deep-scan` (`$9.00`) charge from the first call.
 - The local stdio MCP server enables gateway tools by default (`PACTA_X402_URL={X402_URL}`); set `PACTA_X402_URL=""` for offline static feeds only.
 - Base (`8453`), scheme `exact`, Base USDC `{USDC_BASE}`, `maxTimeoutSeconds` `{X402_MAX_TIMEOUT_S}`. Pacta Treasury `{TREASURY}` is an EOA (externally owned account): the `payTo` of every `/v1/x402/*` route and `$0.01` overflow. Never sign for any other `payTo`.
 - Gateway routes (`GET` query or `POST` JSON body; default stdio client cap `$1.00`):
 """ + "\n".join(f"  - `{X402_URL}{r.split('?')[0]}` (Free, up to {FREE_DAILY_QUOTA}/day keyless; `{usd}` USDC via x402 above daily allowance: `{atomic}` atomic USDC): `?{r.split('?')[1]}`"
                 for r, atomic, usd in X402_ROUTES if r.split("?")[0] in METERED_PATHS) + "\n" + x402_lines + f"""
-  - `{X402_URL}/v1/scan/control-plane`, `/v1/scan/timelock-op`, `/v1/scan/proposal-diff`, `/v1/briefs/live-timelocks` (`$0.00` free, {RATE_LIMIT_PER_MIN} req/min)
+  - `{X402_URL}/v1/scan/control-plane` (tool `pacta_scan_control_plane`), `/v1/scan/timelock-op`, `/v1/scan/proposal-diff` (Free, up to {FREE_SCAN_DAILY_QUOTA}/day keyless per route, REST and MCP together; `${SCAN_OVERFLOW_USD}` USDC via x402 above daily allowance: `{SCAN_OVERFLOW_ATOMIC}` atomic USDC)
+  - `{X402_URL}/v1/briefs/live-timelocks` (`$0.00` free, {RATE_LIMIT_PER_MIN} req/min)
 - `x402Versions: [1, 2]`, `networks: ["base", "{X402_NETWORK_V2}"]`:
   - x402 v1: `402` JSON body (`x402Version: 1`, `network: "base"`, `maxAmountRequired`), pay with `X-PAYMENT`, receipt `X-PAYMENT-RESPONSE`.
   - x402 v2: `PAYMENT-REQUIRED` header (base64 JSON, `x402Version: 2`, `network: "{X402_NETWORK_V2}"`, `amount`, `extensions.bazaar`), pay with `PAYMENT-SIGNATURE`, receipt `PAYMENT-RESPONSE`.

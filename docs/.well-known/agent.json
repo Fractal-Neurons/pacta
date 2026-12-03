@@ -72,10 +72,13 @@
   "modes": {
    "/v1/check/preflight": "metered_100_per_day_then_x402_0.01",
    "/v1/check/wallet-exposure": "metered_100_per_day_then_x402_0.01",
+   "/v1/scan/control-plane": "metered_100_per_day_then_x402_0.01",
+   "/v1/scan/proposal-diff": "metered_100_per_day_then_x402_0.01",
+   "/v1/scan/timelock-op": "metered_100_per_day_then_x402_0.01",
    "/v1/x402/*": "x402_paid",
    "reads": "free_read"
   },
-  "note": "No API key. Free first: GET /v1/check (pacta_inspect_controls / who_controls), GET /v1/trace-dependencies (pacta_trace_dependencies), /v1/check/preflight, /v1/check/wallet-exposure, /v1/check/verdict and /v1/check/dossier each include up to 100 free calls per caller per UTC day (keyless, no wallet); above daily allowance, preflight and wallet-exposure are $0.01 USDC via x402, and /v1/x402/verdict ($0.02), /v1/x402/dossier ($0.05) and /v1/x402/wallet-exposure ($0.05) settle per call. Only /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) charge from the first call. Every x402 payment is Base USDC to the Pacta Treasury EOA 0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14 (x402 v1 X-PAYMENT or v2 PAYMENT-SIGNATURE). Every other route (protocol lookup, control-plane, timelock-op and proposal-diff scans, live-timelocks briefs, static feeds and remote MCP read tools) is $0.00 (60 requests / minute per caller).",
+  "note": "No API key. Free first: GET /v1/check (pacta_inspect_controls / who_controls), GET /v1/trace-dependencies (pacta_trace_dependencies), /v1/check/preflight, /v1/check/wallet-exposure, /v1/check/verdict and /v1/check/dossier each include up to 100 free calls per caller per UTC day (keyless, no wallet); above daily allowance, preflight and wallet-exposure are $0.01 USDC via x402, and /v1/x402/verdict ($0.02), /v1/x402/dossier ($0.05) and /v1/x402/wallet-exposure ($0.05) settle per call. The control-plane, timelock-op and proposal-diff scans (GET /v1/scan/control-plane, /v1/scan/timelock-op and /v1/scan/proposal-diff) each include up to 100 answered calls per caller per UTC day, REST and MCP together; above it a scan is $0.01 USDC (10000 atomic) via x402 on Base, and over MCP it answers free_quota_exhausted with that x402 overflow. Only /v1/x402/calldata-sim ($0.25) and /v1/x402/deep-scan ($9.00) charge from the first call. Every x402 payment is Base USDC to the Pacta Treasury EOA 0x4348DF1BEFAffcbA248B5118B1b782B1B2bdEd14 (x402 v1 X-PAYMENT or v2 PAYMENT-SIGNATURE). Every other route (protocol lookup, live-timelocks briefs, static feeds and the other remote MCP read tools) is $0.00 (60 requests / minute per caller).",
   "priceUsd": "0.00",
   "rateLimitPerMinute": 60,
   "wallet": false
@@ -306,6 +309,9 @@
   "pricingModes": {
    "/v1/check/preflight": "metered_100_per_day_then_x402_0.01",
    "/v1/check/wallet-exposure": "metered_100_per_day_then_x402_0.01",
+   "/v1/scan/control-plane": "metered_100_per_day_then_x402_0.01",
+   "/v1/scan/proposal-diff": "metered_100_per_day_then_x402_0.01",
+   "/v1/scan/timelock-op": "metered_100_per_day_then_x402_0.01",
    "/v1/x402/*": "x402_paid",
    "reads": "free_read"
   },
@@ -343,8 +349,10 @@
     "url": "https://api.pacta.wtf/v1/check/wallet-exposure"
    },
    {
+    "afterFreeQuotaUsd": "0.01",
     "amount": "100000",
     "effectivePriceUsd": "0.00",
+    "freeDailyQuota": 100,
     "maxAmountRequired": "100000",
     "methods": [
      "GET",
@@ -352,13 +360,15 @@
     ],
     "path": "/v1/scan/control-plane",
     "priceUsd": "$0.10",
-    "pricingMode": "free_read",
+    "pricingMode": "metered_100_per_day_then_x402_0.01",
     "query": "chain=ethereum|base&address=0x…",
     "url": "https://api.pacta.wtf/v1/scan/control-plane"
    },
    {
+    "afterFreeQuotaUsd": "0.01",
     "amount": "250000",
     "effectivePriceUsd": "0.00",
+    "freeDailyQuota": 100,
     "maxAmountRequired": "250000",
     "methods": [
      "GET",
@@ -366,13 +376,15 @@
     ],
     "path": "/v1/scan/timelock-op",
     "priceUsd": "$0.25",
-    "pricingMode": "free_read",
+    "pricingMode": "metered_100_per_day_then_x402_0.01",
     "query": "chain=ethereum|base&timelock=0x…&opId=0x…",
     "url": "https://api.pacta.wtf/v1/scan/timelock-op"
    },
    {
+    "afterFreeQuotaUsd": "0.01",
     "amount": "150000",
     "effectivePriceUsd": "0.00",
+    "freeDailyQuota": 100,
     "maxAmountRequired": "150000",
     "methods": [
      "GET",
@@ -380,7 +392,7 @@
     ],
     "path": "/v1/scan/proposal-diff",
     "priceUsd": "$0.15",
-    "pricingMode": "free_read",
+    "pricingMode": "metered_100_per_day_then_x402_0.01",
     "query": "forum=aave|euler|morpho|sky&topicId=<id>",
     "url": "https://api.pacta.wtf/v1/scan/proposal-diff"
    },

@@ -530,9 +530,10 @@
   "text": "Any finding observed within 48 hours of an on-chain change carries Changed recently (changed on chain recently; documents not yet updated) and is re-checked after 72 hours before it counts as a Delta. When the 72-hour window elapses, the protocol is due for a fresh chain-and-documentation re-read; expiry never reinstates Delta without that re-read."
  },
  "reviewedFindings": {
-  "source": "independent verifier rulings, 21 November 2026 (copied verbatim; sourceSha256 is the rulings file); 25 November 2026 update: 40-acres-base moves from Delta (weaker protection) to Unresolved: the documentation sentence it was compared against is no longer published (prior snapshot last seen 24 November 2026); 1 December 2026 update: zama joins as a Delta (weaker protection than documented: its governance page lists the operator staking contracts as contracts that cannot be upgraded, while on chain their owner can upgrade them), by the ruling on the request of 30 November 2026, on an RPC-pinned record of 1 December 2026 (not EAS-attested); the full-catalogue counts move with it (Aligned -1, Delta +1); 2 December 2026 update: chainlink-ccip leaves the reviewed findings (Delta to Aligned): at Ethereum block 26,508,507 the chain changed (the 6-of-12 Safe lost its timelock proposer and canceller roles; Pacta had not notified Chainlink) and the re-read of 2 December 2026, an RPC-pinned record (not EAS-attested), matches the documentation; the full-catalogue counts move with it (Aligned +1, Delta -1)",
+  "source": "independent verifier rulings, 21 November 2026 (copied verbatim; sourceSha256 is the rulings file); 25 November 2026 update: 40-acres-base moves from Delta (weaker protection) to Unresolved: the documentation sentence it was compared against is no longer published (prior snapshot last seen 24 November 2026); 1 December 2026 update: zama joins as a Delta (weaker protection than documented: its governance page lists the operator staking contracts as contracts that cannot be upgraded, while on chain their owner can upgrade them), by the ruling on the request of 30 November 2026, on an RPC-pinned record of 1 December 2026 (not EAS-attested); the full-catalogue counts move with it (Aligned -1, Delta +1); 2 December 2026 update: chainlink-ccip leaves the reviewed findings (Delta to Aligned): at Ethereum block 26,508,507 the chain changed (the 6-of-12 Safe lost its timelock proposer and canceller roles; Pacta had not notified Chainlink) and the re-read of 2 December 2026, an RPC-pinned record (not EAS-attested), matches the documentation; the full-catalogue counts move with it (Aligned +1, Delta -1); 3 December 2026 update: 3f joins as a Delta (other difference needing explanation: its documentation lists the STEAKHOUSE co-signer of the 3F_PM_OWNER Safe as a Safe (2 of 7), while on chain it is a 3-of-9 Safe), on the request of 2 December 2026, on an RPC-pinned record of 3 December 2026 (not EAS-attested), the first record of an RPC-pinned protocol that compares its documentation; the full-catalogue counts move with it (Observed -1, Delta +1)",
   "sourceSha256": "3af3a50247e1030628f70069f4974c1533f7eb1f4819bfdcc9aa62db15e9df25",
   "partition": {
+   "3f": "delta",
    "40-acres-base": "unresolved",
    "abracadabra-spell": "delta",
    "aerodrome-finance-base": "delta",
@@ -610,6 +611,7 @@
     "zircuit-staking"
    ],
    "real_difference": [
+    "3f",
     "aerodrome-finance-base",
     "beefy-finance-base",
     "curve-finance-crvusd",
@@ -641,26 +643,26 @@
    ]
   },
   "counts": {
-   "delta": 42,
+   "delta": 43,
    "recent_change": 1,
    "unresolved": 12,
    "docs_updated": 1
   },
   "deltaSubcounts": {
    "clear_weaker": 16,
-   "real_difference": 15,
+   "real_difference": 16,
    "bookkeeping": 11
   },
   "fullCatalogueCounts": {
    "aligned": 126,
    "protective": 7,
-   "delta": 42,
+   "delta": 43,
    "recent_change": 1,
    "docs_updated": 1,
    "unresolved": 12,
-   "observed": 135
+   "observed": 134
   },
-  "homeRadarSentence": "Of 56 reviewed findings, 42 are Deltas (16 weaker protections, 15 other differences and 11 bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; these statuses use retained chain observations.",
+  "homeRadarSentence": "Of 57 reviewed findings, 43 are Deltas (16 weaker protections, 16 other differences and 11 bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; these statuses use retained chain observations.",
   "labels": {
    "clear_weaker": "Weaker protection than documented",
    "real_difference": "Other difference needing explanation",

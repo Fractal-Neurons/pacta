@@ -164,7 +164,9 @@ class RequestEvidenceWrap(unittest.TestCase):
         # only an address may wrap at any character: a paragraph-wide rule would also split ordinary words once a desktop column
         # shrinks to its min-content width
         self.assertIn("table.rr-tbl .rr-addr{overflow-wrap:anywhere}", css)
-        self.assertEqual(len(re.findall(r"overflow-wrap|word-break", css)), 1)
+        # 3 Dec 2026: ... and the receipt's resolutions link, whose text is one URL with no space (it must wrap on a 390 px phone)
+        self.assertIn("#req-done [data-req-res]{overflow-wrap:anywhere}", css)
+        self.assertEqual(len(re.findall(r"overflow-wrap|word-break", css)), 2)
         # below 900 px the rows stack (the six columns need about 810 px with the evidence open), so no width between the phone and
         # the desktop layout scrolls the table sideways; the two queries meet with no gap
         self.assertEqual(re.findall(r"@media \((m(?:in|ax)-width:\d+px)\)", css), ["min-width:900px", "max-width:899px"])
@@ -179,7 +181,7 @@ class RequestEvidenceWrap(unittest.TestCase):
         with open(os.path.join(DOCS, "api", "v1", "request-resolutions.json"), encoding="utf-8") as fh:
             items = json.load(fh)["items"]
         want = [a for it in items for k in ("action_taken", "finding") for a in addr.findall(it[k])]
-        self.assertEqual(len(want), 8)
+        self.assertEqual(len(want), 10)                         # 3 Dec 2026: + the two Safes of REQ-2026-600f33ba's finding (3F)
         sec = page[page.index('id="resolutions"'):page.index("</section>", page.index('id="resolutions"'))]
         # every address of the resolutions is printed once, inside its own span, in data order
         self.assertEqual(re.findall(r'<span class="rr-addr">(0x[0-9a-fA-F]{40})</span>', sec), want)

@@ -104,9 +104,13 @@ test("catalog invariants: PUBLISHED protocols + briefs, maxLimit = catalog size,
   for (const x of LOOKUP_CATALOG) {
     assert.equal(toChecksumAddress(x.primaryContract), x.primaryContract, x.slug);
     assert.deepEqual(x.preflightArgs, { chain: x.chain, address: x.primaryContract }, x.slug);
-    if (x.evidenceBasis === "rpc_observed") assert.deepEqual([x.classification, x.easAttested, x.documentationComparison], ["rpc_observed", false, "not_assessed"], x.slug);
-    assert.ok(!(x.easAttested === false && ["aligned_baseline", "parameter_delta", "protective_delta", "mixed"].includes(x.classification)), x.slug);
+    // 3 Dec 2026: an RPC-pinned item whose record compares the documentation (documentationComparison "compared") carries that
+    // record's classification; it stays RPC-pinned (evidenceBasis rpc_observed) and never EAS-attested
+    if (x.evidenceBasis === "rpc_observed" && x.documentationComparison !== "compared") assert.deepEqual([x.classification, x.easAttested, x.documentationComparison], ["rpc_observed", false, "not_assessed"], x.slug);
+    assert.ok(!(x.easAttested === false && x.documentationComparison !== "compared" && ["aligned_baseline", "parameter_delta", "protective_delta", "mixed"].includes(x.classification)), x.slug);
   }
+  assert.deepEqual(LOOKUP_CATALOG.filter((x) => x.easAttested === false && x.documentationComparison === "compared").map((x) => [x.slug, x.evidenceBasis, x.classification]),
+    [["3f", "rpc_observed", "parameter_delta"]]);
 });
 
 test("catalog parity with docs/api/v1 (index.json, rpc-pinned.json, onboarding.json, radar.json, lookup.json)", { skip: !existsSync(join(DOCS, "index.json")) && "site feeds live in pacta-github-repo" }, () => {
@@ -115,9 +119,19 @@ test("catalog parity with docs/api/v1 (index.json, rpc-pinned.json, onboarding.j
   assert.deepEqual(lk.items, JSON.parse(JSON.stringify(LOOKUP_CATALOG)), "docs/api/v1/lookup.json == src/lookup.mjs");
   const bySlug = Object.fromEntries(LOOKUP_CATALOG.map((x) => [x.slug, x]));
   // every RPC-pinned record: slug, target, controller, chain, rpc_observed / not EAS-attested
+  // 3 Dec 2026: a protocol with a record that compares the documentation (3F) lists each of its records as a surface; its first
+  // record names the item's target and controller, and the item takes the compared record's classification
   for (const e of pin.entries) {
     const x = bySlug[e.slug];
     assert.ok(x, e.slug);
+    if (x.documentationComparison === "compared") {
+      const s = x.surfaces.find((y) => y.id === e.id);
+      assert.ok(s, e.id);
+      assert.deepEqual([s.classification, s.targetContract, s.blockNumber, x.chain, x.easAttested], [e.classification, e.target_contract, e.block_number, e.chain, false], e.id);
+      if (pin.protocols.find((p) => p.slug === e.slug).record_ids[0] === e.id) assert.deepEqual([x.primaryContract, x.controllerAddress], [e.target_contract, e.controller_address], e.id);
+      if (e.documentation_comparison === "compared") assert.equal(x.classification, e.classification, e.id);
+      continue;
+    }
     assert.deepEqual([x.primaryContract, x.controllerAddress, x.chain, x.classification, x.easAttested], [e.target_contract, e.controller_address, e.chain, "rpc_observed", false], e.slug);
   }
   // every index.json record belongs to exactly one EAS-attested protocol item with its UID and classification

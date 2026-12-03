@@ -911,7 +911,8 @@ async function visitorScenario() {
     && all.every((r) => r.querySelector("svg.rosette") && r.querySelector("svg.rosette").querySelectorAll("path").length === 5
       && /Upgradeability .*Timelock floor .*Signer quorum .*Emergency \/ freeze scope .*Docs-vs-chain parity/.test(r.querySelector("svg.rosette").getAttribute("aria-label") || ""))
     && d.querySelectorAll("#scorecards tr.sc-drawer").length === cards.length;
-  const obs = cards.filter((c) => !c.easAttested).map((c) => c.slug);
+  // 3 Dec 2026: an RPC-pinned protocol with a compared record (3F) is rated; every Observed (not compared) row draws the hollow slice
+  const obs = cards.filter((c) => c.grade === "observed").map((c) => c.slug);
   res.e3_observed_parity_hollow = obs.length > 0 && obs.every((s) => {
     const r = all.find((x) => x.getAttribute("data-slug") === s); const ps = r ? r.querySelector("svg.rosette").querySelectorAll("path") : [];
     return ps.length === 5 && ps[4].getAttribute("class") === "r-u";
@@ -1282,7 +1283,9 @@ async function liveCardScenario() {
 // Without a contact (an anonymous vote) a 200 still shows the receipt, as before, even when the Worker has no store (persisted:false).
 async function requestNotStoredScenario() {
   const NOT_SAVED = "We could not confirm whether your submission was saved. Your entries are still here \u2014 please try again, or write to pacta@dri.network.";   // NOT_SAVED_TXT: "could not confirm", never "not saved"
-  const R = { schema: "pacta.demand_receipt.v1", request_id: "REQ-2026-0a1b2c3d", status: "queued", demand_votes: 1, fast_track_url: "https://pacta.wtf/request/?tier=clearance" };
+  const R = { schema: "pacta.demand_receipt.v1", request_id: "REQ-2026-0a1b2c3d", status: "queued", demand_votes: 1, fast_track_url: "https://pacta.wtf/request/?tier=clearance",
+              resolutions_url: "https://api.pacta.wtf/v1/requests/resolutions" };
+  const RES = "https://api.pacta.wtf/v1/requests/resolutions?request_id=REQ-2026-0a1b2c3d";   // the published-answer link names this request ID
   const NS = "The contact handle was NOT stored (no private store available); nothing was published.";
   const cases = [
     ["contact:persisted_false", "risk.desk@fund-ops.co", 200, { ...R, has_contact_opt_in: false, persisted: false, note: NS }, false],
@@ -1306,6 +1309,7 @@ async function requestNotStoredScenario() {
     const bodyOk = calls.length === 1 && calls[0][0] === "https://api.pacta.wtf/v1/requests" && (contact ? sent.contact_handle === contact : !("contact_handle" in sent));
     out[name] = ok
       ? bodyOk && form.hidden === true && done.hidden === false && d.querySelector("[data-req-done-title]").textContent === "Request received"
+        && d.querySelector("[data-req-res]").getAttribute("href") === RES && d.querySelector("[data-req-res]").textContent === RES
       : bodyOk && form.hidden !== true && done.hidden === true && st.textContent === NOT_SAVED && send.disabled === false
         && ["req-org", "req-contact"].map((id) => d.getElementById(id).value).join("|") === before;
   }

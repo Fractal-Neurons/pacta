@@ -5,9 +5,9 @@
  "byStatus": {
   "Aligned": 126,
   "Changed recently": 1,
-  "Delta": 42,
+  "Delta": 43,
   "Docs updated": 1,
-  "Observed": 135,
+  "Observed": 134,
   "Protective": 7,
   "Unresolved": 12
  },
@@ -16,10 +16,10 @@
   "RPC-pinned": 139
  },
  "deltaCountKey": {
-  "deltaProtocols": 42,
-  "openDeltaRecords": 46,
+  "deltaProtocols": 43,
+  "openDeltaRecords": 47,
   "byOpenRecords": {
-   "1": 38,
+   "1": 39,
    "2": 4
   },
   "withMoreThanOne": [
@@ -28,18 +28,18 @@
    "Polygon Bridge",
    "Stake DAO"
   ],
-  "sentence": "Count key: 42 of the 324 protocols show Delta and carry 46 open Delta records; 38 carry one each and 4 carry two each (Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
+  "sentence": "Count key: 43 of the 324 protocols show Delta and carry 47 open Delta records; 39 carry one each and 4 carry two each (Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
  },
  "items": [
   {
    "protocol": "3F",
    "slug": "3f",
-   "status": "Observed",
-   "statusKey": "observed",
+   "status": "Delta",
+   "statusKey": "delta",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
+   "pinnedBlock": 26545835,
    "readMethod": "RPC-pinned",
-   "readDate": "2026-11-20",
+   "readDate": "2026-12-03",
    "json": "https://pacta.wtf/protocols/3f.json",
    "page": "https://pacta.wtf/protocols/3f/"
   },

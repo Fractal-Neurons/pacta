@@ -528,11 +528,11 @@
       "symbol_hint": "3F",
       "slug": "3f",
       "protocolName": "3F",
-      "grade": "OBSERVED",
+      "grade": "DELTA",
       "easAttested": false,
       "pinnedBlock": 26454861,
       "baseEasUids": [],
-      "summary_short": "Non-proxy contract no readable owner or admin; docs not assessed",
+      "summary_short": "Docs list STEAKHOUSE co-signer Safe as 2-of-7; Ethereum Safe is 3-of-9",
       "url": "https://pacta.wtf/protocols/3f/",
       "source": "lookup_primary"
     },

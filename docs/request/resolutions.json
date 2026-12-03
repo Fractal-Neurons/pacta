@@ -2,10 +2,10 @@
  "schema": "pacta.resolutions.v1",
  "description": "Resolved reports and record closures, as on /request/. kind report_from_outside: a report that came in through the public request queue (POST /v1/requests) and what Pacta checked (source: /api/v1/request-resolutions.json). kind record_closed_on_chain: a record whose chain state changed to match the documentation, found in Pacta's own re-read with no request; notifiedByPacta false means Pacta had not sent the protocol the record. deltaCountKey: Delta protocols against their open Delta records (superseded records are not open).",
  "deltaCountKey": {
-  "deltaProtocols": 42,
-  "openDeltaRecords": 46,
+  "deltaProtocols": 43,
+  "openDeltaRecords": 47,
   "byOpenRecords": {
-   "1": 38,
+   "1": 39,
    "2": 4
   },
   "withMoreThanOne": [
@@ -14,7 +14,7 @@
    "Polygon Bridge",
    "Stake DAO"
   ],
-  "sentence": "Count key: 42 of the 324 protocols show Delta and carry 46 open Delta records; 38 carry one each and 4 carry two each (Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
+  "sentence": "Count key: 43 of the 324 protocols show Delta and carry 47 open Delta records; 39 carry one each and 4 carry two each (Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
  },
  "items": [
   {
@@ -48,6 +48,22 @@
    "reported": "Pacta's Seamless guardian record differs from Seamless's documentation.",
    "finding": "On 1 December 2026 docs.seamlessprotocol.com redirects to x.com/SeamlessFi and serves no documentation site. Seamless's public GitHub documentation, which is not linked from a live Seamless docs site as canonical, describes the Community Guardian as a 3/6 multi-sig, while the governance specification it links (spec.md, line 47) says the multisig “will utilize” a 3 of 5 Safe: a design specification, not a statement of the live deployment. At finalized Base block 64,689,602 (1 December 2026, two RPC providers with identical responses) the Guardian Safe 0xA1b5f2cc9B407177CD8a4ACF1699fa0b99955A22 requires 2 of 3 owners, has no guard and no module, and holds CANCELLER_ROLE on the short governance timelock 0x639d2dD24304aC2e6A691d8c1cFf4a2665925fee. Which document Seamless currently publishes as canonical is not established.",
    "resolution": "Seamless stays Unresolved at its pinned Base block 59,847,352; its explanation, one-line summary, documented reference and on-chain observation record the 1 December 2026 re-check, the two documented thresholds and why neither document is established as canonical."
+  },
+  {
+   "kind": "report_from_outside",
+   "requestId": "REQ-2026-600f33ba",
+   "protocol": "3F",
+   "slug": "3f",
+   "chain": "ethereum",
+   "page": "https://pacta.wtf/protocols/3f/",
+   "submittedDate": "2026-12-02",
+   "checkedDate": "2026-12-03",
+   "outcome": "checked_record_updated",
+   "outcomeLabel": "Checked 3 Dec 2026, record updated",
+   "protocolStatus": "Delta",
+   "reported": "3F's documentation lists its STEAKHOUSE co-signer Safe as 2 of 7, while the Safe on Ethereum requires 3 of 9 owners.",
+   "finding": "3F's documentation (docs.3f.xyz/llms-full.txt, read on 2 and 3 December 2026) lists the STEAKHOUSE Safe 0x827e86072B06674a077f592A531dcE4590aDeCdB as “Safe (2 of 7)” in its Signers table, as a co-signer of the 3F_PM_OWNER Safe 0xA0f6CbC8dBa8B106473E5F70fe04a3ea6c3bFD26 (documented 2 of 3). At finalized Ethereum block 26,545,835 (read on 3 December 2026, two RPC providers with identical responses) and at block 26,545,384 (two archive RPC providers with identical responses), the STEAKHOUSE Safe returns getThreshold() = 3 with 9 owners: a 3-of-9 Safe. 3F_PM_OWNER returns getThreshold() = 2 with 3 owners, as documented.",
+   "resolution": "3F's status changed from Observed to Delta: a new RPC-pinned record (not EAS-attested) of the STEAKHOUSE Safe at finalized Ethereum block 26,545,835 records the difference between the documented Signers table and the chain. 3F's earlier RPC-pinned record (the ERC1967Factory owner, documentation not compared) is unchanged."
   },
   {
    "kind": "record_closed_on_chain",

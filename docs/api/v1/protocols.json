@@ -1,25 +1,25 @@
 {
  "evidence": {
   "eas_attested": "Base-EAS-attested Sprint records: on-chain control plane compared with the protocol's documentation.",
-  "rpc_observed": "RPC-pinned records: on-chain control plane pinned at an archive block; documentation not assessed (documentationComparison: not_assessed); not EAS-attested.",
+  "rpc_observed": "RPC-pinned records: on-chain control plane pinned at an archive block; not EAS-attested. Documentation not assessed (documentationComparison: not_assessed) unless a current record compares it with the chain (documentationComparison: compared; the classification and badge then come from that record).",
   "rpc_pinned_surface": "A surface with provenance rpc_pinned inside an eas_attested protocol: an RPC-pinned record (rpc-pinned.json records_in_attested_protocols) compared with the documentation; not EAS-attested, no sprint and no Base EAS UID, and not in the protocol's sprints or baseEasUids."
  },
  "protocols": [
   {
    "badge": {
-    "label": "Observed",
+    "label": "Delta",
     "live": "https://api.pacta.wtf/v1/badges/3f.svg",
     "svg": "https://pacta.wtf/badges/3f.svg",
-    "tier": "rpc_observed"
+    "tier": "parameter_delta"
    },
    "baseEasUids": [],
    "category": "Leveraged exposure vaults over tokenized real-world assets, built on Morpho (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "parameter_delta",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "3F",
@@ -28,7 +28,21 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x54F862fa0612A8709F6Dec4A7B39AF015CD4E82E",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xA0f6CbC8dBa8B106473E5F70fe04a3ea6c3bFD26",
+    "0x41675C099F32341bf84BFc5382aF534df5C7461a",
+    "0xe8B545678da773d2E865dc28e40566b07445C14e",
+    "0xC82003FC812F8eFE93cdA63d9f8Ee8c0A3EF5d60",
+    "0x1710932cf538F38E7bcFC30AAae389B24dD004f6",
+    "0x44e6E4152a60D594c175BFeD42E68ad62FFB5871",
+    "0xfB3e98B5d59505Ceb259E9874b4553fD27FCCe3c",
+    "0x7307Bf07641a794fdBc2391d0983a7f1cFa36E4B",
+    "0x1936552B58Be97fFD9c7c1DD28E675b7B022F16d",
+    "0xd824031D4A115590e6Ff26e4e23fC346ab4cB2Db",
+    "0x4c23E86A9D8506a43046C15Be1b7fA0B6F3427DE",
+    "0x5868aaa8d66023137365ADAe9634A9D8834d488d",
+    "0x1Dc4354B39554251d4a2C4b571906e7EbAe535A3"
+   ],
    "slug": "3f",
    "sprints": [],
    "surfaces": [
@@ -43,6 +57,18 @@
      "surface": "ERC1967Factory · Non-Proxy Bytecode & Controller",
      "targetContract": "0x54F862fa0612A8709F6Dec4A7B39AF015CD4E82E",
      "targetLabel": "ERC1967Factory"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "blockNumber": 26545835,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "id": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+     "sprint": null,
+     "surface": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table",
+     "targetContract": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
+     "targetLabel": "STEAKHOUSE Co-Signer Gnosis Safe (on 3F_PM_OWNER)"
     }
    ],
    "targetLabel": "ERC1967Factory",
@@ -18290,14 +18316,14 @@
    "aligned": 125,
    "aligned_rpc_pinned": 1,
    "docs_updated": 1,
-   "parameter_delta": 49,
+   "parameter_delta": 50,
    "recent_change": 1,
-   "rpc_observed": 135,
+   "rpc_observed": 134,
    "unresolved": 12
   },
   "easAttested": 189,
   "protocols": 324,
   "rpcObserved": 135,
-  "surfaces": 448
+  "surfaces": 449
  }
 }
