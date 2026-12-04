@@ -7,10 +7,10 @@
  "description": "One canonical grade per published protocol (DELTA / CHANGED RECENTLY / UNRESOLVED / PROTECTIVE / ALIGNED / OBSERVED) and a 5-factor control-plane rosette derived deterministically from Pacta's published records (index.json, rpc-pinned.json) and controller facts. A factor the published evidence does not decide is 'n' (not determined); docs-vs-chain parity is 'u' (uncompared) for every RPC-observed protocol. States: g strong, b moderate, a weak, n not determined, u uncompared.",
  "factorCoverage": {
   "emergency": 23,
-  "parity": 209,
-  "quorum": 197,
-  "timelock": 149,
-  "upgrade": 98
+  "parity": 217,
+  "quorum": 198,
+  "timelock": 150,
+  "upgrade": 99
  },
  "factors": [
   {
@@ -35,30 +35,30 @@
   }
  ],
  "findingBreakdown": {
-  "bookkeeping": 13,
-  "clearWeaker": 18,
-  "delta": 48,
-  "docsUpdated": 1,
-  "realDifference": 17,
-  "recentChange": 1,
-  "reviewed": 62,
-  "unresolved": 12
+  "bookkeeping": 14,
+  "clearWeaker": 22,
+  "delta": 57,
+  "docsUpdated": 0,
+  "realDifference": 21,
+  "recentChange": 0,
+  "reviewed": 63,
+  "unresolved": 6
  },
  "grades": {
   "aligned": {
    "label": "ALIGNED",
    "meaning": "Docs and chain match",
-   "protocols": 154
+   "protocols": 153
   },
   "delta": {
    "label": "DELTA",
    "meaning": "Docs and chain differ",
-   "protocols": 48
+   "protocols": 57
   },
   "docs_updated": {
    "label": "DOCS UPDATED",
    "meaning": "Documentation updated to match retained chain read; pending fresh chain read",
-   "protocols": 1
+   "protocols": 0
   },
   "observed": {
    "label": "OBSERVED",
@@ -73,12 +73,12 @@
   "recent_change": {
    "label": "CHANGED RECENTLY",
    "meaning": "Changed on chain recently; documents not yet updated",
-   "protocols": 1
+   "protocols": 0
   },
   "unresolved": {
    "label": "UNRESOLVED",
    "meaning": "Observed on chain; document breach not established",
-   "protocols": 12
+   "protocols": 6
   }
  },
  "protocols": [
@@ -5478,6 +5478,7 @@
    "url": "https://pacta.wtf/protocols/coinbase-wrapped-staked-eth/"
   },
   {
+   "attestedPinnedBlock": 57886975,
    "baskets": [
     "base",
     "lending_vaults"
@@ -5489,16 +5490,17 @@
    "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928",
-    "block": 57886975,
-    "blockHash": "0xf88ef5af0e0555ca6b7e28b325f5057163cb52d6ced0f509507613423c6ad277",
+    "baseEasUid": null,
+    "block": 65227349,
+    "blockHash": "0x80c145e85df5fb3af291a44b5cfab9bf509d61aa14ae0bb15d0e2c6a4ee04c23",
     "chain": "base",
-    "documented": "docs.compound.finance (governance): 'The Timelock on Mainnet is the administrator of all community sanctioned instances of Compound III.' and 'Local Timelocks have an additional delay before Comet admin functions can be called via proposal execution.'",
-    "observed": "BridgeReceiver (0x18281dfC4d00905DA1aaA6731414EABa843c468A).govTimelock() = Ethereum Timelock 0x6d903f6003cca6255D85CcA4D3B5E5146dC33925 (delay() = 172800s on Ethereum); localTimelock() = 0xCC3E7c85Bb0EE4f09380e041fee95a0caeDD4a02 (delay() = 86400s, admin() = the BridgeReceiver); governor() of cUSDbCv3 (0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf) and cUSDCv3 (0xb125E6687d4313864e53df431d5425969c15Eb2F), owner() of CometProxyAdmin 0xbdE8F31D2DdDA895264e27DD990faB3DC87b372d and governor() of the Configurator 0x45939657d1CA34A8FA39A924B71D28Fe8431e581 are the local timelock.",
-    "recordId": "compound-v3-base-mainnet-timelock-local-1d-delay-s19",
-    "sprint": 19,
-    "surface": "Both Base Comet markets are governed by the Ethereum Timelock through a bridge receiver and a 1-day local timelock",
-    "target": "0x18281dfC4d00905DA1aaA6731414EABa843c468A"
+    "documented": "docs.compound.finance/governance/ (retrieved 4 December 2026) states that the Community Multi-Sig holds the pauseGuardian role without pinning a static owner count or Safe address; raw.githubusercontent.com/compound-finance/comet/main/deployments/base/usdc/roots.json lists Base cUSDCv3 Comet 0xb125E6687d4313864e53df431d5425969c15Eb2F (whose on-chain pauseGuardian() resolves to 0x3cb4653F3B45F448D9100b118B75a1503281d2ee).",
+    "observed": "Read at finalized Base block 65,227,349 (two independent archive RPC providers, identical responses): Base cUSDCv3 Comet proxy 0xb125E6687d4313864e53df431d5425969c15Eb2F (1,878 bytes; EIP-1967 implementation 0xB6ef22A5d7C3214C767b39213556e11E46fF8f3e, 20,948 bytes; EIP-1967 admin 0xbdE8F31D2DdDA895264e27DD990faB3DC87b372d, 2,144 bytes) returns pauseGuardian() = Gnosis Safe 0x3cb4653F3B45F448D9100b118B75a1503281d2ee (getThreshold() = 5 of getOwners() = 11 owners; owner changes at Base block 64,616,440 on 1 December 2026, tx 0xfbc81b563a1f83670319682a58d3975e07bb121f3d5d292e8e32f1e748830eaa, matching Ethereum Pause Guardian 11-owner set) and governor() = Base Local Timelock 0xCC3E7c85Bb0EE4f09380e041fee95a0caeDD4a02 (delay() = 86,400 s).",
+    "provenance": "rpc_pinned",
+    "recordId": "compound-v3-base-pause-safe-5-of-11-rpc-20261202",
+    "sprint": null,
+    "surface": "Compound V3 Base Community Multi-Sig Pause Guardian Gnosis Safe expanded from 5-of-9 to 5-of-11 at Base block 64,616,440",
+    "target": "0x3cb4653F3B45F448D9100b118B75a1503281d2ee"
    },
    "factors": [
     {
@@ -5520,22 +5522,22 @@
      "value": "1d minimum enforced delay on sampled timelocked surfaces"
     },
     {
-     "evidence": "compound-v3-base-pause-guardian-community-multisig-5of9-s19: … 0x3cb4653F3B45F448D9100b118B75a1503281d2ee (5-of-9, v1.3.0), whose 9 owners equal, in …",
-     "evidenceCaption": "Pause Guardian of both Base markets = 5-of-9 Safe with the Community Multi-Sig's owners — Base block #57,886,975",
-     "evidenceRecordId": "compound-v3-base-pause-guardian-community-multisig-5of9-s19",
+     "evidence": "compound-v3-base-pause-safe-5-of-11-rpc-20261202: … 0x3cb4653F3B45F448D9100b118B75a1503281d2ee (getThreshold() = 5 of getOwners() = 11 owners; owner changes at Base block …",
+     "evidenceCaption": "Compound V3 Base Community Multi-Sig Pause Guardian Gnosis Safe expanded from 5-of-9 to 5-of-11 at Base block 64,616,440 — Base block #65,227,349",
+     "evidenceRecordId": "compound-v3-base-pause-safe-5-of-11-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
-     "value": "Lowest controlling quorum: 5-of-9"
+     "value": "Lowest controlling quorum: 5-of-11"
     },
     {
-     "evidence": "compound-v3-base-pause-guardian-community-multisig-5of9-s19: cUSDbCv3 (0x9c4ec768c28520B50860ea7a15bd7213a9fF58bf) and cUSDCv3 (0xb125E6687d4313864e53df431d5425969c15Eb2F) pauseGuardian() = Safe …",
-     "evidenceCaption": "Pause Guardian of both Base markets = 5-of-9 Safe with the Community Multi-Sig's owners — Base block #57,886,975",
-     "evidenceRecordId": "compound-v3-base-pause-guardian-community-multisig-5of9-s19",
+     "evidence": "compound-v3-base-pause-safe-5-of-11-rpc-20261202: Read at finalized Base block 65,227,349 (two independent archive RPC providers, identical responses): Base cUSDCv3 Comet proxy …",
+     "evidenceCaption": "Compound V3 Base Community Multi-Sig Pause Guardian Gnosis Safe expanded from 5-of-9 to 5-of-11 at Base block 64,616,440 — Base block #65,227,349",
+     "evidenceRecordId": "compound-v3-base-pause-safe-5-of-11-rpc-20261202",
      "key": "emergency",
      "label": "Emergency / freeze scope",
      "state": "g",
-     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-9)"
+     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-11)"
     },
     {
      "evidence": null,
@@ -5549,7 +5551,7 @@
    "grade": "aligned",
    "gradeLabel": "ALIGNED",
    "name": "Compound V3 (Base)",
-   "pinnedBlock": 57886975,
+   "pinnedBlock": 65227349,
    "probe": {
     "block_hash": "0xf88ef5af0e0555ca6b7e28b325f5057163cb52d6ced0f509507613423c6ad277",
     "block_number": 57886975,
@@ -5568,15 +5570,18 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 2,
+   "records": 3,
    "rosetteAria": "Compound V3 (Base) control-strength graphic: Upgradeability moderate; Timelock floor moderate; Signer quorum strong; Emergency / freeze scope strong; Docs-vs-chain parity strong",
-   "search": "compound v3 (base) compound-v3-base lending market (base) comp cusdcv3 0x18281dfc4d00905da1aaa6731414eaba843c468a 0x3cb4653f3b45f448d9100b118b75a1503281d2ee 0x45939657d1ca34a8fa39a924b71d28fe8431e581 0x6d903f6003cca6255d85cca4d3b5e5146dc33925 0x9c4ec768c28520b50860ea7a15bd7213a9ff58bf 0xb125e6687d4313864e53df431d5425969c15eb2f 0xbbf3f1421d886e9b2c5d716b5192ac998af2012c 0xbde8f31d2ddda895264e27dd990fab3dc87b372d 0xcc3e7c85bb0ee4f09380e041fee95a0caedd4a02",
+   "rpcPinnedBlock": 65227349,
+   "rpcPinnedRecords": 1,
+   "search": "compound v3 (base) compound-v3-base lending market (base) comp cusdcv3 0x18281dfc4d00905da1aaa6731414eaba843c468a 0x3cb4653f3b45f448d9100b118b75a1503281d2ee 0x45939657d1ca34a8fa39a924b71d28fe8431e581 0x6d903f6003cca6255d85cca4d3b5e5146dc33925 0x9c4ec768c28520b50860ea7a15bd7213a9ff58bf 0xb125e6687d4313864e53df431d5425969c15eb2f 0xb6ef22a5d7c3214c767b39213556e11e46ff8f3e 0xbbf3f1421d886e9b2c5d716b5192ac998af2012c 0xbde8f31d2ddda895264e27dd990fab3dc87b372d 0xcc3e7c85bb0ee4f09380e041fee95a0caedd4a02",
    "slug": "compound-v3-base",
-   "summary_short": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+   "summary_short": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
    "tvlUsd": null,
    "url": "https://pacta.wtf/protocols/compound-v3-base/"
   },
   {
+   "attestedPinnedBlock": 26402160,
    "baskets": [
     "lending_vaults"
    ],
@@ -5587,16 +5592,17 @@
    "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
-    "block": 26402160,
-    "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
+    "baseEasUid": null,
+    "block": 26544112,
+    "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
     "chain": "ethereum",
-    "documented": "Compound V3 governance documentation specifies 48-hour Timelock ownership and Community Multi-Sig pause guardian.",
-    "observed": "Sampled cUSDCv3 (0xc3d688B66703497DAA19211EEdff47f25384cdc3) & cWETHv3 (0xA17581A9E3356d9A858b789D68B4d866e593aE94) governor() = CompoundTimelock (0x6d903f6003cca6255D85CcA4D3B5E5146dC33925, delay() = 172800s / 48h, admin() = CompoundGovernor 0x309a862bbC1A00e45506cB8A802D1ff10004c8C0); pauseGuardian() = 5-of-9 Community Pause Safe (0xbbf3f1421D886E9b2c5D716B5192aC998af2012c).",
-    "recordId": "compound-v3-comet-timelock-and-pause-safe",
-    "sprint": 9,
-    "surface": "Comet Governor, 48h Timelock & Pause-Guardian Safe",
-    "target": "0xc3d688B66703497DAA19211EEdff47f25384cdc3"
+    "documented": "docs.compound.finance/governance/ (retrieved 4 December 2026) states that the Community Multi-Sig holds the pauseGuardian role without pinning a static owner count or Safe address; raw.githubusercontent.com/compound-finance/comet/main/deployments/mainnet/usdc/roots.json lists Ethereum cUSDCv3 Comet 0xc3d688B66703497DAA19211EEdff47f25384cdc3 (whose on-chain pauseGuardian() resolves to 0xbbf3f1421D886E9b2c5D716B5192aC998af2012c).",
+    "observed": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): Ethereum cUSDCv3 Comet proxy 0xc3d688B66703497DAA19211EEdff47f25384cdc3 (1,878 bytes; EIP-1967 implementation 0x0B07565A8ef48170e15918b251EbD95109B23255, 18,599 bytes; EIP-1967 admin 0x1EC63B5883C3481134FD50D5DAebc83Ecd2E8779, 2,144 bytes) returns pauseGuardian() = Gnosis Safe 0xbbf3f1421D886E9b2c5D716B5192aC998af2012c (getThreshold() = 5 of getOwners() = 11 owners; final owner update at Ethereum block 26,496,579 on 26 November 2026, tx 0x17511352ee7420d89ac2a81fa3f45436b7b43e8159b6ed582a764d9f49a18d3e) and governor() = Ethereum Timelock 0x6d903f6003cca6255D85CcA4D3B5E5146dC33925 (delay() = 172,800 s / 48 hours).",
+    "provenance": "rpc_pinned",
+    "recordId": "compound-v3-eth-pause-safe-5-of-11-rpc-20261202",
+    "sprint": null,
+    "surface": "Compound V3 Ethereum Community Multi-Sig Pause Guardian Gnosis Safe expanded from 5-of-9 to 5-of-11 through Ethereum block 26,496,579",
+    "target": "0xbbf3f1421D886E9b2c5D716B5192aC998af2012c"
    },
    "factors": [
     {
@@ -5616,22 +5622,22 @@
      "value": "2d minimum enforced delay on sampled timelocked surfaces"
     },
     {
-     "evidence": "compound-v3-comet-timelock-and-pause-safe: … 0x309a862bbC1A00e45506cB8A802D1ff10004c8C0); pauseGuardian() = 5-of-9 Community Pause Safe (0xbbf3f1421D886E9b2c5D716B5192aC998af2012c).",
-     "evidenceCaption": "Comet Governor, 48h Timelock & Pause-Guardian Safe — Ethereum block #26,402,160",
-     "evidenceRecordId": "compound-v3-comet-timelock-and-pause-safe",
+     "evidence": "compound-v3-eth-pause-safe-5-of-11-rpc-20261202: … 0xbbf3f1421D886E9b2c5D716B5192aC998af2012c (getThreshold() = 5 of getOwners() = 11 owners; final owner update at Ethereum …",
+     "evidenceCaption": "Compound V3 Ethereum Community Multi-Sig Pause Guardian Gnosis Safe expanded from 5-of-9 to 5-of-11 through Ethereum block 26,496,579 — Ethereum block #26,544,112",
+     "evidenceRecordId": "compound-v3-eth-pause-safe-5-of-11-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
-     "value": "Lowest controlling quorum: 5-of-9"
+     "value": "Lowest controlling quorum: 5-of-11"
     },
     {
-     "evidence": "compound-v3-comet-timelock-and-pause-safe: pauseGuardian() = 5-of-9 Community Pause Safe (0xbbf3f1421D886E9b2c5D716B5192aC998af2012c).",
-     "evidenceCaption": "Comet Governor, 48h Timelock & Pause-Guardian Safe — Ethereum block #26,402,160",
-     "evidenceRecordId": "compound-v3-comet-timelock-and-pause-safe",
+     "evidence": "compound-v3-eth-pause-safe-5-of-11-rpc-20261202: Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): Ethereum cUSDCv3 Comet proxy …",
+     "evidenceCaption": "Compound V3 Ethereum Community Multi-Sig Pause Guardian Gnosis Safe expanded from 5-of-9 to 5-of-11 through Ethereum block 26,496,579 — Ethereum block #26,544,112",
+     "evidenceRecordId": "compound-v3-eth-pause-safe-5-of-11-rpc-20261202",
      "key": "emergency",
      "label": "Emergency / freeze scope",
      "state": "g",
-     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-9)"
+     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-11)"
     },
     {
      "evidence": null,
@@ -5645,7 +5651,7 @@
    "grade": "aligned",
    "gradeLabel": "ALIGNED",
    "name": "Compound V3 (Comet)",
-   "pinnedBlock": 26402160,
+   "pinnedBlock": 26544112,
    "probe": {
     "block_hash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
     "block_number": 26402160,
@@ -5664,9 +5670,11 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
+   "records": 2,
    "rosetteAria": "Compound V3 (Comet) control-strength graphic: Upgradeability not determined; Timelock floor strong; Signer quorum strong; Emergency / freeze scope strong; Docs-vs-chain parity strong",
-   "search": "compound v3 (comet) compound-v3-comet blue-chip lending comp cusdcv3 comet 0x309a862bbc1a00e45506cb8a802d1ff10004c8c0 0x6d903f6003cca6255d85cca4d3b5e5146dc33925 0xa17581a9e3356d9a858b789d68b4d866e593ae94 0xbbf3f1421d886e9b2c5d716b5192ac998af2012c 0xc3d688b66703497daa19211eedff47f25384cdc3",
+   "rpcPinnedBlock": 26544112,
+   "rpcPinnedRecords": 1,
+   "search": "compound v3 (comet) compound-v3-comet blue-chip lending comp cusdcv3 comet 0x0b07565a8ef48170e15918b251ebd95109b23255 0x1ec63b5883c3481134fd50d5daebc83ecd2e8779 0x309a862bbc1a00e45506cb8a802d1ff10004c8c0 0x6d903f6003cca6255d85cca4d3b5e5146dc33925 0xa17581a9e3356d9a858b789d68b4d866e593ae94 0xbbf3f1421d886e9b2c5d716b5192ac998af2012c 0xc3d688b66703497daa19211eedff47f25384cdc3",
    "slug": "compound-v3-comet",
    "summary_short": "Governor, 48-hour Timelock and Pause Guardian Safe match the docs",
    "tvlUsd": null,
@@ -9092,6 +9100,7 @@
    "url": "https://pacta.wtf/protocols/ethena-usdtb/"
   },
   {
+   "attestedPinnedBlock": 26405302,
    "baskets": [
     "eth_lst_lrt"
    ],
@@ -9102,15 +9111,16 @@
    "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c",
-    "block": 26405302,
-    "blockHash": "0xe05f4fd5698556131e7514b3a8eb24960962a768f8e0bfe0e99e3f1681127f65",
+    "baseEasUid": null,
+    "block": 26544112,
+    "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
     "chain": "ethereum",
-    "documented": "Public pre-execution brief https://pacta.wtf/briefs/etherfi-op-0x244e/ (decoded calldata, storage-layout and delegate trace).",
-    "observed": "getMinDelay() = 864000s (10d); operation 0x244e3f6c3df722246c471cee58804dd34c7703fce9cee1eadc1c5a85f171359f: isOperationPending() = true, getTimestamp() = 1795193651 (2026-11-20 16:54:11 UTC). The scheduled call EtherfiL1SyncPoolETH (0xD789870beA40D056A4d26055d0bEFcC8755DA146).setDelegate(EtherFiTimelock) puts the LayerZero V2 endpoint delegate behind the 10-day timelock.",
-    "recordId": "etherfi-core-timelock-op-0x244e",
-    "sprint": 13,
-    "surface": "Core Upgrade Timelock (10d) — queued LayerZero V2 setDelegate to Timelock",
+    "documented": "etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts.md (read on 2 December 2026): lists EtherFiTimelock 0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761; completes the protective hardening tracked in brief etherfi-op-0x244e.",
+    "observed": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): EtherFiTimelock 0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761 getMinDelay() = 864,000 s (10 days), isOperationDone(0x244e3f6c3df722246c471cee58804dd34c7703fce9cee1eadc1c5a85f171359f) = true and isOperationPending(0x244e3f6c3df722246c471cee58804dd34c7703fce9cee1eadc1c5a85f171359f) = false (executed at Ethereum block 26,479,113, tx 0x434ac427845f9404e93494286aafea257e9cb002ad23d4bf0967b5556fdfe99c). LayerZero EndpointV2 0x1a44076050125825900e736c501f859c50fE728c returns delegates(0xD789870beA40D056A4d26055d0bEFcC8755DA146) = 0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761; EtherfiL1SyncPoolETH 0xD789870beA40D056A4d26055d0bEFcC8755DA146 (1,159-byte proxy) stores EIP-1967 implementation 0x5d310451276d28A90cC6910449052D29A41e3aBD (9,391 bytes) and admin 0xDBf6bE120D4dc72f01534673a1223182D9F6261D. Admin Gnosis Safe 0x2aCA71020De61bb532008049e1Bd41E451aE8AdC is 4-of-7 at block 26,544,112.",
+    "provenance": "rpc_pinned",
+    "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
+    "sprint": null,
+    "surface": "EtherFiTimelock operation 0x244e executed at block 26,479,113: EtherfiL1SyncPoolETH LayerZero V2 delegate moved behind 10-day timelock",
     "target": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761"
    },
    "factors": [
@@ -9131,11 +9141,13 @@
      "value": "2d minimum enforced delay on sampled timelocked surfaces"
     },
     {
-     "evidence": null,
+     "evidence": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202: … 0x2aCA71020De61bb532008049e1Bd41E451aE8AdC is 4-of-7 at block 26,544,112.",
+     "evidenceCaption": "EtherFiTimelock operation 0x244e executed at block 26,479,113: EtherfiL1SyncPoolETH LayerZero V2 delegate moved behind 10-day timelock — Ethereum block #26,544,112",
+     "evidenceRecordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "value": "No signer quorum in the published records"
+     "state": "g",
+     "value": "Lowest controlling quorum: 4-of-7"
     },
     {
      "evidence": null,
@@ -9152,11 +9164,11 @@
      "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "finding": "Core Upgrade Timelock (10d) — queued LayerZero V2 setDelegate to Timelock",
+   "finding": "EtherFiTimelock operation 0x244e executed at block 26,479,113: EtherfiL1SyncPoolETH LayerZero V2 delegate moved behind 10-day timelock",
    "grade": "protective",
    "gradeLabel": "PROTECTIVE",
    "name": "ether.fi Core (eETH / weETH)",
-   "pinnedBlock": 26405302,
+   "pinnedBlock": 26544112,
    "probe": {
     "block_hash": "0xe62ad2969617ad07c23bec298c3d5e197ea7c3084f7f66c90d2eb51d04c6273e",
     "block_number": 26401638,
@@ -9175,11 +9187,13 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 2,
-   "rosetteAria": "ether.fi Core (eETH / weETH) control-strength graphic: Upgradeability not determined; Timelock floor strong; Signer quorum not determined; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
-   "search": "ether.fi core (eeth / weeth) ether-fi-core-eeth-weeth liquid staking & restaking eeth weeth ethfi 0x308861a430be4cce5502d0a12724771fc6daf216 0x35fa164735182de50811e8e2e824cfb9b6118ac2 0x9f26d4c958fd811a1f59b01b86be7dffc9d20761 0xcd425f44758a08baab3c4908f3e3de5776e45d7a 0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee 0xd789870bea40d056a4d26055d0befcc8755da146 0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb",
+   "records": 3,
+   "rosetteAria": "ether.fi Core (eETH / weETH) control-strength graphic: Upgradeability not determined; Timelock floor strong; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
+   "rpcPinnedBlock": 26544112,
+   "rpcPinnedRecords": 1,
+   "search": "ether.fi core (eeth / weeth) ether-fi-core-eeth-weeth liquid staking & restaking eeth weeth ethfi 0x1a44076050125825900e736c501f859c50fe728c 0x2aca71020de61bb532008049e1bd41e451ae8adc 0x308861a430be4cce5502d0a12724771fc6daf216 0x35fa164735182de50811e8e2e824cfb9b6118ac2 0x5d310451276d28a90cc6910449052d29a41e3abd 0x9f26d4c958fd811a1f59b01b86be7dffc9d20761 0xcd425f44758a08baab3c4908f3e3de5776e45d7a 0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee 0xd789870bea40d056a4d26055d0befcc8755da146 0xdbf6be120d4dc72f01534673a1223182d9f6261d 0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb",
    "slug": "ether-fi-core-eeth-weeth",
-   "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+   "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
    "tvlUsd": null,
    "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/"
   },
@@ -9275,6 +9289,7 @@
    "url": "https://pacta.wtf/protocols/ether-fi-liquid-veda-boringvault/"
   },
   {
+   "attestedPinnedBlock": 26421541,
    "baskets": [
     "lending_vaults"
    ],
@@ -9282,19 +9297,21 @@
    "chains": [
     "ethereum"
    ],
-   "deltas": 0,
+   "deltaSubcategory": "real_difference",
+   "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
-    "block": 26421541,
-    "blockHash": "0xfc2e93c53812cd390b29924a4e217bd4f75d77725bd2882968fb5b087a17150d",
+    "baseEasUid": null,
+    "block": 26544112,
+    "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
     "chain": "ethereum",
-    "documented": "docs.euler.finance: '`FactoryGovernor` is installed as the `upgradeAdmin` of the EVK factory.' and 'The deployed EVC is immutable'; Euler forum: 'The signer set will be updated to 6 Euler Labs signers and 2 Foundation Directors, with a 4/8 threshold.' The prose docs state no delay; the official evk-periphery deployment script sets EVAULT_FACTORY_TIMELOCK_MIN_DELAY = 4 days.",
-    "observed": "GenericFactory (0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e).upgradeAdmin() = FactoryGovernor 0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d; its only DEFAULT_ADMIN_ROLE member is TimelockController 0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968 (getMinDelay() = 345600s, 4d; PROPOSER_ROLE: 4-of-8 Safe 0xcAD001c30E96765aC90307669d578219D4fb1DCe; EXECUTOR_ROLE open; CANCELLER_ROLE: that Safe and 2-of-3 Safe 0xb3b84e8320250Afe7a5fb313Ee32B52982b73c53). PAUSE_GUARDIAN_ROLE has 3 members (2-of-6 Safe 0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27, 0xff217004BdD3A6A592162380dc0E6BbF143291eB, 0xcC6451385685721778E7Bd80B54F8c92b484F601); UNPAUSE_ADMIN_ROLE: the 2-of-6 Safe. EthereumVaultConnector (0x0C9a3dd6b8F28529d72d7f9cE918D493519EE383): no EIP-1967 slots; owner() and admin() revert.",
-    "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18",
-    "sprint": 18,
-    "surface": "EVK factory upgradeAdmin = FactoryGovernor behind a 4d TimelockController (DAO 4-of-8 proposes)",
-    "target": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e"
+    "documented": "'6 Euler Labs signers and 2 Foundation Directors, with a 4/8 threshold' (forum.euler.finance/t/euler-foundation-multisig-update/1703, snapshot retrieved 4 December 2026; neither that topic snapshot nor the retained 4 December 2026 docs.euler.finance/llms-full.txt snapshot publishes a newer multisig composition).",
+    "observed": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): Operational / Timelock-Proposer Gnosis Safe 0xcAD001c30E96765aC90307669d578219D4fb1DCe (hasRole(PROPOSER_ROLE, 0xcAD001c30E96765aC90307669d578219D4fb1DCe) = true on the 4-day TimelockController 0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968, getMinDelay() = 345,600 s, which holds DEFAULT_ADMIN_ROLE on FactoryGovernor 0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d) has getThreshold() = 4 of getOwners() = 7 owners (rotated from 4-of-8 at Ethereum block 26,514,085, tx 0xacba2d2ed400466bdc59606a84fe2ebe1cdac1e4727531fbcecf122edf1a1904). Separately, FactoryGovernor Unpause Gnosis Safe 0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27 (hasRole(UNPAUSE_ADMIN_ROLE, 0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27) = true; PAUSE_GUARDIAN_ROLE = false at block 26,544,112) rotated from 2-of-6 to 2-of-3 (getThreshold() = 2 of getOwners() = 3) at Ethereum block 26,507,648 (tx 0xc0dbd8fdddb47cedb778f06d08affad0a08426d0310e86ab3743e4e130857b94).",
+    "provenance": "rpc_pinned",
+    "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202",
+    "sprint": null,
+    "surface": "Operational Proposer Safe (4-of-7) and FactoryGovernor Unpause Safe (2-of-3)",
+    "target": "0xcAD001c30E96765aC90307669d578219D4fb1DCe"
    },
    "factors": [
     {
@@ -9335,38 +9352,53 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "g",
-     "value": "Chain matches or is stronger than the documentation"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "EVK factory upgradeAdmin = FactoryGovernor behind a 4d TimelockController (DAO 4-of-8 proposes)",
-   "grade": "aligned",
-   "gradeLabel": "ALIGNED",
+   "finding": "Operational Proposer Safe (4-of-7) and FactoryGovernor Unpause Safe (2-of-3)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "Euler V2 (EVK)",
-   "pinnedBlock": 26421541,
+   "pinnedBlock": 26544112,
    "probe": {
-    "block_hash": "0xfc2e93c53812cd390b29924a4e217bd4f75d77725bd2882968fb5b087a17150d",
-    "block_number": 26421541,
+    "block_hash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+    "block_number": 26544112,
     "call_args": [],
-    "call_signature": "upgradeAdmin()",
+    "call_signature": "getOwners()",
     "chain": "ethereum",
     "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "euler-v2-evk-factorygovernor-4d-timelock-s18",
-    "repro_calldata": "0xc4d5608a",
+    "extra_calls": [
+     {
+      "signature": "getThreshold()(uint256)",
+      "to": "0xcAD001c30E96765aC90307669d578219D4fb1DCe"
+     },
+     {
+      "signature": "getThreshold()(uint256)",
+      "to": "0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27"
+     },
+     {
+      "signature": "getOwners()(address[])",
+      "to": "0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27"
+     }
+    ],
+    "id": "euler-v2-operational-safe-4-of-7-rpc-20261202",
+    "repro_calldata": "0xa0e67e2b",
     "rpc_env_var": "$ETH_RPC_URL",
-    "selector_or_slot": "0xc4d5608a",
-    "target_contract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
-    "target_label": "EulerEVaultFactory (GenericFactory)"
+    "selector_or_slot": "0xa0e67e2b",
+    "target_contract": "0xcAD001c30E96765aC90307669d578219D4fb1DCe",
+    "target_label": "Euler DAO Operational / Timelock-Proposer Gnosis Safe"
    },
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
-   "rosetteAria": "Euler V2 (EVK) control-strength graphic: Upgradeability strong; Timelock floor strong; Signer quorum moderate; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
+   "records": 2,
+   "rosetteAria": "Euler V2 (EVK) control-strength graphic: Upgradeability strong; Timelock floor strong; Signer quorum moderate; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 26544112,
+   "rpcPinnedRecords": 1,
    "search": "euler v2 (evk) euler-v2-evk modular lending vault kit eul evk evc 0x0c9a3dd6b8f28529d72d7f9ce918d493519ee383 0x29a56a1b8214d9cf7c5561811750d5cbdb45cc8e 0x2f13256e04022d6356d8ce8c53c7364e13dc1f3d 0xb1345e7a4d35fb3e6bf22a32b3741ae74e5fba27 0xb3b84e8320250afe7a5fb313ee32b52982b73c53 0xcad001c30e96765ac90307669d578219d4fb1dce 0xcc6451385685721778e7bd80b54f8c92b484f601 0xfb034c1c6c7f42171b2d1cb8486e0f43ed07a968 0xff217004bdd3a6a592162380dc0e6bbf143291eb",
    "slug": "euler-v2-evk",
-   "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+   "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
    "tvlUsd": null,
    "url": "https://pacta.wtf/protocols/euler-v2-evk/"
   },
@@ -11787,23 +11819,26 @@
    "url": "https://pacta.wtf/protocols/grvt-bridge/"
   },
   {
+   "attestedPinnedBlock": 26453551,
    "baskets": [],
    "category": "Crypto-native hedging instruments: impermanent-loss and interest-rate derivatives (iGain) (Ethereum)",
    "chains": [
     "ethereum"
    ],
+   "deltaSubcategory": "real_difference",
    "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
-    "block": 26453551,
-    "blockHash": "0x51e9967ffd6a84012d0dad44204d523b8ac43928e69de2801d2e72dbf8767129",
+    "baseEasUid": null,
+    "block": 26544176,
+    "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
     "chain": "ethereum",
-    "documented": "'The keyholders are as follows.' (hakkafinance.gitbook.io/hakka-wiki/governance/multi-sig.md)",
-    "observed": "Hakka multi-sig 0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A (Ethereum Safe, the address the page gives): getThreshold() = 2 of getOwners() = 4; guard slot empty; getModulesPaginated() lists no module. Owners: 0x9033c3677E6C63FC252E9546AD5b5E7d66Fc0926, 0x1D075f1F543bB09Df4530F44ed21CA50303A65B2, 0xF9aCeFD1A4e4360eE3A534Cb3485Bce36F5F05A4, 0x784e010430a923Ce2a3Ff9846C4010694Bb7BEfb, all accounts with no code; the three documented keyholders are owners, and 0x9033c3677E6C63FC252E9546AD5b5E7d66Fc0926 is an owner the page does not name. With a threshold of 2, that key and any one documented keyholder can execute. HAKKA token 0x0E29e5AbbB5FD88e28b2d355774e73BD47dE3bcd owner() = this Safe.",
-    "recordId": "hakka-multisig-undocumented-signer-s34",
-    "sprint": 34,
-    "surface": "Multi-sig: docs name 3 keyholders; the Safe is 2-of-4 with 1 unnamed owner",
+    "documented": "'The multi-sig wallet is the following 0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A. The keyholders are as follows.' (hakkafinance.gitbook.io/hakka-wiki/governance/multi-sig.md, HTTP 200 on 2 December 2026, listing only 0x1D075f1F543bB09Df4530F44ed21CA50303A65B2, 0x784e010430a923Ce2a3Ff9846C4010694Bb7BEfb and 0xF9aCeFD1A4e4360eE3A534Cb3485Bce36F5F05A4).",
+    "observed": "Read on 2 December 2026 at finalized Ethereum block 26,544,176 (two RPC providers, identical responses): Hakka multi-sig Gnosis Safe 0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A (owner() of HAKKA token 0x0E29e5AbbB5FD88e28b2d355774e73BD47dE3bcd) has getThreshold() = 2 of getOwners() = 4 owners, including 0x9033c3677E6C63FC252E9546AD5b5E7d66Fc0926 alongside the three keyholders named on the live multi-sig page.",
+    "provenance": "rpc_pinned",
+    "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+    "sprint": null,
+    "surface": "HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page",
     "target": "0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A"
    },
    "factors": [
@@ -11822,9 +11857,9 @@
      "value": "No enforced admin delay in the published records"
     },
     {
-     "evidence": "hakka-multisig-undocumented-signer-s34: … Safe, the address the page gives): getThreshold() = 2 of getOwners() = 4; guard slot empty; getModulesPaginated() …",
-     "evidenceCaption": "Multi-sig: docs name 3 keyholders; the Safe is 2-of-4 with 1 unnamed owner — Ethereum block #26,453,551",
-     "evidenceRecordId": "hakka-multisig-undocumented-signer-s34",
+     "evidence": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202: … 0x0E29e5AbbB5FD88e28b2d355774e73BD47dE3bcd) has getThreshold() = 2 of getOwners() = 4 owners, including 0x9033c3677E6C63FC252E9546AD5b5E7d66Fc0926 …",
+     "evidenceCaption": "HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page — Ethereum block #26,544,176",
+     "evidenceRecordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "b",
@@ -11841,39 +11876,45 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "HAKKA owner Safe: 2 signatures required from 4 owners; current documented roster unverified (#26,453,551)",
-   "grade": "unresolved",
-   "gradeLabel": "UNRESOLVED",
+   "finding": "HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page (#26,544,176)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "Hakka Finance",
-   "pinnedBlock": 26453551,
+   "pinnedBlock": 26544176,
    "probe": {
-    "block_hash": "0x51e9967ffd6a84012d0dad44204d523b8ac43928e69de2801d2e72dbf8767129",
-    "block_number": 26453551,
+    "block_hash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+    "block_number": 26544176,
     "call_args": [],
     "call_signature": "getOwners()",
     "chain": "ethereum",
     "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "hakka-multisig-undocumented-signer-s34",
+    "extra_calls": [
+     {
+      "signature": "getThreshold()(uint256)",
+      "to": "0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A"
+     }
+    ],
+    "id": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
     "repro_calldata": "0xa0e67e2b",
     "rpc_env_var": "$ETH_RPC_URL",
     "selector_or_slot": "0xa0e67e2b",
     "target_contract": "0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A",
-    "target_label": "Hakka Finance multi-sig (Safe)"
+    "target_label": "Hakka Finance multi-sig (Gnosis Safe)"
    },
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
-   "rosetteAria": "Hakka Finance control-strength graphic: Upgradeability not determined; Timelock floor not determined; Signer quorum moderate; Emergency / freeze scope not determined; Docs-vs-chain parity not determined",
-   "scopeNote": "At Ethereum block 26,453,551, the HAKKA token owner was a 2-of-4 Safe whose owners included the three names in the retained documentation and one additional address; the current keyholder page could not be verified, so the additional owner is not labelled currently undocumented or unauthorized.",
+   "records": 2,
+   "rosetteAria": "Hakka Finance control-strength graphic: Upgradeability not determined; Timelock floor not determined; Signer quorum moderate; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 26544176,
+   "rpcPinnedRecords": 1,
    "search": "hakka finance hakka-finance crypto-native hedging instruments: impermanent-loss and interest-rate derivatives (igain) (ethereum) hakka 0x0e29e5abbb5fd88e28b2d355774e73bd47de3bcd 0x1d075f1f543bb09df4530f44ed21ca50303a65b2 0x784e010430a923ce2a3ff9846c4010694bb7befb 0x9033c3677e6c63fc252e9546ad5b5e7d66fc0926 0xf2b8f214dc81b849ed3bdcaeda6c8c39625c500a 0xf9acefd1a4e4360ee3a534cb3485bce36f5f05a4",
    "slug": "hakka-finance",
-   "summary_short": "HAKKA owner Safe is 2-of-4; current documented roster unverified",
+   "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
    "tvlUsd": 3622810,
    "url": "https://pacta.wtf/protocols/hakka-finance/"
   },
@@ -12898,6 +12939,7 @@
    "url": "https://pacta.wtf/protocols/index-coop/"
   },
   {
+   "attestedPinnedBlock": 26449594,
    "baskets": [
     "lending_vaults",
     "stable_rwa"
@@ -12906,18 +12948,20 @@
    "chains": [
     "ethereum"
    ],
+   "deltaSubcategory": "real_difference",
    "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7",
-    "block": 26425374,
-    "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+    "baseEasUid": null,
+    "block": 26544176,
+    "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
     "chain": "ethereum",
-    "documented": "docs.infinifi.xyz (roles documentation): 'PAUSE / Pause protocol functions / GOVERNOR / UNPAUSE / Unpause functions / GOVERNOR'",
-    "observed": "InfiniFiCore 0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490: getRoleAdmin(UNPAUSE) = getRoleAdmin(PAUSE) = keccak256(\"MINOR_ROLES_MANAGER\") (0x9849206c..6512), whose members are the Team Multisig 0x80608f852D152024c0a2087b16939235fEc2400c and the Long Timelock; GOVERNOR is not the admin of either role.",
-    "recordId": "infinifi-pause-role-admin-minor-roles-s20",
-    "sprint": 20,
-    "surface": "PAUSE / UNPAUSE role admin: MINOR_ROLES_MANAGER, not GOVERNOR",
+    "documented": "'| `PAUSE` | Pause protocol functions | GOVERNOR |' and '| `UNPAUSE` | Unpause functions | GOVERNOR |' (docs.infinifi.xyz/llms-full.txt section /dev-docs/roles-documentation, HTTP 200 on 4 December 2026; the role table assigns GOVERNOR as admin without specifying a timelock delay for PAUSE/UNPAUSE role-admin changes).",
+    "observed": "Read on 2 December 2026 at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): InfiniFiCore 0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490 getRoleAdmin(PAUSE) = getRoleAdmin(UNPAUSE) = keccak256('MINOR_ROLES_MANAGER') (0x9849206cfe4c9be69119e9ab8f44167b81a43a8102dcc6ce7bca53c00c5b6512); hasRole(MINOR_ROLES_MANAGER, ...) returns true for the 0-second 4-of-7 Team Gnosis Safe 0x80608f852D152024c0a2087b16939235fEc2400c and the 7-day Long Timelock 0x3D18480CC32B6AB3B833dCabD80E76CfD41c48a9 (getMinDelay() = 604,800 s).",
+    "provenance": "rpc_pinned",
+    "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+    "sprint": null,
+    "surface": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table",
     "target": "0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490"
    },
    "factors": [
@@ -12938,19 +12982,18 @@
      "value": "Long governance timelock: 7d; Short timelock: 1d (per-surface wiring unverified)"
     },
     {
-     "evidence": "controller fact: Safe getThreshold()",
+     "evidence": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202: … ...) returns true for the 0-second 4-of-7 Team Gnosis Safe 0x80608f852D152024c0a2087b16939235fEc2400c …",
+     "evidenceCaption": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table — Ethereum block #26,544,176",
+     "evidenceRecordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
      "value": "Lowest controlling quorum: 4-of-7"
     },
     {
-     "additionalEvidenceRecordIds": [
-      "infinifi-team-multisig-4of7-s20"
-     ],
-     "evidence": "infinifi-pause-role-admin-minor-roles-s20: InfiniFiCore 0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490: getRoleAdmin(UNPAUSE) = getRoleAdmin(PAUSE) = keccak256(\"MINOR_ROLES_MANAGER\") (0x9849206c..6512) …",
-     "evidenceCaption": "PAUSE / UNPAUSE role admin: MINOR_ROLES_MANAGER, not GOVERNOR + Team Multisig threshold: 4-of-7 — Ethereum block #26,425,374",
-     "evidenceRecordId": "infinifi-pause-role-admin-minor-roles-s20",
+     "evidence": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202: … InfiniFiCore 0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490 getRoleAdmin(PAUSE) = getRoleAdmin(UNPAUSE) = keccak256('MINOR_ROLES_MANAGER') (0x9849206cfe4c9be69119e9ab8f44167b81a43a8102dcc6ce7bca53c00c5b6512); hasRole(MINOR_ROLES_MANAGER, ...) returns true for the 0-second 4-of-7 Team Gnosis Safe 0x80608f852D152024c0a2087b16939235fEc2400c and the 7-day Long Timelock 0x3D18480CC32B6AB3B833dCabD80E76CfD41c48a9 …",
+     "evidenceCaption": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table — Ethereum block #26,544,176",
+     "evidenceRecordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
      "key": "emergency",
      "label": "Emergency / freeze scope",
      "state": "n",
@@ -12960,18 +13003,18 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "PAUSE and UNPAUSE role administration: MINOR_ROLES_MANAGER at the retained pin (#26,425,374)",
-   "grade": "unresolved",
-   "gradeLabel": "UNRESOLVED",
+   "finding": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table (#26,544,176)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "infiniFi",
-   "pinnedBlock": 26449594,
+   "pinnedBlock": 26544176,
    "probe": {
-    "block_hash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
-    "block_number": 26425374,
+    "block_hash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+    "block_number": 26544176,
     "call_args": [
      "0xe7276a2a84d8de556657ec9cf93a55a7d66f096e529d0582ed08e9e2208b92b5"
     ],
@@ -12979,7 +13022,7 @@
     "chain": "ethereum",
     "check_type": "eth_call",
     "extra_calls": [],
-    "id": "infinifi-pause-role-admin-minor-roles-s20",
+    "id": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
     "repro_calldata": "0x248a9ca3e7276a2a84d8de556657ec9cf93a55a7d66f096e529d0582ed08e9e2208b92b5",
     "rpc_env_var": "$ETH_RPC_URL",
     "selector_or_slot": "0x248a9ca3",
@@ -12989,12 +13032,13 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 4,
-   "rosetteAria": "infiniFi control-strength graphic: Upgradeability not determined; Timelock floor moderate; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity not determined",
-   "scopeNote": "At Ethereum block 26,425,374, MINOR_ROLES_MANAGER administered PAUSE and UNPAUSE, with the Team Multisig and Long Timelock as members; the retained roles-page excerpt names GOVERNOR, but the current page could not be retrieved, so this comparison does not establish a current document breach or a bypass of all governance.",
+   "records": 5,
+   "rosetteAria": "infiniFi control-strength graphic: Upgradeability not determined; Timelock floor moderate; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 26544176,
+   "rpcPinnedRecords": 1,
    "search": "infinifi infinifi yield-bearing stablecoin iusd siusd liusd 0x3d18480cc32b6ab3b833dcabd80e76cfd41c48a9 0x4b174afbed7b98ba01f50e36109eee5e6d327c32 0x579b18e60d0245c0f66fa9463610b15e226ae8fd 0x80608f852d152024c0a2087b16939235fec2400c 0xee529a21cea25efdf527e85bb4c597603e14ccfc 0xf6d48735eccf12bdc1df2674b1ce3fcb3bd25490",
    "slug": "infinifi",
-   "summary_short": "MINOR_ROLES_MANAGER administers PAUSE/UNPAUSE; current roles page unverified",
+   "summary_short": "Roles table sets PAUSE/UNPAUSE admin to GOVERNOR; chain sets MINOR_ROLES_MANAGER",
    "tvlUsd": 72106797,
    "url": "https://pacta.wtf/protocols/infinifi/"
   },
@@ -13281,6 +13325,7 @@
    "url": "https://pacta.wtf/protocols/inverse-finance-firm/"
   },
   {
+   "attestedPinnedBlock": 58885628,
    "baskets": [
     "base",
     "lending_vaults"
@@ -13289,18 +13334,20 @@
    "chains": [
     "base"
    ],
-   "deltas": 0,
+   "deltaSubcategory": "real_difference",
+   "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08",
-    "block": 58885628,
-    "blockHash": "0x732b5472c93d5c4bf65f39440097e2b0143d5875cfec028646f7f06123a20094",
+    "baseEasUid": null,
+    "block": 65219528,
+    "blockHash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
     "chain": "base",
-    "documented": "'The factory proxy stays at 0x1455717668fA96534f675856347A973fA907e922 ; its implementation is now IporFusionFactoryImpl 0x378fEb2E96082FB965E2BB922AEE484d07c14014 .' (ipor.io/developer-news/smart-contracts-2026-09-28-base)",
-    "observed": "IPOR Fusion ERC1967Proxy 0x1455717668fA96534f675856347A973fA907e922 (Base): EIP-1967 implementation slot = 0x378fEb2E96082FB965E2BB922AEE484d07c14014; upgradeable (EIP-1967 implementation exposing upgradeToAndCall (UUPS)).",
-    "recordId": "ipor-fusion-upgradeability-s26",
-    "sprint": 26,
-    "surface": "IPOR Fusion ERC1967Proxy: upgradeable (UUPS), as documented",
+    "documented": "'| Base | 8453 | `0x1455717668fA96534f675856347A973fA907e922` | `0x378fEb2E96082FB965E2BB922AEE484d07c14014` | validated | implementation slot |' (docs.ipor.io/llms-full.txt Base deployed-contracts table, re-checked 4 December 2026; documentation explicitly discloses that IporFusionFactoryProxy 0x1455717668fA96534f675856347A973fA907e922 is an upgradeable ERC1967 proxy upgraded in place).",
+    "observed": "Read on 2 December 2026 at finalized Base block 65,219,528 (two independent archive RPC providers, identical responses): Base IporFusionFactoryProxy 0x1455717668fA96534f675856347A973fA907e922 (163-byte ERC1967Proxy) holds EIP-1967 implementation slot = 0x8AE881b38e58558f07801eAA5DD663eddf018DB2 (upgraded from 0x378fEb2E96082FB965E2BB922AEE484d07c14014 at Base block 61,454,604 on 24 November 2026, tx 0x2d34560dffce07d92dc857fe3bb13569647951c10896545f9ce27f84eb8991ea). IPOR documentation explicitly discloses that the factory proxy is upgraded in place, so only the published implementation address row lags the chain.",
+    "provenance": "rpc_pinned",
+    "recordId": "ipor-fusion-base-factory-impl-rotated-rpc-20261202",
+    "sprint": null,
+    "surface": "Base IporFusionFactoryProxy EIP-1967 implementation upgraded to 0x8ae881b3... versus 0x378fEb2E... in deployed-contracts table (in-place proxy upgradeability itself is disclosed)",
     "target": "0x1455717668fA96534f675856347A973fA907e922"
    },
    "factors": [
@@ -13338,38 +13385,40 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "g",
-     "value": "Chain matches or is stronger than the documentation"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "IPOR Fusion ERC1967Proxy: upgradeable (UUPS), as documented",
-   "grade": "aligned",
-   "gradeLabel": "ALIGNED",
+   "finding": "Base IporFusionFactoryProxy EIP-1967 implementation upgraded to 0x8ae881b3... versus 0x378fEb2E... in deployed-contracts table (in-place proxy upgradeability itself is disclosed)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "IPOR Fusion",
-   "pinnedBlock": 58885628,
+   "pinnedBlock": 65219528,
    "probe": {
-    "block_hash": "0x732b5472c93d5c4bf65f39440097e2b0143d5875cfec028646f7f06123a20094",
-    "block_number": 58885628,
+    "block_hash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+    "block_number": 65219528,
     "call_args": [],
     "call_signature": null,
     "chain": "base",
     "check_type": "eth_getStorageAt",
     "extra_calls": [],
-    "id": "ipor-fusion-upgradeability-s26",
+    "id": "ipor-fusion-base-factory-impl-rotated-rpc-20261202",
     "repro_calldata": null,
     "rpc_env_var": "$BASE_RPC_URL",
     "selector_or_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
     "target_contract": "0x1455717668fA96534f675856347A973fA907e922",
-    "target_label": "IPOR Fusion ERC1967Proxy"
+    "target_label": "IPOR Fusion Factory ERC1967Proxy (Base)"
    },
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
-   "rosetteAria": "IPOR Fusion control-strength graphic: Upgradeability not determined; Timelock floor not determined; Signer quorum not determined; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
-   "search": "ipor fusion ipor-fusion onchain capital allocation vault factory (base) ipor 0x1455717668fa96534f675856347a973fa907e922 0x378feb2e96082fb965e2bb922aee484d07c14014",
+   "records": 2,
+   "rosetteAria": "IPOR Fusion control-strength graphic: Upgradeability not determined; Timelock floor not determined; Signer quorum not determined; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 65219528,
+   "rpcPinnedRecords": 1,
+   "search": "ipor fusion ipor-fusion onchain capital allocation vault factory (base) ipor 0x1455717668fa96534f675856347a973fa907e922 0x378feb2e96082fb965e2bb922aee484d07c14014 0x8ae881b38e58558f07801eaa5dd663eddf018db2",
    "slug": "ipor-fusion",
-   "summary_short": "The IPOR Fusion ERC1967Proxy is upgradeable (UUPS), as its docs state",
+   "summary_short": "Docs disclose factory proxy upgrades but list an older Base implementation",
    "tvlUsd": 60519564,
    "url": "https://pacta.wtf/protocols/ipor-fusion/"
   },
@@ -13757,6 +13806,7 @@
    "url": "https://pacta.wtf/protocols/katana/"
   },
   {
+   "attestedPinnedBlock": 26451608,
    "baskets": [
     "eth_lst_lrt"
    ],
@@ -13767,16 +13817,17 @@
    "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
-    "block": 26402160,
-    "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
+    "baseEasUid": null,
+    "block": 26544112,
+    "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
     "chain": "ethereum",
-    "documented": "Kelp DAO security & contract documentation specifies 10-day TimelockController upgrade governance and multisig admin.",
-    "observed": "rsETH (0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7) EIP-1967 admin slot = ProxyAdmin (0xb61e0E39b6d4030C36A176f576aaBE44BF59Dc78), owner() = TimelockController (0x49bD9989E31aD35B0A62c20BE86335196A3135B1, getMinDelay() = 864000s / 10d); LRTConfig (0x947Cb49334e6571ccBFEF1f1f1178d8469D65ec7) DEFAULT_ADMIN_ROLE held by 6-of-11 Safe (0xb3696a817D01C8623E66D156B6798291fa10a46d); rsETH totalSupply = 338,071.33 rsETH.",
-    "recordId": "kelp-dao-rseth-proxy-admin-and-timelock",
-    "sprint": 9,
-    "surface": "ProxyAdmin 10d Timelock & LRTConfig Admin Safe",
-    "target": "0x49bD9989E31aD35B0A62c20BE86335196A3135B1"
+    "documented": "raw.githubusercontent.com/Kelp-DAO/LRT-rsETH/main/README.md and kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts.md (read on 2 December 2026) list RSETH_OFTAdapter 0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3 and KelpTimelockController 0x49bD9989E31aD35B0A62c20BE86335196A3135B1 (10-day delay); kerneldao.gitbook.io/kernel/llms-full.txt updates the Admin Gnosis Safe to 6-of-10 while one cross-chain note still mentions direct Safe ownership with no timelock (chain enforces the stricter 10-day timelock).",
+    "observed": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): RSETH_OFTAdapter 0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3 returns owner() = KelpTimelockController 0x49bD9989E31aD35B0A62c20BE86335196A3135B1 (getMinDelay() = 864,000 s / 10 days), transferred from Admin Gnosis Safe 0xb3696a817D01C8623E66D156B6798291fa10a46d at Ethereum block 26,526,101 on 30 November 2026 (tx 0x76f6351f72d36037ff4a7c247808a35e6c0d7ecd12285488edd474ea6ace748c). Core ProxyAdmin 0xb61e0E39b6d4030C36A176f576aaBE44BF59Dc78 (2,099 bytes) also returns owner() = KelpTimelockController 0x49bD9989E31aD35B0A62c20BE86335196A3135B1. Admin Gnosis Safe 0xb3696a817D01C8623E66D156B6798291fa10a46d has getThreshold() = 6 of getOwners() = 10 owners, matching the 6-of-10 figure in kerneldao.gitbook.io/kernel/llms-full.txt (one stale cross-chain note still mentions direct Safe ownership without a timelock, whereas on-chain ownership enforces the stricter 10-day timelock).",
+    "provenance": "rpc_pinned",
+    "recordId": "kelp-rseth-oft-adapter-10d-timelock-and-safe-6-of-10-rpc-20261202",
+    "sprint": null,
+    "surface": "RSETH_OFTAdapter owner hardened from 0s Admin Gnosis Safe (rotated to 6-of-10) to 10-day KelpTimelockController at block 26,526,101",
+    "target": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3"
    },
    "factors": [
     {
@@ -13796,13 +13847,13 @@
      "value": "10d minimum enforced delay on sampled timelocked surfaces"
     },
     {
-     "evidence": "kelp-dao-rseth-proxy-admin-and-timelock: … (0x947Cb49334e6571ccBFEF1f1f1178d8469D65ec7) DEFAULT_ADMIN_ROLE held by 6-of-11 Safe (0xb3696a817D01C8623E66D156B6798291fa10a46d); …",
-     "evidenceCaption": "ProxyAdmin 10d Timelock & LRTConfig Admin Safe — Ethereum block #26,402,160",
-     "evidenceRecordId": "kelp-dao-rseth-proxy-admin-and-timelock",
+     "evidence": "kelp-rseth-oft-adapter-10d-timelock-and-safe-6-of-10-rpc-20261202: … 0xb3696a817D01C8623E66D156B6798291fa10a46d has getThreshold() = 6 of getOwners() = 10 owners, matching the 6-of-10 figure …",
+     "evidenceCaption": "RSETH_OFTAdapter owner hardened from 0s Admin Gnosis Safe (rotated to 6-of-10) to 10-day KelpTimelockController at block 26,526,101 — Ethereum block #26,544,112",
+     "evidenceRecordId": "kelp-rseth-oft-adapter-10d-timelock-and-safe-6-of-10-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
-     "value": "Lowest controlling quorum: 6-of-11"
+     "value": "Lowest controlling quorum: 6-of-10"
     },
     {
      "evidence": null,
@@ -13823,7 +13874,7 @@
    "grade": "aligned",
    "gradeLabel": "ALIGNED",
    "name": "Kelp DAO (rsETH)",
-   "pinnedBlock": 26451608,
+   "pinnedBlock": 26544112,
    "probe": {
     "block_hash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
     "block_number": 26402160,
@@ -13842,11 +13893,13 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 4,
+   "records": 5,
    "rosetteAria": "Kelp DAO (rsETH) control-strength graphic: Upgradeability strong; Timelock floor strong; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
+   "rpcPinnedBlock": 26544112,
+   "rpcPinnedRecords": 1,
    "search": "kelp dao (rseth) kelp-dao-rseth liquid restaking rseth 0x036676389e48133b63a802f8635ad39e752d375d 0x49bd9989e31ad35b0a62c20be86335196a3135b1 0x7aad74b7f0d60d5867b59dbd377a71783425af47 0x85d456b2dff1fd8245387c0bfb64dfb700e98ef3 0x947cb49334e6571ccbfef1f1f1178d8469d65ec7 0xa1290d69c65a6fe4df752f95823fae25cb99e5a7 0xb3696a817d01c8623e66d156b6798291fa10a46d 0xb61e0e39b6d4030c36a176f576aabe44bf59dc78 0xcbcdd778aa25476f203814214dd3e9b9c46829a1",
    "slug": "kelp-dao-rseth",
-   "summary_short": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+   "summary_short": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
    "tvlUsd": null,
    "url": "https://pacta.wtf/protocols/kelp-dao-rseth/"
   },
@@ -14492,24 +14545,29 @@
    "url": "https://pacta.wtf/protocols/landx-finance/"
   },
   {
-   "baskets": [],
+   "attestedPinnedBlock": 26434786,
+   "baskets": [
+    "base"
+   ],
    "category": "Cross-Chain Messaging (Endpoint & Message Libraries)",
    "chains": [
+    "base",
     "ethereum"
    ],
    "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff",
-    "block": 26434786,
-    "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+    "baseEasUid": null,
+    "block": 26544112,
+    "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
     "chain": "ethereum",
-    "documented": "docs.layerzero.network (endpoint): 'The LayerZero Endpoint is the immutable, permissionless protocol entrypoint for sending and receiving omnichain messages.' / 'The LayerZero Endpoint is the single, immutable entry and exit point for cross‑chain messaging, built on five core modules:'",
-    "observed": "EndpointV2 0x1a44076050125825900e736c501f859c50fE728c (Ethereum; Sourcify match): EIP-1967 implementation slot = 0x0 (not a proxy); the Base endpoint at the same address is also not a proxy.",
-    "recordId": "layerzero-v2-endpoint-immutable-s25",
-    "sprint": 25,
-    "surface": "EndpointV2: not a proxy; its code cannot be replaced",
-    "target": "0x1a44076050125825900e736c501f859c50fE728c"
+    "documented": "'The LayerZero Endpoint is the immutable, permissionless protocol entrypoint for sending and receiving omnichain messages.' (docs.layerzero.network/llms-full.txt, Endpoint section, retrieved 4 December 2026) and 'The contract owner sets the default send library for a specific endpoint.' / 'The contract owner sets the default receive library for a specific endpoint and may define a grace period during which the old library can still be used.' (EndpointV2 contract reference; individual OneSig signer addresses are not enumerated in the saved documentation).",
+    "observed": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): EndpointV2 0x1a44076050125825900e736c501f859c50fE728c remains non-proxy (EIP-1967 implementation and admin slots empty) with owner() = OneSig 0xBe010A7e3686FdF65E93344ab664D065A0B02478; threshold() = 5 of getSigners() = 9 signers. At Ethereum block 26,459,559 (20 November 2026, tx 0x89d8195ae8b3b655292c7d7d9c05d4abfb6a87e74908893e4f1a4c3b686a7004), OneSig rotated 2 of 9 signers (replacing 0x0cb72C1F6a36c225A7E2B21712E8853A4A1acc47 and 0xe67DB04d7eFF4e9ec282eD929632D4FF058112d7 with 0x67898c4420E25E83c90dC247cF20aa27AFb9B53A and 0xF215c7478359A9150261Ca877d9094A17e5d4AAE), preserving the 5-of-9 threshold and matching the current 9-signer set read on Base OneSig at block 65,219,528.",
+    "provenance": "rpc_pinned",
+    "recordId": "layerzero-v2-eth-onesig-5-of-9-rotated-rpc-20261202",
+    "sprint": null,
+    "surface": "LayerZero EndpointV2 Ethereum OneSig owner: 5-of-9 threshold retained after synchronized 2-signer rotation at block 26,459,559",
+    "target": "0xBe010A7e3686FdF65E93344ab664D065A0B02478"
    },
    "factors": [
     {
@@ -14564,7 +14622,7 @@
    "grade": "aligned",
    "gradeLabel": "ALIGNED",
    "name": "LayerZero V2",
-   "pinnedBlock": 26434786,
+   "pinnedBlock": 65219528,
    "probe": {
     "block_hash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
     "block_number": 26434786,
@@ -14583,9 +14641,11 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 3,
+   "records": 5,
    "rosetteAria": "LayerZero V2 control-strength graphic: Upgradeability not determined; Timelock floor weak; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
-   "search": "layerzero v2 layerzero-v2 cross-chain messaging (endpoint & message libraries) zro layerzero endpointv2 0x1a44076050125825900e736c501f859c50fe728c 0x380275805876ff19055ea900cdb2b46a94ecf20d 0x554833698ae0fb22ecc90b01222903fd62ca4b47 0x589dedbd617e0cbcb916a9223f4d1300c294236b 0x9e059a54699a285714207b43b055483e78faac25 0xa0392d116d71ed3b75086194aba6de3cd1e39b7e 0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd 0xa59ba433ac34d2927232918ef5b2eaafcf130ba5 0xa7b5189bca84cd304d8553977c7c614329750d99 0xbb2ea70c9e858123480642cf96acbcce1372dce1 0xbe010a7e3686fdf65e93344ab664d065a0b02478 0xc70ab6f32772f59fbfc23889caf4ba3376c84baf 0xcd37ca043f8479064e10635020c65ffc005d36f6",
+   "rpcPinnedBlock": 65219528,
+   "rpcPinnedRecords": 2,
+   "search": "layerzero v2 layerzero-v2 cross-chain messaging (endpoint & message libraries) zro layerzero endpointv2 0x0cb72c1f6a36c225a7e2b21712e8853a4a1acc47 0x1a44076050125825900e736c501f859c50fe728c 0x380275805876ff19055ea900cdb2b46a94ecf20d 0x554833698ae0fb22ecc90b01222903fd62ca4b47 0x589dedbd617e0cbcb916a9223f4d1300c294236b 0x67898c4420e25e83c90dc247cf20aa27afb9b53a 0x9e059a54699a285714207b43b055483e78faac25 0xa0392d116d71ed3b75086194aba6de3cd1e39b7e 0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd 0xa59ba433ac34d2927232918ef5b2eaafcf130ba5 0xa7b5189bca84cd304d8553977c7c614329750d99 0xbb2ea70c9e858123480642cf96acbcce1372dce1 0xbe010a7e3686fdf65e93344ab664d065a0b02478 0xc70ab6f32772f59fbfc23889caf4ba3376c84baf 0xcd37ca043f8479064e10635020c65ffc005d36f6 0xe67db04d7eff4e9ec282ed929632d4ff058112d7 0xf215c7478359a9150261ca877d9094a17e5d4aae",
    "slug": "layerzero-v2",
    "summary_short": "Endpoint is immutable; a 5-of-9 multisig sets the message defaults, as documented",
    "tvlUsd": 18003193389,
@@ -14958,6 +15018,7 @@
    "url": "https://pacta.wtf/protocols/lendflare/"
   },
   {
+   "attestedPinnedBlock": 26448221,
    "baskets": [
     "eth_lst_lrt"
    ],
@@ -14968,16 +15029,17 @@
    "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c",
-    "block": 26403121,
-    "blockHash": "0x71acee2313a2c8eacd7d2c87667dc505310b3e9224d84eaebb71d5a890ef9d1c",
+    "baseEasUid": null,
+    "block": 26544112,
+    "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
     "chain": "ethereum",
-    "documented": "lidofinance/dual-governance deploy-config-mainnet.toml, lidofinance/docs committee specs, and forum record 10032.",
-    "observed": "EmergencyProtectedTimelock (0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316) getAfterSubmitDelay() = 259200s (3d), getAfterScheduleDelay() = 86400s (1d), getGovernance() = DualGovernance (0xC1db28B3301331277e307FDCfF8DE28242A4486E), getEmergencyProtectionDetails() = (2592000, 0, 1813449600); Emergency Activation (0x8B7854488Fde088d686Ea672B6ba1A5242515f45, 4-of-7 Safe), Emergency Execution (0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF, 5-of-7 Safe), Reseal (0xFFe21561251c49AdccFad065C94Fb4931dF49081, 5-of-6 Safe), and CircuitBreaker (0x8772E3a2D86B9347A2688f9bc1808A6d8917760C, 3-of-6 Safe); stETH totalSupply = 9,759,371.53 stETH.",
-    "recordId": "lido-dual-governance-emergency-timelock",
-    "sprint": 10,
-    "surface": "EmergencyProtectedTimelock Delays, DualGovernance & Committee Safes",
-    "target": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316"
+    "documented": "docs.lido.fi/multisigs/committees and raw.githubusercontent.com/lidofinance/docs/main/docs/multisigs/committees.md (read on 2 December 2026): co-updated to list Reseal Committee Gnosis Safe 0xFFe21561251c49AdccFad065C94Fb4931dF49081 as 5/6 including 0x2FDE5A00c293102Bb4d0C95744f8fA956f418ac3 (drdr_zz).",
+    "observed": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): Reseal Committee Gnosis Safe 0xFFe21561251c49AdccFad065C94Fb4931dF49081 has getThreshold() = 5 of getOwners() = 6 owners (rotated 0xFe45baf0F18c207152A807c1b05926583CFE2e4b out and 0x2FDE5A00c293102Bb4d0C95744f8fA956f418ac3 in at Ethereum block 26,539,705 on 2 December 2026, tx 0x0a87bd8dfc27fdd6f886623ffc6f9b51b5d4a4fe1f8ee993d6377bf7e66b3026), matching all six signers in the saved Lido committees documentation.",
+    "provenance": "rpc_pinned",
+    "recordId": "lido-dual-governance-reseal-safe-5-of-6-rotated-rpc-20261202",
+    "sprint": null,
+    "surface": "Lido Dual Governance Reseal Committee Gnosis Safe: 5-of-6 signer rotation to drdr_zz at block 26,539,705, co-updated in committees.md",
+    "target": "0xFFe21561251c49AdccFad065C94Fb4931dF49081"
    },
    "factors": [
     {
@@ -15024,7 +15086,7 @@
    "grade": "aligned",
    "gradeLabel": "ALIGNED",
    "name": "Lido (stETH / Dual Governance)",
-   "pinnedBlock": 26448221,
+   "pinnedBlock": 26544112,
    "probe": {
     "block_hash": "0x71acee2313a2c8eacd7d2c87667dc505310b3e9224d84eaebb71d5a890ef9d1c",
     "block_number": 26403121,
@@ -15043,11 +15105,13 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 3,
+   "records": 4,
    "rosetteAria": "Lido (stETH / Dual Governance) control-strength graphic: Upgradeability not determined; Timelock floor strong; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
-   "search": "lido (steth / dual governance) lido-steth-dual-governance blue-chip liquid staking steth wsteth ldo 0x237cddf3aa765260cf6b60e064065da7c3aa1559 0x3554630ec64e7756007df4137abf7c5881c533d0 0x5a98fcbea516cf06857215779fd812ca3bef1b32 0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0 0x8772e3a2d86b9347a2688f9bc1808a6d8917760c 0x8b7854488fde088d686ea672b6ba1a5242515f45 0xae7ab96520de3a18e5e111b5eaab095312d7fe84 0xc1db28b3301331277e307fdcff8de28242a4486e 0xc7792b3f2b399bb0edf53fecdceceb97fbeb18af 0xce0425301c85c5ea2a0873a2dee44d78e02d2316 0xffe21561251c49adccfad065c94fb4931df49081",
+   "rpcPinnedBlock": 26544112,
+   "rpcPinnedRecords": 1,
+   "search": "lido (steth / dual governance) lido-steth-dual-governance blue-chip liquid staking steth wsteth ldo 0x237cddf3aa765260cf6b60e064065da7c3aa1559 0x2fde5a00c293102bb4d0c95744f8fa956f418ac3 0x3554630ec64e7756007df4137abf7c5881c533d0 0x5a98fcbea516cf06857215779fd812ca3bef1b32 0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0 0x8772e3a2d86b9347a2688f9bc1808a6d8917760c 0x8b7854488fde088d686ea672b6ba1a5242515f45 0xae7ab96520de3a18e5e111b5eaab095312d7fe84 0xc1db28b3301331277e307fdcff8de28242a4486e 0xc7792b3f2b399bb0edf53fecdceceb97fbeb18af 0xce0425301c85c5ea2a0873a2dee44d78e02d2316 0xfe45baf0f18c207152a807c1b05926583cfe2e4b 0xffe21561251c49adccfad065c94fb4931df49081",
    "slug": "lido-steth-dual-governance",
-   "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+   "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
    "tvlUsd": null,
    "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/"
   },
@@ -15624,6 +15688,7 @@
    "url": "https://pacta.wtf/protocols/lista-lending/"
   },
   {
+   "attestedPinnedBlock": 26407707,
    "baskets": [],
    "category": "Institutional BTCfi / Liquid Staked Bitcoin",
    "chains": [
@@ -15632,16 +15697,17 @@
    "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42",
-    "block": 26403523,
-    "blockHash": "0xfc7beaa2338e8054577c0b101b641bc42afca2af39cb85d3fc13cbee32d4681a",
+    "baseEasUid": null,
+    "block": 26544112,
+    "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
     "chain": "ethereum",
-    "documented": "docs.lombard.finance/learn/transparency/smart-contracts states 'Each Proxy Upgrade Timelock enforces a 24-hour minimum delay on contract upgrades.'",
-    "observed": "LBTC (0x8236a87084f8B84306f72007F36F2618A5634494) EIP-1967 admin slot = ProxyAdmin (0xbae061C73876952aa2C5e483B74DfA785425f879), whose owner() — along with AssetRouter ProxyAdmin (0xBf4202c8a0d852D432266dfE112ED624a1a36754) and Consortium ProxyAdmin (0x1629AE77cC70DaAc95Ec479caAEA23ECE77c67c5) — resolves to TimelockController (0x055E84e7FE8955E2781010B866f10Ef6E1E77e59, getMinDelay() = 86400s / 24h, EXECUTOR_ROLE held by 3-of-5 Safe 0x251a604E8E8f6906d60f8dedC5aAeb8CD38F4892 with Guard 0x87bde523e05Fee2C557d6F592F7EB686C69189Ab); LBTC totalSupply = 6,203.54 LBTC (8 dec).",
-    "recordId": "lombard-lbtc-core-proxy-upgrade-timelock",
-    "sprint": 11,
-    "surface": "Sampled Core ProxyAdmin Wiring & 24h TimelockController",
-    "target": "0x055E84e7FE8955E2781010B866f10Ef6E1E77e59"
+    "documented": "docs.lombard.finance/learn/transparency/smart-contracts (read on 2 December 2026): lists LBTC proxy 0x8236a87084f8B84306f72007F36F2618A5634494 and 24-hour governance timelock without pinning a static implementation address.",
+    "observed": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): LBTC proxy 0x8236a87084f8B84306f72007F36F2618A5634494 holds EIP-1967 implementation = 0x78C6f7b9192d72Df65f68514E55dF506BB2A3029 and EIP-1967 admin = ProxyAdmin 0xbae061C73876952aa2C5e483B74DfA785425f879 (1,063 bytes, owner() = TimelockController 0x055E84e7FE8955E2781010B866f10Ef6E1E77e59, getMinDelay() = 86,400 s). The implementation was upgraded from 0xE15382BC6968a50C5Ff5aF193D03de6BE4d0270f at Ethereum block 26,440,758 on 18 November 2026 (tx 0xe0685f69e13610acbf1abed432200f079b56e5505cde7f2bfac1f0c07056e248, executed through TimelockController 0x055E84e7FE8955E2781010B866f10Ef6E1E77e59; Gnosis Safe 0x251a604E8E8f6906d60f8dedC5aAeb8CD38F4892 is 3-of-5).",
+    "provenance": "rpc_pinned",
+    "recordId": "lombard-lbtc-impl-rotated-behind-24h-timelock-rpc-20261202",
+    "sprint": null,
+    "surface": "LBTC TransparentUpgradeableProxy implementation upgraded to 0x78C6f7B9... via 24-hour TimelockController at block 26,440,758",
+    "target": "0x8236a87084f8B84306f72007F36F2618A5634494"
    },
    "factors": [
     {
@@ -15688,7 +15754,7 @@
    "grade": "aligned",
    "gradeLabel": "ALIGNED",
    "name": "Lombard (LBTC)",
-   "pinnedBlock": 26407707,
+   "pinnedBlock": 26544112,
    "probe": {
     "block_hash": "0xfc7beaa2338e8054577c0b101b641bc42afca2af39cb85d3fc13cbee32d4681a",
     "block_number": 26403523,
@@ -15707,11 +15773,13 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 2,
+   "records": 3,
    "rosetteAria": "Lombard (LBTC) control-strength graphic: Upgradeability moderate; Timelock floor moderate; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
-   "search": "lombard (lbtc) lombard-lbtc institutional btcfi / liquid staked bitcoin lbtc 0x055e84e7fe8955e2781010b866f10ef6e1e77e59 0x1629ae77cc70daac95ec479caaea23ece77c67c5 0x251a604e8e8f6906d60f8dedc5aaeb8cd38f4892 0x8236a87084f8b84306f72007f36f2618a5634494 0x87bde523e05fee2c557d6f592f7eb686c69189ab 0xbae061c73876952aa2c5e483b74dfa785425f879 0xbf4202c8a0d852d432266dfe112ed624a1a36754 0xc3ecfe771564e3f28cfb7a9b203f4d10279338ed",
+   "rpcPinnedBlock": 26544112,
+   "rpcPinnedRecords": 1,
+   "search": "lombard (lbtc) lombard-lbtc institutional btcfi / liquid staked bitcoin lbtc 0x055e84e7fe8955e2781010b866f10ef6e1e77e59 0x1629ae77cc70daac95ec479caaea23ece77c67c5 0x251a604e8e8f6906d60f8dedc5aaeb8cd38f4892 0x78c6f7b9192d72df65f68514e55df506bb2a3029 0x8236a87084f8b84306f72007f36f2618a5634494 0x87bde523e05fee2c557d6f592f7eb686c69189ab 0xbae061c73876952aa2c5e483b74dfa785425f879 0xbf4202c8a0d852d432266dfe112ed624a1a36754 0xc3ecfe771564e3f28cfb7a9b203f4d10279338ed 0xe15382bc6968a50c5ff5af193d03de6be4d0270f",
    "slug": "lombard-lbtc",
-   "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+   "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
    "tvlUsd": 392520569,
    "url": "https://pacta.wtf/protocols/lombard-lbtc/"
   },
@@ -18453,57 +18521,60 @@
    "url": "https://pacta.wtf/protocols/obol-network/"
   },
   {
+   "attestedPinnedBlock": 26458556,
    "baskets": [],
    "category": "Automated DeFi position manager: strategies, order executors and fee policies behind upgradeable proxies",
    "chains": [
     "ethereum"
    ],
+   "deltaSubcategory": "clear_weaker",
    "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0xa20a0fa97ac80abb3d3f9d4de615018ff3a07f42eb4f124375dc26a216f896a5",
-    "block": 26458556,
-    "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+    "baseEasUid": null,
+    "block": 26544176,
+    "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
     "chain": "ethereum",
-    "documented": "'Control of upgrades and emergency actions rests with a designated **governor**, currently managed through a secure multi-signature wallet **(3/5)**.' (docs.odyssey.finance/architecture/protocol.md); '## Mainnet' (docs.odyssey.finance/resources/contracts.md)",
-    "observed": "PositionRegistry 0xeE156D8ea7b96a5524CcC3CF9283ab85E80E9534 (Ethereum; the contracts page lists it as PositionRegistry_Proxy for Mainnet and Base): TransparentUpgradeableProxy whose EIP-1967 admin slot = 0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D, the PositionRegistry_ProxyAdmin the page lists (OZ 5 ProxyAdmin, verified on Sourcify, exact match; upgradeAndCall onlyOwner). owner() of that ProxyAdmin and of the five other *_ProxyAdmin contracts the page lists (ApyTieredFeePolicy_1000_5_5_ProxyAdmin, ApyTieredFeePolicy_600_5_5_ProxyAdmin, PerformanceFeePolicy_1000_5_5_ProxyAdmin, PerformanceFeePolicy_600_5_5_ProxyAdmin, ProtocolTieredFeePolicy_5_5_ProxyAdmin) = 0xd44A3e93A256c445F17a12f35A0ffEf975ec6817; PositionRegistry's own owner() = the same Safe (its verified source makes addStrategy, addKeeper, removeKeeper, updateFeePolicy, updateImplementation, updateIsActive, updateFeeCollector, updateSwapAggregator, addCalldataToWhitelist and removeCalldataFromWhitelist onlyOwner; updateIsActive is the documented emergency restriction). Every upgrade and emergency controller read for this record is that one Safe: getThreshold() = 2 of getOwners() = 4; guard slot empty; getModulesPaginated() lists no module; its owners have no code (keys). On Base, at the Sprint Base pin, the same addresses read the same way: the registry's admin slot is the same ProxyAdmin (runtime code identical to the Ethereum one), all six ProxyAdmins and the registry are owned by 0xd44A3e93A256c445F17a12f35A0ffEf975ec6817, a Safe there too: getThreshold() = 2 of getOwners() = 4; guard slot empty; getModulesPaginated() lists no module. The protocol page names no address; this record binds its statement about the governor to the one Safe all listed controllers resolve to. The docs state the governor is a 3/5 multi-signature wallet; on chain 2 signatures of 4 owners execute an upgrade or an emergency restriction, with no timelock in the path. This record does not allege any misuse of these powers.",
-    "recordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
-    "sprint": 37,
-    "surface": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base)",
+    "documented": "'Control of upgrades and emergency actions rests with a designated **governor**, currently managed through a secure multi-signature wallet **(3/5)**.' (docs.odyssey.finance/architecture/protocol.md, HTTP 200 on 2 December 2026; contracts listed in docs.odyssey.finance/resources/contracts.md).",
+    "observed": "Read at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): PositionRegistry_ProxyAdmin 0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D, all five fee-policy *_ProxyAdmin contracts, and PositionRegistry proxy 0xeE156D8ea7b96a5524CcC3CF9283ab85E80E9534 (EIP-1967 implementation 0xE08aCC210b828588947caB3EC4DC8d4f4fAbD828, 10,335 bytes; EIP-1967 admin 0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D) all return owner() = Gnosis Safe 0xd44A3e93A256c445F17a12f35A0ffEf975ec6817 with getThreshold() = 2 of getOwners() = 4 owners and no timelock.",
+    "provenance": "rpc_pinned",
+    "recordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+    "sprint": null,
+    "surface": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md",
     "target": "0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D"
    },
    "factors": [
     {
-     "evidence": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37: its owners have no code (keys). On Base, at the Sprint Base pin, the same addresses read the same way: the registry's admin slot is the same ProxyAdmin (runtime …",
-     "evidenceCaption": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base) — Ethereum block #26,458,556",
-     "evidenceRecordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+     "evidence": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202: Read at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): PositionRegistry_ProxyAdmin …",
+     "evidenceCaption": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md — Ethereum block #26,544,176",
+     "evidenceRecordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
      "key": "upgrade",
      "label": "Upgradeability",
      "state": "a",
      "value": "Upgradeable with no enforced delay: ProxyAdmins owned by a 2-of-4 Safe"
     },
     {
-     "evidence": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37: its owners have no code (keys). On Base, at the Sprint Base pin, the same addresses read the same way: the registry's admin slot is the same ProxyAdmin (runtime …",
-     "evidenceCaption": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base) — Ethereum block #26,458,556",
-     "evidenceRecordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+     "evidence": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202: Read at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): PositionRegistry_ProxyAdmin …",
+     "evidenceCaption": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md — Ethereum block #26,544,176",
+     "evidenceRecordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
      "key": "timelock",
      "label": "Timelock floor",
      "state": "a",
      "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
-     "evidence": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37: … read for this record is that one Safe: getThreshold() = 2 of getOwners() = 4; guard slot empty; getModulesPaginated() …",
-     "evidenceCaption": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base) — Ethereum block #26,458,556",
-     "evidenceRecordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+     "evidence": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202: … 0xd44A3e93A256c445F17a12f35A0ffEf975ec6817 with getThreshold() = 2 of getOwners() = 4 owners and no timelock.",
+     "evidenceCaption": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md — Ethereum block #26,544,176",
+     "evidenceRecordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "b",
      "value": "Lowest controlling quorum: 2-of-4"
     },
     {
-     "evidence": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37: PositionRegistry 0xeE156D8ea7b96a5524CcC3CF9283ab85E80E9534 (Ethereum; the contracts page lists it as PositionRegistry_Proxy for Mainnet and Base) …",
-     "evidenceCaption": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base) — Ethereum block #26,458,556",
-     "evidenceRecordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+     "evidence": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202: … PositionRegistry proxy 0xeE156D8ea7b96a5524CcC3CF9283ab85E80E9534 (EIP-1967 implementation 0xE08aCC210b828588947caB3EC4DC8d4f4fAbD828, 10,335 bytes; EIP-1967 admin 0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D) all return owner() = Gnosis Safe 0xd44A3e93A256c445F17a12f35A0ffEf975ec6817 with getThreshold() = 2 of getOwners() = 4 owners and no timelock.",
+     "evidenceCaption": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md — Ethereum block #26,544,176",
+     "evidenceRecordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
      "key": "emergency",
      "label": "Emergency / freeze scope",
      "state": "a",
@@ -18513,24 +18584,33 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "Six Ethereum ProxyAdmins share a 2-of-4 owner Safe; current governor documentation unverified (#26,458,556)",
-   "grade": "unresolved",
-   "gradeLabel": "UNRESOLVED",
+   "finding": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md (#26,544,176)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "Odyssey Finance",
-   "pinnedBlock": 26458556,
+   "pinnedBlock": 26544176,
    "probe": {
-    "block_hash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
-    "block_number": 26458556,
+    "block_hash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+    "block_number": 26544176,
     "call_args": [],
     "call_signature": "owner()",
     "chain": "ethereum",
     "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+    "extra_calls": [
+     {
+      "signature": "getThreshold()(uint256)",
+      "to": "0xd44A3e93A256c445F17a12f35A0ffEf975ec6817"
+     },
+     {
+      "signature": "getOwners()(address[])",
+      "to": "0xd44A3e93A256c445F17a12f35A0ffEf975ec6817"
+     }
+    ],
+    "id": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
     "repro_calldata": "0x8da5cb5b",
     "rpc_env_var": "$ETH_RPC_URL",
     "selector_or_slot": "0x8da5cb5b",
@@ -18540,12 +18620,13 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
-   "rosetteAria": "Odyssey Finance control-strength graphic: Upgradeability weak; Timelock floor weak; Signer quorum moderate; Emergency / freeze scope weak; Docs-vs-chain parity not determined",
-   "scopeNote": "At Ethereum block 26,458,556, the six sampled Odyssey ProxyAdmins and PositionRegistry shared the same 2-of-4 owner Safe; the retained protocol-page excerpt describes a 3-of-5 governor, but its current wording could not be verified, so this is a retained authority observation rather than an established current document breach.",
-   "search": "odyssey finance odyssey-finance automated defi position manager: strategies, order executors and fee policies behind upgradeable proxies odyssey 0x3f6da0a118b3a0ddfdbab4690cc96b2cf73b488d 0xd44a3e93a256c445f17a12f35a0ffef975ec6817 0xee156d8ea7b96a5524ccc3cf9283ab85e80e9534",
+   "records": 2,
+   "rosetteAria": "Odyssey Finance control-strength graphic: Upgradeability weak; Timelock floor weak; Signer quorum moderate; Emergency / freeze scope weak; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 26544176,
+   "rpcPinnedRecords": 1,
+   "search": "odyssey finance odyssey-finance automated defi position manager: strategies, order executors and fee policies behind upgradeable proxies odyssey 0x3f6da0a118b3a0ddfdbab4690cc96b2cf73b488d 0xd44a3e93a256c445f17a12f35a0ffef975ec6817 0xe08acc210b828588947cab3ec4dc8d4f4fabd828 0xee156d8ea7b96a5524ccc3cf9283ab85e80e9534",
    "slug": "odyssey-finance",
-   "summary_short": "Six ProxyAdmins share a 2-of-4 owner Safe; current governor docs unverified",
+   "summary_short": "Protocol docs state a 3/5 governor multisig; all six ProxyAdmins use a 2-of-4 Safe",
    "tvlUsd": null,
    "url": "https://pacta.wtf/protocols/odyssey-finance/"
   },
@@ -25967,6 +26048,7 @@
    "url": "https://pacta.wtf/protocols/syntropia/"
   },
   {
+   "attestedPinnedBlock": 26453551,
    "baskets": [
     "stable_rwa"
    ],
@@ -25974,43 +26056,45 @@
    "chains": [
     "ethereum"
    ],
+   "deltaSubcategory": "clear_weaker",
    "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
-    "block": 26453551,
-    "blockHash": "0x51e9967ffd6a84012d0dad44204d523b8ac43928e69de2801d2e72dbf8767129",
+    "baseEasUid": null,
+    "block": 26544176,
+    "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
     "chain": "ethereum",
-    "documented": "'The proposal must receive 6 approvals within 14 days from Security Council members to be executable.' (dao-docs.taiko.xyz/guides/making-an-emergency-proposal); 'The proposal must receive 5 approvals within 14 days from Security Council members to move to the public stage' (dao-docs.taiko.xyz/guides/making-a-standard-proposal); '- Owner (Taiko DAO): `0x9CDf589C941ee81D75F34d3755671d614f7cf261`' (raw.githubusercontent.com/taikoxyz/taiko-mono/main/packages/protocol/deployments/mainnet-contract-logs-L1.md)",
-    "observed": "Taiko DAO 0x9CDf589C941ee81D75F34d3755671d614f7cf261 (owner of controller.taiko.eth in the taiko-mono deployment log): hasPermission() grants EXECUTE_PERMISSION on the DAO to the OptimisticTokenVoting plugin 0x989E348275b659d36f8751ea1c10D146211650BE (and not to either council plugin), and PROPOSER_PERMISSION on that plugin to the Emergency Multisig 0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd and the Multisig 0xD7dA1C25E915438720692bC55eb3a7170cA90321; all three return dao() = the DAO (EIP-1967 proxies, implementations 0x437E450452E8Bc142bd5317199296EcB187c514b, 0x8510d389236d7213eE9B9C38CAaBc0aD24853C25, 0x5B0Da2FB08754a5dDf32e28887D2F5437485f085, verified). EmergencyMultisig multisigSettings() = (onlyListed true, minApprovals 4, signerList 0x0F95E6968EC1B28c794CF1aD99609431de5179c2, proposalExpirationPeriod 1,209,600 s); the SignerList addresslistLength() = 5. Its execute() needs approvals >= minApprovals and calls createProposal(..., duration 0) on the destination plugin, which executes the actions on the DAO immediately when the duration is 0 (governanceSettings() minDuration = 0): 4 of the 5 listed signers make an emergency proposal executable. Multisig (standard) multisigSettings() = (onlyListed true, minApprovals 3, destinationProposalDuration 864,000 s, same signerList, proposalExpirationPeriod 1,209,600 s): 3 approvals move a standard proposal to the public veto stage (timelockPeriod 604,800 s, as documented).",
-    "recordId": "taiko-dao-emergency-multisig-4-of-5-s34",
-    "sprint": 34,
-    "surface": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5)",
+    "documented": "'The proposal must receive 6 approvals within 14 days from Security Council members to be executable.' (dao-docs.taiko.xyz/guides/making-an-emergency-proposal, HTTP 200 on 2 December 2026); 'The proposal must receive 5 approvals within 14 days from Security Council members to move to the public stage' (dao-docs.taiko.xyz/guides/making-a-standard-proposal, HTTP 200 on 2 December 2026).",
+    "observed": "Read at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): Taiko DAO proxy 0x9CDf589C941ee81D75F34d3755671d614f7cf261 (EIP-1967 implementation 0x52Af16664155608b845BE18aa29620EbF6eA2D3a, 15,244 bytes; admin slot zero), EmergencyMultisig proxy 0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd (EIP-1967 implementation 0x437E450452E8Bc142bd5317199296EcB187c514b, 9,616 bytes; admin slot zero) sets minApprovals = 4 (0-second immediate execution), and standard Multisig proxy 0xD7dA1C25E915438720692bC55eb3a7170cA90321 (EIP-1967 implementation 0x8510d389236d7213eE9B9C38CAaBc0aD24853C25, 10,548 bytes; admin slot zero) sets minApprovals = 3 over SignerList proxy 0x0F95E6968EC1B28c794CF1aD99609431de5179c2 (EIP-1967 implementation 0x584fE70fE82F728f0Fe26488857D623f3B59E070, 6,594 bytes; admin slot zero; addresslistLength() = 5).",
+    "provenance": "rpc_pinned",
+    "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+    "sprint": null,
+    "surface": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides",
     "target": "0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd"
    },
    "factors": [
     {
-     "evidence": "taiko-dao-emergency-multisig-4-of-5-s34: Taiko DAO 0x9CDf589C941ee81D75F34d3755671d614f7cf261 (owner of controller.taiko.eth in the taiko-mono deployment log): hasPermission() grants EXECUTE_PERMISSION …",
-     "evidenceCaption": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5) — Ethereum block #26,453,551",
-     "evidenceRecordId": "taiko-dao-emergency-multisig-4-of-5-s34",
+     "evidence": "taiko-dao-council-4-of-5-live-docs-rpc-20261202: … Taiko DAO proxy 0x9CDf589C941ee81D75F34d3755671d614f7cf261 (EIP-1967 implementation 0x52Af16664155608b845BE18aa29620EbF6eA2D3a, 15,244 bytes; admin slot zero), EmergencyMultisig proxy 0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd (EIP-1967 implementation 0x437E450452E8Bc142bd5317199296EcB187c514b, 9,616 bytes; admin slot zero) …",
+     "evidenceCaption": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides — Ethereum block #26,544,176",
+     "evidenceRecordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
      "key": "upgrade",
      "label": "Upgradeability",
      "state": "n",
      "value": "Upgradeable (governance plugin EIP-1967 proxies); the proxy upgrade gate is not characterized in the published records"
     },
     {
-     "evidence": "taiko-dao-emergency-multisig-4-of-5-s34: the SignerList addresslistLength() = 5. Its execute() needs approvals >= minApprovals and calls createProposal(..., duration 0) on the destination plugin, which …",
-     "evidenceCaption": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5) — Ethereum block #26,453,551",
-     "evidenceRecordId": "taiko-dao-emergency-multisig-4-of-5-s34",
+     "evidence": "taiko-dao-council-4-of-5-live-docs-rpc-20261202: Read at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): Taiko DAO proxy …",
+     "evidenceCaption": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides — Ethereum block #26,544,176",
+     "evidenceRecordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
      "key": "timelock",
      "label": "Timelock floor",
      "state": "a",
      "value": "No enforced delay on at least one sampled control surface (0s: 4-of-5 EmergencyMultisig executes DAO proposals with duration 0)"
     },
     {
-     "evidence": "taiko-dao-emergency-multisig-4-of-5-s34: Emergency Multisig: minApprovals 4 of 5 signers (docs: 6)",
-     "evidenceCaption": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5) — Ethereum block #26,453,551",
-     "evidenceRecordId": "taiko-dao-emergency-multisig-4-of-5-s34",
+     "evidence": "taiko-dao-council-4-of-5-live-docs-rpc-20261202: Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides",
+     "evidenceCaption": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides — Ethereum block #26,544,176",
+     "evidenceRecordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
@@ -26027,24 +26111,33 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "Council approval settings: emergency 4-of-5; standard proposals need 3 approvals (#26,453,551)",
-   "grade": "unresolved",
-   "gradeLabel": "UNRESOLVED",
+   "finding": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides (#26,544,176)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "Taiko Bridge",
-   "pinnedBlock": 26453551,
+   "pinnedBlock": 26544176,
    "probe": {
-    "block_hash": "0x51e9967ffd6a84012d0dad44204d523b8ac43928e69de2801d2e72dbf8767129",
-    "block_number": 26453551,
+    "block_hash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+    "block_number": 26544176,
     "call_args": [],
     "call_signature": "multisigSettings()",
     "chain": "ethereum",
     "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "taiko-dao-emergency-multisig-4-of-5-s34",
+    "extra_calls": [
+     {
+      "signature": "multisigSettings()",
+      "to": "0xD7dA1C25E915438720692bC55eb3a7170cA90321"
+     },
+     {
+      "signature": "addresslistLength()(uint256)",
+      "to": "0x0F95E6968EC1B28c794CF1aD99609431de5179c2"
+     }
+    ],
+    "id": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
     "repro_calldata": "0xe097b3ff",
     "rpc_env_var": "$ETH_RPC_URL",
     "selector_or_slot": "0xe097b3ff",
@@ -26054,12 +26147,13 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
-   "rosetteAria": "Taiko Bridge control-strength graphic: Upgradeability not determined; Timelock floor weak; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity not determined",
-   "scopeNote": "At Ethereum block 26,453,551, the emergency council route required 4 of 5 listed signers and the standard route required 3 approvals to enter the public veto stage; retained guide excerpts give 6 and 5 respectively, but the current guides could not be verified, so a current document breach is not established.",
-   "search": "taiko bridge taiko-bridge canonical bridge into a based contestable zk rollup (ethereum) taiko 0x0f95e6968ec1b28c794cf1ad99609431de5179c2 0x2affadeb2ef5e1f2a7f58964ee191f1e88317ecd 0x437e450452e8bc142bd5317199296ecb187c514b 0x5b0da2fb08754a5ddf32e28887d2f5437485f085 0x8510d389236d7213ee9b9c38caabc0ad24853c25 0x989e348275b659d36f8751ea1c10d146211650be 0x9cdf589c941ee81d75f34d3755671d614f7cf261 0xd7da1c25e915438720692bc55eb3a7170ca90321",
+   "records": 2,
+   "rosetteAria": "Taiko Bridge control-strength graphic: Upgradeability not determined; Timelock floor weak; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 26544176,
+   "rpcPinnedRecords": 1,
+   "search": "taiko bridge taiko-bridge canonical bridge into a based contestable zk rollup (ethereum) taiko 0x0f95e6968ec1b28c794cf1ad99609431de5179c2 0x2affadeb2ef5e1f2a7f58964ee191f1e88317ecd 0x437e450452e8bc142bd5317199296ecb187c514b 0x52af16664155608b845be18aa29620ebf6ea2d3a 0x584fe70fe82f728f0fe26488857d623f3b59e070 0x5b0da2fb08754a5ddf32e28887d2f5437485f085 0x8510d389236d7213ee9b9c38caabc0ad24853c25 0x989e348275b659d36f8751ea1c10d146211650be 0x9cdf589c941ee81d75f34d3755671d614f7cf261 0xd7da1c25e915438720692bc55eb3a7170ca90321",
    "slug": "taiko-bridge",
-   "summary_short": "Emergency council 4-of-5, standard route 3 approvals; current guides unverified",
+   "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
    "tvlUsd": 1743024,
    "url": "https://pacta.wtf/protocols/taiko-bridge/"
   },
@@ -26721,6 +26815,7 @@
    "url": "https://pacta.wtf/protocols/tokenworks/"
   },
   {
+   "attestedPinnedBlock": 26451608,
    "baskets": [
     "stable_rwa"
    ],
@@ -26728,43 +26823,44 @@
    "chains": [
     "ethereum"
    ],
-   "deltas": 1,
+   "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
-    "block": 26451608,
-    "blockHash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
+    "baseEasUid": null,
+    "block": 26544112,
+    "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
     "chain": "ethereum",
-    "documented": "Prior snapshot: 'It holds the Timelock Admin role on the core contracts' (docs.tori.finance/security/roles.md, captured 19 November 2026, naming 0xA952453E39F77108Ee37C1b92de593F1C59A6ef4). Tori Finance's roles page retrieved 21 November 2026 names 0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b (86,400 seconds), the controller Pacta observed; pending a fresh finalized-block chain read.",
-    "observed": "Tori trUSD 0xd0580192E98eA6CEB9c7b6191Ed2E27560911697 (Ethereum, EIP-1967 proxy, implementation 0xb1d133fE29255EB4Ac9B05d647d49cd7F05ff631): hasRole(TIMELOCK_ADMIN_ROLE 0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5, 0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b) = true and hasRole(TIMELOCK_ADMIN_ROLE, 0xA952453E39F77108Ee37C1b92de593F1C59A6ef4) = false at this pin; the reverse at Pacta's published pin #26,448,221 (record tori-finance-control-plane). 0xA952453E39F77108Ee37C1b92de593F1C59A6ef4 is the timelock the roles page named in its 19 November 2026 snapshot (the page retrieved 21 November 2026 names 0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b); 0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b is a second ToriTimelock (verified source; renounceRole disabled). Both have getMinDelay() = 86,400 s and the 3-of-5 Safe 0x0C6Bbfd2d5666d44bf28580eDEec0263692C8316 holds PROPOSER_ROLE on both: At the retained pin, trUSD used a different 24-hour controller from the 19 November documentation snapshot; the roles page retrieved 21 November now names that controller, pending a fresh chain read.",
-    "recordId": "tori-trusd-timelock-admin-undocumented-timelock-s32",
-    "sprint": 32,
-    "surface": "trUSD TIMELOCK_ADMIN_ROLE: current documentation names the same 24-hour controller (0xcd3c…667b) as the retained observation",
+    "documented": "'The timelock is [`0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b`](https://etherscan.io/address/0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b) and its minimum delay is 86,400 seconds. It holds the Timelock Admin role on the core contracts' (docs.tori.finance/security/roles.md, read on 2 December 2026).",
+    "observed": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): Tori trUSD proxy 0xd0580192E98eA6CEB9c7b6191Ed2E27560911697 (EIP-1967 implementation 0xb1d133fE29255EB4Ac9B05d647d49cd7F05ff631, 11,274 bytes; EIP-1967 admin slot zero) returns hasRole(TIMELOCK_ADMIN_ROLE, 0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b) = true and hasRole(TIMELOCK_ADMIN_ROLE, 0xA952453E39F77108Ee37C1b92de593F1C59A6ef4) = false; ToriTimelock 0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b enforces getMinDelay() = 86,400 s (24 hours) with 3-of-5 Gnosis Safe 0x0C6Bbfd2d5666d44bf28580eDEec0263692C8316 holding PROPOSER_ROLE, completing the pending fresh chain read.",
+    "provenance": "rpc_pinned",
+    "recordId": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
+    "sprint": null,
+    "surface": "Tori trUSD TIMELOCK_ADMIN_ROLE matches the 24-hour ToriTimelock 0xcd3c66e7... named on the updated roles page",
     "target": "0xd0580192E98eA6CEB9c7b6191Ed2E27560911697"
    },
    "factors": [
     {
-     "evidence": "tori-trusd-timelock-admin-undocumented-timelock-s32: Tori trUSD 0xd0580192E98eA6CEB9c7b6191Ed2E27560911697 (Ethereum, EIP-1967 proxy, implementation 0xb1d133fE29255EB4Ac9B05d647d49cd7F05ff631) …",
-     "evidenceCaption": "trUSD TIMELOCK_ADMIN_ROLE: current documentation names the same 24-hour controller (0xcd3c…667b) as the retained observation — Ethereum block #26,451,608",
-     "evidenceRecordId": "tori-trusd-timelock-admin-undocumented-timelock-s32",
+     "evidence": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202: … Tori trUSD proxy 0xd0580192E98eA6CEB9c7b6191Ed2E27560911697 (EIP-1967 implementation 0xb1d133fE29255EB4Ac9B05d647d49cd7F05ff631, 11,274 bytes; EIP-1967 admin slot zero) returns hasRole(TIMELOCK_ADMIN_ROLE, 0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b) = true …",
+     "evidenceCaption": "Tori trUSD TIMELOCK_ADMIN_ROLE matches the 24-hour ToriTimelock 0xcd3c66e7... named on the updated roles page — Ethereum block #26,544,112",
+     "evidenceRecordId": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
      "key": "upgrade",
      "label": "Upgradeability",
      "state": "n",
      "value": "Upgradeable (trUSD EIP-1967 proxy; TIMELOCK_ADMIN_ROLE held by 1d ToriTimelock, while the proxy upgrade gate is not specified in this record)"
     },
     {
-     "evidence": "tori-trusd-timelock-admin-undocumented-timelock-s32: observed_delay_seconds = 86400",
-     "evidenceCaption": "trUSD timelock administration — Ethereum block #26,451,608",
-     "evidenceRecordId": "tori-trusd-timelock-admin-undocumented-timelock-s32",
+     "evidence": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202: observed_delay_seconds = 86400",
+     "evidenceCaption": "Tori trUSD TIMELOCK_ADMIN_ROLE matches the 24-hour ToriTimelock 0xcd3c66e7... named on the updated roles page — Ethereum block #26,544,112",
+     "evidenceRecordId": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
      "key": "timelock",
      "label": "Timelock floor",
      "state": "b",
      "value": "1d minimum enforced delay on sampled timelocked surfaces"
     },
     {
-     "evidence": "tori-trusd-timelock-admin-undocumented-timelock-s32: … have getMinDelay() = 86,400 s and the 3-of-5 Safe 0x0C6Bbfd2d5666d44bf28580eDEec0263692C8316 …",
-     "evidenceCaption": "trUSD timelock administration — Ethereum block #26,451,608",
-     "evidenceRecordId": "tori-trusd-timelock-admin-undocumented-timelock-s32",
+     "evidence": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202: … getMinDelay() = 86,400 s (24 hours) with 3-of-5 Gnosis Safe 0x0C6Bbfd2d5666d44bf28580eDEec0263692C8316 …",
+     "evidenceCaption": "Tori trUSD TIMELOCK_ADMIN_ROLE matches the 24-hour ToriTimelock 0xcd3c66e7... named on the updated roles page — Ethereum block #26,544,112",
+     "evidenceRecordId": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
@@ -26781,18 +26877,18 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "value": "Documentation updated to name the retained observation; a fresh finalized-block chain read is pending"
+     "state": "g",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "finding": "Retrieved roles page names the retained trUSD controller; fresh chain read pending (#26,451,608)",
-   "grade": "docs_updated",
-   "gradeLabel": "DOCS UPDATED",
+   "finding": "Tori trUSD TIMELOCK_ADMIN_ROLE matches the 24-hour ToriTimelock 0xcd3c66e7... named on the updated roles page",
+   "grade": "aligned",
+   "gradeLabel": "ALIGNED",
    "name": "Tori Finance",
-   "pinnedBlock": 26451608,
+   "pinnedBlock": 26544112,
    "probe": {
-    "block_hash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
-    "block_number": 26451608,
+    "block_hash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+    "block_number": 26544112,
     "call_args": [
      "0x5f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5",
      "0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b"
@@ -26800,8 +26896,13 @@
     "call_signature": "hasRole(bytes32,address)",
     "chain": "ethereum",
     "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "tori-trusd-timelock-admin-undocumented-timelock-s32",
+    "extra_calls": [
+     {
+      "signature": "getMinDelay()(uint256)",
+      "to": "0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b"
+     }
+    ],
+    "id": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
     "repro_calldata": "0x91d148545f58e3a2316349923ce3780f8d587db2d72378aed66a8261c916544fa6846ca5000000000000000000000000cd3c66e73abf927eaaf1238aeb5f251b4f2f667b",
     "rpc_env_var": "$ETH_RPC_URL",
     "selector_or_slot": "0x91d14854",
@@ -26811,12 +26912,13 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
-   "rosetteAria": "Tori Finance control-strength graphic: Upgradeability not determined; Timelock floor moderate; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity not determined",
-   "scopeNote": "The roles page retrieved on 21 November 2026 names the same 24-hour controller recorded for trUSD at Ethereum block 26,451,608, updating the different controller named in the 19 November snapshot; a fresh chain read is still pending.",
+   "records": 2,
+   "rosetteAria": "Tori Finance control-strength graphic: Upgradeability not determined; Timelock floor moderate; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
+   "rpcPinnedBlock": 26544112,
+   "rpcPinnedRecords": 1,
    "search": "tori finance tori-finance delta-neutral synthetic dollar (staked strusd) (ethereum) trusd 0x0c6bbfd2d5666d44bf28580edeec0263692c8316 0xa952453e39f77108ee37c1b92de593f1c59a6ef4 0xb1d133fe29255eb4ac9b05d647d49cd7f05ff631 0xcd3c66e73abf927eaaf1238aeb5f251b4f2f667b 0xd0580192e98ea6ceb9c7b6191ed2e27560911697",
    "slug": "tori-finance",
-   "summary_short": "Retrieved roles page names the retained trUSD controller; chain re-read pending",
+   "summary_short": "trUSD uses the 24-hour ToriTimelock named on Tori's updated roles page",
    "tvlUsd": 77288073,
    "url": "https://pacta.wtf/protocols/tori-finance/"
   },
@@ -27207,6 +27309,7 @@
    "url": "https://pacta.wtf/protocols/ultrayield-vaults/"
   },
   {
+   "attestedPinnedBlock": 58956515,
    "baskets": [
     "base"
    ],
@@ -27217,16 +27320,17 @@
    "deltas": 0,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x5c12867816bee7d00c13412cf7ec67c00b7d42f3020643ab2a2ca577a28de424",
-    "block": 58956515,
-    "blockHash": "0x82af637fd7a689f4ea41c0ecd1a84a407ea93f2622b8e9c06184327d957129d0",
+    "baseEasUid": null,
+    "block": 65219528,
+    "blockHash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
     "chain": "base",
-    "documented": "'The protocol owner is a timelock with a two-day public delay.' (umia.finance/llms-full.txt)",
-    "observed": "Umia timelock 0xD0193fFAF565B6E530C1a6bbBb2FB13243f29177 (Base): getMinDelay() = 172800s (2 d).",
-    "recordId": "umia-timelock-delay-s27",
-    "sprint": 27,
-    "surface": "Umia timelock: 2-day minimum delay, as documented",
-    "target": "0xD0193fFAF565B6E530C1a6bbBb2FB13243f29177"
+    "documented": "umia.finance/llms-full.txt (read on 2 December 2026): updated in lockstep to list UmiaMarketCore implementation 0xA9cf1380967Fb3cBDf68F81938D32670332Ce2C0 alongside the 48-hour TimelockController 0xD0193fFAF565B6E530C1a6bbBb2FB13243f29177.",
+    "observed": "Read on 2 December 2026 at finalized Base block 65,219,528 (two RPC providers, identical responses): UmiaMarketCore proxy 0x55975E430Cc54C63dff03B1E6d27Be574Ce229F6 holds EIP-1967 implementation = 0xA9cf1380967Fb3cBDf68F81938D32670332Ce2C0 (upgraded from 0xBc35cB6cCc4BE46AA491960EBf5281cD5310c653 at Base block 61,262,105 on 23 November 2026, tx 0xb4662fe272c8cb0328f962411ed2dbf57812fde5bac970985e1b5a1371e10ecd, executing queued 48-hour TimelockController 0xD0193fFAF565B6E530C1a6bbBb2FB13243f29177 batch 0x3d35, getMinDelay() = 172,800 s).",
+    "provenance": "rpc_pinned",
+    "recordId": "umia-market-core-v120-impl-rotated-rpc-20261202",
+    "sprint": null,
+    "surface": "UmiaMarketCore Base UUPS proxy upgraded via 48-hour timelock to v1.2.0 implementation 0xA9cf1380..., co-updated in umia.finance/llms-full.txt",
+    "target": "0x55975E430Cc54C63dff03B1E6d27Be574Ce229F6"
    },
    "factors": [
     {
@@ -27271,7 +27375,7 @@
    "grade": "aligned",
    "gradeLabel": "ALIGNED",
    "name": "Umia",
-   "pinnedBlock": 58956515,
+   "pinnedBlock": 65219528,
    "probe": {
     "block_hash": "0x82af637fd7a689f4ea41c0ecd1a84a407ea93f2622b8e9c06184327d957129d0",
     "block_number": 58956515,
@@ -27290,9 +27394,11 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 2,
+   "records": 3,
    "rosetteAria": "Umia control-strength graphic: Upgradeability not determined; Timelock floor strong; Signer quorum not determined; Emergency / freeze scope not determined; Docs-vs-chain parity strong",
-   "search": "umia umia onchain venture funding and governance platform for token launches (base) umia 0x55975e430cc54c63dff03b1e6d27be574ce229f6 0xbc35cb6ccc4be46aa491960ebf5281cd5310c653 0xd0193ffaf565b6e530c1a6bbbb2fb13243f29177",
+   "rpcPinnedBlock": 65219528,
+   "rpcPinnedRecords": 1,
+   "search": "umia umia onchain venture funding and governance platform for token launches (base) umia 0x55975e430cc54c63dff03b1e6d27be574ce229f6 0xa9cf1380967fb3cbdf68f81938d32670332ce2c0 0xbc35cb6ccc4be46aa491960ebf5281cd5310c653 0xd0193ffaf565b6e530c1a6bbbb2fb13243f29177",
    "slug": "umia",
    "summary_short": "Umia changes wait a 2-day timelock, as documented",
    "tvlUsd": 2134233,
@@ -28506,6 +28612,7 @@
    "url": "https://pacta.wtf/protocols/wan-bridge/"
   },
   {
+   "attestedPinnedBlock": 26441165,
    "baskets": [
     "lending_vaults"
    ],
@@ -28513,36 +28620,40 @@
    "chains": [
     "ethereum"
    ],
+   "deltaSubcategory": "clear_weaker",
    "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
-    "block": 26441165,
-    "blockHash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
+    "baseEasUid": null,
+    "block": 26544208,
+    "blockHash": "0x76a7dc151104c3ca04835d29142fe14a42e4e2c8c3ddad148ee05d9feb87d25a",
     "chain": "ethereum",
-    "documented": "'Your deposited funds will be sent to and stored in an escrow secured by **an immutable smart contract,**' (docs.whales.market/llms-full.txt)",
-    "observed": "Whales Market TransparentUpgradeableProxy 0x1eCdB32e59e948C010a189a0798C674a2d0c6603 (Ethereum): EIP-1967 implementation slot = 0x623620b3Eff4e1A30e9f1154f88198Ab26952EeB, admin slot = 0xeB5E772919661F455619A4cABd9B2b64715505E6; upgradeable (EIP-1967 implementation + admin slot (transparent proxy)).",
-    "recordId": "whales-market-upgradeability-s28",
-    "sprint": 28,
-    "surface": "Sampled Whales Market proxy is upgradeable; coverage by the pre-market escrow immutability promise is unverified",
+    "documented": "'Your deposited funds will be sent to and stored in an escrow secured by **an immutable smart contract,**' and '* **Ethereum**: `0x1eCdB32e59e948C010a189a0798C674a2d0c6603` These deployed contracts handle all pre-market activities (such as buy/sell orders, settlements, and collateral locking)' (docs.whales.market/llms-full.txt, HTTP 200 on 4 December 2026).",
+    "observed": "Read at finalized Ethereum block 26,544,208 (two independent archive RPC providers, identical responses): Official Ethereum Pre-Market contract 0x1eCdB32e59e948C010a189a0798C674a2d0c6603 is a TransparentUpgradeableProxy with EIP-1967 implementation = 0x623620b3Eff4e1A30e9f1154f88198Ab26952EeB and admin = ProxyAdmin 0xeB5E772919661F455619A4cABd9B2b64715505E6 (owner() = 0x914B776bf3C8915FD47Fd31B960F5F3990AA35B3, 23-byte EIP-7702 delegation code; no timelock delay independently proved).",
+    "provenance": "rpc_pinned",
+    "recordId": "whales-market-premarket-proxy-live-docs-rpc-20261202",
+    "sprint": null,
+    "surface": "Official Ethereum Pre-Market contract 0x1eCdB32e... is an upgradeable TransparentUpgradeableProxy versus immutable escrow claim in live docs",
     "target": "0x1eCdB32e59e948C010a189a0798C674a2d0c6603"
    },
    "factors": [
     {
-     "evidence": "whales-market-upgradeability-s28: Whales Market TransparentUpgradeableProxy 0x1eCdB32e59e948C010a189a0798C674a2d0c6603 (Ethereum): EIP-1967 implementation slot = …",
-     "evidenceCaption": "Sampled Whales Market proxy is upgradeable; coverage by the pre-market escrow immutability promise is unverified — Ethereum block #26,441,165",
-     "evidenceRecordId": "whales-market-upgradeability-s28",
+     "evidence": "whales-market-premarket-proxy-live-docs-rpc-20261202: Read at finalized Ethereum block 26,544,208 (two independent archive RPC providers, identical responses): Official Ethereum Pre-Market contract …",
+     "evidenceCaption": "Official Ethereum Pre-Market contract 0x1eCdB32e... is an upgradeable TransparentUpgradeableProxy versus immutable escrow claim in live docs — Ethereum block #26,544,208",
+     "evidenceRecordId": "whales-market-premarket-proxy-live-docs-rpc-20261202",
      "key": "upgrade",
      "label": "Upgradeability",
-     "state": "n",
-     "value": "Upgradeable; the delay gating the upgrade path is not in the published records"
+     "state": "a",
+     "value": "Upgradeable with no enforced delay: no timelock in front of upgrades"
     },
     {
-     "evidence": null,
+     "evidence": "whales-market-premarket-proxy-live-docs-rpc-20261202: Read at finalized Ethereum block 26,544,208 (two independent archive RPC providers, identical responses): Official Ethereum Pre-Market contract …",
+     "evidenceCaption": "Official Ethereum Pre-Market contract 0x1eCdB32e... is an upgradeable TransparentUpgradeableProxy versus immutable escrow claim in live docs — Ethereum block #26,544,208",
+     "evidenceRecordId": "whales-market-premarket-proxy-live-docs-rpc-20261202",
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "evidence": null,
@@ -28562,39 +28673,45 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "Sampled Whales Market proxy is upgradeable; coverage by the pre-market escrow immutability promise is unverified (#26,441,165)",
-   "grade": "unresolved",
-   "gradeLabel": "UNRESOLVED",
+   "finding": "Official Ethereum Pre-Market contract 0x1eCdB32e... is an upgradeable TransparentUpgradeableProxy versus immutable escrow claim in live docs (#26,544,208)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "Whales Market",
-   "pinnedBlock": 26441165,
+   "pinnedBlock": 26544208,
    "probe": {
-    "block_hash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
-    "block_number": 26441165,
+    "block_hash": "0x76a7dc151104c3ca04835d29142fe14a42e4e2c8c3ddad148ee05d9feb87d25a",
+    "block_number": 26544208,
     "call_args": [],
     "call_signature": null,
     "chain": "ethereum",
     "check_type": "eth_getStorageAt",
-    "extra_calls": [],
-    "id": "whales-market-upgradeability-s28",
+    "extra_calls": [
+     {
+      "signature": "owner()(address)",
+      "to": "0xeB5E772919661F455619A4cABd9B2b64715505E6"
+     }
+    ],
+    "id": "whales-market-premarket-proxy-live-docs-rpc-20261202",
     "repro_calldata": null,
     "rpc_env_var": "$ETH_RPC_URL",
     "selector_or_slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
     "target_contract": "0x1eCdB32e59e948C010a189a0798C674a2d0c6603",
-    "target_label": "Whales Market TransparentUpgradeableProxy"
+    "target_label": "Whales Market Official Pre-Market Proxy (Ethereum)"
    },
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
-   "rosetteAria": "Whales Market control-strength graphic: Upgradeability not determined; Timelock floor not determined; Signer quorum not determined; Emergency / freeze scope not determined; Docs-vs-chain parity not determined",
-   "scopeNote": "Whales Market's pre-market buy guide states that deposited funds are stored in an escrow secured by an immutable smart contract, while Pacta recorded TransparentUpgradeableProxy slots on 0x1eCdB32e59e948C010a189a0798C674a2d0c6603 at Ethereum block 26,441,165; whether that proxy is the contract covered by the pre-market sell-order escrow statement is unverified.",
-   "search": "whales market whales-market peer-to-peer escrow for pre-market token and points trades (ethereum) whales 0x1ecdb32e59e948c010a189a0798c674a2d0c6603 0x623620b3eff4e1a30e9f1154f88198ab26952eeb 0xeb5e772919661f455619a4cabd9b2b64715505e6",
+   "records": 2,
+   "rosetteAria": "Whales Market control-strength graphic: Upgradeability weak; Timelock floor weak; Signer quorum not determined; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 26544208,
+   "rpcPinnedRecords": 1,
+   "search": "whales market whales-market peer-to-peer escrow for pre-market token and points trades (ethereum) whales 0x1ecdb32e59e948c010a189a0798c674a2d0c6603 0x623620b3eff4e1a30e9f1154f88198ab26952eeb 0x914b776bf3c8915fd47fd31b960f5f3990aa35b3 0xeb5e772919661f455619a4cabd9b2b64715505e6",
    "slug": "whales-market",
-   "summary_short": "Sampled Whales Market proxy is upgradeable; escrow doc coverage is unverified",
+   "summary_short": "Docs state Pre-Market escrow is immutable; Official Ethereum contract is a proxy",
    "tvlUsd": 573788,
    "url": "https://pacta.wtf/protocols/whales-market/"
   },
@@ -29437,6 +29554,7 @@
    "url": "https://pacta.wtf/protocols/xsy/"
   },
   {
+   "attestedPinnedBlock": 26441165,
    "baskets": [
     "lending_vaults"
    ],
@@ -29444,18 +29562,20 @@
    "chains": [
     "ethereum"
    ],
+   "deltaSubcategory": "bookkeeping",
    "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
-    "block": 26441165,
-    "blockHash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
+    "baseEasUid": null,
+    "block": 26544112,
+    "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
     "chain": "ethereum",
-    "documented": "'| [0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6](https://etherscan.io/address/0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6) | Mariano Conti (nanexcool.com, prev. MakerDAO) |' (raw.githubusercontent.com/yearn/yearn-devdocs/master/docs/developers/security/multisig.md)",
-    "observed": "yChad Safe 0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52 (Ethereum): getThreshold() = 6 of getOwners() = 9 owners; 0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6 is not among getOwners().",
-    "recordId": "yearn-v3-ychad-safe-signers-s28",
-    "sprint": 28,
-    "surface": "yChad governance Safe: 6-of-9 threshold retained; signer 0x6F2A…eAD6 rotated to 0x3839…a7F7 41h before pin (docs not yet updated)",
+    "documented": "'| [0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6](https://etherscan.io/address/0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6) | Mariano Conti (nanexcool.com, prev. MakerDAO) |' (raw.githubusercontent.com/yearn/yearn-devdocs/master/docs/developers/security/multisig.md and docs.yearn.fi/developers/security/multisig/, read on 2 December 2026).",
+    "observed": "Read at finalized Ethereum block 26,544,112 (timestamp 1796234711, 2026-12-02T18:05:11Z; 1,239,168 seconds = 344.21 hours past block 26,441,165 timestamp 1794995543, 2026-11-18T09:52:23Z, well beyond the 72-hour recent-change window; two independent archive RPC providers, identical responses): yChad Gnosis Safe 0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52 retains getThreshold() = 6 of getOwners() = 9 owners, and 0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6 remains absent from getOwners().",
+    "provenance": "rpc_pinned",
+    "recordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+    "sprint": null,
+    "surface": "yChad Governance Gnosis Safe: 6-of-9 threshold retained >14 days after signer rotation while multisig.md still lists 0x6F2A8Ee9...",
     "target": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52"
    },
    "factors": [
@@ -29493,65 +29613,46 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "value": "Changed on chain within 48h of pin; re-checked after 72 hours before counting as a documentation gap"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "yChad signer roster changed; the Safe retains its 6-of-9 threshold (#26,441,165)",
-   "grade": "recent_change",
-   "gradeLabel": "CHANGED RECENTLY",
+   "finding": "yChad signer roster lags multisig.md; the Gnosis Safe retains its 6-of-9 threshold (#26,544,112)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "Yearn V3",
-   "pinnedBlock": 26441165,
+   "pinnedBlock": 26544112,
    "probe": {
-    "block_hash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
-    "block_number": 26441165,
+    "block_hash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+    "block_number": 26544112,
     "call_args": [],
     "call_signature": "getOwners()",
     "chain": "ethereum",
     "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "yearn-v3-ychad-safe-signers-s28",
+    "extra_calls": [
+     {
+      "signature": "getThreshold()(uint256)",
+      "to": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52"
+     }
+    ],
+    "id": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
     "repro_calldata": "0xa0e67e2b",
     "rpc_env_var": "$ETH_RPC_URL",
     "selector_or_slot": "0xa0e67e2b",
     "target_contract": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52",
-    "target_label": "yChad Governance Safe"
-   },
-   "recentChange": {
-    "chain": "ethereum",
-    "change": "yChad Safe signer rotation: 0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6 removed, 0x383965940c950008A4b67BfaA477fDf6AC91a7F7 added (6-of-9 threshold retained)",
-    "envelopeCount": 9,
-    "hoursBeforePin": 41.22,
-    "note": "Observed 41h after the on-chain signer rotation; the 72h window has elapsed, so the protocol is due for a fresh chain-and-documentation re-read. Expiry never reinstates Delta without that re-read.",
-    "observation": "the yChad Safe keeps its 6-of-9 threshold; one documented signer was rotated out 41 hours before this pin",
-    "observedBlock": 26441165,
-    "observedBlockHash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
-    "observedTimestampIso": "2026-11-18T09:52:23Z",
-    "operators": [
-     "tenderly",
-     "publicnode",
-     "drpc"
-    ],
-    "provenance": "Gemini supplied raw receipt and block-header captures from Tenderly, PublicNode and dRPC; Codex independently replayed them offline",
-    "rawEnvelopesSha256": "13933bfb57584f0200dc8ededbb842a27a123c5eebe31b7cb1ab72fc54150b6b",
-    "recheckDueIso": "2026-11-19T16:39:11Z",
-    "recheckStatus": "pending_fresh_read",
-    "recheckWindowHours": 72,
-    "rotationBlock": 26428839,
-    "rotationBlockHash": "0x0b41a58c8b5e91592af13ecbe846eb3caab8c17f45b4c7dbaa43799070de2a21",
-    "rotationTimestampIso": "2026-11-16T16:39:11Z",
-    "rotationTxHash": "0xf2ac69b26faa0ebcffcf6bdc8ea20263ca70331dc28336121a053b0d180b63ac"
+    "target_label": "Yearn yChad Governance Gnosis Safe"
    },
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 2,
-   "rosetteAria": "Yearn V3 control-strength graphic: Upgradeability not determined; Timelock floor strong; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity not determined",
-   "scopeNote": "At Ethereum block 26,441,165, yChad retained 6-of-9 while one documented signer had been replaced, whereas the separate V3 RoleManager observation at block 26,401,725 recorded a seven-day timelock; the 72-hour rotation window has elapsed and a fresh chain and documentation recheck remains pending.",
+   "records": 3,
+   "rosetteAria": "Yearn V3 control-strength graphic: Upgradeability not determined; Timelock floor strong; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 26544112,
+   "rpcPinnedRecords": 1,
+   "scopeNote": "At Ethereum block 26,544,112 (timestamp 1796234711, 2026-12-02T18:05:11Z; 1,239,168 seconds = 344.21 hours past block 26,441,165 timestamp 1794995543, beyond the 72-hour recent-change window), yChad Gnosis Safe 0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52 remains 6-of-9 and documented signer 0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6 remains absent.",
    "search": "yearn v3 yearn-v3 yield aggregation vaults yfi ymvog-usdc 0x16388463d60ffe0661cf7f1f31a7d658ac790ff7 0x6f2a8ee9452ba7d336b3fba03cac27f7818aead6 0x88ba032be87d5ef1fbe87336b7090767f367bf73 0xb3bd6b2e61753c311efbcf0111f75d29706d9a41 0xf9bddd4a9b3a45f980e11fdde96e16364ddbec49 0xfeb4acf3df3cdea7399794d0869ef76a6efaff52",
    "slug": "yearn-v3",
-   "subtitle": "Changed on chain 41h before pin (16 Nov 2026); 72h window elapsed — pending fresh chain and docs re-read",
-   "summary_short": "yChad signer roster changed; the Safe keeps its 6-of-9 threshold",
+   "summary_short": "Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago",
    "tvlUsd": 127439980,
    "url": "https://pacta.wtf/protocols/yearn-v3/"
   },
@@ -29834,6 +29935,7 @@
    "url": "https://pacta.wtf/protocols/yieldnest/"
   },
   {
+   "attestedPinnedBlock": 58315414,
    "baskets": [
     "base",
     "lending_vaults"
@@ -29842,18 +29944,20 @@
    "chains": [
     "base"
    ],
+   "deltaSubcategory": "clear_weaker",
    "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
-    "block": 58315414,
-    "blockHash": "0x5092b494a9f8555faecfaa0f49202536e0edcf26f2bdc6e25a563442258119cd",
+    "baseEasUid": null,
+    "block": 65225321,
+    "blockHash": "0xe2b32223c2ecb2d72b458cfde855b755ee4a8558ee46a8e025bcba21337bec58",
     "chain": "base",
-    "documented": "docs.yo.xyz (YO V2 Security Framework): 'Approval Registry: Onchain, timelocked caps on how much of each asset a vault may approve to each contract' and 'Every path a dollar can take is written into immutable adapters and timelocked registries'",
-    "observed": "YoApprovalRegistry 0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021: owner() = YO Admin Multisig 0x67b6F699F1c8040414032a3C2C88a54db144FCd2 (4-of-6 Safe, v1.4.1, no modules), not the YO Timelock 0x38cE5e45D0f5d03E83863bb19B3b1A272C186F48; pendingOwner() = 0; not a proxy (Sourcify exact match). It is the approvalRegistry() of yoETH 0x3A43AEC53490CB9Fa922847385D82fe25d0E9De7 and yoUSD 0x0000000f2eB9f69274678c76222B35eEc7588a65; the Pool, BridgeRoute, MorphoMarket, SwapPair and ERC4626Vault registries are also owned directly by the Admin Multisig.",
-    "recordId": "yo-protocol-approval-registry-owner-admin-safe-s22",
-    "sprint": 22,
-    "surface": "Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock",
+    "documented": "'**Approval Registry:** Onchain, timelocked caps on how much of each asset a vault may approve to each contract' and 'The Approval Registry fixes, onchain and behind the timelock, the maximum of each asset a given vault can approve to a given contract' (docs.yo.xyz/llms-full.txt, HTTP 200 on 2 December 2026; lists YoApprovalRegistry 0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021).",
+    "observed": "Read on 2 December 2026 at finalized Base block 65,225,321 (two RPC providers, identical responses): YoApprovalRegistry 0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021 owner() = YO Admin Gnosis Safe 0x67b6F699F1c8040414032a3C2C88a54db144FCd2 (4-of-6, 0-second execution), not the 48-hour YO Timelock 0x38cE5e45D0f5d03E83863bb19B3b1A272C186F48 (getMinDelay() = 172,800 s).",
+    "provenance": "rpc_pinned",
+    "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+    "sprint": null,
+    "surface": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework",
     "target": "0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021"
    },
    "factors": [
@@ -29867,18 +29971,18 @@
      "value": "Upgradeable behind a ≥48h delay (2d)"
     },
     {
-     "evidence": "yo-protocol-approval-registry-owner-admin-safe-s22: observed_delay_seconds = 0",
-     "evidenceCaption": "Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock — Base block #58,315,414",
-     "evidenceRecordId": "yo-protocol-approval-registry-owner-admin-safe-s22",
+     "evidence": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202: observed_delay_seconds = 0",
+     "evidenceCaption": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework — Base block #65,225,321",
+     "evidenceRecordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
      "key": "timelock",
      "label": "Timelock floor",
      "state": "a",
      "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
-     "evidence": "yo-protocol-approval-registry-owner-admin-safe-s22: … 0x67b6F699F1c8040414032a3C2C88a54db144FCd2 (4-of-6 Safe, v1.4.1, no modules), not the …",
-     "evidenceCaption": "Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock — Base block #58,315,414",
-     "evidenceRecordId": "yo-protocol-approval-registry-owner-admin-safe-s22",
+     "evidence": "yo-protocol-timelock-48h-admin-multisig-s22: … 0x67b6F699F1c8040414032a3C2C88a54db144FCd2 (4-of-6) holds PROPOSER_ROLE, EXECUTOR_ROLE …",
+     "evidenceCaption": "Upgrade timelock: 48 hours, scheduled by the 4-of-6 Admin Multisig — Base block #58,315,414",
+     "evidenceRecordId": "yo-protocol-timelock-48h-admin-multisig-s22",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
@@ -29895,24 +29999,33 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "Approval Registry is owned directly by the Admin Safe; sampled vault upgrades retain 48 hours (#58,315,414)",
-   "grade": "unresolved",
-   "gradeLabel": "UNRESOLVED",
+   "finding": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework (#65,225,321)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "YO Protocol",
-   "pinnedBlock": 58315414,
+   "pinnedBlock": 65225321,
    "probe": {
-    "block_hash": "0x5092b494a9f8555faecfaa0f49202536e0edcf26f2bdc6e25a563442258119cd",
-    "block_number": 58315414,
+    "block_hash": "0xe2b32223c2ecb2d72b458cfde855b755ee4a8558ee46a8e025bcba21337bec58",
+    "block_number": 65225321,
     "call_args": [],
     "call_signature": "owner()",
     "chain": "base",
     "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "yo-protocol-approval-registry-owner-admin-safe-s22",
+    "extra_calls": [
+     {
+      "signature": "getThreshold()(uint256)",
+      "to": "0x67b6F699F1c8040414032a3C2C88a54db144FCd2"
+     },
+     {
+      "signature": "getMinDelay()(uint256)",
+      "to": "0x38cE5e45D0f5d03E83863bb19B3b1A272C186F48"
+     }
+    ],
+    "id": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
     "repro_calldata": "0x8da5cb5b",
     "rpc_env_var": "$BASE_RPC_URL",
     "selector_or_slot": "0x8da5cb5b",
@@ -29922,12 +30035,13 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 3,
-   "rosetteAria": "YO Protocol control-strength graphic: Upgradeability strong; Timelock floor weak; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity not determined",
-   "scopeNote": "At Base block 58,315,414, the Approval Registry was owned directly by the 4-of-6 Admin Safe while yoETH and yoUSD upgrades passed through a 48-hour timelock; the retained V2 Security Framework quote describes timelocked registries, but its current wording could not be verified, so a current document breach is not established.",
+   "records": 4,
+   "rosetteAria": "YO Protocol control-strength graphic: Upgradeability strong; Timelock floor weak; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 65225321,
+   "rpcPinnedRecords": 1,
    "search": "yo protocol yo-protocol cross-chain yield optimizer vaults yoeth yousd yo 0x0000000f2eb9f69274678c76222b35eec7588a65 0x12e81209d180ff0b3fbfbfe8fa9ffdb5990e1073 0x38ce5e45d0f5d03e83863bb19b3b1a272c186f48 0x3a43aec53490cb9fa922847385d82fe25d0e9de7 0x67b6f699f1c8040414032a3c2c88a54db144fcd2 0xb4b3f5c964a360bbd7201f72a55d0c48b8ad7021 0xc84a6e01bff58996540f1abc22355a9dfe0d78dc 0xd460cf1f5d764acad1c3276c549ee5f1bb671473",
    "slug": "yo-protocol",
-   "summary_short": "Approval Registry owned by the Admin Safe; sampled vault upgrades keep 48 hours",
+   "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
    "tvlUsd": 26934456,
    "url": "https://pacta.wtf/protocols/yo-protocol/"
   },
@@ -30494,6 +30608,6 @@
   }
  ],
  "recentChangeRule": "Any finding observed within 48 hours of an on-chain change carries Changed recently (changed on chain recently; documents not yet updated) and is re-checked after 72 hours before it counts as a Delta. When the 72-hour window elapses, the protocol is due for a fresh chain-and-documentation re-read; expiry never reinstates Delta without that re-read.",
- "reviewedFindingsSentence": "Of 62 reviewed findings, 48 are Deltas (18 weaker protections, 17 other differences and 13 bookkeeping changes), 1 is Changed recently, 1 is Docs updated and 12 are Unresolved; these statuses use retained chain observations.",
+ "reviewedFindingsSentence": "Of 63 reviewed findings, 57 are Deltas (22 weaker protections, 21 other differences and 14 bookkeeping changes) and 6 are Unresolved; these statuses use retained chain observations.",
  "schema": "pacta.scorecards.v1"
 }

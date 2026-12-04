@@ -234,8 +234,9 @@ class Lists(unittest.TestCase):
             self.assertEqual(cells(slug), ["chain stricter than documented"], slug)
         self.assertEqual((cards["3jane-lending"]["grade"], cells("3jane-lending")), ("aligned", ["agree"]))
         self.assertTrue(all(F[s]["docs"]["kind"] == "agree" for s, c in cards.items() if c["grade"] == "aligned"))
+        # 4 Dec 2026 (DEC04A): yearn-v3 is a Delta on its re-read of 2 December 2026 (it was Changed recently: "not determined")
         for slug, grade, cell in (("inverse-finance-firm", "delta", "differ"), ("stake-dao", "delta", "differ"),
-                                  ("yearn-v3", "recent_change", "not determined")):
+                                  ("yearn-v3", "delta", "differ")):
             self.assertTrue(any(e.get("classification") == "protective_delta" for e in sp[slug]["entries"]), slug)
             self.assertEqual((cards[slug]["grade"], cells(slug)), (grade, [cell]), slug)
         # /docs-vs-chain/: the 7 are counted apart from "agree", and the parts add up to the protocols compared

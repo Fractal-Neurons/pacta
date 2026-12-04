@@ -10,13 +10,13 @@
  "chains": [
   "base"
  ],
- "pinnedBlock": 58956515,
- "blockHash": "0x82af637fd7a689f4ea41c0ecd1a84a407ea93f2622b8e9c06184327d957129d0",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-18",
- "readTimeUtc": "2026-11-18T06:01:18Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "umia-upgradeability-s27",
+ "pinnedBlock": 65219528,
+ "blockHash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "umia-market-core-v120-impl-rotated-rpc-20261202",
  "finding": "Umia timelock: 2-day minimum delay, as documented",
  "differences": [],
  "contracts": [
@@ -32,11 +32,11 @@
   }
  ],
  "counts": {
-  "records": 2,
-  "currentRecords": 2,
+  "records": 3,
+  "currentRecords": 3,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 2,
-  "rpcPinnedRecords": 0,
+  "rpcPinnedRecords": 1,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -77,6 +77,23 @@
    "page": "https://pacta.wtf/protocols/umia/#umia-upgradeability-s27",
    "sprint": 27,
    "baseEasUid": "0x5c12867816bee7d00c13412cf7ec67c00b7d42f3020643ab2a2ca577a28de424"
+  },
+  {
+   "recordId": "umia-market-core-v120-impl-rotated-rpc-20261202",
+   "surface": "UmiaMarketCore Base UUPS proxy upgraded via 48-hour timelock to v1.2.0 implementation 0xA9cf1380..., co-updated in umia.finance/llms-full.txt",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "base",
+   "pinnedBlock": 65219528,
+   "blockHash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x55975E430Cc54C63dff03B1E6d27Be574Ce229F6",
+   "targetLabel": "UmiaMarketCore ERC1967Proxy (Base)",
+   "page": "https://pacta.wtf/protocols/umia/#umia-market-core-v120-impl-rotated-rpc-20261202"
   }
  ],
  "sources": {

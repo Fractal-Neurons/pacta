@@ -119,8 +119,11 @@ class BuiltCatalog(unittest.TestCase):
         with_ev = sorted(s for s, p in self.wt["protocols"].items() if "gapEvidence" in p)
         rpc_lead = sorted(s for s, p in self.wt["protocols"].items()
                           if (((p.get("whatDiffers") or {}).get("changed") or [{}])[0].get("recordId")) in self.rec)
-        self.assertEqual(with_ev, ["polygon-bridge", "zama"])
-        self.assertEqual(rpc_lead, ["polygon-bridge", "zama"])
+        # 4 Dec 2026 (DEC04A): the nine Deltas and ether.fi's Protective whose card leads with an RPC-pinned record of 4 December 2026
+        lead = ["ether-fi-core-eeth-weeth", "euler-v2-evk", "hakka-finance", "infinifi", "ipor-fusion", "polygon-bridge", "taiko-bridge",
+                "whales-market", "yearn-v3", "yo-protocol", "zama"]
+        self.assertEqual(with_ev, lead)
+        self.assertEqual(rpc_lead, lead)
         flagged = sorted(c["recordId"] for p in self.wt["protocols"].values() for k in ("changed", "matched", "uncompared")
                          for c in (p.get("whatDiffers") or {}).get(k) or [] if c.get("provenance") == "rpc_pinned")
         self.assertEqual(flagged, sorted(r for r in self.rec if any(r == c.get("recordId") for p in self.wt["protocols"].values()
@@ -154,8 +157,14 @@ class BuiltCatalog(unittest.TestCase):
         for x in poly:
             self.assertEqual(x["grade"], "DELTA")
             self.assertEqual(x["gapEvidence"], self.wt["protocols"]["polygon-bridge"]["gapEvidence"])
-        self.assertEqual(sorted({x["slug"] for ch in ("ethereum", "base") for x in self.cat[ch] if "gapEvidence" in x}), ["polygon-bridge", "zama"])
-        self.assertEqual(sum("gapEvidence" in x for ch in ("ethereum", "base") for x in self.cat[ch]), 5)
+        # 4 Dec 2026 (DEC04A): + the rows of the ten protocols whose wallet gap now leads with a record of 4 December 2026 (46 rows)
+        ev_slugs = sorted(s for s, p in self.wt["protocols"].items() if "gapEvidence" in p)
+        self.assertEqual(sorted({x["slug"] for ch in ("ethereum", "base") for x in self.cat[ch] if "gapEvidence" in x}), ev_slugs)
+        self.assertEqual(sum("gapEvidence" in x for ch in ("ethereum", "base") for x in self.cat[ch]), 51)
+        for ch in ("ethereum", "base"):
+            for x in self.cat[ch]:
+                if x["slug"] in ev_slugs:
+                    self.assertEqual(x.get("gapEvidence"), self.wt["protocols"][x["slug"]]["gapEvidence"], x["address"])
 
 
 class RequestEvidenceWrap(unittest.TestCase):

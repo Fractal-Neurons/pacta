@@ -4,21 +4,38 @@
  "protocol": "Yearn V3",
  "slug": "yearn-v3",
  "page": "https://pacta.wtf/protocols/yearn-v3/",
- "status": "Changed recently",
- "statusKey": "recent_change",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26441165,
- "blockHash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-18",
- "readTimeUtc": "2026-11-18T09:52:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "yearn-v3-ychad-safe-signers-s28",
- "finding": "yChad signer roster changed; the Safe retains its 6-of-9 threshold (#26,441,165)",
- "differences": [],
+ "pinnedBlock": 26544112,
+ "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+ "finding": "yChad signer roster lags multisig.md; the Gnosis Safe retains its 6-of-9 threshold (#26,544,112)",
+ "differences": [
+  {
+   "parameter": "yChad Governance Gnosis Safe: 6-of-9 threshold retained >14 days after signer rotation while multisig.md still lists 0x6F2A8Ee9...",
+   "onChain": "Read at finalized Ethereum block 26,544,112 (timestamp 1796234711, 2026-12-02T18:05:11Z; 1,239,168 seconds = 344.21 hours past block 26,441,165 timestamp 1794995543, 2026-11-18T09:52:23Z, well beyond the 72-hour recent-…",
+   "documented": "'| [0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6](https://etherscan.io/address/0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6) | Mariano Conti (nanexcool.com, prev. MakerDAO) |' (raw.githubusercontent.com/yearn/yearn-devdocs/…",
+   "recordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": false
+  },
+  {
+   "parameter": "Sampled RoleManager.governance() Timelock Wiring",
+   "onChain": "7 d",
+   "documented": "0 s (no delay)",
+   "recordId": "yearn-v3-role-manager-timelock",
+   "classification": "protective_delta",
+   "structured": true
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
@@ -32,12 +49,12 @@
   }
  ],
  "counts": {
-  "records": 2,
+  "records": 3,
   "currentRecords": 2,
-  "supersededRecords": 0,
+  "supersededRecords": 1,
   "baseEasAttestedRecords": 2,
-  "rpcPinnedRecords": 0,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
@@ -62,9 +79,9 @@
   {
    "recordId": "yearn-v3-ychad-safe-signers-s28",
    "surface": "yChad governance Safe: 6-of-9 threshold retained; signer 0x6F2A…eAD6 rotated to 0x3839…a7F7 41h before pin (docs not yet updated)",
-   "status": "Changed recently",
+   "status": "Superseded",
    "classification": "parameter_delta",
-   "current": true,
+   "current": false,
    "readMethod": "Base-EAS-attested",
    "chain": "ethereum",
    "pinnedBlock": 26441165,
@@ -76,7 +93,35 @@
    "targetLabel": "yChad Governance Safe",
    "page": "https://pacta.wtf/protocols/yearn-v3/#yearn-v3-ychad-safe-signers-s28",
    "sprint": 28,
-   "baseEasUid": "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768"
+   "baseEasUid": "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
+   "supersededBy": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": null,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "The re-read of 2 December 2026 at Ethereum block 26,544,112 reads this record's surface again against the documentation published that day and holds the current reading: Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago."
+   }
+  },
+  {
+   "recordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+   "surface": "yChad Governance Gnosis Safe: 6-of-9 threshold retained >14 days after signer rotation while multisig.md still lists 0x6F2A8Ee9...",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52",
+   "targetLabel": "Yearn yChad Governance Gnosis Safe",
+   "page": "https://pacta.wtf/protocols/yearn-v3/#yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+   "supersedes": "yearn-v3-ychad-safe-signers-s28"
   }
  ],
  "sources": {

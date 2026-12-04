@@ -1,0 +1,119 @@
+{
+ "schema": "pacta.staged.block_reads.v1",
+ "description": "eth_getBlockByNumber(<block>, false) as two independent RPC providers answered it, for every block a record of tools/staged/rpc-attested-records-20261204.json pins: cut from two-provider RPC captures (one per chain, generated_at_utc 2026-12-04T07:17:00Z); each block's hash and timestamp are identical on both providers.",
+ "inputs_sha256": {
+  "rpc_captures_ethereum": "b0af9770f1a9653e23fcb316620feb46d68d6cf917d04ce94b13ed7f41437928",
+  "rpc_captures_base": "bc093402f42bbbc95a7a2b5fdd9e38ca21e4062fa94964b6e486562304bb65cd",
+  "reviewed_source": "22fc4a7b6561fa2295b4d6e9f971513538b40852d0187b340e65fc6f84fed3c1"
+ },
+ "blocks": [
+  {
+   "chain": "ethereum",
+   "block_number": 26544112,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "number": "0x19507f0",
+     "hash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+     "timestamp": "0x6b105dd7"
+    },
+    {
+     "url": "https://eth-pokt.nodies.app",
+     "number": "0x19507f0",
+     "hash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+     "timestamp": "0x6b105dd7"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "block_number": 26544176,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "number": "0x1950830",
+     "hash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+     "timestamp": "0x6b1060d7"
+    },
+    {
+     "url": "https://eth-pokt.nodies.app",
+     "number": "0x1950830",
+     "hash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+     "timestamp": "0x6b1060d7"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "block_number": 26544208,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "number": "0x1950850",
+     "hash": "0x76a7dc151104c3ca04835d29142fe14a42e4e2c8c3ddad148ee05d9feb87d25a",
+     "timestamp": "0x6b106257"
+    },
+    {
+     "url": "https://eth-pokt.nodies.app",
+     "number": "0x1950850",
+     "hash": "0x76a7dc151104c3ca04835d29142fe14a42e4e2c8c3ddad148ee05d9feb87d25a",
+     "timestamp": "0x6b106257"
+    }
+   ]
+  },
+  {
+   "chain": "base",
+   "block_number": 65219528,
+   "providers": [
+    {
+     "url": "https://base-rpc.publicnode.com",
+     "number": "0x3e32bc8",
+     "hash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+     "timestamp": "0x6b105c29"
+    },
+    {
+     "url": "https://mainnet.base.org",
+     "number": "0x3e32bc8",
+     "hash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+     "timestamp": "0x6b105c29"
+    }
+   ]
+  },
+  {
+   "chain": "base",
+   "block_number": 65225321,
+   "providers": [
+    {
+     "url": "https://base-rpc.publicnode.com",
+     "number": "0x3e34269",
+     "hash": "0xe2b32223c2ecb2d72b458cfde855b755ee4a8558ee46a8e025bcba21337bec58",
+     "timestamp": "0x6b1060af"
+    },
+    {
+     "url": "https://mainnet.base.org",
+     "number": "0x3e34269",
+     "hash": "0xe2b32223c2ecb2d72b458cfde855b755ee4a8558ee46a8e025bcba21337bec58",
+     "timestamp": "0x6b1060af"
+    }
+   ]
+  },
+  {
+   "chain": "base",
+   "block_number": 65227349,
+   "providers": [
+    {
+     "url": "https://base-rpc.publicnode.com",
+     "number": "0x3e34a55",
+     "hash": "0x80c145e85df5fb3af291a44b5cfab9bf509d61aa14ae0bb15d0e2c6a4ee04c23",
+     "timestamp": "0x6b106245"
+    },
+    {
+     "url": "https://mainnet.base.org",
+     "number": "0x3e34a55",
+     "hash": "0x80c145e85df5fb3af291a44b5cfab9bf509d61aa14ae0bb15d0e2c6a4ee04c23",
+     "timestamp": "0x6b106245"
+    }
+   ]
+  }
+ ]
+}

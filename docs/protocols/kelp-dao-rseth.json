@@ -10,13 +10,13 @@
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26451608,
- "blockHash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-19",
- "readTimeUtc": "2026-11-19T20:45:11Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "kelp-rseth-oft-adapter-owner-safe-s32",
+ "pinnedBlock": 26544112,
+ "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "kelp-rseth-oft-adapter-10d-timelock-and-safe-6-of-10-rpc-20261202",
  "finding": "ProxyAdmin 10d Timelock & LRTConfig Admin Safe",
  "differences": [],
  "contracts": [
@@ -42,11 +42,11 @@
   }
  ],
  "counts": {
-  "records": 4,
-  "currentRecords": 4,
+  "records": 5,
+  "currentRecords": 5,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 4,
-  "rpcPinnedRecords": 0,
+  "rpcPinnedRecords": 1,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -125,6 +125,23 @@
    "page": "https://pacta.wtf/protocols/kelp-dao-rseth/#kelp-rseth-oft-adapter-owner-safe-s32",
    "sprint": 32,
    "baseEasUid": "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
+  },
+  {
+   "recordId": "kelp-rseth-oft-adapter-10d-timelock-and-safe-6-of-10-rpc-20261202",
+   "surface": "RSETH_OFTAdapter owner hardened from 0s Admin Gnosis Safe (rotated to 6-of-10) to 10-day KelpTimelockController at block 26,526,101",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x85d456B2DfF1fd8245387C0BfB64Dfb700e98Ef3",
+   "targetLabel": "Kelp RSETH_OFTAdapter",
+   "page": "https://pacta.wtf/protocols/kelp-dao-rseth/#kelp-rseth-oft-adapter-10d-timelock-and-safe-6-of-10-rpc-20261202"
   }
  ],
  "sources": {

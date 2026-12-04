@@ -7,27 +7,27 @@
     "timelock_and_onboarding_briefs": 17,
     "base_eas_attested_protocols": 189,
     "grades_breakdown": {
-      "ALIGNED": 154,
-      "DELTA_adverse_gaps": 48,
-      "CHANGED_RECENTLY": 1,
-      "DOCS_UPDATED": 1,
-      "UNRESOLVED": 12,
+      "ALIGNED": 153,
+      "DELTA_adverse_gaps": 57,
+      "CHANGED_RECENTLY": 0,
+      "DOCS_UPDATED": 0,
+      "UNRESOLVED": 6,
       "PROTECTIVE": 7,
       "OBSERVED_rpc_pinned": 101
     },
-    "graph_nodes": 1036,
-    "graph_edges": 900,
+    "graph_nodes": 1052,
+    "graph_edges": 916,
     "collateral_contagion_upstream_edges": 7,
     "flagged_comparisons_breakdown": {
       "historically_flagged": 56,
-      "reviewed": 62,
-      "delta": 48,
-      "clearWeaker": 18,
-      "realDifference": 17,
-      "bookkeeping": 13,
-      "recentChange": 1,
-      "docsUpdated": 1,
-      "unresolved": 12
+      "reviewed": 63,
+      "delta": 57,
+      "clearWeaker": 22,
+      "realDifference": 21,
+      "bookkeeping": 14,
+      "recentChange": 0,
+      "docsUpdated": 0,
+      "unresolved": 6
     }
   },
   "curators_and_institutional_allocators": [
@@ -230,7 +230,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26448221,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
           "targetLabel": "EmergencyProtectedTimelock",
           "tokens": [
@@ -238,11 +238,8 @@
             "wstETH",
             "LDO"
           ],
-          "baseEasUids": [
-            "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
-            "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
-          ],
-          "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+          "baseEasUids": [],
+          "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
           "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/"
         },
         {
@@ -416,7 +413,6 @@
       ],
       "underlying_aligned_protective_slugs": [
         "morpho-blue-core",
-        "euler-v2-evk",
         "symbiotic-core",
         "eigenlayer-core",
         "ether-fi-core-eeth-weeth",
@@ -429,7 +425,8 @@
         "stader-labs-ethx",
         "treehouse-tree-teth",
         "ethena-usde-susde",
-        "usual-money-usd0-usd0"
+        "usual-money-usd0-usd0",
+        "euler-v2-evk"
       ],
       "verified_contagion_edges": [
         "metamorpho-re7-weth-vs-re7-usdt -> morpho-blue-core (curated_vault_allocates_to_markets, ETH #26,422,531)",
@@ -444,9 +441,9 @@
         "observed": 0
       },
       "underlying_182_eas_counts": {
-        "aligned_or_protective": 7,
-        "adverse_gaps_delta": 6,
-        "adverse_gap_share_pct": 46.2,
+        "aligned_or_protective": 6,
+        "adverse_gaps_delta": 7,
+        "adverse_gap_share_pct": 53.8,
         "unresolved": 1
       },
       "direct_wrappers": [
@@ -493,28 +490,6 @@
           ],
           "summary_short": "Singleton owner and fee and LLTV bounds match the docs",
           "url": "https://pacta.wtf/protocols/morpho-blue-core/"
-        },
-        {
-          "slug": "euler-v2-evk",
-          "name": "Euler V2 (EVK)",
-          "grade": "ALIGNED",
-          "easAttested": true,
-          "chains": [
-            "ethereum"
-          ],
-          "pinnedBlock": 26421541,
-          "primaryContract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
-          "targetLabel": "EulerEVaultFactory (GenericFactory)",
-          "tokens": [
-            "EUL",
-            "EVK",
-            "EVC"
-          ],
-          "baseEasUids": [
-            "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
-          ],
-          "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
-          "url": "https://pacta.wtf/protocols/euler-v2-evk/"
         },
         {
           "slug": "symbiotic-core",
@@ -564,7 +539,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26405302,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
           "targetLabel": "ether.fi Upgrade Timelock",
           "tokens": [
@@ -572,11 +547,8 @@
             "weETH",
             "ETHFI"
           ],
-          "baseEasUids": [
-            "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
-            "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
-          ],
-          "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+          "baseEasUids": [],
+          "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
           "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/"
         },
         {
@@ -587,19 +559,14 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26451608,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x49bD9989E31aD35B0A62c20BE86335196A3135B1",
           "targetLabel": "KelpTimelockController",
           "tokens": [
             "rsETH"
           ],
-          "baseEasUids": [
-            "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
-            "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
-            "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
-            "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
-          ],
-          "summary_short": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+          "baseEasUids": [],
+          "summary_short": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
           "url": "https://pacta.wtf/protocols/kelp-dao-rseth/"
         },
         {
@@ -756,6 +723,26 @@
           ],
           "summary_short": "DEFAULT_ADMIN handover delay: 1 second observed vs 3 days documented",
           "url": "https://pacta.wtf/protocols/usual-money-usd0-usd0/"
+        },
+        {
+          "slug": "euler-v2-evk",
+          "name": "Euler V2 (EVK)",
+          "grade": "DELTA",
+          "easAttested": true,
+          "chains": [
+            "ethereum"
+          ],
+          "pinnedBlock": 26544112,
+          "primaryContract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+          "targetLabel": "EulerEVaultFactory (GenericFactory)",
+          "tokens": [
+            "EUL",
+            "EVK",
+            "EVC"
+          ],
+          "baseEasUids": [],
+          "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
+          "url": "https://pacta.wtf/protocols/euler-v2-evk/"
         }
       ],
       "underlying_unresolved": [
@@ -876,7 +863,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26402160,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xc3d688B66703497DAA19211EEdff47f25384cdc3",
           "targetLabel": "cUSDCv3",
           "tokens": [
@@ -884,9 +871,7 @@
             "cUSDCv3",
             "Comet"
           ],
-          "baseEasUids": [
-            "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea"
-          ],
+          "baseEasUids": [],
           "summary_short": "Governor, 48-hour Timelock and Pause Guardian Safe match the docs",
           "url": "https://pacta.wtf/protocols/compound-v3-comet/"
         },
@@ -898,17 +883,15 @@
           "chains": [
             "base"
           ],
-          "pinnedBlock": 57886975,
+          "pinnedBlock": 65227349,
           "primaryContract": "0x18281dfC4d00905DA1aaA6731414EABa843c468A",
           "targetLabel": "Compound BridgeReceiver (Base)",
           "tokens": [
             "COMP",
             "cUSDCv3"
           ],
-          "baseEasUids": [
-            "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
-          ],
-          "summary_short": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+          "baseEasUids": [],
+          "summary_short": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
           "url": "https://pacta.wtf/protocols/compound-v3-base/"
         },
         {
@@ -961,7 +944,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26448221,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
           "targetLabel": "EmergencyProtectedTimelock",
           "tokens": [
@@ -969,11 +952,8 @@
             "wstETH",
             "LDO"
           ],
-          "baseEasUids": [
-            "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
-            "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
-          ],
-          "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+          "baseEasUids": [],
+          "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
           "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/"
         },
         {
@@ -984,7 +964,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26405302,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
           "targetLabel": "ether.fi Upgrade Timelock",
           "tokens": [
@@ -992,11 +972,8 @@
             "weETH",
             "ETHFI"
           ],
-          "baseEasUids": [
-            "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
-            "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
-          ],
-          "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+          "baseEasUids": [],
+          "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
           "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/"
         }
       ],
@@ -1167,7 +1144,6 @@
       ],
       "underlying_aligned_protective_slugs": [
         "morpho-blue-core",
-        "euler-v2-evk",
         "pendle-finance-v2",
         "resolv-usr-rlp",
         "falcon-finance-usdf-susdf",
@@ -1180,7 +1156,8 @@
         "mellow-protocol-lido-earn",
         "upshift",
         "treehouse-tree-teth",
-        "maple-finance-v2-syrup"
+        "maple-finance-v2-syrup",
+        "euler-v2-evk"
       ],
       "verified_contagion_edges": [
         "mev-capital-weth-metamorpho -> morpho-blue-core (curated_vault_allocates_to_markets, Ethereum #26,458,556)"
@@ -1194,9 +1171,9 @@
         "observed": 0
       },
       "underlying_182_eas_counts": {
-        "aligned_or_protective": 7,
-        "adverse_gaps_delta": 6,
-        "adverse_gap_share_pct": 46.2,
+        "aligned_or_protective": 6,
+        "adverse_gaps_delta": 7,
+        "adverse_gap_share_pct": 53.8,
         "unresolved": 2
       },
       "direct_wrappers": [
@@ -1241,28 +1218,6 @@
           ],
           "summary_short": "Singleton owner and fee and LLTV bounds match the docs",
           "url": "https://pacta.wtf/protocols/morpho-blue-core/"
-        },
-        {
-          "slug": "euler-v2-evk",
-          "name": "Euler V2 (EVK)",
-          "grade": "ALIGNED",
-          "easAttested": true,
-          "chains": [
-            "ethereum"
-          ],
-          "pinnedBlock": 26421541,
-          "primaryContract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
-          "targetLabel": "EulerEVaultFactory (GenericFactory)",
-          "tokens": [
-            "EUL",
-            "EVK",
-            "EVC"
-          ],
-          "baseEasUids": [
-            "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
-          ],
-          "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
-          "url": "https://pacta.wtf/protocols/euler-v2-evk/"
         },
         {
           "slug": "pendle-finance-v2",
@@ -1338,7 +1293,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26405302,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
           "targetLabel": "ether.fi Upgrade Timelock",
           "tokens": [
@@ -1346,11 +1301,8 @@
             "weETH",
             "ETHFI"
           ],
-          "baseEasUids": [
-            "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
-            "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
-          ],
-          "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+          "baseEasUids": [],
+          "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
           "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/"
         },
         {
@@ -1505,6 +1457,26 @@
           ],
           "summary_short": "PoolPermissionManager proxy admin is the 4-of-7 DAO Safe, not GovernorTimelock",
           "url": "https://pacta.wtf/protocols/maple-finance-v2-syrup/"
+        },
+        {
+          "slug": "euler-v2-evk",
+          "name": "Euler V2 (EVK)",
+          "grade": "DELTA",
+          "easAttested": true,
+          "chains": [
+            "ethereum"
+          ],
+          "pinnedBlock": 26544112,
+          "primaryContract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+          "targetLabel": "EulerEVaultFactory (GenericFactory)",
+          "tokens": [
+            "EUL",
+            "EVK",
+            "EVC"
+          ],
+          "baseEasUids": [],
+          "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
+          "url": "https://pacta.wtf/protocols/euler-v2-evk/"
         }
       ],
       "underlying_unresolved": [
@@ -1568,7 +1540,6 @@
         "symbiotic-core",
         "eigenlayer-core",
         "morpho-blue-core",
-        "euler-v2-evk",
         "lido-steth-dual-governance"
       ],
       "underlying_adverse_gap_slugs": [
@@ -1576,41 +1547,42 @@
         "puffer-finance-pufeth",
         "stader-labs-ethx",
         "yieldnest",
-        "bedrock-unieth"
+        "bedrock-unieth",
+        "euler-v2-evk"
       ],
       "verified_contagion_edges": [
         "k3-capital (0xdC47...EA26, ETH #26,454,861): upgradeable proxy controlled via 0xAEb6...a346 by 2-of-3 Safe (OBSERVED)"
       ],
-      "curator_exposure_insight": "K3 Capital's restaking vault proxy is pinned on Ethereum (#26,454,861) as OBSERVED (2-of-3 Safe controller, public docs parity not yet attested), while 5 adjacent restaking/LST collateral protocols in its sector carry Base-EAS DELTAs.",
+      "curator_exposure_insight": "K3 Capital is a Delta on an RPC-pinned record (not EAS-attested) at Ethereum #26,545,229: its cbBTC Vault beacon returns implementation 0xa1E6…B4d4 rather than the SmartAccountWrapper 0xC768…831a its addresses page lists; meanwhile 5 adjacent restaking/LST collateral protocols in its sector carry Base-EAS DELTAs.",
       "wrapper_counts": {
         "total": 1,
         "aligned_or_protective": 0,
-        "delta": 0,
+        "delta": 1,
         "unresolved": 0,
-        "observed": 1
+        "observed": 0
       },
       "underlying_182_eas_counts": {
-        "aligned_or_protective": 5,
-        "adverse_gaps_delta": 5,
-        "adverse_gap_share_pct": 50.0
+        "aligned_or_protective": 4,
+        "adverse_gaps_delta": 6,
+        "adverse_gap_share_pct": 60.0
       },
       "direct_wrappers": [
         {
           "slug": "k3-capital",
           "name": "K3 Capital",
-          "grade": "OBSERVED",
+          "grade": "DELTA",
           "easAttested": false,
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26458556,
+          "pinnedBlock": 26545229,
           "primaryContract": "0xdC47953c816531a8CA9E1D461AB53687d48EEA26",
           "targetLabel": "MigratableEntityProxy",
           "tokens": [
             "K3"
           ],
           "baseEasUids": [],
-          "summary_short": "Upgradeable proxy controlled by a 2-of-3 Safe; docs not assessed",
+          "summary_short": "Addresses page: beacon implementation SmartAccountWrapper v1; chain: upgraded contract",
           "url": "https://pacta.wtf/protocols/k3-capital/"
         }
       ],
@@ -1676,28 +1648,6 @@
           "url": "https://pacta.wtf/protocols/morpho-blue-core/"
         },
         {
-          "slug": "euler-v2-evk",
-          "name": "Euler V2 (EVK)",
-          "grade": "ALIGNED",
-          "easAttested": true,
-          "chains": [
-            "ethereum"
-          ],
-          "pinnedBlock": 26421541,
-          "primaryContract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
-          "targetLabel": "EulerEVaultFactory (GenericFactory)",
-          "tokens": [
-            "EUL",
-            "EVK",
-            "EVC"
-          ],
-          "baseEasUids": [
-            "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
-          ],
-          "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
-          "url": "https://pacta.wtf/protocols/euler-v2-evk/"
-        },
-        {
           "slug": "lido-steth-dual-governance",
           "name": "Lido (stETH / Dual Governance)",
           "grade": "ALIGNED",
@@ -1705,7 +1655,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26448221,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
           "targetLabel": "EmergencyProtectedTimelock",
           "tokens": [
@@ -1713,11 +1663,8 @@
             "wstETH",
             "LDO"
           ],
-          "baseEasUids": [
-            "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
-            "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
-          ],
-          "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+          "baseEasUids": [],
+          "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
           "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/"
         }
       ],
@@ -1824,6 +1771,26 @@
           ],
           "summary_short": "Docs list an older restaking implementation; uniETH upgrades via a 3-of-5 Safe ProxyAdmin",
           "url": "https://pacta.wtf/protocols/bedrock-unieth/"
+        },
+        {
+          "slug": "euler-v2-evk",
+          "name": "Euler V2 (EVK)",
+          "grade": "DELTA",
+          "easAttested": true,
+          "chains": [
+            "ethereum"
+          ],
+          "pinnedBlock": 26544112,
+          "primaryContract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+          "targetLabel": "EulerEVaultFactory (GenericFactory)",
+          "tokens": [
+            "EUL",
+            "EVK",
+            "EVC"
+          ],
+          "baseEasUids": [],
+          "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
+          "url": "https://pacta.wtf/protocols/euler-v2-evk/"
         }
       ]
     },
@@ -1894,17 +1861,14 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26407707,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x055E84e7FE8955E2781010B866f10Ef6E1E77e59",
           "targetLabel": "Lombard TimelockController",
           "tokens": [
             "LBTC"
           ],
-          "baseEasUids": [
-            "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
-            "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
-          ],
-          "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+          "baseEasUids": [],
+          "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
           "url": "https://pacta.wtf/protocols/lombard-lbtc/"
         },
         {
@@ -2134,17 +2098,14 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26407707,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x055E84e7FE8955E2781010B866f10Ef6E1E77e59",
           "targetLabel": "Lombard TimelockController",
           "tokens": [
             "LBTC"
           ],
-          "baseEasUids": [
-            "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
-            "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
-          ],
-          "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+          "baseEasUids": [],
+          "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
           "url": "https://pacta.wtf/protocols/lombard-lbtc/"
         },
         {
@@ -2175,7 +2136,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26405302,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
           "targetLabel": "ether.fi Upgrade Timelock",
           "tokens": [
@@ -2183,11 +2144,8 @@
             "weETH",
             "ETHFI"
           ],
-          "baseEasUids": [
-            "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
-            "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
-          ],
-          "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+          "baseEasUids": [],
+          "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
           "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/"
         },
         {
@@ -2468,7 +2426,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26448221,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
           "targetLabel": "EmergencyProtectedTimelock",
           "tokens": [
@@ -2476,11 +2434,8 @@
             "wstETH",
             "LDO"
           ],
-          "baseEasUids": [
-            "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
-            "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
-          ],
-          "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+          "baseEasUids": [],
+          "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
           "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/"
         },
         {
@@ -2657,7 +2612,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26405302,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
           "targetLabel": "ether.fi Upgrade Timelock",
           "tokens": [
@@ -2665,11 +2620,8 @@
             "weETH",
             "ETHFI"
           ],
-          "baseEasUids": [
-            "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
-            "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
-          ],
-          "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+          "baseEasUids": [],
+          "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
           "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/"
         },
         {
@@ -2822,13 +2774,13 @@
         "2 verified collateral_contagion_upstream edges (Steakhouse Base & Re7 ETH -> morpho-blue-core)",
         "Active Morpho governance RFC morpho-2301 (User-centric DeFi Collateral Transparency Framework - Phase 1)"
       ],
-      "curator_exposure_insight": "Illustrates Pacta's core 'Immutable Core, Mutable Curator' thesis: Morpho Blue Core (0xBBBB...FFCb) and Steakhouse vaults are ALIGNED, whereas YO Protocol on Base (Approval Registry owned directly by the 4-of-6 Admin Safe; sampled vault upgrades keep 48 hours) is Unresolved: its retained Security Framework quote could not be verified against the current docs, and Re7 WETH (no guardian, 2-of-4 owner) is Unresolved: no documented promise of matching guardian configurations was verified.",
+      "curator_exposure_insight": "Illustrates Pacta's core 'Immutable Core, Mutable Curator' thesis: Morpho Blue Core (0xBBBB...FFCb) and Steakhouse vaults are ALIGNED, whereas YO Protocol on Base is a Delta on an RPC-pinned re-read of 2 December 2026 (not EAS-attested) at Base #65,225,321: its live Security Framework puts the Approval Registry caps behind the timelock, but the registry is owned directly by the 0-second 4-of-6 Admin Safe; and Re7 WETH (no guardian, 2-of-4 owner) is Unresolved: no documented promise of matching guardian configurations was verified.",
       "wrapper_counts": {
         "total": 7,
         "aligned_or_protective": 4,
-        "delta": 0,
-        "unresolved": 2,
-        "observed": 1
+        "delta": 2,
+        "unresolved": 1,
+        "observed": 0
       },
       "underlying_182_eas_counts": {
         "aligned_or_protective": 6,
@@ -2947,12 +2899,12 @@
         {
           "slug": "yo-protocol",
           "name": "YO Protocol",
-          "grade": "UNRESOLVED",
+          "grade": "DELTA",
           "easAttested": true,
           "chains": [
             "base"
           ],
-          "pinnedBlock": 58315414,
+          "pinnedBlock": 65225321,
           "primaryContract": "0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021",
           "targetLabel": "YoApprovalRegistry",
           "tokens": [
@@ -2960,28 +2912,26 @@
             "yoUSD",
             "YO"
           ],
-          "baseEasUids": [
-            "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
-          ],
-          "summary_short": "Approval Registry owned by the Admin Safe; sampled vault upgrades keep 48 hours",
+          "baseEasUids": [],
+          "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
           "url": "https://pacta.wtf/protocols/yo-protocol/"
         },
         {
           "slug": "3f",
           "name": "3F",
-          "grade": "OBSERVED",
+          "grade": "DELTA",
           "easAttested": false,
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26458556,
+          "pinnedBlock": 26545835,
           "primaryContract": "0x54F862fa0612A8709F6Dec4A7B39AF015CD4E82E",
           "targetLabel": "ERC1967Factory",
           "tokens": [
             "3F"
           ],
           "baseEasUids": [],
-          "summary_short": "Non-proxy contract no readable owner or admin; docs not assessed",
+          "summary_short": "Docs list STEAKHOUSE co-signer Safe as 2-of-7; Ethereum Safe is 3-of-9",
           "url": "https://pacta.wtf/protocols/3f/"
         }
       ],
@@ -3015,7 +2965,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26448221,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
           "targetLabel": "EmergencyProtectedTimelock",
           "tokens": [
@@ -3023,11 +2973,8 @@
             "wstETH",
             "LDO"
           ],
-          "baseEasUids": [
-            "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
-            "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
-          ],
-          "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+          "baseEasUids": [],
+          "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
           "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/"
         },
         {
@@ -3038,7 +2985,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26405302,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
           "targetLabel": "ether.fi Upgrade Timelock",
           "tokens": [
@@ -3046,11 +2993,8 @@
             "weETH",
             "ETHFI"
           ],
-          "baseEasUids": [
-            "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
-            "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
-          ],
-          "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+          "baseEasUids": [],
+          "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
           "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/"
         },
         {
@@ -3061,17 +3005,14 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26407707,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x055E84e7FE8955E2781010B866f10Ef6E1E77e59",
           "targetLabel": "Lombard TimelockController",
           "tokens": [
             "LBTC"
           ],
-          "baseEasUids": [
-            "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
-            "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
-          ],
-          "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+          "baseEasUids": [],
+          "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
           "url": "https://pacta.wtf/protocols/lombard-lbtc/"
         },
         {
@@ -3312,11 +3253,11 @@
       "verified_contagion_edges": [
         "2 live Base onboarding briefs in proposals.json/onboarding.json: euler-1862 (kUSD/USDC isolated market curator packet) & euler-1850 (efixDI/USDC governedPerspective whitelist)"
       ],
-      "curator_exposure_insight": "Euler V2 EVK factory governance is Base-EAS ALIGNED (4-day timelock, 4-of-8 DAO proposer at ETH #26,421,541), while new permissionless Base isolated markets (e.g., kUSD/USDC, efixDI/USDC) and synthetic collateral vaults rely heavily on curator underwriting of issuer upgrade/mint/freeze authorities.",
+      "curator_exposure_insight": "Euler V2 EVK factory upgrades wait a 4-day timelock (Base-EAS attested at ETH #26,421,541), but Euler V2 is a Delta on an RPC-pinned re-read of 2 December 2026 (not EAS-attested) at ETH #26,544,112: the Proposer Safe is 4-of-7 and the FactoryGovernor Unpause Safe 2-of-3, while the forum post states a 4/8 Foundation multisig; meanwhile new permissionless Base isolated markets (e.g., kUSD/USDC, efixDI/USDC) and synthetic collateral vaults rely heavily on curator underwriting of issuer upgrade/mint/freeze authorities.",
       "wrapper_counts": {
         "total": 1,
-        "aligned_or_protective": 1,
-        "delta": 0,
+        "aligned_or_protective": 0,
+        "delta": 1,
         "unresolved": 0,
         "observed": 0
       },
@@ -3330,12 +3271,12 @@
         {
           "slug": "euler-v2-evk",
           "name": "Euler V2 (EVK)",
-          "grade": "ALIGNED",
+          "grade": "DELTA",
           "easAttested": true,
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26421541,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
           "targetLabel": "EulerEVaultFactory (GenericFactory)",
           "tokens": [
@@ -3343,10 +3284,8 @@
             "EVK",
             "EVC"
           ],
-          "baseEasUids": [
-            "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
-          ],
-          "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+          "baseEasUids": [],
+          "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
           "url": "https://pacta.wtf/protocols/euler-v2-evk/"
         }
       ],
@@ -3380,7 +3319,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26448221,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
           "targetLabel": "EmergencyProtectedTimelock",
           "tokens": [
@@ -3388,11 +3327,8 @@
             "wstETH",
             "LDO"
           ],
-          "baseEasUids": [
-            "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
-            "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
-          ],
-          "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+          "baseEasUids": [],
+          "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
           "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/"
         },
         {
@@ -3403,7 +3339,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26405302,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
           "targetLabel": "ether.fi Upgrade Timelock",
           "tokens": [
@@ -3411,11 +3347,8 @@
             "weETH",
             "ETHFI"
           ],
-          "baseEasUids": [
-            "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
-            "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
-          ],
-          "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+          "baseEasUids": [],
+          "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
           "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/"
         },
         {
@@ -3426,17 +3359,14 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26407707,
+          "pinnedBlock": 26544112,
           "primaryContract": "0x055E84e7FE8955E2781010B866f10Ef6E1E77e59",
           "targetLabel": "Lombard TimelockController",
           "tokens": [
             "LBTC"
           ],
-          "baseEasUids": [
-            "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
-            "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
-          ],
-          "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+          "baseEasUids": [],
+          "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
           "url": "https://pacta.wtf/protocols/lombard-lbtc/"
         },
         {
@@ -3611,14 +3541,14 @@
       "verified_contagion_edges": [
         "Live Timelock Radar briefs: Yearn V3 queued strategy additions (8 new strategies added across yvUSDC-1, yvUSD, yvWETH-1, yvFlexUSDC) & beefy-base-op-0x3302 (Aerodrome CLM calm-check widened 9 -> 25 ticks)"
       ],
-      "curator_exposure_insight": "Yearn V3 is Changed recently: at ETH #26,441,165 one address on yChad's documented signer list was no longer an owner of the 6-of-9 Safe, observed within 48 hours of the October 28 signer-rotation proposal, so it is re-checked after 72 hours before it counts as a documentation gap. Beefy Finance Base is a Base-EAS DELTA: its Base vault-owner timelock reads zero delay while strategy-owner changes keep 6 hours (Base #58,315,414). Both route depositor capital across downstream lending/AMM pools that include Aerodrome Base and crvUSD DELTAs.",
+      "curator_exposure_insight": "Yearn V3 is a Delta (bookkeeping change) on an RPC-pinned re-read of 2 December 2026 (not EAS-attested): at ETH #26,544,112, 344.21 hours after the read at ETH #26,441,165, the address yChad's documented signer list names is still not an owner of the 6-of-9 Safe. Beefy Finance Base is a Base-EAS DELTA: its Base vault-owner timelock reads zero delay while strategy-owner changes keep 6 hours (Base #58,315,414). Both route depositor capital across downstream lending/AMM pools that include Aerodrome Base and crvUSD DELTAs.",
       "wrapper_counts": {
         "total": 3,
         "aligned_or_protective": 1,
-        "delta": 1,
+        "delta": 2,
         "unresolved": 0,
         "observed": 0,
-        "recent_change": 1
+        "recent_change": 0
       },
       "underlying_182_eas_counts": {
         "aligned_or_protective": 6,
@@ -3629,22 +3559,19 @@
         {
           "slug": "yearn-v3",
           "name": "Yearn V3",
-          "grade": "CHANGED RECENTLY",
+          "grade": "DELTA",
           "easAttested": true,
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26441165,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
           "targetLabel": "RoleManager",
           "tokens": [
             "YFI"
           ],
-          "baseEasUids": [
-            "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
-            "0xfd7ce0f2b980da6606c8cd755da45d99f9ae4826e6df1321ff52c2b0f8e6a6c2"
-          ],
-          "summary_short": "yChad signer roster changed; the Safe keeps its 6-of-9 threshold",
+          "baseEasUids": [],
+          "summary_short": "Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago",
           "url": "https://pacta.wtf/protocols/yearn-v3/"
         },
         {
@@ -3719,7 +3646,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26402160,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xc3d688B66703497DAA19211EEdff47f25384cdc3",
           "targetLabel": "cUSDCv3",
           "tokens": [
@@ -3727,9 +3654,7 @@
             "cUSDCv3",
             "Comet"
           ],
-          "baseEasUids": [
-            "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea"
-          ],
+          "baseEasUids": [],
           "summary_short": "Governor, 48-hour Timelock and Pause Guardian Safe match the docs",
           "url": "https://pacta.wtf/protocols/compound-v3-comet/"
         },
@@ -3994,11 +3919,11 @@
       "verified_contagion_edges": [
         "Active Sky governance spell brief sky-28390 (Proposed Changes to Spark for Upcoming Spell via GSM pause delay)"
       ],
-      "curator_exposure_insight": "10 of 13 institutional allocator wrappers are Base-EAS ALIGNED or PROTECTIVE (KPK 5-of-8 Safe, Grove/Spark, IPOR Fusion Base, Spectra, Wintermute 4-of-7, Enzyme 7d stricter timelock, Idle 48h, Makina 48h, Shift 4-of-9; RockawayX/Chamber/UltraYield are OBSERVED), proving top institutional managers keep clean wrapper docs while needing automated continuous monitoring over their downstream RWA/LST/synthetic allocations.",
+      "curator_exposure_insight": "9 of 13 institutional allocator wrappers are Base-EAS ALIGNED or PROTECTIVE (KPK 5-of-8 Safe, Grove/Spark, Spectra, Wintermute 4-of-7, Enzyme 7d stricter timelock, Idle 48h, Makina 48h, Shift 4-of-9; RockawayX/Chamber/UltraYield are OBSERVED; IPOR Fusion Base is a Delta on an RPC-pinned re-read of 2 December 2026, not EAS-attested: its docs list an older Base factory implementation), proving top institutional managers keep clean wrapper docs while needing automated continuous monitoring over their downstream RWA/LST/synthetic allocations.",
       "wrapper_counts": {
         "total": 13,
-        "aligned_or_protective": 10,
-        "delta": 0,
+        "aligned_or_protective": 9,
+        "delta": 1,
         "unresolved": 0,
         "observed": 3
       },
@@ -4079,21 +4004,19 @@
         {
           "slug": "ipor-fusion",
           "name": "IPOR Fusion",
-          "grade": "ALIGNED",
+          "grade": "DELTA",
           "easAttested": true,
           "chains": [
             "base"
           ],
-          "pinnedBlock": 58885628,
+          "pinnedBlock": 65219528,
           "primaryContract": "0x1455717668fA96534f675856347A973fA907e922",
           "targetLabel": "IPOR Fusion ERC1967Proxy",
           "tokens": [
             "IPOR"
           ],
-          "baseEasUids": [
-            "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
-          ],
-          "summary_short": "The IPOR Fusion ERC1967Proxy is upgradeable (UUPS), as its docs state",
+          "baseEasUids": [],
+          "summary_short": "Docs disclose factory proxy upgrades but list an older Base implementation",
           "url": "https://pacta.wtf/protocols/ipor-fusion/"
         },
         {
@@ -4322,7 +4245,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26448221,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
           "targetLabel": "EmergencyProtectedTimelock",
           "tokens": [
@@ -4330,11 +4253,8 @@
             "wstETH",
             "LDO"
           ],
-          "baseEasUids": [
-            "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
-            "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
-          ],
-          "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+          "baseEasUids": [],
+          "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
           "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/"
         },
         {
@@ -4345,7 +4265,7 @@
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26402160,
+          "pinnedBlock": 26544112,
           "primaryContract": "0xc3d688B66703497DAA19211EEdff47f25384cdc3",
           "targetLabel": "cUSDCv3",
           "tokens": [
@@ -4353,9 +4273,7 @@
             "cUSDCv3",
             "Comet"
           ],
-          "baseEasUids": [
-            "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea"
-          ],
+          "baseEasUids": [],
           "summary_short": "Governor, 48-hour Timelock and Pause Guardian Safe match the docs",
           "url": "https://pacta.wtf/protocols/compound-v3-comet/"
         },
@@ -4591,14 +4509,14 @@
       "slug": "taiko-bridge",
       "tvl_impact_tier": "Tier 1 · Canonical L1->L2 Rollup Bridge & DAO Security Council Root (Ethereum)",
       "ecosystem_impact_rationale": "Canonical Ethereum bridge custodying bridged rollup TVL; lower-than-documented council execution threshold affects every downstream Taiko DeFi asset.",
-      "clinical_brief_hook": "At Ethereum block #26,453,551, EmergencyMultisig 0x2Aff…7ECd executes zero-duration DAO proposals at 4-of-5 council approvals (standard stage: 3-of-5) rather than the 6 approvals stated in dao-docs.taiko.xyz; current documentation scope unverified.",
+      "clinical_brief_hook": "At Ethereum block #26,544,176 (RPC-pinned re-read of 2 December 2026, not EAS-attested), EmergencyMultisig 0x2Aff…7ECd executes zero-duration DAO proposals at 4-of-5 council approvals (standard stage: 3-of-5) rather than the 6 approvals (standard: 5) the live dao-docs.taiko.xyz guides state.",
       "name": "Taiko Bridge",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26453551,
+      "pinnedBlock": 26544176,
       "primaryContract": "0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd",
       "targetLabel": "Taiko DAO Emergency Multisig plugin",
       "tokens": [
@@ -4607,12 +4525,13 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Emergency council 4-of-5, standard route 3 approvals; current guides unverified",
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
-      "surface": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5)",
-      "documented_excerpt": "'The proposal must receive 6 approvals within 14 days from Security Council members to be executable.' (dao-docs.taiko.xyz/guides/making-an-emergency-proposal); 'The proposal must receive 5 approvals within 14 days from Security Council members to move to the public stage' (dao-docs.taiko.xyz/guides/making-a-standard-proposal); '- Owner (Taiko DAO): `0x9CDf589C941ee81D75F34d3755671d614f7cf261`' (raw.githubusercontent.com/taikoxyz/taiko-mono/main/packages/protocol/deployments/mainnet-contract-logs-L1.md)",
-      "observed_excerpt": "Taiko DAO 0x9CDf589C941ee81D75F34d3755671d614f7cf261 (owner of controller.taiko.eth in the taiko-mono deployment log): hasPermission() grants EXECUTE_PERMISSION on the DAO to the OptimisticTokenVoting plugin 0x989E348275b659d36f8751ea1c10D146211650BE (and not to either council plugin), and PROPOSER_PERMISSION on that plugin to the Emergency Multisig 0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd and the Multisig 0xD7dA1C25E915438720692bC55eb3a7170cA90321; all three return dao() = the DAO (EIP-1967 proxies, implementations 0x437E450452E8Bc142bd5317199296EcB187c514b, 0x8510d389236d7213eE9B9C38CAaBc0aD24853C25, 0x5B0Da2FB08754a5dDf32e28887D2F5437485f085, verified). EmergencyMultisig multisigSettings() = (onlyListed true, minApprovals 4, signerList 0x0F95E6968EC1B28c794CF1aD99609431de5179c2, proposalExpirationPeriod 1,209,600 s); the SignerList addresslistLength() = 5. Its execute() needs approvals >= minApprovals and calls createProposal(..., duration 0) on the destination plugin, which executes the actions on the DAO immediately when the duration is 0 (governanceSettings() minDuration = 0): 4 of the 5 listed signers make an emergency proposal executable. Multisig (standard) multisigSettings() = (onlyListed true, minApprovals 3, destinationProposalDuration 864,000 s, same signerList, proposalExpirationPeriod 1,209,600 s): 3 approvals move a standard proposal to the public veto stage (timelockPeriod 604,800 s, as documented).",
-      "recordId": "taiko-dao-emergency-multisig-4-of-5-s34"
+      "surface": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides",
+      "documented_excerpt": "'The proposal must receive 6 approvals within 14 days from Security Council members to be executable.' (dao-docs.taiko.xyz/guides/making-an-emergency-proposal, HTTP 200 on 2 December 2026); 'The proposal must receive 5 approvals within 14 days from Security Council members to move to the public stage' (dao-docs.taiko.xyz/guides/making-a-standard-proposal, HTTP 200 on 2 December 2026).",
+      "observed_excerpt": "Read at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): Taiko DAO proxy 0x9CDf589C941ee81D75F34d3755671d614f7cf261 (EIP-1967 implementation 0x52Af16664155608b845BE18aa29620EbF6eA2D3a, 15,244 bytes; admin slot zero), EmergencyMultisig proxy 0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd (EIP-1967 implementation 0x437E450452E8Bc142bd5317199296EcB187c514b, 9,616 bytes; admin slot zero) sets minApprovals = 4 (0-second immediate execution), and standard Multisig proxy 0xD7dA1C25E915438720692bC55eb3a7170cA90321 (EIP-1967 implementation 0x8510d389236d7213eE9B9C38CAaBc0aD24853C25, 10,548 bytes; admin slot zero) sets minApprovals = 3 over SignerList proxy 0x0F95E6968EC1B28c794CF1aD99609431de5179c2 (EIP-1967 implementation 0x584fE70fE82F728f0Fe26488857D623f3B59E070, 6,594 bytes; admin slot zero; addresslistLength() = 5).",
+      "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "rank": 3,
@@ -4879,14 +4798,14 @@
       "slug": "yo-protocol",
       "tvl_impact_tier": "Tier 2 · Base Cross-Chain ERC-4626 Yield Optimizer (yoETH / yoUSD) (Base)",
       "ecosystem_impact_rationale": "High-visibility Base yield vaults routing into Morpho & ERC-4626 adapters; all 6 approval/route registries sit directly under the 4-of-6 Admin Safe with 0s timelock instead of YO Timelock.",
-      "clinical_brief_hook": "At Base block #58,315,414, YoApprovalRegistry 0xB4b3…7021 and five sibling route registries for yoETH/yoUSD read owner() = 4-of-6 Admin Safe 0x67b6…FCd2 (0s delay) rather than 48h YO Timelock 0x38cE…6F48; current documentation scope unverified.",
+      "clinical_brief_hook": "At Base block #65,225,321 (RPC-pinned re-read of 2 December 2026, not EAS-attested), YoApprovalRegistry 0xB4b3…7021 reads owner() = 4-of-6 Admin Safe 0x67b6…FCd2 (0s delay) rather than the 48h YO Timelock 0x38cE…6F48, while the live V2 Security Framework puts the registry's caps behind the timelock.",
       "name": "YO Protocol",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "base"
       ],
-      "pinnedBlock": 58315414,
+      "pinnedBlock": 65225321,
       "primaryContract": "0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021",
       "targetLabel": "YoApprovalRegistry",
       "tokens": [
@@ -4897,12 +4816,13 @@
       "baseEasUids": [
         "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
       ],
-      "summary_short": "Approval Registry owned by the Admin Safe; sampled vault upgrades keep 48 hours",
+      "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
       "url": "https://pacta.wtf/protocols/yo-protocol/",
-      "surface": "Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock",
-      "documented_excerpt": "docs.yo.xyz (YO V2 Security Framework): 'Approval Registry: Onchain, timelocked caps on how much of each asset a vault may approve to each contract' and 'Every path a dollar can take is written into immutable adapters and timelocked registries'",
-      "observed_excerpt": "YoApprovalRegistry 0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021: owner() = YO Admin Multisig 0x67b6F699F1c8040414032a3C2C88a54db144FCd2 (4-of-6 Safe, v1.4.1, no modules), not the YO Timelock 0x38cE5e45D0f5d03E83863bb19B3b1A272C186F48; pendingOwner() = 0; not a proxy (Sourcify exact match). It is the approvalRegistry() of yoETH 0x3A43AEC53490CB9Fa922847385D82fe25d0E9De7 and yoUSD 0x0000000f2eB9f69274678c76222B35eEc7588a65; the Pool, BridgeRoute, MorphoMarket, SwapPair and ERC4626Vault registries are also owned directly by the Admin Multisig.",
-      "recordId": "yo-protocol-approval-registry-owner-admin-safe-s22"
+      "surface": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework",
+      "documented_excerpt": "'**Approval Registry:** Onchain, timelocked caps on how much of each asset a vault may approve to each contract' and 'The Approval Registry fixes, onchain and behind the timelock, the maximum of each asset a given vault can approve to a given contract' (docs.yo.xyz/llms-full.txt, HTTP 200 on 2 December 2026; lists YoApprovalRegistry 0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021).",
+      "observed_excerpt": "Read on 2 December 2026 at finalized Base block 65,225,321 (two RPC providers, identical responses): YoApprovalRegistry 0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021 owner() = YO Admin Gnosis Safe 0x67b6F699F1c8040414032a3C2C88a54db144FCd2 (4-of-6, 0-second execution), not the 48-hour YO Timelock 0x38cE5e45D0f5d03E83863bb19B3b1A272C186F48 (getMinDelay() = 172,800 s).",
+      "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "rank": 13,
@@ -5765,6 +5685,32 @@
       "recordId": "ethena-admin-timelock-and-dev-safe"
     },
     {
+      "slug": "euler-v2-evk",
+      "name": "Euler V2 (EVK)",
+      "grade": "DELTA",
+      "easAttested": true,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26544112,
+      "primaryContract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+      "targetLabel": "EulerEVaultFactory (GenericFactory)",
+      "tokens": [
+        "EUL",
+        "EVK",
+        "EVC"
+      ],
+      "baseEasUids": [
+        "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
+      ],
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
+      "url": "https://pacta.wtf/protocols/euler-v2-evk/",
+      "category": "Modular Lending Vault Kit",
+      "surface": "Operational Proposer Safe (4-of-7) and FactoryGovernor Unpause Safe (2-of-3)",
+      "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
+    },
+    {
       "slug": "f-x-protocol-v2",
       "name": "f(x) Protocol v2",
       "grade": "DELTA",
@@ -5862,12 +5808,12 @@
     {
       "slug": "hakka-finance",
       "name": "Hakka Finance",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26453551,
+      "pinnedBlock": 26544176,
       "primaryContract": "0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A",
       "targetLabel": "Hakka Finance multi-sig (Safe)",
       "tokens": [
@@ -5876,11 +5822,12 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "HAKKA owner Safe is 2-of-4; current documented roster unverified",
+      "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
       "url": "https://pacta.wtf/protocols/hakka-finance/",
       "category": "Crypto-native hedging instruments: impermanent-loss and interest-rate derivatives (iGain) (Ethereum)",
-      "surface": "Multi-sig: docs name 3 keyholders; the Safe is 2-of-4 with 1 unnamed owner",
-      "recordId": "hakka-multisig-undocumented-signer-s34"
+      "surface": "HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page",
+      "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "hop-protocol",
@@ -5908,12 +5855,12 @@
     {
       "slug": "infinifi",
       "name": "infiniFi",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26449594,
+      "pinnedBlock": 26544176,
       "primaryContract": "0x3D18480CC32B6AB3B833dCabD80E76CfD41c48a9",
       "targetLabel": "infiniFi Long Timelock (GOVERNOR)",
       "tokens": [
@@ -5925,11 +5872,12 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
       ],
-      "summary_short": "MINOR_ROLES_MANAGER administers PAUSE/UNPAUSE; current roles page unverified",
+      "summary_short": "Roles table sets PAUSE/UNPAUSE admin to GOVERNOR; chain sets MINOR_ROLES_MANAGER",
       "url": "https://pacta.wtf/protocols/infinifi/",
       "category": "Yield-Bearing Stablecoin",
-      "surface": "PAUSE / UNPAUSE role admin: MINOR_ROLES_MANAGER, not GOVERNOR",
-      "recordId": "infinifi-pause-role-admin-minor-roles-s20"
+      "surface": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table",
+      "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "inverse-finance-firm",
@@ -5958,6 +5906,30 @@
       "category": "Fixed-Rate Lending",
       "surface": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
       "recordId": "inverse-firm-policy-safe-3of6-s30"
+    },
+    {
+      "slug": "ipor-fusion",
+      "name": "IPOR Fusion",
+      "grade": "DELTA",
+      "easAttested": true,
+      "chains": [
+        "base"
+      ],
+      "pinnedBlock": 65219528,
+      "primaryContract": "0x1455717668fA96534f675856347A973fA907e922",
+      "targetLabel": "IPOR Fusion ERC1967Proxy",
+      "tokens": [
+        "IPOR"
+      ],
+      "baseEasUids": [
+        "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
+      ],
+      "summary_short": "Docs disclose factory proxy upgrades but list an older Base implementation",
+      "url": "https://pacta.wtf/protocols/ipor-fusion/",
+      "category": "Onchain Capital Allocation Vault Factory (Base)",
+      "surface": "Base IporFusionFactoryProxy EIP-1967 implementation upgraded to 0x8ae881b3... versus 0x378fEb2E... in deployed-contracts table (in-place proxy upgradeability itself is disclosed)",
+      "recordId": "ipor-fusion-base-factory-impl-rotated-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "k3-capital",
@@ -6175,12 +6147,12 @@
     {
       "slug": "odyssey-finance",
       "name": "Odyssey Finance",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26458556,
+      "pinnedBlock": 26544176,
       "primaryContract": "0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D",
       "targetLabel": "PositionRegistry ProxyAdmin (Ethereum)",
       "tokens": [
@@ -6189,11 +6161,12 @@
       "baseEasUids": [
         "0xa20a0fa97ac80abb3d3f9d4de615018ff3a07f42eb4f124375dc26a216f896a5"
       ],
-      "summary_short": "Six ProxyAdmins share a 2-of-4 owner Safe; current governor docs unverified",
+      "summary_short": "Protocol docs state a 3/5 governor multisig; all six ProxyAdmins use a 2-of-4 Safe",
       "url": "https://pacta.wtf/protocols/odyssey-finance/",
       "category": "Automated DeFi position manager: strategies, order executors and fee policies behind upgradeable proxies",
-      "surface": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base)",
-      "recordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37"
+      "surface": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md",
+      "recordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "ondo-finance-ousg-flux-finance",
@@ -6484,12 +6457,12 @@
     {
       "slug": "taiko-bridge",
       "name": "Taiko Bridge",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26453551,
+      "pinnedBlock": 26544176,
       "primaryContract": "0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd",
       "targetLabel": "Taiko DAO Emergency Multisig plugin",
       "tokens": [
@@ -6498,34 +6471,12 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Emergency council 4-of-5, standard route 3 approvals; current guides unverified",
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "category": "Canonical bridge into a based contestable ZK rollup (Ethereum)",
-      "surface": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5)",
-      "recordId": "taiko-dao-emergency-multisig-4-of-5-s34"
-    },
-    {
-      "slug": "tori-finance",
-      "name": "Tori Finance",
-      "grade": "DOCS UPDATED",
-      "easAttested": true,
-      "chains": [
-        "ethereum"
-      ],
-      "pinnedBlock": 26451608,
-      "primaryContract": "0xd0580192E98eA6CEB9c7b6191Ed2E27560911697",
-      "targetLabel": "Tori trUSD",
-      "tokens": [
-        "trUSD"
-      ],
-      "baseEasUids": [
-        "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
-      ],
-      "summary_short": "Retrieved roles page names the retained trUSD controller; chain re-read pending",
-      "url": "https://pacta.wtf/protocols/tori-finance/",
-      "category": "Delta-Neutral Synthetic Dollar (staked strUSD) (Ethereum)",
-      "surface": "trUSD TIMELOCK_ADMIN_ROLE: a second ToriTimelock, not the documented timelock",
-      "recordId": "tori-trusd-timelock-admin-undocumented-timelock-s32"
+      "surface": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides",
+      "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "treehouse-tree-teth",
@@ -6650,12 +6601,12 @@
     {
       "slug": "whales-market",
       "name": "Whales Market",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26441165,
+      "pinnedBlock": 26544208,
       "primaryContract": "0x1eCdB32e59e948C010a189a0798C674a2d0c6603",
       "targetLabel": "Whales Market TransparentUpgradeableProxy",
       "tokens": [
@@ -6664,35 +6615,38 @@
       "baseEasUids": [
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768"
       ],
-      "summary_short": "Sampled Whales Market proxy is upgradeable; escrow doc coverage is unverified",
+      "summary_short": "Docs state Pre-Market escrow is immutable; Official Ethereum contract is a proxy",
       "url": "https://pacta.wtf/protocols/whales-market/",
       "category": "Peer-to-peer escrow for pre-market token and points trades (Ethereum)",
-      "surface": "Whales Market TransparentUpgradeableProxy: upgradeable; coverage by the pre-market escrow immutability statement is unverified",
-      "recordId": "whales-market-upgradeability-s28"
+      "surface": "Official Ethereum Pre-Market contract 0x1eCdB32e... is an upgradeable TransparentUpgradeableProxy versus immutable escrow claim in live docs",
+      "recordId": "whales-market-premarket-proxy-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "yearn-v3",
       "name": "Yearn V3",
-      "grade": "CHANGED RECENTLY",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26441165,
+      "pinnedBlock": 26544112,
       "primaryContract": "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
       "targetLabel": "RoleManager",
       "tokens": [
-        "YFI"
+        "YFI",
+        "ymvOG-USDC"
       ],
       "baseEasUids": [
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
         "0xfd7ce0f2b980da6606c8cd755da45d99f9ae4826e6df1321ff52c2b0f8e6a6c2"
       ],
-      "summary_short": "yChad signer roster changed; the Safe keeps its 6-of-9 threshold",
+      "summary_short": "Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago",
       "url": "https://pacta.wtf/protocols/yearn-v3/",
       "category": "Yield Aggregation Vaults",
-      "surface": "Sampled RoleManager.governance() Timelock Wiring",
-      "recordId": "yearn-v3-role-manager-timelock"
+      "surface": "yChad Governance Gnosis Safe: 6-of-9 threshold retained >14 days after signer rotation while multisig.md still lists 0x6F2A8Ee9...",
+      "recordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "yieldnest",
@@ -6720,12 +6674,12 @@
     {
       "slug": "yo-protocol",
       "name": "YO Protocol",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "base"
       ],
-      "pinnedBlock": 58315414,
+      "pinnedBlock": 65225321,
       "primaryContract": "0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021",
       "targetLabel": "YoApprovalRegistry",
       "tokens": [
@@ -6736,11 +6690,12 @@
       "baseEasUids": [
         "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
       ],
-      "summary_short": "Approval Registry owned by the Admin Safe; sampled vault upgrades keep 48 hours",
+      "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
       "url": "https://pacta.wtf/protocols/yo-protocol/",
       "category": "Cross-Chain Yield Optimizer Vaults",
-      "surface": "Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock",
-      "recordId": "yo-protocol-approval-registry-owner-admin-safe-s22"
+      "surface": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework",
+      "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "zama",
@@ -7237,6 +7192,32 @@
       "recordId": "ethena-admin-timelock-and-dev-safe"
     },
     {
+      "slug": "euler-v2-evk",
+      "name": "Euler V2 (EVK)",
+      "grade": "DELTA",
+      "easAttested": true,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26544112,
+      "primaryContract": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+      "targetLabel": "EulerEVaultFactory (GenericFactory)",
+      "tokens": [
+        "EUL",
+        "EVK",
+        "EVC"
+      ],
+      "baseEasUids": [
+        "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
+      ],
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
+      "url": "https://pacta.wtf/protocols/euler-v2-evk/",
+      "category": "Modular Lending Vault Kit",
+      "surface": "Operational Proposer Safe (4-of-7) and FactoryGovernor Unpause Safe (2-of-3)",
+      "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
+    },
+    {
       "slug": "f-x-protocol-v2",
       "name": "f(x) Protocol v2",
       "grade": "DELTA",
@@ -7334,12 +7315,12 @@
     {
       "slug": "hakka-finance",
       "name": "Hakka Finance",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26453551,
+      "pinnedBlock": 26544176,
       "primaryContract": "0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A",
       "targetLabel": "Hakka Finance multi-sig (Safe)",
       "tokens": [
@@ -7348,11 +7329,12 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "HAKKA owner Safe is 2-of-4; current documented roster unverified",
+      "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
       "url": "https://pacta.wtf/protocols/hakka-finance/",
       "category": "Crypto-native hedging instruments: impermanent-loss and interest-rate derivatives (iGain) (Ethereum)",
-      "surface": "Multi-sig: docs name 3 keyholders; the Safe is 2-of-4 with 1 unnamed owner",
-      "recordId": "hakka-multisig-undocumented-signer-s34"
+      "surface": "HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page",
+      "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "hop-protocol",
@@ -7380,12 +7362,12 @@
     {
       "slug": "infinifi",
       "name": "infiniFi",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26449594,
+      "pinnedBlock": 26544176,
       "primaryContract": "0x3D18480CC32B6AB3B833dCabD80E76CfD41c48a9",
       "targetLabel": "infiniFi Long Timelock (GOVERNOR)",
       "tokens": [
@@ -7397,11 +7379,12 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
       ],
-      "summary_short": "MINOR_ROLES_MANAGER administers PAUSE/UNPAUSE; current roles page unverified",
+      "summary_short": "Roles table sets PAUSE/UNPAUSE admin to GOVERNOR; chain sets MINOR_ROLES_MANAGER",
       "url": "https://pacta.wtf/protocols/infinifi/",
       "category": "Yield-Bearing Stablecoin",
-      "surface": "PAUSE / UNPAUSE role admin: MINOR_ROLES_MANAGER, not GOVERNOR",
-      "recordId": "infinifi-pause-role-admin-minor-roles-s20"
+      "surface": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table",
+      "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "inverse-finance-firm",
@@ -7430,6 +7413,30 @@
       "category": "Fixed-Rate Lending",
       "surface": "Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876",
       "recordId": "inverse-firm-policy-safe-3of6-s30"
+    },
+    {
+      "slug": "ipor-fusion",
+      "name": "IPOR Fusion",
+      "grade": "DELTA",
+      "easAttested": true,
+      "chains": [
+        "base"
+      ],
+      "pinnedBlock": 65219528,
+      "primaryContract": "0x1455717668fA96534f675856347A973fA907e922",
+      "targetLabel": "IPOR Fusion ERC1967Proxy",
+      "tokens": [
+        "IPOR"
+      ],
+      "baseEasUids": [
+        "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
+      ],
+      "summary_short": "Docs disclose factory proxy upgrades but list an older Base implementation",
+      "url": "https://pacta.wtf/protocols/ipor-fusion/",
+      "category": "Onchain Capital Allocation Vault Factory (Base)",
+      "surface": "Base IporFusionFactoryProxy EIP-1967 implementation upgraded to 0x8ae881b3... versus 0x378fEb2E... in deployed-contracts table (in-place proxy upgradeability itself is disclosed)",
+      "recordId": "ipor-fusion-base-factory-impl-rotated-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "k3-capital",
@@ -7647,12 +7654,12 @@
     {
       "slug": "odyssey-finance",
       "name": "Odyssey Finance",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26458556,
+      "pinnedBlock": 26544176,
       "primaryContract": "0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D",
       "targetLabel": "PositionRegistry ProxyAdmin (Ethereum)",
       "tokens": [
@@ -7661,11 +7668,12 @@
       "baseEasUids": [
         "0xa20a0fa97ac80abb3d3f9d4de615018ff3a07f42eb4f124375dc26a216f896a5"
       ],
-      "summary_short": "Six ProxyAdmins share a 2-of-4 owner Safe; current governor docs unverified",
+      "summary_short": "Protocol docs state a 3/5 governor multisig; all six ProxyAdmins use a 2-of-4 Safe",
       "url": "https://pacta.wtf/protocols/odyssey-finance/",
       "category": "Automated DeFi position manager: strategies, order executors and fee policies behind upgradeable proxies",
-      "surface": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base)",
-      "recordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37"
+      "surface": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md",
+      "recordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "ondo-finance-ousg-flux-finance",
@@ -7956,12 +7964,12 @@
     {
       "slug": "taiko-bridge",
       "name": "Taiko Bridge",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26453551,
+      "pinnedBlock": 26544176,
       "primaryContract": "0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd",
       "targetLabel": "Taiko DAO Emergency Multisig plugin",
       "tokens": [
@@ -7970,34 +7978,12 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Emergency council 4-of-5, standard route 3 approvals; current guides unverified",
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "category": "Canonical bridge into a based contestable ZK rollup (Ethereum)",
-      "surface": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5)",
-      "recordId": "taiko-dao-emergency-multisig-4-of-5-s34"
-    },
-    {
-      "slug": "tori-finance",
-      "name": "Tori Finance",
-      "grade": "DOCS UPDATED",
-      "easAttested": true,
-      "chains": [
-        "ethereum"
-      ],
-      "pinnedBlock": 26451608,
-      "primaryContract": "0xd0580192E98eA6CEB9c7b6191Ed2E27560911697",
-      "targetLabel": "Tori trUSD",
-      "tokens": [
-        "trUSD"
-      ],
-      "baseEasUids": [
-        "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
-      ],
-      "summary_short": "Retrieved roles page names the retained trUSD controller; chain re-read pending",
-      "url": "https://pacta.wtf/protocols/tori-finance/",
-      "category": "Delta-Neutral Synthetic Dollar (staked strUSD) (Ethereum)",
-      "surface": "trUSD TIMELOCK_ADMIN_ROLE: a second ToriTimelock, not the documented timelock",
-      "recordId": "tori-trusd-timelock-admin-undocumented-timelock-s32"
+      "surface": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides",
+      "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "treehouse-tree-teth",
@@ -8122,12 +8108,12 @@
     {
       "slug": "whales-market",
       "name": "Whales Market",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26441165,
+      "pinnedBlock": 26544208,
       "primaryContract": "0x1eCdB32e59e948C010a189a0798C674a2d0c6603",
       "targetLabel": "Whales Market TransparentUpgradeableProxy",
       "tokens": [
@@ -8136,35 +8122,38 @@
       "baseEasUids": [
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768"
       ],
-      "summary_short": "Sampled Whales Market proxy is upgradeable; escrow doc coverage is unverified",
+      "summary_short": "Docs state Pre-Market escrow is immutable; Official Ethereum contract is a proxy",
       "url": "https://pacta.wtf/protocols/whales-market/",
       "category": "Peer-to-peer escrow for pre-market token and points trades (Ethereum)",
-      "surface": "Whales Market TransparentUpgradeableProxy: upgradeable; coverage by the pre-market escrow immutability statement is unverified",
-      "recordId": "whales-market-upgradeability-s28"
+      "surface": "Official Ethereum Pre-Market contract 0x1eCdB32e... is an upgradeable TransparentUpgradeableProxy versus immutable escrow claim in live docs",
+      "recordId": "whales-market-premarket-proxy-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "yearn-v3",
       "name": "Yearn V3",
-      "grade": "CHANGED RECENTLY",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26441165,
+      "pinnedBlock": 26544112,
       "primaryContract": "0xb3bd6B2E61753C311EFbCF0111f75D29706D9a41",
       "targetLabel": "RoleManager",
       "tokens": [
-        "YFI"
+        "YFI",
+        "ymvOG-USDC"
       ],
       "baseEasUids": [
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
         "0xfd7ce0f2b980da6606c8cd755da45d99f9ae4826e6df1321ff52c2b0f8e6a6c2"
       ],
-      "summary_short": "yChad signer roster changed; the Safe keeps its 6-of-9 threshold",
+      "summary_short": "Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago",
       "url": "https://pacta.wtf/protocols/yearn-v3/",
       "category": "Yield Aggregation Vaults",
-      "surface": "Sampled RoleManager.governance() Timelock Wiring",
-      "recordId": "yearn-v3-role-manager-timelock"
+      "surface": "yChad Governance Gnosis Safe: 6-of-9 threshold retained >14 days after signer rotation while multisig.md still lists 0x6F2A8Ee9...",
+      "recordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "yieldnest",
@@ -8192,12 +8181,12 @@
     {
       "slug": "yo-protocol",
       "name": "YO Protocol",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "base"
       ],
-      "pinnedBlock": 58315414,
+      "pinnedBlock": 65225321,
       "primaryContract": "0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021",
       "targetLabel": "YoApprovalRegistry",
       "tokens": [
@@ -8208,11 +8197,12 @@
       "baseEasUids": [
         "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
       ],
-      "summary_short": "Approval Registry owned by the Admin Safe; sampled vault upgrades keep 48 hours",
+      "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
       "url": "https://pacta.wtf/protocols/yo-protocol/",
       "category": "Cross-Chain Yield Optimizer Vaults",
-      "surface": "Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock",
-      "recordId": "yo-protocol-approval-registry-owner-admin-safe-s22"
+      "surface": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework",
+      "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "zama",

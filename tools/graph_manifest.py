@@ -284,6 +284,7 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
             t = re.sub(rx, " ", t)
         for rx in value_res:
             t = re.sub(rx, " ", t, flags=re.I)
+        t = re.sub(r"\bfrom\s+to\b", " ", t)       # 4 Dec 2026 (DEC04A): "expanded from k-of-n to k-of-n" loses both values
         t = re.sub(r"\s*=\s+of\b", " is a share of", t)
         t = re.sub(r"\s*=\s*(?=[.;,(]|$)", " ", t)
         t = re.sub(r"(?<![A-Za-z0-9_])\(\s*[,;]?\s*\)|\(\s+\)|\[\s*\]", " ", t)     # emptied parentheses, not getter "()"
@@ -300,7 +301,7 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
                 continue
             obs = str(e.get("onchain_observed") or "")
             for mm in re.finditer(r"(?:([A-Za-z]\w*(?:\.\w+)?\(\))\s*=\s*)?([A-Z][A-Za-z0-9_.-]*(?: [A-Z][A-Za-z0-9_.-]*){0,3})?\s*\(?0x" + a[2:10], obs, re.I):
-                label = (mm.group(2) or "").strip()
+                label = re.sub(r"^of-\d+\b\s*", "", (mm.group(2) or "").strip())   # DEC04A: not the tail of a "k-of-n" value
                 if label.lower().startswith("0x") or not (label or mm.group(1)):
                     continue
                 out.append(f"{label or 'returned'}" + (f" via {mm.group(1)}" if mm.group(1) else "") + f" on {e.get('target_label') or 'target'}")
@@ -376,7 +377,15 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
         else:
             where = ""
         getter_words = set(re.findall(r"[a-z0-9]+", " ".join(re.findall(r"\w+\([^)]*\)", " ".join(facts))).lower()))
-        surfaces = [prose(drop_values(x)) for x in c["surfaces"][:4]]
+
+        def unrepeat(x):
+            """DEC04A: a surface that restates the node's label (every label word in it) drops the words the label, which opens the
+            text, already says."""
+            ws = lambda t: set(re.findall(r"[a-z0-9]+", t.lower()))
+            if not c["labels"] or not label_words <= ws(x):
+                return x
+            return " ".join(w for w in x.split() if not ws(w) or not ws(w) <= label_words)
+        surfaces = [prose(unrepeat(drop_values(x))) for x in c["surfaces"][:4]]
         surfaces = [x for x in surfaces       # a surface that, value-stripped, only restates its getter adds no identity
                     if len(set(re.findall(r"[a-z0-9]+", x.lower())) - getter_words) > 1]
         roles = "/".join(role_text[r] for r in sorted(c["roles"]))
@@ -439,7 +448,11 @@ def build(root, controller_facts=None, protocols_override=None, use_minted=True)
                         + (f" of {read.day} {read.strftime('%B %Y')}" if read else "")
                         + f", {CHAIN_LABEL[s.get('chain') or p['chain']]} block {s.get('blockNumber')} ({basis}), replacing an earlier record"
                         + (f" after a change on chain at block {sup['changedAtBlock']:,}" if sup.get("changedAtBlock") else "")
-                        + (f" ({when.day} {when.strftime('%B %Y')})" if when else "") + ".")
+                        + (f" ({when.day} {when.strftime('%B %Y')})" if when else "")
+                        # DEC04A: a re-read with no change on chain (the same surface read again against the documentation of the day)
+                        # names the documentation it was read against
+                        + (f"; documented at {url_words(r.get('docs_url'))}" if not sup.get("changedAtBlock") and url_words(r.get("docs_url")) else "")
+                        + ".")
             else:
                 obs_chars = 520 if s.get("sprint") is not None else 900   # an RPC-pinned reading opens with its own two-provider read line
                 text = (f"Control-plane gap {s['id']}: {p['name']} — {prose(s.get('surface'))}. Observed: {prose(r.get('onchain_observed'), obs_chars)} "

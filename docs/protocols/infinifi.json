@@ -4,21 +4,30 @@
  "protocol": "infiniFi",
  "slug": "infinifi",
  "page": "https://pacta.wtf/protocols/infinifi/",
- "status": "Unresolved",
- "statusKey": "unresolved",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26425374,
- "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-16",
- "readTimeUtc": "2026-11-16T05:04:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "infinifi-pause-role-admin-minor-roles-s20",
- "finding": "PAUSE and UNPAUSE role administration: MINOR_ROLES_MANAGER at the retained pin (#26,425,374)",
- "differences": [],
+ "pinnedBlock": 26544176,
+ "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:17:59Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+ "finding": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table (#26,544,176)",
+ "differences": [
+  {
+   "parameter": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table",
+   "onChain": "Read on 2 December 2026 at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): InfiniFiCore 0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490 getRoleAdmin(PAUSE) = getRoleAdmin(UNP…",
+   "documented": "'| `PAUSE` | Pause protocol functions | GOVERNOR |' and '| `UNPAUSE` | Unpause functions | GOVERNOR |' (docs.infinifi.xyz/llms-full.txt section /dev-docs/roles-documentation, HTTP 200 on 4 December 2026; the role table…",
+   "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
@@ -37,12 +46,12 @@
   }
  ],
  "counts": {
-  "records": 4,
+  "records": 5,
   "currentRecords": 4,
-  "supersededRecords": 0,
+  "supersededRecords": 1,
   "baseEasAttestedRecords": 4,
-  "rpcPinnedRecords": 0,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
@@ -67,9 +76,9 @@
   {
    "recordId": "infinifi-pause-role-admin-minor-roles-s20",
    "surface": "PAUSE / UNPAUSE role admin: MINOR_ROLES_MANAGER, not GOVERNOR",
-   "status": "Unresolved",
+   "status": "Superseded",
    "classification": "parameter_delta",
-   "current": true,
+   "current": false,
    "readMethod": "Base-EAS-attested",
    "chain": "ethereum",
    "pinnedBlock": 26425374,
@@ -81,7 +90,17 @@
    "targetLabel": "InfiniFiCore role registry",
    "page": "https://pacta.wtf/protocols/infinifi/#infinifi-pause-role-admin-minor-roles-s20",
    "sprint": 20,
-   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
+   "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7",
+   "supersededBy": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": null,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "The re-read of 2 December 2026 at Ethereum block 26,544,176 reads this record's surface again against the documentation published that day and holds the current reading: Roles table sets PAUSE/UNPAUSE admin to GOVERNOR; chain sets MINOR_ROLES_MANAGER."
+   }
   },
   {
    "recordId": "infinifi-team-multisig-4of7-s20",
@@ -120,6 +139,24 @@
    "page": "https://pacta.wtf/protocols/infinifi/#infinifi-core-governance-token-roles-rotated-s30",
    "sprint": 30,
    "baseEasUid": "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c"
+  },
+  {
+   "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+   "surface": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544176,
+   "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:17:59Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490",
+   "targetLabel": "InfiniFiCore role registry",
+   "page": "https://pacta.wtf/protocols/infinifi/#infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+   "supersedes": "infinifi-pause-role-admin-minor-roles-s20"
   }
  ],
  "sources": {

@@ -4,21 +4,30 @@
  "protocol": "Taiko Bridge",
  "slug": "taiko-bridge",
  "page": "https://pacta.wtf/protocols/taiko-bridge/",
- "status": "Unresolved",
- "statusKey": "unresolved",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26453551,
- "blockHash": "0x51e9967ffd6a84012d0dad44204d523b8ac43928e69de2801d2e72dbf8767129",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T03:15:35Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "taiko-dao-emergency-multisig-4-of-5-s34",
- "finding": "Council approval settings: emergency 4-of-5; standard proposals need 3 approvals (#26,453,551)",
- "differences": [],
+ "pinnedBlock": 26544176,
+ "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:17:59Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+ "finding": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides (#26,544,176)",
+ "differences": [
+  {
+   "parameter": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides",
+   "onChain": "Read at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): Taiko DAO proxy 0x9CDf589C941ee81D75F34d3755671d614f7cf261 (EIP-1967 implementation 0x52Af16664155608b845BE18aa29…",
+   "documented": "'The proposal must receive 6 approvals within 14 days from Security Council members to be executable.' (dao-docs.taiko.xyz/guides/making-an-emergency-proposal, HTTP 200 on 2 December 2026);",
+   "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
@@ -27,20 +36,20 @@
   }
  ],
  "counts": {
-  "records": 1,
+  "records": 2,
   "currentRecords": 1,
-  "supersededRecords": 0,
+  "supersededRecords": 1,
   "baseEasAttestedRecords": 1,
-  "rpcPinnedRecords": 0,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
    "recordId": "taiko-dao-emergency-multisig-4-of-5-s34",
    "surface": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5)",
-   "status": "Unresolved",
+   "status": "Superseded",
    "classification": "parameter_delta",
-   "current": true,
+   "current": false,
    "readMethod": "Base-EAS-attested",
    "chain": "ethereum",
    "pinnedBlock": 26453551,
@@ -52,7 +61,35 @@
    "targetLabel": "Taiko DAO Emergency Multisig plugin",
    "page": "https://pacta.wtf/protocols/taiko-bridge/#taiko-dao-emergency-multisig-4-of-5-s34",
    "sprint": 34,
-   "baseEasUid": "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
+   "baseEasUid": "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
+   "supersededBy": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": null,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "The re-read of 2 December 2026 at Ethereum block 26,544,176 reads this record's surface again against the documentation published that day and holds the current reading: Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5."
+   }
+  },
+  {
+   "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+   "surface": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544176,
+   "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:17:59Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd",
+   "targetLabel": "Taiko DAO Emergency Multisig plugin",
+   "page": "https://pacta.wtf/protocols/taiko-bridge/#taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+   "supersedes": "taiko-dao-emergency-multisig-4-of-5-s34"
   }
  ],
  "sources": {

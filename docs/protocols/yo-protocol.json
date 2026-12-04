@@ -4,21 +4,30 @@
  "protocol": "YO Protocol",
  "slug": "yo-protocol",
  "page": "https://pacta.wtf/protocols/yo-protocol/",
- "status": "Unresolved",
- "statusKey": "unresolved",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "base",
  "chains": [
   "base"
  ],
- "pinnedBlock": 58315414,
- "blockHash": "0x5092b494a9f8555faecfaa0f49202536e0edcf26f2bdc6e25a563442258119cd",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-16",
- "readTimeUtc": "2026-11-16T18:24:18Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "yo-protocol-approval-registry-owner-admin-safe-s22",
- "finding": "Approval Registry is owned directly by the Admin Safe; sampled vault upgrades retain 48 hours (#58,315,414)",
- "differences": [],
+ "pinnedBlock": 65225321,
+ "blockHash": "0xe2b32223c2ecb2d72b458cfde855b755ee4a8558ee46a8e025bcba21337bec58",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:17:19Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+ "finding": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework (#65,225,321)",
+ "differences": [
+  {
+   "parameter": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework",
+   "onChain": "0 s (no delay)",
+   "documented": "2 d",
+   "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": true
+  }
+ ],
  "contracts": [
   {
    "chain": "base",
@@ -37,20 +46,20 @@
   }
  ],
  "counts": {
-  "records": 3,
+  "records": 4,
   "currentRecords": 3,
-  "supersededRecords": 0,
+  "supersededRecords": 1,
   "baseEasAttestedRecords": 3,
-  "rpcPinnedRecords": 0,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
    "recordId": "yo-protocol-approval-registry-owner-admin-safe-s22",
    "surface": "Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock",
-   "status": "Unresolved",
+   "status": "Superseded",
    "classification": "parameter_delta",
-   "current": true,
+   "current": false,
    "readMethod": "Base-EAS-attested",
    "chain": "base",
    "pinnedBlock": 58315414,
@@ -62,7 +71,17 @@
    "targetLabel": "YoApprovalRegistry",
    "page": "https://pacta.wtf/protocols/yo-protocol/#yo-protocol-approval-registry-owner-admin-safe-s22",
    "sprint": 22,
-   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+   "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
+   "supersededBy": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": null,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "The re-read of 2 December 2026 at Base block 65,225,321 reads this record's surface again against the documentation published that day and holds the current reading: Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe."
+   }
   },
   {
    "recordId": "yo-protocol-timelock-48h-admin-multisig-s22",
@@ -101,6 +120,24 @@
    "page": "https://pacta.wtf/protocols/yo-protocol/#yo-protocol-vault-upgrades-behind-timelock-s22",
    "sprint": 22,
    "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
+  },
+  {
+   "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+   "surface": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "base",
+   "pinnedBlock": 65225321,
+   "blockHash": "0xe2b32223c2ecb2d72b458cfde855b755ee4a8558ee46a8e025bcba21337bec58",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:17:19Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xB4b3F5C964A360bBd7201f72a55D0c48B8aD7021",
+   "targetLabel": "YoApprovalRegistry",
+   "page": "https://pacta.wtf/protocols/yo-protocol/#yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+   "supersedes": "yo-protocol-approval-registry-owner-admin-safe-s22"
   }
  ],
  "sources": {

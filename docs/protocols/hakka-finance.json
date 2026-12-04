@@ -4,21 +4,30 @@
  "protocol": "Hakka Finance",
  "slug": "hakka-finance",
  "page": "https://pacta.wtf/protocols/hakka-finance/",
- "status": "Unresolved",
- "statusKey": "unresolved",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26453551,
- "blockHash": "0x51e9967ffd6a84012d0dad44204d523b8ac43928e69de2801d2e72dbf8767129",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T03:15:35Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "hakka-multisig-undocumented-signer-s34",
- "finding": "HAKKA owner Safe: 2 signatures required from 4 owners; current documented roster unverified (#26,453,551)",
- "differences": [],
+ "pinnedBlock": 26544176,
+ "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:17:59Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+ "finding": "HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page (#26,544,176)",
+ "differences": [
+  {
+   "parameter": "HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page",
+   "onChain": "Read on 2 December 2026 at finalized Ethereum block 26,544,176 (two RPC providers, identical responses): Hakka multi-sig Gnosis Safe 0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A (owner() of HAKKA token 0x0E29e5AbbB5FD88e2…",
+   "documented": "'The multi-sig wallet is the following 0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A. The keyholders are as follows.' (hakkafinance.gitbook.io/hakka-wiki/governance/multi-sig.md, HTTP 200 on 2 December 2026, listing only 0…",
+   "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
@@ -27,20 +36,20 @@
   }
  ],
  "counts": {
-  "records": 1,
+  "records": 2,
   "currentRecords": 1,
-  "supersededRecords": 0,
+  "supersededRecords": 1,
   "baseEasAttestedRecords": 1,
-  "rpcPinnedRecords": 0,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
    "recordId": "hakka-multisig-undocumented-signer-s34",
    "surface": "Multi-sig: docs name 3 keyholders; the Safe is 2-of-4 with 1 unnamed owner",
-   "status": "Unresolved",
+   "status": "Superseded",
    "classification": "parameter_delta",
-   "current": true,
+   "current": false,
    "readMethod": "Base-EAS-attested",
    "chain": "ethereum",
    "pinnedBlock": 26453551,
@@ -52,7 +61,35 @@
    "targetLabel": "Hakka Finance multi-sig (Safe)",
    "page": "https://pacta.wtf/protocols/hakka-finance/#hakka-multisig-undocumented-signer-s34",
    "sprint": 34,
-   "baseEasUid": "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
+   "baseEasUid": "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
+   "supersededBy": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": null,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "The re-read of 2 December 2026 at Ethereum block 26,544,176 reads this record's surface again against the documentation published that day and holds the current reading: Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key."
+   }
+  },
+  {
+   "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+   "surface": "HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544176,
+   "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:17:59Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A",
+   "targetLabel": "Hakka Finance multi-sig (Gnosis Safe)",
+   "page": "https://pacta.wtf/protocols/hakka-finance/#hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+   "supersedes": "hakka-multisig-undocumented-signer-s34"
   }
  ],
  "sources": {

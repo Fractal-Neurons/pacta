@@ -14,13 +14,13 @@
   "radarBlockBase": 59999187
  },
  "counts": {
-  "adverse_delta": 48,
-  "recent_change": 1,
-  "docs_updated": 1,
-  "unresolved_scope": 12,
+  "adverse_delta": 57,
+  "recent_change": 0,
+  "docs_updated": 0,
+  "unresolved_scope": 6,
   "protective_delta": 7,
   "radar_timelock": 3,
-  "aligned_baseline": 154,
+  "aligned_baseline": 153,
   "rpc_observed": 101
  },
  "items": [
@@ -1412,12 +1412,12 @@
    "xUrl": null,
    "kind": "protective_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26405302,
-   "blockHash": "0xe05f4fd5698556131e7514b3a8eb24960962a768f8e0bfe0e99e3f1681127f65",
-   "easUid": "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c",
-   "sprint": 13,
-   "recordId": "etherfi-core-timelock-op-0x244e",
-   "summaryShort": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
+   "summaryShort": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
    "rosette": [
     {
      "key": "upgrade",
@@ -1436,9 +1436,9 @@
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Lowest controlling quorum: 4-of-7"
     },
     {
      "key": "emergency",
@@ -1455,13 +1455,13 @@
      "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "a queued change moves the LayerZero delegate behind the timelock",
-   "chainSays": "a 10-day upgrade timelock, with that change pending",
-   "mainPostText": "Credit to ether fi Core (eETH / weETH): the chain is stricter than the docs. Docs say: A queued change moves the LayerZero delegate behind the timelock. On-chain at Ethereum block #26,405,302: A 10-day upgrade timelock, with that change pending. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/ · Base attestation: https://base.easscan.org/attestation/view/0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c",
+   "docsSay": "the deployed-contracts page lists the EtherFiTimelock",
+   "chainSays": "the queued change executed: the LayerZero delegate is now that 10-day timelock",
+   "mainPostText": "Credit to ether fi Core (eETH / weETH): the chain is stricter than the docs. Docs say: The deployed-contracts page lists the EtherFiTimelock. On-chain at Ethereum block #26,544,112: The queued change executed: the LayerZero delegate is now that 10-day timelock.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "ether-fi-core-eeth-weeth.png",
    "receiptUrl": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c",
+   "attestationUrl": null,
    "priority": 24
   },
   {
@@ -3025,19 +3025,19 @@
    "priority": 50
   },
   {
-   "feedId": "finding:yearn-v3:S28:recent_change",
+   "feedId": "finding:yearn-v3:S28:adverse_delta",
    "slug": "yearn-v3",
    "protocolName": "Yearn V3",
    "xHandle": "@yearnfi",
    "xUrl": "https://x.com/yearnfi",
-   "kind": "recent_change",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26441165,
-   "blockHash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
-   "easUid": "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
-   "sprint": 28,
-   "recordId": "yearn-v3-ychad-safe-signers-s28",
-   "summaryShort": "yChad signer roster changed; the Safe keeps its 6-of-9 threshold",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+   "summaryShort": "Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago",
    "rosette": [
     {
      "key": "upgrade",
@@ -3070,34 +3070,34 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Changed on chain within 48h of pin; re-checked after 72 hours before counting as a documentation gap"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "not yet updated after a recent on-chain change; 72-hour window elapsed; fresh chain and docs recheck pending",
-   "chainSays": "the yChad Safe keeps its 6-of-9 threshold; one documented signer was rotated out 41 hours before this pin",
-   "mainPostText": "Yearn V3 @yearnfi: The yChad Safe keeps its 6-of-9 threshold; one documented signer was rotated out 41 hours before this pin. On-chain at Ethereum block #26,441,165. Docs not yet updated; 72-hour window elapsed; fresh chain and docs recheck pending. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/yearn-v3/ · Base attestation: https://base.easscan.org/attestation/view/0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
+   "docsSay": "a yChad signer list that still names a rotated-out key",
+   "chainSays": "the 6-of-9 Safe has not had that key for over 14 days",
+   "mainPostText": "Yearn V3 @yearnfi. Docs say: A yChad signer list that still names a rotated-out key. On-chain at Ethereum block #26,544,112: The 6-of-9 Safe has not had that key for over 14 days. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/yearn-v3/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "yearn-v3.png",
    "receiptUrl": "https://pacta.wtf/protocols/yearn-v3/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
+   "attestationUrl": null,
    "priority": 51
   },
   {
-   "feedId": "finding:tori-finance:S32:docs_updated",
+   "feedId": "finding:tori-finance:S32:aligned_baseline",
    "slug": "tori-finance",
    "protocolName": "Tori Finance",
    "xHandle": "@tori_finance",
    "xUrl": "https://x.com/tori_finance",
-   "kind": "docs_updated",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26451608,
-   "blockHash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
-   "easUid": "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
-   "sprint": 32,
-   "recordId": "tori-trusd-timelock-admin-undocumented-timelock-s32",
-   "summaryShort": "Retrieved roles page names the retained trUSD controller; chain re-read pending",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
+   "summaryShort": "trUSD uses the 24-hour ToriTimelock named on Tori's updated roles page",
    "rosette": [
     {
      "key": "upgrade",
@@ -3130,34 +3130,34 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Documentation updated to name the retained observation; a fresh finalized-block chain read is pending"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "updated to name the controller observed at the retained pin; a fresh chain read is pending",
-   "chainSays": "Retrieved roles page names the retained trUSD controller; chain re-read pending",
-   "mainPostText": "Tori Finance @tori_finance: Retrieved roles page names the retained trUSD controller; chain re-read pending. On-chain at Ethereum block #26,451,608. Docs updated to match the retained chain read; fresh chain read pending. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/tori-finance/ · Base attestation: https://base.easscan.org/attestation/view/0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
+   "docsSay": "trUSD uses the 24-hour ToriTimelock named on Tori's updated roles page",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Tori Finance @tori_finance: docs and chain match. TrUSD uses the 24-hour ToriTimelock named on Tori's updated roles page. Checked on-chain at Ethereum block #26,544,112. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/tori-finance/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "tori-finance.png",
    "receiptUrl": "https://pacta.wtf/protocols/tori-finance/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
+   "attestationUrl": null,
    "priority": 52
   },
   {
-   "feedId": "finding:odyssey-finance:S37:unresolved_scope",
+   "feedId": "finding:odyssey-finance:S37:adverse_delta",
    "slug": "odyssey-finance",
    "protocolName": "Odyssey Finance",
    "xHandle": null,
    "xUrl": null,
-   "kind": "unresolved_scope",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
-   "easUid": "0xa20a0fa97ac80abb3d3f9d4de615018ff3a07f42eb4f124375dc26a216f896a5",
-   "sprint": 37,
-   "recordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
-   "summaryShort": "Six ProxyAdmins share a 2-of-4 owner Safe; current governor docs unverified",
+   "pinnedBlock": 26544176,
+   "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+   "summaryShort": "Protocol docs state a 3/5 governor multisig; all six ProxyAdmins use a 2-of-4 Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -3190,18 +3190,18 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "documentation scope not verified; a documented breach is not established",
-   "chainSays": "Six ProxyAdmins share a 2-of-4 owner Safe; current governor docs unverified",
-   "mainPostText": "Odyssey Finance: Six ProxyAdmins share a 2-of-4 owner Safe; current governor docs unverified. On-chain at Ethereum block #26,458,556. Observed on chain; a breach of a documented commitment is not established. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/odyssey-finance/ · Base attestation: https://base.easscan.org/attestation/view/0xa20a0fa97ac80abb3d3f9d4de615018ff3a07f42eb4f124375dc26a216f896a5",
+   "docsSay": "a 3/5 governor multisig",
+   "chainSays": "a 2-of-4 Safe owns all six ProxyAdmins, with no timelock",
+   "mainPostText": "Odyssey Finance. Docs say: A 3/5 governor multisig. On-chain at Ethereum block #26,544,176: A 2-of-4 Safe owns all six ProxyAdmins, with no timelock. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/odyssey-finance/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "odyssey-finance.png",
    "receiptUrl": "https://pacta.wtf/protocols/odyssey-finance/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0xa20a0fa97ac80abb3d3f9d4de615018ff3a07f42eb4f124375dc26a216f896a5",
+   "attestationUrl": null,
    "priority": 53
   },
   {
@@ -3265,19 +3265,19 @@
    "priority": 54
   },
   {
-   "feedId": "finding:hakka-finance:S34:unresolved_scope",
+   "feedId": "finding:hakka-finance:S34:adverse_delta",
    "slug": "hakka-finance",
    "protocolName": "Hakka Finance",
    "xHandle": null,
    "xUrl": null,
-   "kind": "unresolved_scope",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26453551,
-   "blockHash": "0x51e9967ffd6a84012d0dad44204d523b8ac43928e69de2801d2e72dbf8767129",
-   "easUid": "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
-   "sprint": 34,
-   "recordId": "hakka-multisig-undocumented-signer-s34",
-   "summaryShort": "HAKKA owner Safe is 2-of-4; current documented roster unverified",
+   "pinnedBlock": 26544176,
+   "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+   "summaryShort": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
    "rosette": [
     {
      "key": "upgrade",
@@ -3310,34 +3310,34 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "documentation scope not verified; a documented breach is not established",
-   "chainSays": "HAKKA owner Safe is 2-of-4; current documented roster unverified",
-   "mainPostText": "Hakka Finance: HAKKA owner Safe is 2-of-4; current documented roster unverified. On-chain at Ethereum block #26,453,551. Observed on chain; a breach of a documented commitment is not established. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/hakka-finance/ · Base attestation: https://base.easscan.org/attestation/view/0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
+   "docsSay": "three named keyholders on the multi-sig",
+   "chainSays": "a 2-of-4 Safe with a fourth owner the page does not name",
+   "mainPostText": "Hakka Finance. Docs say: Three named keyholders on the multi-sig. On-chain at Ethereum block #26,544,176: A 2-of-4 Safe with a fourth owner the page does not name. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/hakka-finance/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "hakka-finance.png",
    "receiptUrl": "https://pacta.wtf/protocols/hakka-finance/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
+   "attestationUrl": null,
    "priority": 55
   },
   {
-   "feedId": "finding:taiko-bridge:S34:unresolved_scope",
+   "feedId": "finding:taiko-bridge:S34:adverse_delta",
    "slug": "taiko-bridge",
    "protocolName": "Taiko Bridge",
    "xHandle": "@taikoxyz",
    "xUrl": "https://x.com/taikoxyz",
-   "kind": "unresolved_scope",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26453551,
-   "blockHash": "0x51e9967ffd6a84012d0dad44204d523b8ac43928e69de2801d2e72dbf8767129",
-   "easUid": "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
-   "sprint": 34,
-   "recordId": "taiko-dao-emergency-multisig-4-of-5-s34",
-   "summaryShort": "Emergency council 4-of-5, standard route 3 approvals; current guides unverified",
+   "pinnedBlock": 26544176,
+   "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+   "summaryShort": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
    "rosette": [
     {
      "key": "upgrade",
@@ -3370,34 +3370,34 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "documentation scope not verified; a documented breach is not established",
-   "chainSays": "Emergency council 4-of-5, standard route 3 approvals; current guides unverified",
-   "mainPostText": "Taiko Bridge @taikoxyz: Emergency council 4-of-5, standard route 3 approvals; current guides unverified. On-chain at Ethereum block #26,453,551. Observed on chain; a breach of a documented commitment is not established. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/taiko-bridge/ · Base attestation: https://base.easscan.org/attestation/view/0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
+   "docsSay": "6 council approvals for emergency proposals and 5 for standard ones",
+   "chainSays": "4 and 3 approvals of the 5 signers",
+   "mainPostText": "Taiko Bridge @taikoxyz. Docs say: 6 council approvals for emergency proposals and 5 for standard ones. On-chain at Ethereum block #26,544,176: 4 and 3 approvals of the 5 signers. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/taiko-bridge/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "taiko-bridge.png",
    "receiptUrl": "https://pacta.wtf/protocols/taiko-bridge/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992",
+   "attestationUrl": null,
    "priority": 56
   },
   {
-   "feedId": "finding:infinifi:S30:unresolved_scope",
+   "feedId": "finding:infinifi:S30:adverse_delta",
    "slug": "infinifi",
    "protocolName": "infiniFi",
    "xHandle": "@infinifi",
    "xUrl": "https://x.com/infinifi",
-   "kind": "unresolved_scope",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26425374,
-   "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
-   "easUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7",
-   "sprint": 20,
-   "recordId": "infinifi-pause-role-admin-minor-roles-s20",
-   "summaryShort": "MINOR_ROLES_MANAGER administers PAUSE/UNPAUSE; current roles page unverified",
+   "pinnedBlock": 26544176,
+   "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+   "summaryShort": "Roles table sets PAUSE/UNPAUSE admin to GOVERNOR; chain sets MINOR_ROLES_MANAGER",
    "rosette": [
     {
      "key": "upgrade",
@@ -3430,18 +3430,18 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "documentation scope not verified; a documented breach is not established",
-   "chainSays": "MINOR_ROLES_MANAGER administers PAUSE/UNPAUSE; current roles page unverified",
-   "mainPostText": "infiniFi @infinifi: MINOR_ROLES_MANAGER administers PAUSE/UNPAUSE; current roles page unverified. On-chain at Ethereum block #26,425,374. Observed on chain; a breach of a documented commitment is not established. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/infinifi/ · Base attestation: https://base.easscan.org/attestation/view/0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7",
+   "docsSay": "GOVERNOR administers the PAUSE and UNPAUSE roles",
+   "chainSays": "MINOR_ROLES_MANAGER administers them, held by a 0-second 4-of-7 Safe",
+   "mainPostText": "infiniFi @infinifi. Docs say: GOVERNOR administers the PAUSE and UNPAUSE roles. On-chain at Ethereum block #26,544,176: MINOR_ROLES_MANAGER administers them, held by a 0-second 4-of-7 Safe. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/infinifi/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "infinifi.png",
    "receiptUrl": "https://pacta.wtf/protocols/infinifi/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7",
+   "attestationUrl": null,
    "priority": 57
   },
   {
@@ -3565,33 +3565,33 @@
    "priority": 59
   },
   {
-   "feedId": "finding:whales-market:S28:unresolved_scope",
+   "feedId": "finding:whales-market:S28:adverse_delta",
    "slug": "whales-market",
    "protocolName": "Whales Market",
    "xHandle": "@WhalesMarket",
    "xUrl": "https://x.com/WhalesMarket",
-   "kind": "unresolved_scope",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26441165,
-   "blockHash": "0x5182be2c61af5f48ed2ec43d3c177dedad257c4e966a7e384120829de73901d9",
-   "easUid": "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
-   "sprint": 28,
-   "recordId": "whales-market-upgradeability-s28",
-   "summaryShort": "Sampled Whales Market proxy is upgradeable; escrow doc coverage is unverified",
+   "pinnedBlock": 26544208,
+   "blockHash": "0x76a7dc151104c3ca04835d29142fe14a42e4e2c8c3ddad148ee05d9feb87d25a",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "whales-market-premarket-proxy-live-docs-rpc-20261202",
+   "summaryShort": "Docs state Pre-Market escrow is immutable; Official Ethereum contract is a proxy",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
-     "state": "n",
-     "cue": "—",
-     "value": "Upgradeable; the delay gating the upgrade path is not in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "Upgradeable with no enforced delay: no timelock in front of upgrades"
     },
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
@@ -3610,34 +3610,34 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "documentation scope not verified; a documented breach is not established",
-   "chainSays": "Sampled Whales Market proxy is upgradeable; escrow doc coverage is unverified",
-   "mainPostText": "Whales Market @WhalesMarket: Sampled Whales Market proxy is upgradeable; escrow doc coverage is unverified. On-chain at Ethereum block #26,441,165. Observed on chain; a breach of a documented commitment is not established. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/whales-market/ · Base attestation: https://base.easscan.org/attestation/view/0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
+   "docsSay": "pre-market escrow in an immutable smart contract",
+   "chainSays": "the official Ethereum contract is an upgradeable proxy",
+   "mainPostText": "Whales Market @WhalesMarket. Docs say: Pre-market escrow in an immutable smart contract. On-chain at Ethereum block #26,544,208: The official Ethereum contract is an upgradeable proxy. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/whales-market/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "whales-market.png",
    "receiptUrl": "https://pacta.wtf/protocols/whales-market/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
+   "attestationUrl": null,
    "priority": 60
   },
   {
-   "feedId": "finding:yo-protocol:S22:unresolved_scope",
+   "feedId": "finding:yo-protocol:S22:adverse_delta",
    "slug": "yo-protocol",
    "protocolName": "YO Protocol",
    "xHandle": null,
    "xUrl": null,
-   "kind": "unresolved_scope",
+   "kind": "adverse_delta",
    "chain": "base",
-   "pinnedBlock": 58315414,
-   "blockHash": "0x5092b494a9f8555faecfaa0f49202536e0edcf26f2bdc6e25a563442258119cd",
-   "easUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
-   "sprint": 22,
-   "recordId": "yo-protocol-approval-registry-owner-admin-safe-s22",
-   "summaryShort": "Approval Registry owned by the Admin Safe; sampled vault upgrades keep 48 hours",
+   "pinnedBlock": 65225321,
+   "blockHash": "0xe2b32223c2ecb2d72b458cfde855b755ee4a8558ee46a8e025bcba21337bec58",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+   "summaryShort": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -3670,18 +3670,18 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "documentation scope not verified; a documented breach is not established",
-   "chainSays": "Approval Registry owned by the Admin Safe; sampled vault upgrades keep 48 hours",
-   "mainPostText": "YO Protocol: Approval Registry owned by the Admin Safe; sampled vault upgrades keep 48 hours. On-chain at Base block #58,315,414. Observed on chain; a breach of a documented commitment is not established. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/yo-protocol/ · Base attestation: https://base.easscan.org/attestation/view/0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
+   "docsSay": "Approval Registry caps sit behind the timelock",
+   "chainSays": "the registry is owned directly by a 0-second 4-of-6 Safe",
+   "mainPostText": "YO Protocol. Docs say: Approval Registry caps sit behind the timelock. On-chain at Base block #65,225,321: The registry is owned directly by a 0-second 4-of-6 Safe. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/yo-protocol/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "yo-protocol.png",
    "receiptUrl": "https://pacta.wtf/protocols/yo-protocol/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
+   "attestationUrl": null,
    "priority": 61
   },
   {
@@ -3841,9 +3841,9 @@
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Lowest controlling quorum: 4-of-7"
     },
     {
      "key": "emergency",
@@ -3908,14 +3908,14 @@
      "label": "Signer quorum",
      "state": "g",
      "cue": "S",
-     "value": "Lowest controlling quorum: 5-of-9"
+     "value": "Lowest controlling quorum: 5-of-11"
     },
     {
      "key": "emergency",
      "label": "Emergency / freeze scope",
      "state": "g",
      "cue": "S",
-     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-9)"
+     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-11)"
     },
     {
      "key": "parity",
@@ -3985,9 +3985,9 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Changed on chain within 48h of pin; re-checked after 72 hours before counting as a documentation gap"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
    "docsSay": "Yearn V3 — 8 new strategies added to 6 vaults with max-debt caps",
@@ -5987,12 +5987,12 @@
    "xUrl": null,
    "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26402160,
-   "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
-   "easUid": "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
-   "sprint": 9,
-   "recordId": "kelp-dao-rseth-proxy-admin-and-timelock",
-   "summaryShort": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "kelp-rseth-oft-adapter-10d-timelock-and-safe-6-of-10-rpc-20261202",
+   "summaryShort": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -6013,7 +6013,7 @@
      "label": "Signer quorum",
      "state": "g",
      "cue": "S",
-     "value": "Lowest controlling quorum: 6-of-11"
+     "value": "Lowest controlling quorum: 6-of-10"
     },
     {
      "key": "emergency",
@@ -6030,13 +6030,13 @@
      "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "ProxyAdmin sits behind a 10-day timelock; config admin Safe",
+   "docsSay": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
    "chainSays": "the same, so docs and chain match",
-   "mainPostText": "Kelp DAO (rsETH): docs and chain match. ProxyAdmin sits behind a 10-day timelock; config admin Safe. Checked on-chain at Ethereum block #26,402,160, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/kelp-dao-rseth/ · Base attestation: https://base.easscan.org/attestation/view/0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
+   "mainPostText": "Kelp DAO (rsETH): docs and chain match. ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe. Checked on-chain at Ethereum block #26,544,112. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/kelp-dao-rseth/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "kelp-dao-rseth.png",
    "receiptUrl": "https://pacta.wtf/protocols/kelp-dao-rseth/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
+   "attestationUrl": null,
    "priority": 100
   },
   {
@@ -7670,12 +7670,12 @@
    "xUrl": "https://x.com/lidofinance",
    "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26403121,
-   "blockHash": "0x71acee2313a2c8eacd7d2c87667dc505310b3e9224d84eaebb71d5a890ef9d1c",
-   "easUid": "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c",
-   "sprint": 10,
-   "recordId": "lido-dual-governance-emergency-timelock",
-   "summaryShort": "Dual Governance timelock delays and committee Safes match the docs",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "lido-dual-governance-reseal-safe-5-of-6-rotated-rpc-20261202",
+   "summaryShort": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
    "rosette": [
     {
      "key": "upgrade",
@@ -7713,13 +7713,13 @@
      "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "Dual Governance timelock delays and committee Safes match the docs",
+   "docsSay": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
    "chainSays": "the same, so docs and chain match",
-   "mainPostText": "Lido (stETH / Dual Governance) @lidofinance: docs and chain match. Dual Governance timelock delays and committee Safes match the docs. Checked on-chain at Ethereum block #26,403,121, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/lido-steth-dual-governance/ · Base attestation: https://base.easscan.org/attestation/view/0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c",
+   "mainPostText": "Lido (stETH / Dual Governance) @lidofinance: docs and chain match. Reseal Committee Safe 5-of-6 roster and signer rotation match the docs. Checked on-chain at Ethereum block #26,544,112. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/lido-steth-dual-governance/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "lido-steth-dual-governance.png",
    "receiptUrl": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c",
+   "attestationUrl": null,
    "priority": 128
   },
   {
@@ -8630,11 +8630,11 @@
    "xUrl": "https://x.com/umia_finance",
    "kind": "aligned_baseline",
    "chain": "base",
-   "pinnedBlock": 58956515,
-   "blockHash": "0x82af637fd7a689f4ea41c0ecd1a84a407ea93f2622b8e9c06184327d957129d0",
-   "easUid": "0x5c12867816bee7d00c13412cf7ec67c00b7d42f3020643ab2a2ca577a28de424",
-   "sprint": 27,
-   "recordId": "umia-timelock-delay-s27",
+   "pinnedBlock": 65219528,
+   "blockHash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "umia-market-core-v120-impl-rotated-rpc-20261202",
    "summaryShort": "Umia changes wait a 2-day timelock, as documented",
    "rosette": [
     {
@@ -8675,11 +8675,11 @@
    ],
    "docsSay": "Umia changes wait a 2-day timelock",
    "chainSays": "the same, so docs and chain match",
-   "mainPostText": "Umia @umia_finance: docs and chain match. Umia changes wait a 2-day timelock. Checked on-chain at Base block #58,956,515, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/umia/ · Base attestation: https://base.easscan.org/attestation/view/0x5c12867816bee7d00c13412cf7ec67c00b7d42f3020643ab2a2ca577a28de424",
+   "mainPostText": "Umia @umia_finance: docs and chain match. Umia changes wait a 2-day timelock. Checked on-chain at Base block #65,219,528. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/umia/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "umia.png",
    "receiptUrl": "https://pacta.wtf/protocols/umia/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x5c12867816bee7d00c13412cf7ec67c00b7d42f3020643ab2a2ca577a28de424",
+   "attestationUrl": null,
    "priority": 144
   },
   {
@@ -8863,19 +8863,19 @@
    "priority": 147
   },
   {
-   "feedId": "finding:ipor-fusion:S26:aligned_baseline",
+   "feedId": "finding:ipor-fusion:S26:adverse_delta",
    "slug": "ipor-fusion",
    "protocolName": "IPOR Fusion",
    "xHandle": "@ipor_io",
    "xUrl": "https://x.com/ipor_io",
-   "kind": "aligned_baseline",
+   "kind": "adverse_delta",
    "chain": "base",
-   "pinnedBlock": 58885628,
-   "blockHash": "0x732b5472c93d5c4bf65f39440097e2b0143d5875cfec028646f7f06123a20094",
-   "easUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08",
-   "sprint": 26,
-   "recordId": "ipor-fusion-upgradeability-s26",
-   "summaryShort": "The IPOR Fusion ERC1967Proxy is upgradeable (UUPS), as its docs state",
+   "pinnedBlock": 65219528,
+   "blockHash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "ipor-fusion-base-factory-impl-rotated-rpc-20261202",
+   "summaryShort": "Docs disclose factory proxy upgrades but list an older Base implementation",
    "rosette": [
     {
      "key": "upgrade",
@@ -8908,18 +8908,18 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "g",
-     "cue": "S",
-     "value": "Chain matches or is stronger than the documentation"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "The IPOR Fusion ERC1967Proxy is upgradeable (UUPS), as its docs state",
-   "chainSays": "the same, so docs and chain match",
-   "mainPostText": "IPOR Fusion @ipor_io: docs and chain match. The IPOR Fusion ERC1967Proxy is upgradeable (UUPS), as its docs state. Checked on-chain at Base block #58,885,628, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/ipor-fusion/ · Base attestation: https://base.easscan.org/attestation/view/0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08",
+   "docsSay": "the deployed-contracts table lists an older Base factory implementation",
+   "chainSays": "the factory proxy runs a newer one, upgraded in place as the docs disclose",
+   "mainPostText": "IPOR Fusion @ipor_io. Docs say: The deployed-contracts table lists an older Base factory implementation. On-chain at Base block #65,219,528: The factory proxy runs a newer one, upgraded in place as the docs disclose. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/ipor-fusion/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "ipor-fusion.png",
    "receiptUrl": "https://pacta.wtf/protocols/ipor-fusion/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08",
+   "attestationUrl": null,
    "priority": 148
   },
   {
@@ -8990,11 +8990,11 @@
    "xUrl": "https://x.com/layerzero_core",
    "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26434786,
-   "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
-   "easUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff",
-   "sprint": 25,
-   "recordId": "layerzero-v2-endpoint-immutable-s25",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "layerzero-v2-eth-onesig-5-of-9-rotated-rpc-20261202",
    "summaryShort": "EndpointV2 has an empty EIP-1967 proxy slot; a 5-of-9 OneSig sets default message libraries",
    "rosette": [
     {
@@ -9035,11 +9035,11 @@
    ],
    "docsSay": "EndpointV2 is documented as a non-upgradeable entrypoint with configurable default message libraries",
    "chainSays": "EndpointV2 has an empty EIP-1967 proxy slot (not a proxy); a 5-of-9 OneSig sets default libraries",
-   "mainPostText": "LayerZero V2 @layerzero_core: docs and chain match. EndpointV2 has an empty proxy implementation slot (not a proxy); a 5-of-9 OneSig sets default message libraries. Checked at Ethereum block #26,434,786, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/layerzero-v2/ · Base attestation: https://base.easscan.org/attestation/view/0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff",
+   "mainPostText": "LayerZero V2 @layerzero_core: docs and chain match. EndpointV2 has an empty proxy implementation slot (not a proxy); a 5-of-9 OneSig sets default message libraries. Checked at Ethereum block #26,544,112. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/layerzero-v2/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "layerzero-v2.png",
    "receiptUrl": "https://pacta.wtf/protocols/layerzero-v2/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff",
+   "attestationUrl": null,
    "priority": 150
   },
   {
@@ -10370,12 +10370,12 @@
    "xUrl": null,
    "kind": "aligned_baseline",
    "chain": "base",
-   "pinnedBlock": 57886975,
-   "blockHash": "0xf88ef5af0e0555ca6b7e28b325f5057163cb52d6ced0f509507613423c6ad277",
-   "easUid": "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928",
-   "sprint": 19,
-   "recordId": "compound-v3-base-mainnet-timelock-local-1d-delay-s19",
-   "summaryShort": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+   "pinnedBlock": 65227349,
+   "blockHash": "0x80c145e85df5fb3af291a44b5cfab9bf509d61aa14ae0bb15d0e2c6a4ee04c23",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "compound-v3-base-pause-safe-5-of-11-rpc-20261202",
+   "summaryShort": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
    "rosette": [
     {
      "key": "upgrade",
@@ -10396,14 +10396,14 @@
      "label": "Signer quorum",
      "state": "g",
      "cue": "S",
-     "value": "Lowest controlling quorum: 5-of-9"
+     "value": "Lowest controlling quorum: 5-of-11"
     },
     {
      "key": "emergency",
      "label": "Emergency / freeze scope",
      "state": "g",
      "cue": "S",
-     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-9)"
+     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-11)"
     },
     {
      "key": "parity",
@@ -10413,13 +10413,13 @@
      "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+   "docsSay": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
    "chainSays": "the same, so docs and chain match",
-   "mainPostText": "Compound V3 (Base): docs and chain match. Base markets follow the Ethereum Timelock plus a 1-day local timelock. Checked on-chain at Base block #57,886,975, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/compound-v3-base/ · Base attestation: https://base.easscan.org/attestation/view/0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928",
+   "mainPostText": "Compound V3 (Base): docs and chain match. Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor. Checked on-chain at Base block #65,227,349. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/compound-v3-base/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "compound-v3-base.png",
    "receiptUrl": "https://pacta.wtf/protocols/compound-v3-base/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928",
+   "attestationUrl": null,
    "priority": 173
   },
   {
@@ -10543,19 +10543,19 @@
    "priority": 175
   },
   {
-   "feedId": "finding:euler-v2-evk:S18:aligned_baseline",
+   "feedId": "finding:euler-v2-evk:S18:adverse_delta",
    "slug": "euler-v2-evk",
    "protocolName": "Euler V2 (EVK)",
    "xHandle": "@eulerfinance",
    "xUrl": "https://x.com/eulerfinance",
-   "kind": "aligned_baseline",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26421541,
-   "blockHash": "0xfc2e93c53812cd390b29924a4e217bd4f75d77725bd2882968fb5b087a17150d",
-   "easUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
-   "sprint": 18,
-   "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18",
-   "summaryShort": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202",
+   "summaryShort": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
    "rosette": [
     {
      "key": "upgrade",
@@ -10588,18 +10588,18 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "g",
-     "cue": "S",
-     "value": "Chain matches or is stronger than the documentation"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes)",
-   "chainSays": "the same, so docs and chain match",
-   "mainPostText": "Euler V2 (EVK) @eulerfinance: docs and chain match. Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes). Checked on-chain at Ethereum block #26,421,541, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/euler-v2-evk/ · Base attestation: https://base.easscan.org/attestation/view/0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+   "docsSay": "a 4/8 Foundation multisig",
+   "chainSays": "a 4-of-7 Proposer Safe and a 2-of-3 Unpause Safe",
+   "mainPostText": "Euler V2 (EVK) @eulerfinance. Docs say: A 4/8 Foundation multisig. On-chain at Ethereum block #26,544,112: A 4-of-7 Proposer Safe and a 2-of-3 Unpause Safe. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/euler-v2-evk/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "euler-v2-evk.png",
    "receiptUrl": "https://pacta.wtf/protocols/euler-v2-evk/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+   "attestationUrl": null,
    "priority": 176
   },
   {
@@ -10910,12 +10910,12 @@
    "xUrl": "https://x.com/Lombard_Finance",
    "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26403523,
-   "blockHash": "0xfc7beaa2338e8054577c0b101b641bc42afca2af39cb85d3fc13cbee32d4681a",
-   "easUid": "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42",
-   "sprint": 11,
-   "recordId": "lombard-lbtc-core-proxy-upgrade-timelock",
-   "summaryShort": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "lombard-lbtc-impl-rotated-behind-24h-timelock-rpc-20261202",
+   "summaryShort": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
    "rosette": [
     {
      "key": "upgrade",
@@ -10953,13 +10953,13 @@
      "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+   "docsSay": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
    "chainSays": "the same, so docs and chain match",
-   "mainPostText": "Lombard (LBTC) @Lombard_Finance: docs and chain match. Core ProxyAdmin wiring and 24-hour timelock match the docs. Checked on-chain at Ethereum block #26,403,523, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/lombard-lbtc/ · Base attestation: https://base.easscan.org/attestation/view/0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42",
+   "mainPostText": "Lombard (LBTC) @Lombard_Finance: docs and chain match. LBTC ProxyAdmin owner and 24-hour timelock match the docs. Checked on-chain at Ethereum block #26,544,112. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/lombard-lbtc/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "lombard-lbtc.png",
    "receiptUrl": "https://pacta.wtf/protocols/lombard-lbtc/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42",
+   "attestationUrl": null,
    "priority": 182
   },
   {
@@ -11210,11 +11210,11 @@
    "xUrl": null,
    "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26402160,
-   "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
-   "easUid": "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
-   "sprint": 9,
-   "recordId": "compound-v3-comet-timelock-and-pause-safe",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "compound-v3-eth-pause-safe-5-of-11-rpc-20261202",
    "summaryShort": "Governor, 48-hour Timelock and Pause Guardian Safe match the docs",
    "rosette": [
     {
@@ -11236,14 +11236,14 @@
      "label": "Signer quorum",
      "state": "g",
      "cue": "S",
-     "value": "Lowest controlling quorum: 5-of-9"
+     "value": "Lowest controlling quorum: 5-of-11"
     },
     {
      "key": "emergency",
      "label": "Emergency / freeze scope",
      "state": "g",
      "cue": "S",
-     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-9)"
+     "value": "Pause / freeze authority scoped behind a multi-signer controller (5-of-11)"
     },
     {
      "key": "parity",
@@ -11255,11 +11255,11 @@
    ],
    "docsSay": "Governor, 48-hour Timelock and Pause Guardian Safe match the docs",
    "chainSays": "the same, so docs and chain match",
-   "mainPostText": "Compound V3 (Comet): docs and chain match. Governor, 48-hour Timelock and Pause Guardian Safe match the docs. Checked on-chain at Ethereum block #26,402,160, attested on Base. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/compound-v3-comet/ · Base attestation: https://base.easscan.org/attestation/view/0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
+   "mainPostText": "Compound V3 (Comet): docs and chain match. Governor, 48-hour Timelock and Pause Guardian Safe match the docs. Checked on-chain at Ethereum block #26,544,112. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/compound-v3-comet/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "compound-v3-comet.png",
    "receiptUrl": "https://pacta.wtf/protocols/compound-v3-comet/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
+   "attestationUrl": null,
    "priority": 187
   },
   {

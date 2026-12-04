@@ -4,21 +4,30 @@
  "protocol": "Odyssey Finance",
  "slug": "odyssey-finance",
  "page": "https://pacta.wtf/protocols/odyssey-finance/",
- "status": "Unresolved",
- "statusKey": "unresolved",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
- "finding": "Six Ethereum ProxyAdmins share a 2-of-4 owner Safe; current governor documentation unverified (#26,458,556)",
- "differences": [],
+ "pinnedBlock": 26544176,
+ "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:17:59Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+ "finding": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md (#26,544,176)",
+ "differences": [
+  {
+   "parameter": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md",
+   "onChain": "Read at finalized Ethereum block 26,544,176 (two independent archive RPC providers, identical responses): PositionRegistry_ProxyAdmin 0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D, all five fee-policy *_ProxyAdmin contract…",
+   "documented": "'Control of upgrades and emergency actions rests with a designated **governor**, currently managed through a secure multi-signature wallet **(3/5)**.' (docs.odyssey.finance/architecture/protocol.md, HTTP 200 on 2 Decemb…",
+   "recordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
@@ -27,20 +36,20 @@
   }
  ],
  "counts": {
-  "records": 1,
+  "records": 2,
   "currentRecords": 1,
-  "supersededRecords": 0,
+  "supersededRecords": 1,
   "baseEasAttestedRecords": 1,
-  "rpcPinnedRecords": 0,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
    "recordId": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
    "surface": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base)",
-   "status": "Unresolved",
+   "status": "Superseded",
    "classification": "parameter_delta",
-   "current": true,
+   "current": false,
    "readMethod": "Base-EAS-attested",
    "chain": "ethereum",
    "pinnedBlock": 26458556,
@@ -52,7 +61,35 @@
    "targetLabel": "PositionRegistry ProxyAdmin (Ethereum)",
    "page": "https://pacta.wtf/protocols/odyssey-finance/#odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
    "sprint": 37,
-   "baseEasUid": "0xa20a0fa97ac80abb3d3f9d4de615018ff3a07f42eb4f124375dc26a216f896a5"
+   "baseEasUid": "0xa20a0fa97ac80abb3d3f9d4de615018ff3a07f42eb4f124375dc26a216f896a5",
+   "supersededBy": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": null,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "The re-read of 2 December 2026 at Ethereum block 26,544,176 reads this record's surface again against the documentation published that day and holds the current reading: Protocol docs state a 3/5 governor multisig; all six ProxyAdmins use a 2-of-4 Safe."
+   }
+  },
+  {
+   "recordId": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+   "surface": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544176,
+   "blockHash": "0x883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:17:59Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D",
+   "targetLabel": "PositionRegistry ProxyAdmin (Ethereum)",
+   "page": "https://pacta.wtf/protocols/odyssey-finance/#odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+   "supersedes": "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37"
   }
  ],
  "sources": {

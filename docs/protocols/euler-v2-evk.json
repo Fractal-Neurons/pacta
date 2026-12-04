@@ -4,35 +4,49 @@
  "protocol": "Euler V2 (EVK)",
  "slug": "euler-v2-evk",
  "page": "https://pacta.wtf/protocols/euler-v2-evk/",
- "status": "Aligned",
- "statusKey": "aligned",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26421541,
- "blockHash": "0xfc2e93c53812cd390b29924a4e217bd4f75d77725bd2882968fb5b087a17150d",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-15",
- "readTimeUtc": "2026-11-15T16:16:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "euler-v2-evk-factorygovernor-4d-timelock-s18",
- "finding": "EVK factory upgradeAdmin = FactoryGovernor behind a 4d TimelockController (DAO 4-of-8 proposes)",
- "differences": [],
+ "pinnedBlock": 26544112,
+ "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "euler-v2-operational-safe-4-of-7-rpc-20261202",
+ "finding": "Operational Proposer Safe (4-of-7) and FactoryGovernor Unpause Safe (2-of-3)",
+ "differences": [
+  {
+   "parameter": "Operational Proposer Safe (4-of-7) and FactoryGovernor Unpause Safe (2-of-3)",
+   "onChain": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): Operational / Timelock-Proposer Gnosis Safe 0xcAD001c30E96765aC90307669d578219D4fb1DCe (hasRole(PROPOSER_ROLE, 0x…",
+   "documented": "'6 Euler Labs signers and 2 Foundation Directors, with a 4/8 threshold' (forum.euler.finance/t/euler-foundation-multisig-update/1703, snapshot retrieved 4 December 2026; neither that topic snapshot nor the retained 4 De…",
+   "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
    "address": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
    "label": "EulerEVaultFactory (GenericFactory)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xcAD001c30E96765aC90307669d578219D4fb1DCe",
+   "label": "Euler DAO Operational / Timelock-Proposer Gnosis Safe"
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 1,
-  "rpcPinnedRecords": 0,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
@@ -53,6 +67,23 @@
    "page": "https://pacta.wtf/protocols/euler-v2-evk/#euler-v2-evk-factorygovernor-4d-timelock-s18",
    "sprint": 18,
    "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
+  },
+  {
+   "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202",
+   "surface": "Operational Proposer Safe (4-of-7) and FactoryGovernor Unpause Safe (2-of-3)",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xcAD001c30E96765aC90307669d578219D4fb1DCe",
+   "targetLabel": "Euler DAO Operational / Timelock-Proposer Gnosis Safe",
+   "page": "https://pacta.wtf/protocols/euler-v2-evk/#euler-v2-operational-safe-4-of-7-rpc-20261202"
   }
  ],
  "sources": {

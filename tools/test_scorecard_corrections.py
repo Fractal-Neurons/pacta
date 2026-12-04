@@ -50,18 +50,22 @@ class Registry(unittest.TestCase):
 
     def test_the_twelve_unresolved_protocols(self):
         # 25 Nov 2026: 40-acres-base joins (its prior documentation sentence is no longer published; current docs make no upgradeability claim)
-        self.assertEqual(UNRES, ["40-acres-base", "concrete", "hakka-finance", "infinifi", "lagoon", "metamorpho-re7-weth-vs-re7-usdt",
-                                 "odyssey-finance", "renzo-protocol-ezeth", "seamless-protocol-base", "taiko-bridge", "whales-market", "yo-protocol"])
+        # 4 Dec 2026 (DEC04A): hakka-finance, infinifi, odyssey-finance, taiko-bridge, whales-market and yo-protocol leave (Delta on their
+        # re-reads of 2 December 2026 against the documentation published that day)
+        self.assertEqual(UNRES, ["40-acres-base", "concrete", "lagoon", "metamorpho-re7-weth-vs-re7-usdt", "renzo-protocol-ezeth",
+                                 "seamless-protocol-base"])
 
 
 class Grades(unittest.TestCase):
     def test_totals(self):
         from collections import Counter
         self.assertEqual(Counter(c["grade"] for c in CARDS.values()),
-                         Counter({"aligned": 154, "protective": 7, "delta": 48, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "observed": 101}))
+                         Counter({"aligned": 153, "protective": 7, "delta": 57, "unresolved": 6, "observed": 101}))
         # 2 Dec 2026: chainlink-ccip Delta -> Aligned (the chain changed at block 26,508,507; RPC-pinned re-read, not EAS-attested)
         # 3 Dec 2026 (F3): 3f Observed -> Delta (its RPC-pinned record compares the documentation with the chain; not EAS-attested)
         # 4 Dec 2026 (DEC04): 33 Observed protocols gain a compared RPC-pinned record (not EAS-attested): 5 -> Delta, 28 -> Aligned
+        # 4 Dec 2026 (DEC04A): 19 RPC-pinned records of 18 EAS-attested protocols: euler-v2-evk, ipor-fusion (Aligned), yearn-v3 (Changed
+        # recently) and six Unresolved protocols -> Delta; tori-finance (Docs updated) -> Aligned; 153 + 7 + 57 + 6 + 101 = 324
 
     def test_unresolved_is_neither_delta_nor_aligned(self):
         for s in UNRES:
@@ -75,28 +79,26 @@ class Grades(unittest.TestCase):
             page = _read(os.path.join(ROOT, "docs", "protocols", s, "index.html"), encoding="utf-8")
             self.assertNotIn('<span class="badge delta">', page, s)
             self.assertNotIn('data-cta="seal_wd"', page, s)
-        self.assertEqual(CARDS["tori-finance"]["grade"], "docs_updated")      # v6 A8: its own first-class status
+        # DEC04A: tori-finance's re-read of 2 December 2026 matches the updated roles page (Aligned); Docs updated has no member
+        self.assertEqual(CARDS["tori-finance"]["grade"], "aligned")
 
 
     def test_changed_recently_is_neither_delta_nor_aligned(self):
+        # 4 Dec 2026 (DEC04A): yearn-v3, the one Changed recently protocol, is a Delta (bookkeeping): its re-read of 2 December 2026, 344
+        # hours past the retained pin, finds the rotated-out signer still listed. Changed recently has no member; the rule stays published.
+        self.assertEqual([s for s, c in CARDS.items() if c["grade"] == "recent_change"], [])
         c = CARDS["yearn-v3"]
-        self.assertEqual((c["grade"], c["gradeLabel"]), ("recent_change", "CHANGED RECENTLY"))
-        parity = next(f for f in c["factors"] if f["key"] == "parity")
-        self.assertEqual(parity["state"], "n")
-        self.assertIn("re-checked after 72 hours", parity["value"])
+        self.assertEqual((c["grade"], c["deltaSubcategory"], c["evidence"]["recordId"]),
+                         ("delta", "bookkeeping", "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202"))
+        self.assertNotIn("recentChange", c)
         svg = _read(os.path.join(ROOT, "docs", "badges", "yearn-v3.svg"), encoding="utf-8")
-        self.assertIn("Changed Recently · Re-Check Pending", svg)
-        self.assertNotIn("Parameter Delta", svg)
-        page = _read(os.path.join(ROOT, "docs", "protocols", "yearn-v3", "index.html"), encoding="utf-8")
-        self.assertNotIn('<span class="badge delta">', page)
-        self.assertNotIn('data-cta="seal_wd"', page)
-        self.assertIn("re-checked after 72 hours", page)
+        self.assertNotIn("Changed Recently", svg)
         meth = _read(os.path.join(ROOT, "docs", "methodology", "index.html"), encoding="utf-8")
         self.assertIn(CORR.recent_change_rule(), meth)
 
     def test_neutral_protocols_never_show_a_delta_status_anywhere(self):
         wallet = j("api", "v1", "wallet-tokens.json")["protocols"]
-        for s in UNRES + ["yearn-v3"]:
+        for s in UNRES:                     # DEC04A: yearn-v3 is a Delta (no Changed recently protocol remains)
             if s in wallet:
                 self.assertIn(wallet[s]["status"], ("UNRESOLVED", "CHANGED RECENTLY"), s)
             prot = next(p for p in j("api", "v1", "protocols.json")["protocols"] if p["slug"] == s)
@@ -110,11 +112,14 @@ class Breakdown(unittest.TestCase):
         # 3 Dec 2026 (F3): 3f joins as a real difference (its RPC-pinned record: a 3-of-9 Safe documented as 2 of 7); 56 -> 57, 42 -> 43
         # 4 Dec 2026 (DEC04): linea-rollup and nftx join as weaker protections, smardex-usdn as a real difference, k3-capital and concentrator
         # as bookkeeping changes (their compared RPC-pinned records); 57 -> 62, 43 -> 48
-        self.assertEqual(CORR.breakdown(), {"reviewed": 62, "delta": 48, "clearWeaker": 18, "realDifference": 17, "bookkeeping": 13,
-                                            "recentChange": 1, "docsUpdated": 1, "unresolved": 12})
+        # 4 Dec 2026 (DEC04A): euler-v2-evk and ipor-fusion join as real differences; hakka-finance and infinifi (Unresolved) move to real
+        # differences, odyssey-finance, taiko-bridge, whales-market and yo-protocol (Unresolved) to weaker protections, yearn-v3 (Changed
+        # recently) to bookkeeping; tori-finance (Docs updated) leaves (Aligned); 62 -> 63 reviewed, 48 -> 57 Deltas
+        self.assertEqual(CORR.breakdown(), {"reviewed": 63, "delta": 57, "clearWeaker": 22, "realDifference": 21, "bookkeeping": 14,
+                                            "recentChange": 0, "docsUpdated": 0, "unresolved": 6})
         self.assertEqual(j("api", "v1", "scorecards.json")["findingBreakdown"], CORR.breakdown())
         deltas = sorted(s for s, c in CARDS.items() if c.get("deltaSubcategory"))
-        self.assertEqual(len(deltas), 48)
+        self.assertEqual(len(deltas), 57)
         self.assertTrue(all(CARDS[s]["grade"] == "delta" for s in deltas))
 
     def test_no_adverse_claim_on_home_radar_scorecards_scan_curators(self):
@@ -169,7 +174,8 @@ class Polish(unittest.TestCase):
         self.assertLess(lead, page.find('data-wd-scope>Upshift describes the ProxyAdmin Safe as generally 4-of-6'))
 
 
-NEUTRAL7 = ["concrete", "lagoon", "renzo-protocol-ezeth", "whales-market", "metamorpho-re7-weth-vs-re7-usdt", "tori-finance", "yearn-v3"]
+# 4 Dec 2026 (DEC04A): whales-market and yearn-v3 are Deltas (they carry the seal), tori-finance is Aligned
+NEUTRAL7 = ["concrete", "lagoon", "renzo-protocol-ezeth", "metamorpho-re7-weth-vs-re7-usdt"]
 
 
 def page(slug):
@@ -184,6 +190,9 @@ class V4(unittest.TestCase):
                 self.assertNotIn(bad, t, (s, bad))
             self.assertIn('id="issuer-clearance"', t, s)                      # the free notice and dossier path remain
         self.assertIn('id="seal-cta"', page("usual-money-usd0-usd0"))           # a Delta page keeps the seal
+        for s in ("whales-market", "yearn-v3"):                                     # DEC04A: Deltas now
+            self.assertIn('id="seal-cta"', page(s), s)
+        self.assertNotIn('id="seal-cta"', page("tori-finance"))                    # DEC04A: Aligned
 
     def test_2_record_cards_carry_the_scoped_wording(self):
         import html as H
@@ -195,9 +204,12 @@ class V4(unittest.TestCase):
                 "metamorpho-re7-weth-guardian-parity": ("metamorpho-re7-weth-vs-re7-usdt", "Re7 WETH has no guardian; Re7 USDT has an Aragon guardian — no promise of matching configurations was verified"),
                 "tori-trusd-timelock-admin-undocumented-timelock-s32": ("tori-finance", "trUSD TIMELOCK_ADMIN_ROLE: current documentation names the same 24-hour controller (0xcd3c…667b) as the retained observation"),
                 "yearn-v3-ychad-safe-signers-s28": ("yearn-v3", "yChad governance Safe: 6-of-9 threshold retained; signer 0x6F2A…eAD6 rotated to 0x3839…a7F7 41h before pin (docs not yet updated)")}
+        sup = CORR.data()["supersededRecords"]["records"]
         for rid, (s, h2) in want.items():
             t = page(s)
-            card = t[t.index(f'<article class="memo-sec" id="{rid}">'):]
+            # DEC04A: the whales-market, tori-finance and yearn-v3 records are superseded by re-reads of 2 December 2026; each card stays,
+            # marked data-superseded, with its scoped wording
+            card = t[t.index(f'<article class="memo-sec" id="{rid}"' + (" data-superseded>" if rid in sup else ">")):]
             card = card[:card.index("</article>")]
             self.assertIn(f"<h2>{H.escape(h2, quote=False)}</h2>", card, rid)
             self.assertNotIn('<span class="badge delta">', card, rid)            # never a Delta pill (both Renzo records included)
@@ -228,7 +240,9 @@ class V4(unittest.TestCase):
         idx = {e["id"]: e for e in j("api", "v1", "index.json")["entries"]}
         feed = {i["slug"]: i for i in j("api", "v1", "x-feed.json")["items"] if i["kind"] != "radar_timelock"}
         reg = CORR.data()["protocols"]
-        self.assertEqual(len(reg), 28)   # v7: cian-yield-layer and pickle carry scoped timelock rows; v8: bedrock-unibtc emergency
+        self.assertEqual(len(reg), 27)   # v7: cian-yield-layer and pickle carry scoped timelock rows; v8: bedrock-unibtc emergency
+        # 4 Dec 2026 (DEC04A): tori-finance's entry goes (Aligned on its re-read); the seven re-read entries lead with RPC-pinned records
+        idx.update({e["id"]: e for e in j("api", "v1", "rpc-pinned.json")["records_in_attested_protocols"]["entries"]})
         for s, c in reg.items():
             r = idx[c["leadRecord"]]
             ev = CARDS[s]["evidence"]
@@ -240,12 +254,16 @@ class V4(unittest.TestCase):
         self.assertEqual(CARDS["f-x-protocol-v2"]["evidence"]["recordId"], "f-x-protocol-v2-router-owner-safe-s29")
 
     def test_5_yearn_rotation_provenance_and_overdue_copy(self):
-        rc = CARDS["yearn-v3"]["recentChange"]
-        self.assertEqual((rc["rotationBlock"], rc["rotationTxHash"], rc["rotationTimestampIso"], rc["hoursBeforePin"], rc["recheckDueIso"], rc["recheckStatus"]),
-                         (26428839, "0xf2ac69b26faa0ebcffcf6bdc8ea20263ca70331dc28336121a053b0d180b63ac", "2026-11-16T16:39:11Z", 41.22,
-                          "2026-11-19T16:39:11Z", "pending_fresh_read"))
-        self.assertEqual(CARDS["yearn-v3"]["subtitle"], "Changed on chain 41h before pin (16 Nov 2026); 72h window elapsed — pending fresh chain and docs re-read")
-        self.assertEqual(CARDS["yearn-v3"]["grade"], "recent_change")
+        # 4 Dec 2026 (DEC04A): the pending fresh read is done: the re-read of 2 December 2026 (344.21 hours past the retained pin) is the
+        # card's lead, so the recent-change block, subtitle and overdue copy are removed; the Sprint 28 record stays published, superseded
+        c = CARDS["yearn-v3"]
+        self.assertNotIn("recentChange", c)
+        self.assertNotIn("subtitle", c)
+        self.assertEqual((c["grade"], c["evidence"]["block"]), ("delta", 26544112))
+        rec = next(e for e in j("api", "v1", "rpc-pinned.json")["records_in_attested_protocols"]["entries"] if e["id"] == c["evidence"]["recordId"])
+        self.assertIn("344.21 hours past block 26,441,165", rec["onchain_observed"])
+        self.assertNotIn("pending fresh chain and docs re-read", page("yearn-v3"))
+        self.assertIn("yearn-v3-ychad-safe-signers-s28", CORR.data()["supersededRecords"]["records"])
         self.assertIn("never reinstates Delta", j("api", "v1", "scorecards.json")["recentChangeRule"])
         meth = _read(os.path.join(ROOT, "docs", "methodology", "index.html"), encoding="utf-8")
         self.assertIn("never reinstates Delta", meth)
@@ -274,20 +292,19 @@ class V4(unittest.TestCase):
 
 class V5(unittest.TestCase):
     def test_r1_yearn_feed_and_card_text(self):
+        # 4 Dec 2026 (DEC04A): yearn-v3's item is a Delta on its re-read of 2 December 2026 (no pending-recheck copy remains)
         y = next(i for i in j("api", "v1", "x-feed.json")["items"] if i["slug"] == "yearn-v3")
-        self.assertIn("72-hour window elapsed; fresh chain and docs recheck pending.", y["mainPostText"])
-        self.assertIn("72-hour window elapsed; fresh chain and docs recheck pending", y["docsSay"])
+        self.assertEqual((y["kind"], y["recordId"]), ("adverse_delta", "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202"))
+        self.assertNotIn("recheck pending", y["mainPostText"] + y["docsSay"])
         self.assertNotIn("Re-checked after 72 hours", y["mainPostText"] + y["docsSay"])
-        self.assertEqual(y["pinnedBlock"], 26441165)
+        self.assertEqual(y["pinnedBlock"], 26544112)
         self.assertNotIn("RoleManager", y["mainPostText"] + y["chainSays"])      # the #26,401,725 observation is never pinned at #26,441,165
 
     def test_r2_yearn_provenance_attribution(self):
-        rc = CARDS["yearn-v3"]["recentChange"]
-        self.assertIn(" supplied raw receipt and block-header captures from Tenderly, PublicNode and dRPC; ", rc["provenance"])
-        self.assertTrue(rc["provenance"].endswith(" independently replayed them offline"))
-        self.assertEqual((rc["operators"], rc["envelopeCount"], rc["rawEnvelopesSha256"]),
-                         (["tenderly", "publicnode", "drpc"], 9, "13933bfb57584f0200dc8ededbb842a27a123c5eebe31b7cb1ab72fc54150b6b"))
-        self.assertNotIn("mevblocker", json.dumps(rc))
+        # 4 Dec 2026 (DEC04A): the recent-change provenance block left with the status (the card leads with the re-read of 2 December 2026)
+        self.assertNotIn("recentChange", CARDS["yearn-v3"])
+        self.assertNotIn("recentChange", CORR.data()["protocols"]["yearn-v3"])
+        self.assertNotIn("mevblocker", json.dumps(CARDS["yearn-v3"]))
 
     def test_r3_no_undocumented_timelock_claim_on_tori(self):
         import glob
@@ -340,7 +357,8 @@ class V6(unittest.TestCase):
     # ---- C13: one table drives every count, tab, pill, sentence and feed
     def test_c13_single_table(self):
         from collections import Counter
-        self.assertEqual(dict(Counter(c["grade"] for c in CARDS.values())), RULINGS["fullCatalogueCounts"])
+        # DEC04A: a status with no member (Changed recently, Docs updated) has no card
+        self.assertEqual(dict(Counter(c["grade"] for c in CARDS.values())), {k: v for k, v in RULINGS["fullCatalogueCounts"].items() if v})
         for s, st in RULINGS["partition"].items():
             self.assertEqual(CARDS[s]["grade"], st, s)
         for k, members in RULINGS["deltaGroups"].items():
@@ -351,17 +369,18 @@ class V6(unittest.TestCase):
 
     def test_c13_tabs_equal_row_counts(self):
         import re
-        want = {"delta": 48, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "protective": 7, "aligned": 154, "observed": 101}   # 3 Dec 2026 (F3): 3f; 4 Dec 2026: DEC04
+        # 3 Dec 2026 (F3): 3f; 4 Dec 2026: DEC04; DEC04A: the 19 records (an empty status keeps its tab, with 0 rows)
+        want = {"delta": 57, "recent_change": 0, "docs_updated": 0, "unresolved": 6, "protective": 7, "aligned": 153, "observed": 101}
         hub = _read(os.path.join(ROOT, "docs", "protocols", "index.html"), encoding="utf-8")
         rows = Counter_(re.findall(r'<tr data-ptier="([a-z_]+)"', hub))
         tabs = {k: int(n) for k, n in re.findall(r'data-pfilter-status="([a-z_]+)"[^>]*>[^<]+ <span class="num">\((\d+)\)', hub) if k != "all"}
         self.assertEqual(tabs, want)
-        self.assertEqual(dict(rows), want)
+        self.assertEqual(dict(rows), {k: v for k, v in want.items() if v})
         for page_ in (("index.html",), ("scorecards", "index.html")):
             t = _read(os.path.join(ROOT, "docs", *page_), encoding="utf-8")
             got = {k: int(n) for k, n in re.findall(r'data-sc-f="([a-z_]+)"[^>]*>[^<]+ <span class="num">\((\d+)\)', t) if k != "all"}
             self.assertEqual(got, want, page_)
-        for label in ("Deltas (48)", "Changed recently (1)", "Docs updated (1)", "Unresolved (12)"):
+        for label in ("Deltas (57)", "Changed recently (0)", "Docs updated (0)", "Unresolved (6)"):
             self.assertIn(label, visible(hub).replace("  ", " "))
 
     def test_c13_neutral_pages_carry_no_delta_or_seal(self):
@@ -374,10 +393,16 @@ class V6(unittest.TestCase):
                 self.assertNotIn(bad, t, (s, bad))
             svg = _read(os.path.join(ROOT, "docs", "badges", f"{s}.svg"), encoding="utf-8")
             self.assertNotIn("Parameter Delta", svg, s)
-        for s in ("yo-protocol", "infinifi", "hakka-finance", "taiko-bridge", "odyssey-finance", "seamless-protocol-base"):
+        for s in ("seamless-protocol-base",):
             w = RULINGS_WORDING[s]
             self.assertEqual(CARDS[s]["finding"], f'{w["headline"]} (#{w["pinnedBlock"]:,})', s)
             self.assertIn("Verification scope", page(s))
+        # 4 Dec 2026 (DEC04A): the five other Unresolved protocols checked here are Deltas on their re-reads of 2 December 2026: the finding
+        # is the entry's headline at the re-read's block (no rulings wording, no verification-scope sentence)
+        for s in ("yo-protocol", "infinifi", "hakka-finance", "taiko-bridge", "odyssey-finance"):
+            c = CORR.data()["protocols"][s]
+            self.assertEqual((CARDS[s]["grade"], CARDS[s]["finding"]), ("delta", f'{c["headline"]} (#{c["pinnedBlock"]:,})'), s)
+            self.assertNotIn("rulingsSource", c)
 
     def test_c13_no_stale_counts(self):
         for page_ in (("index.html",), ("radar", "index.html"), ("scorecards", "index.html"), ("scan", "index.html"),
@@ -445,22 +470,23 @@ class V6(unittest.TestCase):
             self.assertNotEqual(st(s, k)["state"], "g", (s, k))
 
     def test_a7_yearn(self):
-        w = RULINGS_WORDING["yearn-v3"]
-        self.assertEqual(CARDS["yearn-v3"]["finding"], f'{w["headline"]} (#26,441,165)')
-        self.assertEqual(CARDS["yearn-v3"]["scopeNote"], w["scope"])
+        w = CORR.data()["protocols"]["yearn-v3"]        # DEC04A: the re-read's entry (no rulings wording)
+        self.assertEqual(CARDS["yearn-v3"]["finding"], f'{w["headline"]} (#26,544,112)')
+        self.assertEqual(CARDS["yearn-v3"]["scopeNote"], w["explanatorySentence"])
         y = next(i for i in j("api", "v1", "x-feed.json")["items"] if i["slug"] == "yearn-v3")
         self.assertEqual(y["summaryShort"], CARDS["yearn-v3"]["summary_short"])
 
     def test_a8_tori_docs_updated_and_human_captions(self):
         import glob
-        w = RULINGS_WORDING["tori-finance"]
+        # 4 Dec 2026 (DEC04A): the fresh chain read is done: tori-finance is Aligned on its re-read of 2 December 2026, which supersedes
+        # the Sprint 32 record (reason closed_in_docs: the documentation changed and the chain matches it); that record's card stays
         c = CARDS["tori-finance"]
-        self.assertEqual((c["grade"], c["gradeLabel"]), ("docs_updated", "DOCS UPDATED"))
-        self.assertEqual(c["finding"], f'{w["headline"]} (#26,451,608)')
+        self.assertEqual((c["grade"], c["gradeLabel"], c["evidence"]["recordId"]),
+                         ("aligned", "ALIGNED", "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202"))
+        self.assertNotIn("tori-finance", CORR.data()["protocols"])
+        self.assertEqual(CORR.data()["supersededRecords"]["records"]["tori-trusd-timelock-admin-undocumented-timelock-s32"]["reason"], "closed_in_docs")
         t = page("tori-finance")
-        import html as H_   # SC87-01: the caption's cited record is a link, so compare the visible text
-        self.assertIn(w["evidenceCaption"], H_.unescape(re.sub(r"<[^>]+>", "", t)))
-        self.assertIn("Docs updated", t)
+        self.assertIn("Closed in the docs", t)
         self.assertNotIn("Resolved by a documentation change", t)
         for f in glob.glob(os.path.join(ROOT, "docs", "protocols", "*", "index.html")):
             v = visible(_read(f, encoding="utf-8"))
@@ -610,16 +636,26 @@ class V7(unittest.TestCase):
         from collections import Counter
         m = _load(os.path.join(ROOT, "data", "curator-exposure-matrix.json"), encoding="utf-8")
         rows = m["all_55_verified_adverse_gaps"]
-        self.assertEqual(len(rows), 62)                      # 3 Dec 2026 (F3): 3f joins; 4 Dec 2026 (DEC04): five more
+        # 3 Dec 2026 (F3): 3f joins; 4 Dec 2026 (DEC04): five more; DEC04A: euler-v2-evk and ipor-fusion join, tori-finance leaves (Aligned)
+        self.assertEqual(len(rows), 63)
         self.assertEqual(sorted(r["slug"] for r in rows), sorted(RULINGS["partition"]))
-        self.assertEqual(Counter(r["grade"] for r in rows), Counter({"DELTA": 48, "UNRESOLVED": 12, "CHANGED RECENTLY": 1, "DOCS UPDATED": 1}))
+        self.assertEqual(Counter(r["grade"] for r in rows), Counter({"DELTA": 57, "UNRESOLVED": 6}))
         # 1 Dec 2026: zama's row cites its RPC-pinned record and says so (the listed Base EAS UIDs are the protocol's Sprint 33 attestation)
         # 2 Dec 2026: polygon-bridge's row likewise (its 4-of-12 re-read); chainlink-ccip has left (Aligned); every row and the Inverse
         # Finance priority entry cite the protocol's current evidence record, never a superseded one
         # 3 Dec 2026 (F3): 3f's row cites its RPC-pinned record (no Base EAS UID: easAttested false, baseEasUids empty)
         # 4 Dec 2026 (DEC04): so do the rows of the five protocols rated Delta on their own compared RPC-pinned record
+        # 4 Dec 2026 (DEC04A): and the rows of the nine Deltas whose card leads with a record of 4 December 2026 (EAS-attested protocols:
+        # their Base EAS UIDs stay listed, as zama's and polygon-bridge's)
         self.assertEqual([r["slug"] for r in rows if r.get("recordProvenance") == "rpc_pinned"],
-                         ["3f", "concentrator", "k3-capital", "linea-rollup", "nftx", "polygon-bridge", "smardex-usdn", "zama"])
+                         ["3f", "concentrator", "euler-v2-evk", "hakka-finance", "infinifi", "ipor-fusion", "k3-capital", "linea-rollup", "nftx",
+                          "odyssey-finance", "polygon-bridge", "smardex-usdn", "taiko-bridge", "whales-market", "yearn-v3", "yo-protocol", "zama"])
+        dec04a = {e["slug"] for e in _load(os.path.join(ROOT, "tools", "staged", "rpc-attested-records-20261204.json"), encoding="utf-8")["entries"]}
+        for r_ in rows:
+            if r_["slug"] in dec04a:
+                self.assertEqual((r_["grade"], r_["easAttested"], r_["recordId"], r_["surface"]),
+                                 ("DELTA", True, CARDS[r_["slug"]]["evidence"]["recordId"], CARDS[r_["slug"]]["evidence"]["surface"]), r_["slug"])
+                self.assertTrue(r_["baseEasUids"], r_["slug"])
         f3 = next(r for r in rows if r["slug"] == "3f")
         self.assertEqual((f3["grade"], f3["easAttested"], f3["baseEasUids"], f3["recordId"]),
                          ("DELTA", False, [], "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"))
@@ -1216,6 +1252,71 @@ class Scorecard87(unittest.TestCase):
                 "finding:wildcat-protocol:rpc-ethereum-26458556:rpc_observed": "finding:wildcat-protocol:rpc-ethereum-26545835:aligned_baseline",
                 "finding:world-chain-bridge:rpc-ethereum-26458556:rpc_observed": "finding:world-chain-bridge:rpc-ethereum-26545229:aligned_baseline",
                 "finding:yieldfi:rpc-ethereum-26458556:rpc_observed": "finding:yieldfi:rpc-ethereum-26545835:aligned_baseline"}
+    # 4 Dec 2026 (DEC04A): 19 reviewed RPC-pinned records of 18 EAS-attested protocols (tools/staged/rpc-attested-records-20261204.json,
+    # written into rpc-pinned.json records_in_attested_protocols by tools/apply_rpc_records_attested_20261204.py). Ten protocols move
+    # status (euler-v2-evk and ipor-fusion Aligned -> Delta; hakka-finance, infinifi, odyssey-finance, taiko-bridge, whales-market and
+    # yo-protocol Unresolved -> Delta; yearn-v3 Changed recently -> Delta; tori-finance Docs updated -> Aligned) and eight keep theirs on
+    # a newer reading (compound-v3-base, compound-v3-comet, ether-fi-core-eeth-weeth, kelp-dao-rseth, layerzero-v2,
+    # lido-steth-dual-governance, lombard-lbtc, umia). Eight attested records are superseded by a re-read of the same surface (seven
+    # still_delta, Tori's closed_in_docs), ether.fi's queued-operation record by the record that finds it executed. Against BASE that adds
+    # exactly: the 25 slices below (DEC04A_SLICES), every moved evidence citing one of the protocol's 19 records; on 8 reference slices
+    # (DEC04A_REF) the superseded record the reference cites gives way to its successor (state and value as the reference); the 18 pages
+    # and cards; and the 18 feed items, each citing its RPC-pinned record (no sprint, no Base EAS UID) at its priority, under a new feedId
+    # where the kind moves (DEC04A_FEED).
+    DEC04A_SLICES = {"compound-v3-base:emergency": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "compound-v3-base:quorum": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "compound-v3-comet:emergency": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "compound-v3-comet:quorum": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "ether-fi-core-eeth-weeth:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "euler-v2-evk:parity": {"state", "value"},
+                     "hakka-finance:parity": {"state", "value"},
+                     "hakka-finance:quorum": {"evidence", "evidenceRecordId", "evidenceCaption"},
+                     "infinifi:parity": {"state", "value"},
+                     "infinifi:quorum": {"evidence", "evidenceRecordId", "evidenceCaption"},
+                     "ipor-fusion:parity": {"state", "value"},
+                     "kelp-dao-rseth:quorum": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "odyssey-finance:parity": {"state", "value"},
+                     "odyssey-finance:quorum": {"evidence", "evidenceRecordId", "evidenceCaption"},
+                     "taiko-bridge:parity": {"state", "value"},
+                     "tori-finance:parity": {"state", "value"},
+                     "tori-finance:quorum": {"evidence", "evidenceRecordId", "evidenceCaption"},
+                     "tori-finance:timelock": {"evidence", "evidenceRecordId", "evidenceCaption"},
+                     "whales-market:parity": {"state", "value"},
+                     "whales-market:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "whales-market:upgrade": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "yearn-v3:parity": {"state", "value"},
+                     "yo-protocol:parity": {"state", "value"},
+                     "yo-protocol:quorum": {"evidence", "evidenceRecordId", "evidenceCaption"},
+                     "yo-protocol:timelock": {"evidence", "evidenceRecordId", "evidenceCaption"}}
+    DEC04A_REF = {"infinifi:emergency", "odyssey-finance:emergency", "odyssey-finance:timelock", "odyssey-finance:upgrade", "taiko-bridge:quorum",
+                  "taiko-bridge:timelock", "taiko-bridge:upgrade", "tori-finance:upgrade"}
+    DEC04A_PAGES = {"compound-v3-base", "compound-v3-comet", "ether-fi-core-eeth-weeth", "euler-v2-evk", "hakka-finance", "infinifi", "ipor-fusion",
+                    "kelp-dao-rseth", "layerzero-v2", "lido-steth-dual-governance", "lombard-lbtc", "odyssey-finance", "taiko-bridge", "tori-finance",
+                    "umia", "whales-market", "yearn-v3", "yo-protocol"}
+    DEC04A_CARDS = DEC04A_PAGES
+    # a radar item's rosette is its protocol's: the radar cards of ether-fi-core-eeth-weeth (signers: not determined -> strong) and yearn-v3
+    # (docs vs chain: not determined -> weak) are redrawn; compound-v3-comet's radar rosette moves values only (its card is not redrawn)
+    DEC04A_RADAR_CARDS = {"radar-244e3f6c", "radar-2a14e386"}
+    DEC04A_FEED = {"finding:euler-v2-evk:S18:aligned_baseline": "finding:euler-v2-evk:S18:adverse_delta",
+                   "finding:hakka-finance:S34:unresolved_scope": "finding:hakka-finance:S34:adverse_delta",
+                   "finding:infinifi:S30:unresolved_scope": "finding:infinifi:S30:adverse_delta",
+                   "finding:ipor-fusion:S26:aligned_baseline": "finding:ipor-fusion:S26:adverse_delta",
+                   "finding:odyssey-finance:S37:unresolved_scope": "finding:odyssey-finance:S37:adverse_delta",
+                   "finding:taiko-bridge:S34:unresolved_scope": "finding:taiko-bridge:S34:adverse_delta",
+                   "finding:tori-finance:S32:docs_updated": "finding:tori-finance:S32:aligned_baseline",
+                   "finding:whales-market:S28:unresolved_scope": "finding:whales-market:S28:adverse_delta",
+                   "finding:yearn-v3:S28:recent_change": "finding:yearn-v3:S28:adverse_delta",
+                   "finding:yo-protocol:S22:unresolved_scope": "finding:yo-protocol:S22:adverse_delta"}
+    DEC04A_FEED_FIELDS = {"feedId", "kind", "recordId", "sprint", "easUid", "attestationUrl", "pinnedBlock", "blockHash", "summaryShort", "docsSay",
+                          "chainSays", "mainPostText", "replyPostText"}
+
+    @staticmethod
+    def _dec04a_records():
+        """slug -> ids of its DEC04A records (the staged file of 4 December 2026)"""
+        out = {}
+        for e in _load(os.path.join(ROOT, "tools", "staged", "rpc-attested-records-20261204.json"), encoding="utf-8")["entries"]:
+            out.setdefault(e["slug"], set()).add(e["id"])
+        return out
 
     @staticmethod
     def _unheaded(b):
@@ -1350,14 +1451,37 @@ class Scorecard87(unittest.TestCase):
         self.assertEqual(len(self.N), 1580)
         self.assertEqual(set(self.B), set(self.N))
         self.assertEqual(self.changed, set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES) | set(self.CTRL02_SLICES)
-                         | set(self.F3_SLICES) | set(self.DEC04_SLICES))
+                         | set(self.F3_SLICES) | set(self.DEC04_SLICES) | set(self.DEC04A_SLICES))
         # 1 Dec 2026 (REQ30): 1441 -> 1439 unchanged slices, Zama's upgrade and parity
         # 2 Dec 2026 (DEC02): 1439 -> 1436, chainlink-ccip's parity, inverse-finance-firm's timelock and polygon-bridge's quorum (the other
         # two are reference slices)
         # 2 Dec 2026 (CTRL02): 1436 -> 1435, harvest-finance's quorum
         # 3 Dec 2026 (F3): 1435 -> 1432, 3F's timelock, quorum and parity
         # 4 Dec 2026 (DEC04): 1432 -> 1365, the 67 DEC04 slices of 28 protocols
-        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1365))
+        # 4 Dec 2026 (DEC04A): 1365 -> 1340, the 25 DEC04A slices of 14 protocols (the 8 DEC04A_REF slices are reference slices)
+        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1340))
+        self.assertFalse(set(self.DEC04A_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)
+                                                  | set(self.CTRL02_SLICES) | set(self.F3_SLICES) | set(self.DEC04_SLICES)))
+        self.assertTrue(self.DEC04A_REF <= set(self.EXP) and {sid.rsplit(":", 1)[0] for sid in set(self.DEC04A_SLICES) | self.DEC04A_REF} <= self.DEC04A_PAGES)
+        recs_ = self._dec04a_records()
+        sup_ = CORR.data()["supersededRecords"]["records"]
+        for sid, moved in self.DEC04A_SLICES.items():
+            s, k = sid.rsplit(":", 1)
+            f, b = self.N[(s, k)], self.B[(s, k)]
+            self.assertEqual({x for x in set(f) | set(b) if f.get(x) != b.get(x)}, moved, sid)
+            if "evidenceRecordId" in moved:
+                # one of the protocol's 19 records, or (yo-protocol's quorum) another current record where BASE cited a superseded one
+                self.assertNotIn(f["evidenceRecordId"], sup_, sid)
+                self.assertTrue(f["evidenceRecordId"] in recs_[s] or b.get("evidenceRecordId") in sup_, sid)
+            if k == "parity":
+                self.assertEqual(f["state"], "a" if CARDS[s]["grade"] == "delta" else "g", sid)
+        for sid in self.DEC04A_REF:
+            s, k = sid.rsplit(":", 1)
+            f, a = self.N[(s, k)], self.EXP[sid]["after"]
+            self.assertEqual((f["state"], f["value"]), (a["state"], a["value"]), sid)
+            self.assertEqual(sup_[a["evidenceRecordId"]]["by"], f["evidenceRecordId"], sid)
+            self.assertTrue(set(f.get("additionalEvidenceRecordIds") or []) <= set(a["additionalEvidenceRecordIds"]), sid)
+            self.assertFalse(set(f.get("additionalEvidenceRecordIds") or []) & set(sup_), sid)
         self.assertFalse(set(self.DEC04_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)
                                                  | set(self.CTRL02_SLICES) | set(self.F3_SLICES)))
         rid_ = {}
@@ -1448,8 +1572,8 @@ class Scorecard87(unittest.TestCase):
 
     def test_every_changed_slice_matches_the_reference(self):
         for sid, e in self.EXP.items():
-            if sid in self.DEC02_REF:
-                continue                                       # DEC02: the cited record is superseded (test_exactly_the_130_slices_change)
+            if sid in self.DEC02_REF or sid in self.DEC04A_REF:
+                continue                                       # DEC02 / DEC04A: the cited record is superseded (test_exactly_the_130_slices_change)
             s, k = sid.rsplit(":", 1)
             f, a = self.N[(s, k)], e["after"]
             self.assertEqual((f["state"], f["value"], f["evidenceRecordId"], f["evidenceCaption"]),
@@ -1494,6 +1618,12 @@ class Scorecard87(unittest.TestCase):
                 self.assertEqual((raw[(s, k)]["state"], raw[(s, k)].get("evidenceRecordId"), raw[(s, k)]["evidence"]), ("n", None, None), sid)
                 continue
             a, f = self.EXP[sid]["after"], raw[(s, k)]
+            if sid in self.DEC04A_REF:
+                # DEC04A: the record the reference cites is superseded; the rules cite its successor (the same state)
+                self.assertEqual((f["state"], f["evidenceRecordId"]),
+                                 (a["state"], CORR.data()["supersededRecords"]["records"][a["evidenceRecordId"]]["by"]), sid)
+                self.assertNotRegex(f["value"], self.FORBIDDEN, sid)
+                continue
             self.assertEqual((f["state"], f["evidenceRecordId"]), (a["state"], a["evidenceRecordId"]), sid)
             self.assertNotRegex(f["value"], self.FORBIDDEN, sid)
         # and outside the gate the rules never run: every other slice of the stripped build equals f7ea61a7
@@ -1502,7 +1632,7 @@ class Scorecard87(unittest.TestCase):
                 continue                                       # published after BASE: no BASE slice (test_only_the_quick_batch_protocols_are_new)
             if f"{key[0]}:{key[1]}" in self.A40_SLICES or f"{key[0]}:{key[1]}" in self.REQ30_SLICES or \
                     f"{key[0]}:{key[1]}" in self.CTRL02_SLICES or f"{key[0]}:{key[1]}" in self.F3_SLICES or \
-                    f"{key[0]}:{key[1]}" in self.DEC04_SLICES or \
+                    f"{key[0]}:{key[1]}" in self.DEC04_SLICES or f"{key[0]}:{key[1]}" in self.DEC04A_SLICES or \
                     (f"{key[0]}:{key[1]}" in self.DEC02_SLICES and f"{key[0]}:{key[1]}" not in self.EXP):
                 self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone; REQ30, CTRL02, F3, DEC04: the new record
             elif f"{key[0]}:{key[1]}" not in self.EXP:
@@ -1517,8 +1647,11 @@ class Scorecard87(unittest.TestCase):
 
     def test_clean_pages_and_cards_byte_identical_and_every_feed_rosette_follows_its_scorecard(self):
         clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS - self.REQ30_PAGES - self.DEC02_PAGES - self.CTRL02_PAGES
-                       - self.F3_PAGES - self.DEC04_PAGES)
-        self.assertEqual(len(clean), 200)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02); 3 Dec 2026: less 3f (F3); 4 Dec 2026: less the 23 DEC04 pages that were clean
+                       - self.F3_PAGES - self.DEC04_PAGES - self.DEC04A_PAGES)
+        self.assertEqual(len(clean), 188)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02); 3 Dec 2026: less 3f (F3); 4 Dec 2026: less the 23 DEC04 pages that were clean; DEC04A: less its 12 pages that were clean
+        for s in sorted(self.DEC04A_PAGES):                       # DEC04A: the page reads the new record; its card is redrawn
+            for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
+                self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
         for s in sorted(self.DEC04_PAGES - QUICK_BATCH_SLUGS):     # DEC04: the page reads the new record (Aligned or Delta); its card is redrawn
             for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
                 self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
@@ -1566,8 +1699,14 @@ class Scorecard87(unittest.TestCase):
         self.assertIn(self.F3_FEED[0], base_feed)
         self.assertNotIn(self.F3_FEED[0], feed)
         self.assertTrue(set(self.DEC04_FEED) <= set(base_feed) and not set(self.DEC04_FEED) & set(feed))
-        self.assertEqual(set(base_feed) - {self.A40_FEED[0], self.REQ30_FEED[0], self.DEC02_FEED[0], self.F3_FEED[0]} - set(self.DEC04_FEED),
-                         set(feed) - {self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1]} - set(self.DEC04_FEED.values()) - qb)
+        self.assertTrue(set(self.DEC04A_FEED) <= set(base_feed) and not set(self.DEC04A_FEED) & set(feed))
+        self.assertEqual(set(base_feed) - {self.A40_FEED[0], self.REQ30_FEED[0], self.DEC02_FEED[0], self.F3_FEED[0]} - set(self.DEC04_FEED) - set(self.DEC04A_FEED),
+                         set(feed) - {self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1]} - set(self.DEC04_FEED.values())
+                         - set(self.DEC04A_FEED.values()) - qb)
+        dec04a_old = {n: o for o, n in self.DEC04A_FEED.items()}
+        dec04a_lead = {s_: c_["evidence"]["recordId"] for s_, c_ in CARDS.items() if s_ in self.DEC04A_PAGES}
+        recs_a = self._dec04a_records()
+        dec04a_rep = set()
         dec04_new = {n: o for o, n in self.DEC04_FEED.items()}
         dec04_rid = {e["slug"]: e["id"] for e in _load(os.path.join(ROOT, "tools", "staged", "rpc-compared-records-20261203.json"), encoding="utf-8")["entries"]
                    if e["slug"] != "3f"}
@@ -1658,6 +1797,45 @@ class Scorecard87(unittest.TestCase):
                             if r["key"] not in moved_keys and r[k] != rb[k]:
                                 repaired[(r["key"], k)] += 1
                                 items.add(fid)
+            elif it["slug"] in self.DEC04A_PAGES and it["kind"] != "radar_timelock":
+                # DEC04A: the item cites the protocol's lead RPC-pinned record of 4 December 2026 (no sprint, no Base EAS UID, no attestation
+                # link) and keeps its priority number; a new kind is a new feedId
+                b = base_feed[dec04a_old.get(fid, fid)]
+                self.assertTrue({k for k in set(it) | set(b) if k != "rosette" and it.get(k) != b.get(k)} <= self.DEC04A_FEED_FIELDS, fid)
+                self.assertEqual((it["recordId"], it["sprint"], it["easUid"], it["attestationUrl"], it["priority"]),
+                                 (dec04a_lead[it["slug"]], None, None, None, b["priority"]), fid)
+                self.assertIn(it["recordId"], recs_a[it["slug"]], fid)
+                self.assertNotIn("easscan", it["replyPostText"], fid)
+                self.assertNotIn("attested on Base", it["mainPostText"], fid)
+                if it["slug"] in self.pages:                   # a Scorecard-87 page's item (whales-market's docsSay quotes the docs' own word)
+                    for k in ("docsSay", "chainSays", "mainPostText"):
+                        self.assertNotRegex(it[k], self.FORBIDDEN, fid)
+                self.assertLessEqual(len(it["mainPostText"]), 270, fid)
+                if it["slug"] == "layerzero-v2":               # a reviewed item (SC87): its reviewed text stays
+                    self.assertEqual((it["docsSay"], it["chainSays"]),
+                                     ("EndpointV2 is documented as a non-upgradeable entrypoint with configurable default message libraries",
+                                      "EndpointV2 has an empty EIP-1967 proxy slot (not a proxy); a 5-of-9 OneSig sets default libraries"))
+                if it["slug"] not in self.pages:
+                    # its other rosette entries count with the x-feed repair below, every changed slice of the protocol aside
+                    moved_keys = {sid.rsplit(":", 1)[1] for sid in self.changed if sid.rsplit(":", 1)[0] == it["slug"]}
+                    for r, rb in zip(it["rosette"], b["rosette"]):
+                        for k in ("state", "cue", "value"):
+                            if r["key"] not in moved_keys and r[k] != rb[k]:
+                                repaired[(r["key"], k)] += 1
+                                items.add(fid)
+                            elif r["key"] in moved_keys and r[k] != rb[k] and (r["key"], k) in self.REPAIRED:
+                                dec04a_rep.add((fid, r["key"], k))
+            elif it["kind"] == "radar_timelock" and it.get("protocolSlug") in self.DEC04A_PAGES:
+                # DEC04A: a radar item of a moved protocol keeps every field of BASE but its rosette; its entries count with the x-feed
+                # repair below, every changed slice of the protocol aside
+                b = base_feed[fid]
+                self.assertEqual({k: v for k, v in it.items() if k != "rosette"}, {k: v for k, v in b.items() if k != "rosette"}, fid)
+                moved_keys = {sid.rsplit(":", 1)[1] for sid in self.changed if sid.rsplit(":", 1)[0] == it["protocolSlug"]}
+                for r, rb in zip(it["rosette"], b["rosette"]):
+                    for k in ("state", "cue", "value"):
+                        if r["key"] not in moved_keys and r[k] != rb[k]:
+                            repaired[(r["key"], k)] += 1
+                            items.add(fid)
             elif it["slug"] in QUICK_BATCH_SLUGS:
                 continue                                       # new item: its rosette is checked above
             elif it["slug"] not in self.pages:
@@ -1692,12 +1870,13 @@ class Scorecard87(unittest.TestCase):
         feed = j("api", "v1", "x-feed.json")["items"]
         feed = [i for i in feed if i["slug"] not in QUICK_BATCH_SLUGS]   # new cards: rendered once, checked below with the rest
         texted = {i["slug"] for i in feed if i["feedId"] not in (self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1])
-                  and i["feedId"] not in set(self.DEC04_FEED.values())
+                  and i["feedId"] not in set(self.DEC04_FEED.values()) and i["slug"] not in self.DEC04A_CARDS
                   and any(i.get(k) != base_feed[i["feedId"]].get(k) for k in ("docsSay", "chainSays"))}
         self.assertTrue(texted <= self.pages, sorted(texted - self.pages))
         # x-feed repair: a clean protocol's card is redrawn only where a drawn rosette field (cue / state word) moved: aave-v3-gho alone
         redrawn = {i["slug"] for i in feed if i["slug"] not in self.pages and i["slug"] != self.A40 and i["feedId"] != self.REQ30_FEED[1]
                    and i["slug"] not in self.CTRL02_CARDS and i["feedId"] != self.F3_FEED[1] and i["slug"] not in self.DEC04_CARDS
+                   and i["slug"] not in self.DEC04A_CARDS and i.get("protocolSlug") not in self.DEC04A_CARDS
                    and any((r["state"], r["cue"]) != (rb["state"], rb["cue"]) for r, rb in zip(i["rosette"], base_feed[i["feedId"]]["rosette"]))}
         self.assertEqual(redrawn, self.REDRAWN)
         # the /seal/ social card (make_og.py, 1200 x 628) is redrawn once: its copy now offers the free re-check after a fix and keeps
@@ -1711,7 +1890,7 @@ class Scorecard87(unittest.TestCase):
             self.assertEqual((b[:8], struct.unpack(">II", b[16:24])), (b"\x89PNG\r\n\x1a\n", (1200, 628)), s)
         diff -= social
         want = (moved | texted | redrawn | {self.A40} | QUICK_BATCH_SLUGS | self.REQ30_CARDS | self.DEC02_CARDS | self.CTRL02_CARDS | self.F3_CARDS
-                | self.DEC04_CARDS)
+                | self.DEC04_CARDS | self.DEC04A_CARDS | self.DEC04A_RADAR_CARDS)
         self.assertEqual(diff, want, sorted(diff ^ want))   # + A40 + the quick batch's 8 new cards + REQ30 (Zama) + DEC02 (three) + CTRL02 (Harvest) + F3 (3F) + DEC04 (33)
         for s in diff:
             b = _read(os.path.join(ROOT, "docs", "cards", f"{s}.png"), "rb")
@@ -1818,9 +1997,9 @@ class Scorecard87(unittest.TestCase):
         self.assertEqual({k for k in set(b_p) | set(n_p) if b_p.get(k) != n_p.get(k)},
                          {"entries", "protocols", "summary", "description", "verification", "records_in_attested_protocols"})
         sec = n_p["records_in_attested_protocols"]
-        # 2 Dec 2026 (DEC02): + the re-read's three records
+        # 2 Dec 2026 (DEC02): + the re-read's three records; 4 Dec 2026 (DEC04A): + the 19 records of 18 protocols
         self.assertEqual((sorted(e["id"] for e in sec["entries"]), n_p["summary"]["records_in_attested_protocols"]),
-                         (sorted([self.REQ30_RPC] + self.DEC02_RPC), 4))
+                         (sorted([self.REQ30_RPC] + self.DEC02_RPC + [r for v in self._dec04a_records().values() for r in v]), 23))
         self.assertTrue(all(e["provenance"] == "rpc_pinned" and e["base_eas_uid"] is None and "sprint" not in e for e in sec["entries"]))
         # F3: records counts every entry (136, 3F's second record included); protocols, ethereum and base count the protocol rows
         # DEC04: 170 with the 34 master records
@@ -1868,10 +2047,39 @@ class Scorecard87(unittest.TestCase):
         self.assertEqual(set(so), set(CORR.data()["supersededRecords"]["records"]))
         self.assertTrue(all(set(v) == {"by", "reason", "label", "readDate", "changedAtBlock", "notifiedByPacta"} for v in so.values()))
         gone = sorted(set(base_ix["scorecard_wording_overrides"]) - set(ix["scorecard_wording_overrides"]))
-        self.assertEqual(gone, ["ethena-minting-rlusd-usat-onboarding-ops"])
+        # 4 Dec 2026 (DEC04A): so do the eight attested records the re-reads of 2 December 2026 supersede (Tori's closed_in_docs included)
+        self.assertEqual(gone, ["ethena-minting-rlusd-usat-onboarding-ops", "hakka-multisig-undocumented-signer-s34",
+                                "infinifi-pause-role-admin-minor-roles-s20", "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+                                "taiko-dao-emergency-multisig-4-of-5-s34", "tori-trusd-timelock-admin-undocumented-timelock-s32",
+                                "whales-market-upgradeability-s28", "yearn-v3-ychad-safe-signers-s28", "yo-protocol-approval-registry-owner-admin-safe-s22"])
         self.assertEqual(set(ix["scorecard_wording_overrides"]) - set(base_ix["scorecard_wording_overrides"]), set())
         for r in gone:
             del base_ix["scorecard_wording_overrides"][r]
+        # 4 Dec 2026 (DEC04A): the eight superseded records carry no status override (a superseded record carries no status); the five of
+        # them with a one-line summary state their protocol's corrected line (apply_record_overrides), now the re-read's summaryShort
+        dec04a_sup = {"hakka-multisig-undocumented-signer-s34": "hakka-finance", "infinifi-pause-role-admin-minor-roles-s20": "infinifi",
+                      "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37": "odyssey-finance", "taiko-dao-emergency-multisig-4-of-5-s34": "taiko-bridge",
+                      "tori-trusd-timelock-admin-undocumented-timelock-s32": "tori-finance", "whales-market-upgradeability-s28": "whales-market",
+                      "yearn-v3-ychad-safe-signers-s28": "yearn-v3", "yo-protocol-approval-registry-owner-admin-safe-s22": "yo-protocol"}
+        for r in dec04a_sup:
+            self.assertIn(r, so)
+            self.assertNotIn(r, ix["scorecard_status_overrides"])
+            del base_ix["scorecard_status_overrides"][r]
+        moved_ss = []
+        for r, s_ in dec04a_sup.items():
+            b_e, n_e = (next(e for e in d["entries"] if e["id"] == r) for d in (base_ix, ix))
+            if b_e != n_e:
+                self.assertEqual({k for k in set(b_e) | set(n_e) if b_e.get(k) != n_e.get(k)}, {"summary_short"}, r)
+                self.assertEqual(n_e["summary_short"], CORR.get(s_)["summaryShort"], r)
+                b_e["summary_short"] = n_e["summary_short"]
+                moved_ss.append(s_)
+        self.assertEqual(moved_ss, ["hakka-finance", "odyssey-finance", "taiko-bridge", "whales-market", "yearn-v3"])
+        # ... and yearn-v3's other flagged record (the RoleManager timelock, current) carries the protocol's new wording: headline, block
+        # and scope of the re-read's entry, no longer a recent change
+        yw, bw, yc = ix["scorecard_wording_overrides"]["yearn-v3-role-manager-timelock"], base_ix["scorecard_wording_overrides"]["yearn-v3-role-manager-timelock"], CORR.get("yearn-v3")
+        self.assertEqual({k for k in set(yw) | set(bw) if yw.get(k) != bw.get(k)}, {"headline", "pinnedBlock", "scope", "recentChange"})
+        self.assertEqual((yw["headline"], yw["pinnedBlock"], yw["scope"], yw["recentChange"]), (yc["headline"], yc["pinnedBlock"], yc["explanatorySentence"], False))
+        base_ix["scorecard_wording_overrides"]["yearn-v3-role-manager-timelock"] = yw
         self.assertEqual(ix, base_ix)
         # packages/mcp-server/ equals BASE while the package is still 0.1.5; the 0.1.6 package is its own later push
         if _load(os.path.join(ROOT, "packages", "mcp-server", "package.json"), encoding="utf-8")["version"] == "0.1.5":
@@ -1918,8 +2126,10 @@ class Scorecard87(unittest.TestCase):
 
     def test_joined_rows_cite_their_siblings_on_one_evidence_tag(self):
         joined = {sid: e["after"]["additionalEvidenceRecordIds"] for sid, e in self.EXP.items()
-                  if e["after"]["additionalEvidenceRecordIds"] and sid not in self.DEC02_REF}
-        self.assertEqual(len(joined), 18)                       # 2 Dec 2026: 19 less inverse-finance-firm:emergency (DEC02: one current record)
+                  if e["after"]["additionalEvidenceRecordIds"] and sid not in self.DEC02_REF and sid not in self.DEC04A_REF}
+        # 2 Dec 2026: 19 less inverse-finance-firm:emergency (DEC02: one current record); 4 Dec 2026 (DEC04A): less infinifi:emergency (its
+        # successor record reads the role admin and the 4-of-7 Team Safe in one record)
+        self.assertEqual(len(joined), 17)
         for sid, ids in joined.items():
             s, k = sid.rsplit(":", 1)
             html = _read(os.path.join(ROOT, "docs", "protocols", s, "index.html"), encoding="utf-8")

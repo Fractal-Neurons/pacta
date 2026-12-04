@@ -80,7 +80,8 @@ def record_display(record_id):
 
 def superseded():
     """{record id: {"by", "reason", "label", "readDate", "changedAtBlock", "changedAt", "notifiedByPacta", "note"}}: the attested records
-    a later reading supersedes (tools/scorecard_corrections.json supersededRecords, the re-read of 2 December 2026). They stay in
+    a later reading supersedes (tools/scorecard_corrections.json supersededRecords, the re-reads of 2 December 2026; reason closed_on_chain,
+    closed_in_docs or still_delta). They stay in
     index.json as attested and on their pages, labelled; no status, count, finding, factor, badge or feed item is derived from them."""
     return (data().get("supersededRecords") or {}).get("records") or {}
 
@@ -139,9 +140,13 @@ def flagged_total():
 def breakdown_text():
     """The one sentence on Home and Radar, verbatim from the rulings and asserted equal to the counts."""
     b, t = breakdown(), reviewed()["homeRadarSentence"]
+    # 4 Dec 2026: a neutral status with no member is left out ("0 is Changed recently" is not a finding); one left reads "... and 6 are
+    # Unresolved", several ", 1 is Changed recently, 1 is Docs updated and 12 are Unresolved" as before
+    rest = [f'{n} {"is" if n == 1 else "are"} {lab}' for n, lab in ((b["recentChange"], "Changed recently"), (b["docsUpdated"], "Docs updated"),
+                                                                    (b["unresolved"], "Unresolved")) if n]
+    tail = ("" if not rest else " and " + rest[0] if len(rest) == 1 else ", " + ", ".join(rest[:-1]) + " and " + rest[-1])
     want = (f'Of {b["reviewed"]} reviewed findings, {b["delta"]} are Deltas ({b["clearWeaker"]} weaker protections, {b["realDifference"]} other '
-            f'differences and {b["bookkeeping"]} bookkeeping changes), {b["recentChange"]} is Changed recently, {b["docsUpdated"]} is Docs updated '
-            f'and {b["unresolved"]} are Unresolved; these statuses use retained chain observations.')
+            f'differences and {b["bookkeeping"]} bookkeeping changes){tail}; these statuses use retained chain observations.')
     assert t == want, (t, want)
     return t
 
@@ -223,11 +228,12 @@ def check():
         if st == "delta" and status(s_) not in (None, "delta"):
             errs.append(f"{s_}: the rulings keep it Delta, the registry says {status(s_)!r}")
     for rid, sp in superseded().items():
-        if sp.get("reason") not in ("closed_on_chain", "still_delta") or not sp.get("by") or sp["by"] == rid:
+        if sp.get("reason") not in ("closed_on_chain", "closed_in_docs", "still_delta") or not sp.get("by") or sp["by"] == rid:
             errs.append(f"supersededRecords {rid}: reason / by")
         if sp["by"] in superseded():
             errs.append(f"supersededRecords {rid}: superseded by a record that is itself superseded")
-        if sp.get("label") != {"closed_on_chain": "Closed on chain", "still_delta": "Superseded"}.get(sp.get("reason")):
+        if sp.get("label") != {"closed_on_chain": "Closed on chain", "closed_in_docs": "Closed in the docs",
+                               "still_delta": "Superseded"}.get(sp.get("reason")):
             errs.append(f"supersededRecords {rid}: label")
         if any(c.get("leadRecord") == rid for c in data()["protocols"].values()):
             errs.append(f"supersededRecords {rid}: a correction leads with a superseded record")

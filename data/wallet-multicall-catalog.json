@@ -66,7 +66,7 @@
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
         "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
       ],
-      "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+      "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
       "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
       "source": "canonical_lst"
     },
@@ -82,7 +82,7 @@
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
         "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
       ],
-      "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+      "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
       "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
       "source": "canonical_lst"
     },
@@ -98,7 +98,21 @@
         "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
         "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
       ],
-      "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
+          "blockNumber": 26401638,
+          "chain": "ethereum",
+          "recordId": "etherfi-core-timelocks"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202"
+      },
+      "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
       "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/",
       "source": "canonical_lrt"
     },
@@ -114,7 +128,21 @@
         "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
         "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
       ],
-      "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
+          "blockNumber": 26401638,
+          "chain": "ethereum",
+          "recordId": "etherfi-core-timelocks"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202"
+      },
+      "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
       "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/",
       "source": "canonical_lrt"
     },
@@ -208,7 +236,7 @@
         "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
         "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
       ],
-      "summary_short": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+      "summary_short": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
       "url": "https://pacta.wtf/protocols/kelp-dao-rseth/",
       "source": "canonical_lrt"
     },
@@ -256,7 +284,7 @@
         "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
         "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
       ],
-      "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+      "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
       "url": "https://pacta.wtf/protocols/lombard-lbtc/",
       "source": "canonical_btcfi"
     },
@@ -3614,7 +3642,21 @@
         "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
         "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
       ],
-      "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
+          "blockNumber": 26401638,
+          "chain": "ethereum",
+          "recordId": "etherfi-core-timelocks"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202"
+      },
+      "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
       "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/",
       "source": "lookup_primary"
     },
@@ -3630,7 +3672,21 @@
         "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
         "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
       ],
-      "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
+          "blockNumber": 26401638,
+          "chain": "ethereum",
+          "recordId": "etherfi-core-timelocks"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202"
+      },
+      "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
       "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/",
       "source": "lookup_related"
     },
@@ -3646,7 +3702,21 @@
         "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
         "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
       ],
-      "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
+          "blockNumber": 26401638,
+          "chain": "ethereum",
+          "recordId": "etherfi-core-timelocks"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202"
+      },
+      "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
       "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/",
       "source": "lookup_related"
     },
@@ -3662,7 +3732,21 @@
         "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
         "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
       ],
-      "summary_short": "10-day upgrade timelock; a queued LayerZero delegate change moves behind it",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x3e0e0e1b62de65b277b1399f9833cd70baf627e5ba69e17f1f4f76be30008779",
+          "blockNumber": 26401638,
+          "chain": "ethereum",
+          "recordId": "etherfi-core-timelocks"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202"
+      },
+      "summary_short": "Timelock op 0x244e executed; SyncPool LayerZero delegate now behind 10-day timelock",
       "url": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/",
       "source": "lookup_related"
     },
@@ -3701,13 +3785,27 @@
       "symbol_hint": "EUL",
       "slug": "euler-v2-evk",
       "protocolName": "Euler V2 (EVK)",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 26421541,
       "baseEasUids": [
         "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
       ],
-      "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+          "blockNumber": 26421541,
+          "chain": "ethereum",
+          "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202"
+      },
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
       "url": "https://pacta.wtf/protocols/euler-v2-evk/",
       "source": "lookup_primary"
     },
@@ -3716,13 +3814,27 @@
       "symbol_hint": "EUL",
       "slug": "euler-v2-evk",
       "protocolName": "Euler V2 (EVK)",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 26421541,
       "baseEasUids": [
         "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
       ],
-      "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+          "blockNumber": 26421541,
+          "chain": "ethereum",
+          "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202"
+      },
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
       "url": "https://pacta.wtf/protocols/euler-v2-evk/",
       "source": "lookup_related"
     },
@@ -3731,13 +3843,27 @@
       "symbol_hint": "EUL",
       "slug": "euler-v2-evk",
       "protocolName": "Euler V2 (EVK)",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 26421541,
       "baseEasUids": [
         "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
       ],
-      "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+          "blockNumber": 26421541,
+          "chain": "ethereum",
+          "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202"
+      },
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
       "url": "https://pacta.wtf/protocols/euler-v2-evk/",
       "source": "lookup_related"
     },
@@ -3746,13 +3872,27 @@
       "symbol_hint": "EUL",
       "slug": "euler-v2-evk",
       "protocolName": "Euler V2 (EVK)",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 26421541,
       "baseEasUids": [
         "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
       ],
-      "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+          "blockNumber": 26421541,
+          "chain": "ethereum",
+          "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202"
+      },
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
       "url": "https://pacta.wtf/protocols/euler-v2-evk/",
       "source": "lookup_related"
     },
@@ -3761,13 +3901,27 @@
       "symbol_hint": "EUL",
       "slug": "euler-v2-evk",
       "protocolName": "Euler V2 (EVK)",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 26421541,
       "baseEasUids": [
         "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
       ],
-      "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+          "blockNumber": 26421541,
+          "chain": "ethereum",
+          "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202"
+      },
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
       "url": "https://pacta.wtf/protocols/euler-v2-evk/",
       "source": "lookup_related"
     },
@@ -3776,13 +3930,27 @@
       "symbol_hint": "EUL",
       "slug": "euler-v2-evk",
       "protocolName": "Euler V2 (EVK)",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 26421541,
       "baseEasUids": [
         "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
       ],
-      "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+          "blockNumber": 26421541,
+          "chain": "ethereum",
+          "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202"
+      },
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
       "url": "https://pacta.wtf/protocols/euler-v2-evk/",
       "source": "lookup_related"
     },
@@ -3791,13 +3959,27 @@
       "symbol_hint": "EUL",
       "slug": "euler-v2-evk",
       "protocolName": "Euler V2 (EVK)",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 26421541,
       "baseEasUids": [
         "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
       ],
-      "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+          "blockNumber": 26421541,
+          "chain": "ethereum",
+          "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202"
+      },
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
       "url": "https://pacta.wtf/protocols/euler-v2-evk/",
       "source": "lookup_related"
     },
@@ -3806,13 +3988,27 @@
       "symbol_hint": "EUL",
       "slug": "euler-v2-evk",
       "protocolName": "Euler V2 (EVK)",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 26421541,
       "baseEasUids": [
         "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f"
       ],
-      "summary_short": "Factory upgrades wait 4 days in a timelock (DAO 4-of-8 proposes), as documented",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x105ea2849a5cd9ef601ae565e6b0adf288884771c8ac82c1c3d0a87aa789eb4f",
+          "blockNumber": 26421541,
+          "chain": "ethereum",
+          "recordId": "euler-v2-evk-factorygovernor-4d-timelock-s18"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "euler-v2-operational-safe-4-of-7-rpc-20261202"
+      },
+      "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
       "url": "https://pacta.wtf/protocols/euler-v2-evk/",
       "source": "lookup_related"
     },
@@ -4717,7 +4913,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Hakka's multi-sig has 4 signers (2 needed); docs name 3 keyholders",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202"
+      },
+      "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
       "url": "https://pacta.wtf/protocols/hakka-finance/",
       "source": "lookup_primary"
     },
@@ -4732,7 +4937,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Hakka's multi-sig has 4 signers (2 needed); docs name 3 keyholders",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202"
+      },
+      "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
       "url": "https://pacta.wtf/protocols/hakka-finance/",
       "source": "lookup_related"
     },
@@ -4747,7 +4961,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Hakka's multi-sig has 4 signers (2 needed); docs name 3 keyholders",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202"
+      },
+      "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
       "url": "https://pacta.wtf/protocols/hakka-finance/",
       "source": "lookup_related"
     },
@@ -4762,7 +4985,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Hakka's multi-sig has 4 signers (2 needed); docs name 3 keyholders",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202"
+      },
+      "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
       "url": "https://pacta.wtf/protocols/hakka-finance/",
       "source": "lookup_related"
     },
@@ -4777,7 +5009,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Hakka's multi-sig has 4 signers (2 needed); docs name 3 keyholders",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202"
+      },
+      "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
       "url": "https://pacta.wtf/protocols/hakka-finance/",
       "source": "lookup_related"
     },
@@ -4792,7 +5033,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Hakka's multi-sig has 4 signers (2 needed); docs name 3 keyholders",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202"
+      },
+      "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
       "url": "https://pacta.wtf/protocols/hakka-finance/",
       "source": "lookup_related"
     },
@@ -5158,7 +5408,21 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
       ],
-      "summary_short": "Pause roles are administered by MINOR_ROLES_MANAGER; docs say GOVERNOR",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7",
+          "blockNumber": 26425374,
+          "chain": "ethereum",
+          "recordId": "infinifi-long-timelock-7d-s20"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202"
+      },
+      "summary_short": "Roles table sets PAUSE/UNPAUSE admin to GOVERNOR; chain sets MINOR_ROLES_MANAGER",
       "url": "https://pacta.wtf/protocols/infinifi/",
       "source": "lookup_primary"
     },
@@ -5174,7 +5438,21 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
       ],
-      "summary_short": "Pause roles are administered by MINOR_ROLES_MANAGER; docs say GOVERNOR",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7",
+          "blockNumber": 26425374,
+          "chain": "ethereum",
+          "recordId": "infinifi-long-timelock-7d-s20"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202"
+      },
+      "summary_short": "Roles table sets PAUSE/UNPAUSE admin to GOVERNOR; chain sets MINOR_ROLES_MANAGER",
       "url": "https://pacta.wtf/protocols/infinifi/",
       "source": "lookup_related"
     },
@@ -5190,7 +5468,21 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
       ],
-      "summary_short": "Pause roles are administered by MINOR_ROLES_MANAGER; docs say GOVERNOR",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7",
+          "blockNumber": 26425374,
+          "chain": "ethereum",
+          "recordId": "infinifi-long-timelock-7d-s20"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202"
+      },
+      "summary_short": "Roles table sets PAUSE/UNPAUSE admin to GOVERNOR; chain sets MINOR_ROLES_MANAGER",
       "url": "https://pacta.wtf/protocols/infinifi/",
       "source": "lookup_related"
     },
@@ -5206,7 +5498,21 @@
         "0x06edec4488a7b0389c63bd8551cb47e18600bb67d14decd9b1a56e69198cca1c",
         "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7"
       ],
-      "summary_short": "Pause roles are administered by MINOR_ROLES_MANAGER; docs say GOVERNOR",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0xe712dd31d79ab492e2e64eb5847396651dee81daa9f895ead45548e97f1a2eb7",
+          "blockNumber": 26425374,
+          "chain": "ethereum",
+          "recordId": "infinifi-long-timelock-7d-s20"
+        },
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202"
+      },
+      "summary_short": "Roles table sets PAUSE/UNPAUSE admin to GOVERNOR; chain sets MINOR_ROLES_MANAGER",
       "url": "https://pacta.wtf/protocols/infinifi/",
       "source": "lookup_related"
     },
@@ -5415,7 +5721,7 @@
         "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
         "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
       ],
-      "summary_short": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+      "summary_short": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
       "url": "https://pacta.wtf/protocols/kelp-dao-rseth/",
       "source": "lookup_primary"
     },
@@ -5433,7 +5739,7 @@
         "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
         "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
       ],
-      "summary_short": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+      "summary_short": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
       "url": "https://pacta.wtf/protocols/kelp-dao-rseth/",
       "source": "lookup_related"
     },
@@ -5451,7 +5757,7 @@
         "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
         "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
       ],
-      "summary_short": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+      "summary_short": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
       "url": "https://pacta.wtf/protocols/kelp-dao-rseth/",
       "source": "lookup_related"
     },
@@ -5469,7 +5775,7 @@
         "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
         "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
       ],
-      "summary_short": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+      "summary_short": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
       "url": "https://pacta.wtf/protocols/kelp-dao-rseth/",
       "source": "lookup_related"
     },
@@ -5487,7 +5793,7 @@
         "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
         "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
       ],
-      "summary_short": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+      "summary_short": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
       "url": "https://pacta.wtf/protocols/kelp-dao-rseth/",
       "source": "lookup_related"
     },
@@ -5505,7 +5811,7 @@
         "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea",
         "0x8965ae6e51a78132a77eb14c0ac1c6cd1be357d6f261253efff28869478ae5b8"
       ],
-      "summary_short": "ProxyAdmin sits behind a 10-day timelock; config admin Safe as documented",
+      "summary_short": "ProxyAdmin and RSETH_OFTAdapter sit behind the 10-day Timelock and 6-of-10 Safe",
       "url": "https://pacta.wtf/protocols/kelp-dao-rseth/",
       "source": "lookup_related"
     },
@@ -5979,7 +6285,7 @@
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
         "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
       ],
-      "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+      "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
       "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
       "source": "lookup_primary"
     },
@@ -5995,7 +6301,7 @@
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
         "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
       ],
-      "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+      "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
       "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
       "source": "lookup_related"
     },
@@ -6011,7 +6317,7 @@
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
         "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
       ],
-      "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+      "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
       "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
       "source": "lookup_related"
     },
@@ -6027,7 +6333,7 @@
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
         "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
       ],
-      "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+      "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
       "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
       "source": "lookup_related"
     },
@@ -6043,7 +6349,7 @@
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
         "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
       ],
-      "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+      "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
       "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
       "source": "lookup_related"
     },
@@ -6059,7 +6365,7 @@
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
         "0xfdd83c8091ef6e8ffe67e8a55a78892fcfbb1092683b21ff2d85f8cc09750e6c"
       ],
-      "summary_short": "Dual Governance timelock delays and committee Safes match the docs",
+      "summary_short": "Reseal Committee Safe 5-of-6 roster and signer rotation match the docs",
       "url": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
       "source": "lookup_related"
     },
@@ -6328,7 +6634,7 @@
         "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
         "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
       ],
-      "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+      "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
       "url": "https://pacta.wtf/protocols/lombard-lbtc/",
       "source": "lookup_primary"
     },
@@ -6344,7 +6650,7 @@
         "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
         "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
       ],
-      "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+      "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
       "url": "https://pacta.wtf/protocols/lombard-lbtc/",
       "source": "lookup_related"
     },
@@ -6360,7 +6666,7 @@
         "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
         "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
       ],
-      "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+      "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
       "url": "https://pacta.wtf/protocols/lombard-lbtc/",
       "source": "lookup_related"
     },
@@ -6376,7 +6682,7 @@
         "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
         "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
       ],
-      "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+      "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
       "url": "https://pacta.wtf/protocols/lombard-lbtc/",
       "source": "lookup_related"
     },
@@ -6392,7 +6698,7 @@
         "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
         "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
       ],
-      "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+      "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
       "url": "https://pacta.wtf/protocols/lombard-lbtc/",
       "source": "lookup_related"
     },
@@ -6408,7 +6714,7 @@
         "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58",
         "0x754edd7612258b755ff2e56903243d1f8867bad53c29ce3febb5ed9114005e42"
       ],
-      "summary_short": "Core ProxyAdmin wiring and 24-hour timelock match the docs",
+      "summary_short": "LBTC ProxyAdmin owner and 24-hour timelock match the docs",
       "url": "https://pacta.wtf/protocols/lombard-lbtc/",
       "source": "lookup_related"
     },
@@ -10031,7 +10337,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Taiko emergency proposals execute with 4 of 5 council approvals; docs say 6",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202"
+      },
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "source": "lookup_primary"
     },
@@ -10046,7 +10361,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Taiko emergency proposals execute with 4 of 5 council approvals; docs say 6",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202"
+      },
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "source": "lookup_related"
     },
@@ -10061,7 +10385,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Taiko emergency proposals execute with 4 of 5 council approvals; docs say 6",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202"
+      },
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "source": "lookup_related"
     },
@@ -10076,7 +10409,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Taiko emergency proposals execute with 4 of 5 council approvals; docs say 6",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202"
+      },
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "source": "lookup_related"
     },
@@ -10091,7 +10433,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Taiko emergency proposals execute with 4 of 5 council approvals; docs say 6",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202"
+      },
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "source": "lookup_related"
     },
@@ -10106,7 +10457,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Taiko emergency proposals execute with 4 of 5 council approvals; docs say 6",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202"
+      },
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "source": "lookup_related"
     },
@@ -10121,7 +10481,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Taiko emergency proposals execute with 4 of 5 council approvals; docs say 6",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202"
+      },
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "source": "lookup_related"
     },
@@ -10136,7 +10505,16 @@
       "baseEasUids": [
         "0xc281741a4fb297a9ccb30b5485ca6ef2bcfb69be10236c056e7208301e30d992"
       ],
-      "summary_short": "Taiko emergency proposals execute with 4 of 5 council approvals; docs say 6",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544176,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "taiko-dao-council-4-of-5-live-docs-rpc-20261202"
+      },
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "url": "https://pacta.wtf/protocols/taiko-bridge/",
       "source": "lookup_related"
     },
@@ -10409,13 +10787,13 @@
       "symbol_hint": "trUSD",
       "slug": "tori-finance",
       "protocolName": "Tori Finance",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
       ],
-      "summary_short": "trUSD's Timelock Admin is a second ToriTimelock, not the one the roles page names",
+      "summary_short": "trUSD uses the 24-hour ToriTimelock named on Tori's updated roles page",
       "url": "https://pacta.wtf/protocols/tori-finance/",
       "source": "lookup_primary"
     },
@@ -10424,13 +10802,13 @@
       "symbol_hint": "trUSD",
       "slug": "tori-finance",
       "protocolName": "Tori Finance",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
       ],
-      "summary_short": "trUSD's Timelock Admin is a second ToriTimelock, not the one the roles page names",
+      "summary_short": "trUSD uses the 24-hour ToriTimelock named on Tori's updated roles page",
       "url": "https://pacta.wtf/protocols/tori-finance/",
       "source": "lookup_related"
     },
@@ -10439,13 +10817,13 @@
       "symbol_hint": "trUSD",
       "slug": "tori-finance",
       "protocolName": "Tori Finance",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
       ],
-      "summary_short": "trUSD's Timelock Admin is a second ToriTimelock, not the one the roles page names",
+      "summary_short": "trUSD uses the 24-hour ToriTimelock named on Tori's updated roles page",
       "url": "https://pacta.wtf/protocols/tori-finance/",
       "source": "lookup_related"
     },
@@ -10454,13 +10832,13 @@
       "symbol_hint": "trUSD",
       "slug": "tori-finance",
       "protocolName": "Tori Finance",
-      "grade": "DELTA",
+      "grade": "ALIGNED",
       "easAttested": true,
       "pinnedBlock": 26451608,
       "baseEasUids": [
         "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
       ],
-      "summary_short": "trUSD's Timelock Admin is a second ToriTimelock, not the one the roles page names",
+      "summary_short": "trUSD uses the 24-hour ToriTimelock named on Tori's updated roles page",
       "url": "https://pacta.wtf/protocols/tori-finance/",
       "source": "lookup_related"
     },
@@ -11010,7 +11388,16 @@
       "baseEasUids": [
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768"
       ],
-      "summary_short": "Docs call Whales Market immutable, but an upgradeable proxy sits on chain",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544208,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "whales-market-premarket-proxy-live-docs-rpc-20261202"
+      },
+      "summary_short": "Docs state Pre-Market escrow is immutable; Official Ethereum contract is a proxy",
       "url": "https://pacta.wtf/protocols/whales-market/",
       "source": "lookup_primary"
     },
@@ -11025,7 +11412,16 @@
       "baseEasUids": [
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768"
       ],
-      "summary_short": "Docs call Whales Market immutable, but an upgradeable proxy sits on chain",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544208,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "whales-market-premarket-proxy-live-docs-rpc-20261202"
+      },
+      "summary_short": "Docs state Pre-Market escrow is immutable; Official Ethereum contract is a proxy",
       "url": "https://pacta.wtf/protocols/whales-market/",
       "source": "lookup_related"
     },
@@ -11040,7 +11436,16 @@
       "baseEasUids": [
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768"
       ],
-      "summary_short": "Docs call Whales Market immutable, but an upgradeable proxy sits on chain",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544208,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "whales-market-premarket-proxy-live-docs-rpc-20261202"
+      },
+      "summary_short": "Docs state Pre-Market escrow is immutable; Official Ethereum contract is a proxy",
       "url": "https://pacta.wtf/protocols/whales-market/",
       "source": "lookup_related"
     },
@@ -11241,7 +11646,16 @@
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
         "0xfd7ce0f2b980da6606c8cd755da45d99f9ae4826e6df1321ff52c2b0f8e6a6c2"
       ],
-      "summary_short": "Docs list a yChad signer who is no longer on the 6-of-9 Safe",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202"
+      },
+      "summary_short": "Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago",
       "url": "https://pacta.wtf/protocols/yearn-v3/",
       "source": "lookup_primary"
     },
@@ -11257,7 +11671,16 @@
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
         "0xfd7ce0f2b980da6606c8cd755da45d99f9ae4826e6df1321ff52c2b0f8e6a6c2"
       ],
-      "summary_short": "Docs list a yChad signer who is no longer on the 6-of-9 Safe",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202"
+      },
+      "summary_short": "Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago",
       "url": "https://pacta.wtf/protocols/yearn-v3/",
       "source": "lookup_related"
     },
@@ -11273,7 +11696,16 @@
         "0x541dcd6767b83d7e01b7ffe6843d486d6abce09ef00801c39bf287c6d14a5768",
         "0xfd7ce0f2b980da6606c8cd755da45d99f9ae4826e6df1321ff52c2b0f8e6a6c2"
       ],
-      "summary_short": "Docs list a yChad signer who is no longer on the 6-of-9 Safe",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26544112,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202"
+      },
+      "summary_short": "Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago",
       "url": "https://pacta.wtf/protocols/yearn-v3/",
       "source": "lookup_related"
     },
@@ -11601,7 +12033,21 @@
       "baseEasUids": [
         "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
       ],
-      "summary_short": "Timelock delay: docs 2 days \u00b7 chain none",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
+          "blockNumber": 58315414,
+          "chain": "base",
+          "recordId": "yo-protocol-timelock-48h-admin-multisig-s22"
+        },
+        "baseEasUid": null,
+        "blockNumber": 65225321,
+        "chain": "base",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202"
+      },
+      "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
       "url": "https://pacta.wtf/protocols/yo-protocol/",
       "source": "canonical_erc4626"
     },
@@ -11616,7 +12062,21 @@
       "baseEasUids": [
         "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
       ],
-      "summary_short": "Timelock delay: docs 2 days \u00b7 chain none",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
+          "blockNumber": 58315414,
+          "chain": "base",
+          "recordId": "yo-protocol-timelock-48h-admin-multisig-s22"
+        },
+        "baseEasUid": null,
+        "blockNumber": 65225321,
+        "chain": "base",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202"
+      },
+      "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
       "url": "https://pacta.wtf/protocols/yo-protocol/",
       "source": "canonical_erc4626"
     },
@@ -12288,7 +12748,7 @@
       "baseEasUids": [
         "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
       ],
-      "summary_short": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+      "summary_short": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
       "url": "https://pacta.wtf/protocols/compound-v3-base/",
       "source": "lookup_primary"
     },
@@ -12303,7 +12763,7 @@
       "baseEasUids": [
         "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
       ],
-      "summary_short": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+      "summary_short": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
       "url": "https://pacta.wtf/protocols/compound-v3-base/",
       "source": "lookup_related"
     },
@@ -12318,7 +12778,7 @@
       "baseEasUids": [
         "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
       ],
-      "summary_short": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+      "summary_short": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
       "url": "https://pacta.wtf/protocols/compound-v3-base/",
       "source": "lookup_related"
     },
@@ -12333,7 +12793,7 @@
       "baseEasUids": [
         "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
       ],
-      "summary_short": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+      "summary_short": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
       "url": "https://pacta.wtf/protocols/compound-v3-base/",
       "source": "lookup_related"
     },
@@ -12348,7 +12808,7 @@
       "baseEasUids": [
         "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
       ],
-      "summary_short": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+      "summary_short": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
       "url": "https://pacta.wtf/protocols/compound-v3-base/",
       "source": "lookup_related"
     },
@@ -12363,7 +12823,7 @@
       "baseEasUids": [
         "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
       ],
-      "summary_short": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+      "summary_short": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
       "url": "https://pacta.wtf/protocols/compound-v3-base/",
       "source": "lookup_related"
     },
@@ -12378,7 +12838,7 @@
       "baseEasUids": [
         "0xa04d9c98873fce6fffb60fe535510092f22284f3afeeb78e36e4a0c25d5ea928"
       ],
-      "summary_short": "Base markets follow the Ethereum Timelock plus a 1-day local timelock",
+      "summary_short": "Base cUSDCv3 uses a 5-of-11 Pause Safe and 1-day local timelock governor",
       "url": "https://pacta.wtf/protocols/compound-v3-base/",
       "source": "lookup_related"
     },
@@ -12497,13 +12957,27 @@
       "symbol_hint": "IPOR",
       "slug": "ipor-fusion",
       "protocolName": "IPOR Fusion",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 58885628,
       "baseEasUids": [
         "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
       ],
-      "summary_short": "The IPOR Fusion ERC1967Proxy is upgradeable (UUPS), as its docs state",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08",
+          "blockNumber": 58885628,
+          "chain": "base",
+          "recordId": "ipor-fusion-upgradeability-s26"
+        },
+        "baseEasUid": null,
+        "blockNumber": 65219528,
+        "chain": "base",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "ipor-fusion-base-factory-impl-rotated-rpc-20261202"
+      },
+      "summary_short": "Docs disclose factory proxy upgrades but list an older Base implementation",
       "url": "https://pacta.wtf/protocols/ipor-fusion/",
       "source": "lookup_primary"
     },
@@ -12512,13 +12986,27 @@
       "symbol_hint": "IPOR",
       "slug": "ipor-fusion",
       "protocolName": "IPOR Fusion",
-      "grade": "ALIGNED",
+      "grade": "DELTA",
       "easAttested": true,
       "pinnedBlock": 58885628,
       "baseEasUids": [
         "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08"
       ],
-      "summary_short": "The IPOR Fusion ERC1967Proxy is upgradeable (UUPS), as its docs state",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x6692c36731ecd514fb7a92fe3de0a6770b67f68f55eece26faa669c2c84b3a08",
+          "blockNumber": 58885628,
+          "chain": "base",
+          "recordId": "ipor-fusion-upgradeability-s26"
+        },
+        "baseEasUid": null,
+        "blockNumber": 65219528,
+        "chain": "base",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "ipor-fusion-base-factory-impl-rotated-rpc-20261202"
+      },
+      "summary_short": "Docs disclose factory proxy upgrades but list an older Base implementation",
       "url": "https://pacta.wtf/protocols/ipor-fusion/",
       "source": "lookup_related"
     },
@@ -13001,7 +13489,21 @@
       "baseEasUids": [
         "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
       ],
-      "summary_short": "Timelock delay: docs 2 days \u00b7 chain none",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
+          "blockNumber": 58315414,
+          "chain": "base",
+          "recordId": "yo-protocol-timelock-48h-admin-multisig-s22"
+        },
+        "baseEasUid": null,
+        "blockNumber": 65225321,
+        "chain": "base",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202"
+      },
+      "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
       "url": "https://pacta.wtf/protocols/yo-protocol/",
       "source": "lookup_primary"
     },
@@ -13016,7 +13518,21 @@
       "baseEasUids": [
         "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
       ],
-      "summary_short": "Timelock delay: docs 2 days \u00b7 chain none",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
+          "blockNumber": 58315414,
+          "chain": "base",
+          "recordId": "yo-protocol-timelock-48h-admin-multisig-s22"
+        },
+        "baseEasUid": null,
+        "blockNumber": 65225321,
+        "chain": "base",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202"
+      },
+      "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
       "url": "https://pacta.wtf/protocols/yo-protocol/",
       "source": "lookup_related"
     },
@@ -13031,7 +13547,21 @@
       "baseEasUids": [
         "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
       ],
-      "summary_short": "Timelock delay: docs 2 days \u00b7 chain none",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
+          "blockNumber": 58315414,
+          "chain": "base",
+          "recordId": "yo-protocol-timelock-48h-admin-multisig-s22"
+        },
+        "baseEasUid": null,
+        "blockNumber": 65225321,
+        "chain": "base",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202"
+      },
+      "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
       "url": "https://pacta.wtf/protocols/yo-protocol/",
       "source": "lookup_related"
     },
@@ -13046,7 +13576,21 @@
       "baseEasUids": [
         "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5"
       ],
-      "summary_short": "Timelock delay: docs 2 days \u00b7 chain none",
+      "gapEvidence": {
+        "attestedRecord": {
+          "baseEasUid": "0x50058ab09e446a72e880df68ce0e0ef96bb891ccd689a99ad2cbfc7b469ae9f5",
+          "blockNumber": 58315414,
+          "chain": "base",
+          "recordId": "yo-protocol-timelock-48h-admin-multisig-s22"
+        },
+        "baseEasUid": null,
+        "blockNumber": 65225321,
+        "chain": "base",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202"
+      },
+      "summary_short": "Docs state Approval Registry caps sit behind the timelock; owner is a 0s 4-of-6 Safe",
       "url": "https://pacta.wtf/protocols/yo-protocol/",
       "source": "lookup_related"
     },

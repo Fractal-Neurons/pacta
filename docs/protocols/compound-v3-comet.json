@@ -10,13 +10,13 @@
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26402160,
- "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-12",
- "readTimeUtc": "2026-11-12T23:29:59Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "compound-v3-comet-timelock-and-pause-safe",
+ "pinnedBlock": 26544112,
+ "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "compound-v3-eth-pause-safe-5-of-11-rpc-20261202",
  "finding": "Comet Governor, 48h Timelock & Pause-Guardian Safe",
  "differences": [],
  "contracts": [
@@ -24,14 +24,19 @@
    "chain": "ethereum",
    "address": "0xc3d688B66703497DAA19211EEdff47f25384cdc3",
    "label": "cUSDCv3"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xbbf3f1421D886E9b2c5D716B5192aC998af2012c",
+   "label": "Compound V3 Community Pause Guardian Gnosis Safe (Ethereum)"
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 1,
-  "rpcPinnedRecords": 0,
+  "rpcPinnedRecords": 1,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -53,6 +58,23 @@
    "page": "https://pacta.wtf/protocols/compound-v3-comet/#compound-v3-comet-timelock-and-pause-safe",
    "sprint": 9,
    "baseEasUid": "0x0e017bc4399101f9fef3d98a434dd9f2829b6e386e7733408dfd4b626d186eea"
+  },
+  {
+   "recordId": "compound-v3-eth-pause-safe-5-of-11-rpc-20261202",
+   "surface": "Compound V3 Ethereum Community Multi-Sig Pause Guardian Gnosis Safe expanded from 5-of-9 to 5-of-11 through Ethereum block 26,496,579",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xbbf3f1421D886E9b2c5D716B5192aC998af2012c",
+   "targetLabel": "Compound V3 Community Pause Guardian Gnosis Safe (Ethereum)",
+   "page": "https://pacta.wtf/protocols/compound-v3-comet/#compound-v3-eth-pause-safe-5-of-11-rpc-20261202"
   }
  ],
  "sources": {

@@ -6384,7 +6384,7 @@
       "sprint": 28,
       "summary_doc": "audits/sprint-28/block-26441165-summary.md",
       "summary_sha256": "0x062632d4abf0411664883823e185de5f974c9e989bf8497c0e8863b557b878bd",
-      "summary_short": "Sampled Whales Market proxy is upgradeable; escrow doc coverage is unverified",
+      "summary_short": "Docs state Pre-Market escrow is immutable; Official Ethereum contract is a proxy",
       "surface": "Sampled Whales Market proxy is upgradeable; coverage by the pre-market escrow immutability promise is unverified",
       "target_contract": "0x1eCdB32e59e948C010a189a0798C674a2d0c6603",
       "target_label": "Whales Market TransparentUpgradeableProxy",
@@ -6473,7 +6473,7 @@
       "sprint": 28,
       "summary_doc": "audits/sprint-28/block-26441165-summary.md",
       "summary_sha256": "0x062632d4abf0411664883823e185de5f974c9e989bf8497c0e8863b557b878bd",
-      "summary_short": "yChad signer roster changed; the Safe keeps its 6-of-9 threshold",
+      "summary_short": "Docs list Mariano Conti on yChad; the 6-of-9 Safe rotated that key over 14d ago",
       "surface": "yChad governance Safe: 6-of-9 threshold retained; signer 0x6F2A…eAD6 rotated to 0x3839…a7F7 41h before pin (docs not yet updated)",
       "target_contract": "0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52",
       "target_label": "yChad Governance Safe",
@@ -8743,7 +8743,7 @@
       "sprint": 34,
       "summary_doc": "audits/sprint-34/block-26453551-summary.md",
       "summary_sha256": "0x0f68f60a5ab92cd74ca0fe2221ebf9c75e59ce7f9e5cf24d80488fd38eac6c6c",
-      "summary_short": "Emergency council 4-of-5, standard route 3 approvals; current guides unverified",
+      "summary_short": "Guides state 6 emergency and 5 standard council approvals; chain uses 4 and 3 of 5",
       "surface": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5)",
       "target_contract": "0x2AffADEb2ef5e1F2a7F58964ee191F1e88317ECd",
       "target_label": "Taiko DAO Emergency Multisig plugin",
@@ -8805,7 +8805,7 @@
       "sprint": 34,
       "summary_doc": "audits/sprint-34/block-26453551-summary.md",
       "summary_sha256": "0x0f68f60a5ab92cd74ca0fe2221ebf9c75e59ce7f9e5cf24d80488fd38eac6c6c",
-      "summary_short": "HAKKA owner Safe is 2-of-4; current documented roster unverified",
+      "summary_short": "Multi-sig page names 3 keyholders; HAKKA owner Safe is 2-of-4 with a 4th key",
       "surface": "Multi-sig: docs name 3 keyholders; the Safe is 2-of-4 with 1 unnamed owner",
       "target_contract": "0xF2B8f214Dc81b849ed3BDCAEdA6c8c39625c500A",
       "target_label": "Hakka Finance multi-sig (Safe)",
@@ -9248,7 +9248,7 @@
       "sprint": 37,
       "summary_doc": "audits/sprint-37/block-26458556-summary.md",
       "summary_sha256": "0x14758a8d891e0d55321017f25f0caa9f87eb200875a21cf26e47e43404c7a285",
-      "summary_short": "Six ProxyAdmins share a 2-of-4 owner Safe; current governor docs unverified",
+      "summary_short": "Protocol docs state a 3/5 governor multisig; all six ProxyAdmins use a 2-of-4 Safe",
       "surface": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base)",
       "target_contract": "0x3F6da0A118B3A0ddfdbaB4690cC96b2cF73B488D",
       "target_label": "PositionRegistry ProxyAdmin (Ethereum)",
@@ -9389,23 +9389,11 @@
       "status": "unresolved",
       "label": "Unresolved"
     },
-    "hakka-multisig-undocumented-signer-s34": {
-      "status": "unresolved",
-      "label": "Unresolved"
-    },
-    "infinifi-pause-role-admin-minor-roles-s20": {
-      "status": "unresolved",
-      "label": "Unresolved"
-    },
     "lagoon-vault-beacon-upgrade-delay-s29": {
       "status": "unresolved",
       "label": "Unresolved"
     },
     "metamorpho-re7-weth-guardian-parity": {
-      "status": "unresolved",
-      "label": "Unresolved"
-    },
-    "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37": {
       "status": "unresolved",
       "label": "Unresolved"
     },
@@ -9418,26 +9406,6 @@
       "label": "Unresolved"
     },
     "seamless-community-guardian-safe-2-of-3-s35": {
-      "status": "unresolved",
-      "label": "Unresolved"
-    },
-    "taiko-dao-emergency-multisig-4-of-5-s34": {
-      "status": "unresolved",
-      "label": "Unresolved"
-    },
-    "tori-trusd-timelock-admin-undocumented-timelock-s32": {
-      "status": "docs_updated",
-      "label": "Docs updated"
-    },
-    "whales-market-upgradeability-s28": {
-      "status": "unresolved",
-      "label": "Unresolved"
-    },
-    "yearn-v3-ychad-safe-signers-s28": {
-      "status": "recent_change",
-      "label": "Changed recently"
-    },
-    "yo-protocol-approval-registry-owner-admin-safe-s22": {
       "status": "unresolved",
       "label": "Unresolved"
     }
@@ -9507,22 +9475,6 @@
       "recentChange": false,
       "docsUpdated": false
     },
-    "hakka-multisig-undocumented-signer-s34": {
-      "headline": "HAKKA owner Safe: 2 signatures required from 4 owners; current documented roster unverified",
-      "pinnedBlock": 26453551,
-      "scope": "At Ethereum block 26,453,551, the HAKKA token owner was a 2-of-4 Safe whose owners included the three names in the retained documentation and one additional address; the current keyholder page could not be verified, so the additional owner is not labelled currently undocumented or unauthorized.",
-      "unresolved": true,
-      "recentChange": false,
-      "docsUpdated": false
-    },
-    "infinifi-pause-role-admin-minor-roles-s20": {
-      "headline": "PAUSE and UNPAUSE role administration: MINOR_ROLES_MANAGER at the retained pin",
-      "pinnedBlock": 26425374,
-      "scope": "At Ethereum block 26,425,374, MINOR_ROLES_MANAGER administered PAUSE and UNPAUSE, with the Team Multisig and Long Timelock as members; the retained roles-page excerpt names GOVERNOR, but the current page could not be retrieved, so this comparison does not establish a current document breach or a bypass of all governance.",
-      "unresolved": true,
-      "recentChange": false,
-      "docsUpdated": false
-    },
     "lagoon-vault-beacon-upgrade-delay-s29": {
       "headline": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified",
       "pinnedBlock": 26448221,
@@ -9563,14 +9515,6 @@
       "recentChange": false,
       "docsUpdated": false
     },
-    "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37": {
-      "headline": "Six Ethereum ProxyAdmins share a 2-of-4 owner Safe; current governor documentation unverified",
-      "pinnedBlock": 26458556,
-      "scope": "At Ethereum block 26,458,556, the six sampled Odyssey ProxyAdmins and PositionRegistry shared the same 2-of-4 owner Safe; the retained protocol-page excerpt describes a 3-of-5 governor, but its current wording could not be verified, so this is a retained authority observation rather than an established current document breach.",
-      "unresolved": true,
-      "recentChange": false,
-      "docsUpdated": false
-    },
     "renzo-ezeth-deposit-queue-fee": {
       "headline": "DepositQueue fee parameter: 10,000 bps; effective reward fee and onward distribution are not verified",
       "pinnedBlock": 26448221,
@@ -9594,22 +9538,6 @@
       "unresolved": true,
       "recentChange": false,
       "docsUpdated": false
-    },
-    "taiko-dao-emergency-multisig-4-of-5-s34": {
-      "headline": "Council approval settings: emergency 4-of-5; standard proposals need 3 approvals",
-      "pinnedBlock": 26453551,
-      "scope": "At Ethereum block 26,453,551, the emergency council route required 4 of 5 listed signers and the standard route required 3 approvals to enter the public veto stage; retained guide excerpts give 6 and 5 respectively, but the current guides could not be verified, so a current document breach is not established.",
-      "unresolved": true,
-      "recentChange": false,
-      "docsUpdated": false
-    },
-    "tori-trusd-timelock-admin-undocumented-timelock-s32": {
-      "headline": "Retrieved roles page names the retained trUSD controller; fresh chain read pending",
-      "pinnedBlock": 26451608,
-      "scope": "The roles page retrieved on 21 November 2026 names the same 24-hour controller recorded for trUSD at Ethereum block 26,451,608, updating the different controller named in the 19 November snapshot; a fresh chain read is still pending.",
-      "unresolved": false,
-      "recentChange": false,
-      "docsUpdated": true
     },
     "treehouse-tree-teth-tree-blacklister-safe-s27": {
       "headline": "TREE transfer blacklisting: no enforced delay; TREE and tETH owner paths retain five-day timelocks",
@@ -9635,35 +9563,11 @@
       "recentChange": false,
       "docsUpdated": false
     },
-    "whales-market-upgradeability-s28": {
-      "headline": "Sampled Whales Market proxy is upgradeable; coverage by the pre-market escrow immutability promise is unverified",
-      "pinnedBlock": 26441165,
-      "scope": "Whales Market's pre-market buy guide states that deposited funds are stored in an escrow secured by an immutable smart contract, while Pacta recorded TransparentUpgradeableProxy slots on 0x1eCdB32e59e948C010a189a0798C674a2d0c6603 at Ethereum block 26,441,165; whether that proxy is the contract covered by the pre-market sell-order escrow statement is unverified.",
-      "unresolved": true,
-      "recentChange": false,
-      "docsUpdated": false
-    },
     "yearn-v3-role-manager-timelock": {
-      "headline": "yChad signer roster changed; the Safe retains its 6-of-9 threshold",
-      "pinnedBlock": 26441165,
-      "scope": "At Ethereum block 26,441,165, yChad retained 6-of-9 while one documented signer had been replaced, whereas the separate V3 RoleManager observation at block 26,401,725 recorded a seven-day timelock; the 72-hour rotation window has elapsed and a fresh chain and documentation recheck remains pending.",
+      "headline": "yChad signer roster lags multisig.md; the Gnosis Safe retains its 6-of-9 threshold",
+      "pinnedBlock": 26544112,
+      "scope": "At Ethereum block 26,544,112 (timestamp 1796234711, 2026-12-02T18:05:11Z; 1,239,168 seconds = 344.21 hours past block 26,441,165 timestamp 1794995543, beyond the 72-hour recent-change window), yChad Gnosis Safe 0xFEB4acf3df3cDEA7399794D0869ef76A6EfAff52 remains 6-of-9 and documented signer 0x6F2A8Ee9452ba7d336b3fba03caC27f7818AeAD6 remains absent.",
       "unresolved": false,
-      "recentChange": true,
-      "docsUpdated": false
-    },
-    "yearn-v3-ychad-safe-signers-s28": {
-      "headline": "yChad signer roster changed; the Safe retains its 6-of-9 threshold",
-      "pinnedBlock": 26441165,
-      "scope": "At Ethereum block 26,441,165, yChad retained 6-of-9 while one documented signer had been replaced, whereas the separate V3 RoleManager observation at block 26,401,725 recorded a seven-day timelock; the 72-hour rotation window has elapsed and a fresh chain and documentation recheck remains pending.",
-      "unresolved": false,
-      "recentChange": true,
-      "docsUpdated": false
-    },
-    "yo-protocol-approval-registry-owner-admin-safe-s22": {
-      "headline": "Approval Registry is owned directly by the Admin Safe; sampled vault upgrades retain 48 hours",
-      "pinnedBlock": 58315414,
-      "scope": "At Base block 58,315,414, the Approval Registry was owned directly by the 4-of-6 Admin Safe while yoETH and yoUSD upgrades passed through a 48-hour timelock; the retained V2 Security Framework quote describes timelocked registries, but its current wording could not be verified, so a current document breach is not established.",
-      "unresolved": true,
       "recentChange": false,
       "docsUpdated": false
     }
@@ -9685,8 +9589,40 @@
       "changedAtBlock": 26426239,
       "notifiedByPacta": false
     },
+    "etherfi-core-timelock-op-0x244e": {
+      "by": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": 26479113,
+      "notifiedByPacta": false
+    },
+    "hakka-multisig-undocumented-signer-s34": {
+      "by": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": null,
+      "notifiedByPacta": false
+    },
+    "infinifi-pause-role-admin-minor-roles-s20": {
+      "by": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": null,
+      "notifiedByPacta": false
+    },
     "inverse-finance-firm-policy-safe": {
       "by": "inverse-firm-policy-safe-3of6-s30",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": null,
+      "notifiedByPacta": false
+    },
+    "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37": {
+      "by": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
       "reason": "still_delta",
       "label": "Superseded",
       "readDate": "2026-12-02",
@@ -9699,6 +9635,46 @@
       "label": "Superseded",
       "readDate": "2026-12-02",
       "changedAtBlock": 26534626,
+      "notifiedByPacta": false
+    },
+    "taiko-dao-emergency-multisig-4-of-5-s34": {
+      "by": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": null,
+      "notifiedByPacta": false
+    },
+    "tori-trusd-timelock-admin-undocumented-timelock-s32": {
+      "by": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
+      "reason": "closed_in_docs",
+      "label": "Closed in the docs",
+      "readDate": "2026-12-02",
+      "changedAtBlock": null,
+      "notifiedByPacta": false
+    },
+    "whales-market-upgradeability-s28": {
+      "by": "whales-market-premarket-proxy-live-docs-rpc-20261202",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": null,
+      "notifiedByPacta": false
+    },
+    "yearn-v3-ychad-safe-signers-s28": {
+      "by": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": null,
+      "notifiedByPacta": false
+    },
+    "yo-protocol-approval-registry-owner-admin-safe-s22": {
+      "by": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-02",
+      "changedAtBlock": null,
       "notifiedByPacta": false
     }
   }

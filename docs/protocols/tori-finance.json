@@ -4,20 +4,20 @@
  "protocol": "Tori Finance",
  "slug": "tori-finance",
  "page": "https://pacta.wtf/protocols/tori-finance/",
- "status": "Docs updated",
- "statusKey": "docs_updated",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26451608,
- "blockHash": "0x0266af5bcad519d93b3be78e41b76a62985e22fbe4feef043ac3225f6f217a17",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-19",
- "readTimeUtc": "2026-11-19T20:45:11Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "tori-trusd-timelock-admin-undocumented-timelock-s32",
- "finding": "Retrieved roles page names the retained trUSD controller; fresh chain read pending (#26,451,608)",
+ "pinnedBlock": 26544112,
+ "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
+ "finding": "Tori trUSD TIMELOCK_ADMIN_ROLE matches the 24-hour ToriTimelock 0xcd3c66e7... named on the updated roles page",
  "differences": [],
  "contracts": [
   {
@@ -27,20 +27,20 @@
   }
  ],
  "counts": {
-  "records": 1,
+  "records": 2,
   "currentRecords": 1,
-  "supersededRecords": 0,
+  "supersededRecords": 1,
   "baseEasAttestedRecords": 1,
-  "rpcPinnedRecords": 0,
+  "rpcPinnedRecords": 1,
   "openDeltaRecords": 0
  },
  "findings": [
   {
    "recordId": "tori-trusd-timelock-admin-undocumented-timelock-s32",
    "surface": "trUSD TIMELOCK_ADMIN_ROLE: current documentation names the same 24-hour controller (0xcd3c…667b) as the retained observation",
-   "status": "Docs updated",
+   "status": "Closed in the docs",
    "classification": "parameter_delta",
-   "current": true,
+   "current": false,
    "readMethod": "Base-EAS-attested",
    "chain": "ethereum",
    "pinnedBlock": 26451608,
@@ -52,7 +52,35 @@
    "targetLabel": "Tori trUSD",
    "page": "https://pacta.wtf/protocols/tori-finance/#tori-trusd-timelock-admin-undocumented-timelock-s32",
    "sprint": 32,
-   "baseEasUid": "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc"
+   "baseEasUid": "0x0968566bba6498e9ef4ced90a4d787a44198eb5fde427b39b794d1959064bddc",
+   "supersededBy": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
+   "supersession": {
+    "reason": "closed_in_docs",
+    "label": "Closed in the docs",
+    "readDate": "2026-12-02",
+    "changedAtBlock": null,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "Since this record, the documentation changed: the roles page snapshot of 19 November 2026 named 0xA952453E39F77108Ee37C1b92de593F1C59A6ef4, while the page retrieved on 21 November 2026 and re-read on 2 December 2026 names the 24-hour ToriTimelock 0xcd3c66e73abF927EAAF1238aEB5F251b4f2f667b; the re-read of 2 December 2026 at Ethereum block 26,544,112 finds trUSD's Timelock Admin role held by that timelock (86,400 seconds), as the roles page states."
+   }
+  },
+  {
+   "recordId": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
+   "surface": "Tori trUSD TIMELOCK_ADMIN_ROLE matches the 24-hour ToriTimelock 0xcd3c66e7... named on the updated roles page",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xd0580192E98eA6CEB9c7b6191Ed2E27560911697",
+   "targetLabel": "Tori trUSD",
+   "page": "https://pacta.wtf/protocols/tori-finance/#tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
+   "supersedes": "tori-trusd-timelock-admin-undocumented-timelock-s32"
   }
  ],
  "sources": {

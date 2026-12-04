@@ -13,6 +13,9 @@
 Delta record, one Observed and one RPC-observed badge fewer, one more report from outside.
 4 Dec 2026: the 34 further compared RPC-pinned records move 33 more protocols from Observed: 5 to Delta (one open Delta record each) and 28
 to Aligned (badge "Aligned · RPC-Pinned").
+4 Dec 2026 (DEC04A): the 19 reviewed RPC-pinned records of 18 EAS-attested protocols supersede nine more attested records (eight still
+Delta or re-read, Tori's closed in the docs): nine more Delta protocols with one open Delta record each, the Changed-recently, Docs-updated
+and six Unresolved protocols move, and records_in_attested_protocols grows from 4 to 23.
 
     python3 tools/test_reread_json_20261202.py
 """
@@ -52,7 +55,23 @@ def keys(x):
 SUPERSEDED = {"chainlink-ccip-timelock-proposers-s24": ("chainlink-ccip-timelock-proposers-rpc-20261202", "closed_on_chain", "Closed on chain"),
               "polygon-bridge-mapping-safe-4of13-s30": ("polygon-bridge-mapping-safe-4of12-rpc-20261202", "still_delta", "Superseded"),
               "ethena-minting-rlusd-usat-onboarding-ops": ("ethena-minting-ops-executed-rpc-20261202", "still_delta", "Superseded"),
-              "inverse-finance-firm-policy-safe": ("inverse-firm-policy-safe-3of6-s30", "still_delta", "Superseded")}
+              "inverse-finance-firm-policy-safe": ("inverse-firm-policy-safe-3of6-s30", "still_delta", "Superseded"),
+              # 4 Dec 2026 (DEC04A): the nine attested records the reviewed RPC-pinned records of 4 December 2026 supersede
+              "tori-trusd-timelock-admin-undocumented-timelock-s32": ("tori-trusd-24h-timelock-aligned-recheck-rpc-20261202", "closed_in_docs",
+                                                                      "Closed in the docs"),
+              "etherfi-core-timelock-op-0x244e": ("etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202", "still_delta", "Superseded"),
+              "yearn-v3-ychad-safe-signers-s28": ("yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202", "still_delta", "Superseded"),
+              "hakka-multisig-undocumented-signer-s34": ("hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202", "still_delta", "Superseded"),
+              "infinifi-pause-role-admin-minor-roles-s20": ("infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202", "still_delta",
+                                                            "Superseded"),
+              "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37": ("odyssey-governor-safe-2-of-4-live-docs-rpc-20261202", "still_delta",
+                                                                     "Superseded"),
+              "taiko-dao-emergency-multisig-4-of-5-s34": ("taiko-dao-council-4-of-5-live-docs-rpc-20261202", "still_delta", "Superseded"),
+              "whales-market-upgradeability-s28": ("whales-market-premarket-proxy-live-docs-rpc-20261202", "still_delta", "Superseded"),
+              "yo-protocol-approval-registry-owner-admin-safe-s22": ("yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+                                                                     "still_delta", "Superseded")}
+# 4 Dec 2026 (DEC04A): their reviewed records carry no "supersedes" key (the registry links them) and follow the protocol's attested records
+DEC04A_SUP = set(list(SUPERSEDED)[4:])
 STATUS_WORD = {"delta": "Delta", "aligned": "Aligned", "protective": "Protective", "observed": "Observed", "unresolved": "Unresolved",
                "recent_change": "Changed recently", "docs_updated": "Docs updated"}
 TOP = ["schema", "fields", "protocol", "slug", "page", "status", "statusKey", "chain", "chains", "pinnedBlock", "blockHash", "readMethod",
@@ -88,10 +107,13 @@ class Reread(unittest.TestCase):
             self.assertFalse(reg[rid]["notifiedByPacta"])
             if by.endswith("-rpc-20261202"):
                 n = self.records[by]
-                self.assertEqual((n["provenance"], n["supersedes"], n["base_eas_uid"]), ("rpc_pinned", rid, None), by)
+                if rid in DEC04A_SUP:
+                    self.assertEqual((n["provenance"], n.get("supersedes", "-"), n["base_eas_uid"]), ("rpc_pinned", "-", None), by)
+                else:
+                    self.assertEqual((n["provenance"], n["supersedes"], n["base_eas_uid"]), ("rpc_pinned", rid, None), by)
                 self.assertIn(by, {e["id"] for e in self.pin["records_in_attested_protocols"]["entries"]})
                 self.assertNotIn(by, {e["id"] for e in self.pin["entries"]})
-        self.assertEqual(self.pin["summary"]["records_in_attested_protocols"], 4)
+        self.assertEqual(self.pin["summary"]["records_in_attested_protocols"], 23)   # 4 Dec 2026 (DEC04A): + 19
 
     def test_superseded_records_are_labelled_on_their_pages(self):
         for rid, (by, _, label) in SUPERSEDED.items():
@@ -107,7 +129,10 @@ class Reread(unittest.TestCase):
             # the later record directly follows the superseded one when it is an RPC-pinned record of the re-read
             if by.endswith("-rpc-20261202"):
                 ids = re.findall(r'<article class="memo-sec" id="([^"]+)"', page)
-                self.assertEqual(ids[ids.index(rid) + 1], by, slug)
+                if rid in DEC04A_SUP:   # after the protocol's attested records (sorted by id), so after the one it supersedes
+                    self.assertGreater(ids.index(by), ids.index(rid), slug)
+                else:
+                    self.assertEqual(ids[ids.index(rid) + 1], by, slug)
 
     def docs_slug(self, rid):
         return next(s for s, d in self.docs.items() if any(f["recordId"] == rid for f in d["findings"]))
@@ -141,8 +166,8 @@ class Reread(unittest.TestCase):
         prot = {p["slug"]: p for p in j("api", "v1", "protocols.json")["protocols"]}
         self.assertEqual(prot["chainlink-ccip"]["badge"]["tier"], "aligned_rpc_pinned")
         self.assertEqual(j("api", "v1", "protocols.json")["totals"]["badgeTiers"],
-                         {"aligned": 125, "aligned_rpc_pinned": 29, "docs_updated": 1, "parameter_delta": 55, "recent_change": 1,
-                          "rpc_observed": 101, "unresolved": 12})
+                         # 4 Dec 2026 (DEC04A): the 18 protocols of the 19 reviewed RPC-pinned records
+                         {"aligned": 116, "aligned_rpc_pinned": 37, "parameter_delta": 64, "rpc_observed": 101, "unresolved": 6})
         feed = {i["slug"]: i for i in j("api", "v1", "x-feed.json")["items"] if i["kind"] != "radar_timelock"}
         self.assertEqual((feed["chainlink-ccip"]["kind"], feed["chainlink-ccip"]["easUid"]), ("aligned_baseline", None))
         self.assertNotIn("attested on Base", feed["chainlink-ccip"]["mainPostText"])
@@ -211,8 +236,8 @@ class Reread(unittest.TestCase):
         for d in self.docs.values():
             by[d["status"]] = by.get(d["status"], 0) + 1
         self.assertEqual(self.index["byStatus"], dict(sorted(by.items())))
-        self.assertEqual(self.index["byStatus"], {"Aligned": 154, "Changed recently": 1, "Delta": 48, "Docs updated": 1, "Observed": 101,
-                                                  "Protective": 7, "Unresolved": 12})
+        # 4 Dec 2026 (DEC04A): the 18 protocols of the 19 reviewed RPC-pinned records
+        self.assertEqual(self.index["byStatus"], {"Aligned": 153, "Delta": 57, "Observed": 101, "Protective": 7, "Unresolved": 6})
 
     def test_status_header_on_every_page_equals_its_json(self):
         for s, d in self.docs.items():
@@ -268,11 +293,12 @@ class Reread(unittest.TestCase):
             hist[str(n)] = hist.get(str(n), 0) + 1
         ck = self.index["deltaCountKey"]
         self.assertEqual((ck["deltaProtocols"], ck["openDeltaRecords"], ck["byOpenRecords"]), (len(per), sum(per.values()), dict(sorted(hist.items()))))
-        self.assertEqual((ck["deltaProtocols"], ck["openDeltaRecords"], ck["byOpenRecords"]), (48, 52, {"1": 44, "2": 4}))
+        # 4 Dec 2026 (DEC04A): nine more Delta protocols with one open Delta record each
+        self.assertEqual((ck["deltaProtocols"], ck["openDeltaRecords"], ck["byOpenRecords"]), (57, 61, {"1": 53, "2": 4}))
         self.assertEqual(ck["withMoreThanOne"], ["Ethena (USDe / sUSDe)", "f(x) Protocol v2", "Polygon Bridge", "Stake DAO"])
         self.assertEqual(self.res["deltaCountKey"], ck)
         self.assertIn(f'<p class="s" data-count-key>{html.escape(ck["sentence"])}</p>', read("request", "index.html"))
-        self.assertEqual(sum(d["counts"]["openDeltaRecords"] for d in self.docs.values()), 52)
+        self.assertEqual(sum(d["counts"]["openDeltaRecords"] for d in self.docs.values()), 61)
 
     def test_closure_row_and_resolutions_json(self):
         page = read("request", "index.html")

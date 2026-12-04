@@ -6,17 +6,18 @@
  "page": "https://pacta.wtf/protocols/layerzero-v2/",
  "status": "Aligned",
  "statusKey": "aligned",
- "chain": "ethereum",
+ "chain": "base",
  "chains": [
+  "base",
   "ethereum"
  ],
- "pinnedBlock": 26434786,
- "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-17",
- "readTimeUtc": "2026-11-17T12:32:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "layerzero-v2-eth-base-pathway-dvns-s25",
+ "pinnedBlock": 65219528,
+ "blockHash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "layerzero-v2-base-onesig-5-of-9-rotated-rpc-20261202",
  "finding": "EndpointV2: not a proxy; its code cannot be replaced",
  "differences": [],
  "contracts": [
@@ -29,14 +30,24 @@
    "chain": "ethereum",
    "address": "0xbB2Ea70C9E858123480642Cf96acbcCE1372dCe1",
    "label": "LayerZero SendUln302 (Ethereum)"
+  },
+  {
+   "chain": "base",
+   "address": "0xa0392d116D71ED3b75086194aBa6De3CD1e39B7E",
+   "label": "LayerZero OneSig (Base)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xBe010A7e3686FdF65E93344ab664D065A0B02478",
+   "label": "LayerZero OneSig (Ethereum)"
   }
  ],
  "counts": {
-  "records": 3,
-  "currentRecords": 3,
+  "records": 5,
+  "currentRecords": 5,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 3,
-  "rpcPinnedRecords": 0,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -96,6 +107,40 @@
    "page": "https://pacta.wtf/protocols/layerzero-v2/#layerzero-v2-eth-base-pathway-dvns-s25",
    "sprint": 25,
    "baseEasUid": "0x1c379ef9f845a2affa9c42715ba2b1b4b2f750b71b4edf9c50d0e1ae739e11ff"
+  },
+  {
+   "recordId": "layerzero-v2-base-onesig-5-of-9-rotated-rpc-20261202",
+   "surface": "LayerZero EndpointV2 Base OneSig owner: 5-of-9 threshold and 9-signer parity with Ethereum retained after Base block 60,132,660 rotation",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "base",
+   "pinnedBlock": 65219528,
+   "blockHash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xa0392d116D71ED3b75086194aBa6De3CD1e39B7E",
+   "targetLabel": "LayerZero OneSig (Base)",
+   "page": "https://pacta.wtf/protocols/layerzero-v2/#layerzero-v2-base-onesig-5-of-9-rotated-rpc-20261202"
+  },
+  {
+   "recordId": "layerzero-v2-eth-onesig-5-of-9-rotated-rpc-20261202",
+   "surface": "LayerZero EndpointV2 Ethereum OneSig owner: 5-of-9 threshold retained after synchronized 2-signer rotation at block 26,459,559",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xBe010A7e3686FdF65E93344ab664D065A0B02478",
+   "targetLabel": "LayerZero OneSig (Ethereum)",
+   "page": "https://pacta.wtf/protocols/layerzero-v2/#layerzero-v2-eth-onesig-5-of-9-rotated-rpc-20261202"
   }
  ],
  "sources": {

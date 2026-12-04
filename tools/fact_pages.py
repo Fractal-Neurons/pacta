@@ -473,11 +473,13 @@ def doc_words(text, limit=DOC_WORDS, whole=False):
     """The documents' words as the record quotes them (documented_reference): whole, or when longer than limit, cut only between
     two whole parts ("; ", " / " or ". " outside every quotation and bracket; when none fits, right after a quoted source's closing
     bracket that ", " or " and " follows), so a shown quote always ends with its own mark and the source that follows it. Returns
-    (text, cut). whole: when no whole part fits, the words whole (never cut inside a quote), up to twice the limit; else that fails."""
+    (text, cut). When neither fits and whole is not set, the last "; " that fits inside the source bracket after the quotes (outside
+    every quotation, one bracket deep) ends it and the bracket is closed there, so the quote keeps its source. whole: when no whole
+    part fits, the words whole (never cut inside a quote), up to twice the limit; else that fails."""
     t = re.sub(r"\s+", " ", (text or "").strip())
     if len(t) <= limit:
         return t, False
-    marks, dq, db, inside = dict(quote_marks(t)), 0, 0, []
+    marks, dq, db, inside, depth = dict(quote_marks(t)), 0, 0, [], []
     for i, ch in enumerate(t):
         if i in marks:
             dq = max(0, dq + marks[i])
@@ -486,9 +488,15 @@ def doc_words(text, limit=DOC_WORDS, whole=False):
         elif ch in ")]":
             db = max(0, db - 1)
         inside.append(dq or db)
+        depth.append((dq, db))
     ends = [m.start() + (1 if m.group(0) == ". " else 0) for m in re.finditer(r"; | / |\. ", t) if m.start() <= limit and not inside[m.start()]]
     if not ends:   # 4 Dec 2026: else right after a whole quoted source "(...)" that ", " or " and " follows (quotes joined by "and" / ",")
         ends = [m.start() + 1 for m in re.finditer(r"\)(?=,? and |, )", t) if m.start() + 1 <= limit and not inside[m.start()]]
+    if not ends and not whole:   # 4 Dec 2026 (DEC04A): else inside the source bracket after the quotes, closed (one quoted table row)
+        semi = [m.start() for m in re.finditer(r"; ", t) if m.start() + 1 <= limit and depth[m.start()] == (0, 1) and t[:m.start()].count("(") >= 1
+                and quote_marks(t[:m.start()])]
+        if semi:
+            return t[:semi[-1]].rstrip() + ")", True
     if not ends and whole and len(t) <= 2 * limit:
         return t, False
     assert ends, ("no whole part of the documents' words fits", t[:120])

@@ -10,13 +10,13 @@
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26407707,
- "blockHash": "0x9030abf37638c14a5f9c145f298a0f4cd74b247a99f3dddd119b9c6b09f5dced",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-13",
- "readTimeUtc": "2026-11-13T18:02:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "lombard-lbtc-gmpbascule-zero-validate-threshold-s16",
+ "pinnedBlock": 26544112,
+ "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "lombard-lbtc-impl-rotated-behind-24h-timelock-rpc-20261202",
  "finding": "Sampled Core ProxyAdmin Wiring & 24h TimelockController",
  "differences": [],
  "contracts": [
@@ -29,14 +29,19 @@
    "chain": "ethereum",
    "address": "0xC3ecFE771564e3f28CFB7a9b203F4d10279338eD",
    "label": "Lombard GMPBascule"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x8236a87084f8B84306f72007F36F2618A5634494",
+   "label": "Lombard LBTC TransparentUpgradeableProxy"
   }
  ],
  "counts": {
-  "records": 2,
-  "currentRecords": 2,
+  "records": 3,
+  "currentRecords": 3,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 2,
-  "rpcPinnedRecords": 0,
+  "rpcPinnedRecords": 1,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -77,6 +82,23 @@
    "page": "https://pacta.wtf/protocols/lombard-lbtc/#lombard-lbtc-gmpbascule-zero-validate-threshold-s16",
    "sprint": 16,
    "baseEasUid": "0x217d213de3cd9ef094670ff69d258af35adf132406caa547f729f487dc9d7e58"
+  },
+  {
+   "recordId": "lombard-lbtc-impl-rotated-behind-24h-timelock-rpc-20261202",
+   "surface": "LBTC TransparentUpgradeableProxy implementation upgraded to 0x78C6f7B9... via 24-hour TimelockController at block 26,440,758",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x8236a87084f8B84306f72007F36F2618A5634494",
+   "targetLabel": "Lombard LBTC TransparentUpgradeableProxy",
+   "page": "https://pacta.wtf/protocols/lombard-lbtc/#lombard-lbtc-impl-rotated-behind-24h-timelock-rpc-20261202"
   }
  ],
  "sources": {

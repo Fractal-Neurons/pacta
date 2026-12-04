@@ -51,7 +51,10 @@ RESULTS = []
 EXPECT = {
     "sprints": 37, "records": 309, "eas_attestations": 37,              # index.json sprints_completed / records_indexed; Base EAS sprint UIDs
     "protocols": 324, "eas_protocols": 189, "rpc_protocols": 135,          # /protocols/ pages = EAS-attested + RPC-pinned; badges = protocols
-    "briefs": 18, "badge_tiers": {"aligned": 125, "aligned_rpc_pinned": 29, "parameter_delta": 55, "rpc_observed": 101, "unresolved": 12, "docs_updated": 1, "recent_change": 1},
+    "briefs": 18, "badge_tiers": {"aligned": 116, "aligned_rpc_pinned": 37, "parameter_delta": 64, "rpc_observed": 101, "unresolved": 6},
+    # 4 Dec 2026 (DEC04A): the 19 reviewed RPC-pinned records of 18 EAS-attested protocols (tools/staged/rpc-attested-records-20261204.json):
+    # 9 Aligned · Base EAS to Delta, 8 to Aligned · RPC-Pinned, 1 Delta to Aligned · RPC-Pinned; the Docs-updated, Changed-recently and six
+    # Unresolved protocols move, so those tiers are empty (Unresolved 12 -> 6)
     # 3 Dec 2026: 3F's second record compares the documentation (parameter_delta, RPC-pinned, not EAS-attested). 4 Dec 2026: the 34
     # further compared records (tools/staged/rpc-compared-records-20261203.json) compare it for 33 more RPC-pinned protocols: 170
     # RPC-pinned records of the 135 RPC-pinned protocols, 35 compared (6 parameter_delta, 29 aligned_baseline) for 34 protocols
@@ -128,7 +131,7 @@ EXPECT = {
 X = EXPECT
 # sha256 of docs/api/v1/graph-manifest.json: changes only through a deliberate re-pin (a Sprint stage / stamp rewrites it after the
 # rebuild); a merged Wave 2 claim or any site-only change must leave it as is
-GRAPH_MANIFEST_SHA256 = "f03628f169a062025cb68ff5f8624f8b437c499e77c992540c754a64bf7290de"   # re-pinned (4 Dec 2026): the 34 further RPC-pinned records that compare the documentation (5 parameter_delta, 29 aligned_baseline): 8 controller nodes (their new surface targets), 5 gap nodes (the new Deltas) and 13 edges added, minted in tools/graph_minted.json; badge tiers and the source hashes move; no node or edge removed, no minted text changed. Before: b490293623c1781a1323f015e67f2c7cf187683a3186d52de2897192973efa28 (3F's compared record of 3 Dec 2026: 1 controller node, 1 gap node and their 2 edges)
+GRAPH_MANIFEST_SHA256 = "05a717840a4a349d6315f640f7100502f77b2c7ce0a90b18922dc59e99afe5a4"   # re-pinned (4 Dec 2026, DEC04A): the 19 reviewed RPC-pinned records of 18 EAS-attested protocols: 16 nodes (7 controller nodes of their new targets, 9 gap nodes of the nine new Deltas) and 16 edges added, minted in tools/graph_minted.json; badge tiers and the source hashes move; no node or edge removed, no minted text changed. Before: f03628f169a062025cb68ff5f8624f8b437c499e77c992540c754a64bf7290de (the 34 further RPC-pinned records that compare the documentation)
 # before: b374bb9b26002d4fc7ff1a29ed42198c920b3586d1d2e995107215540d7bc0cb, re-pinned (1 Dec 2026): Zama Aligned to Delta on an RPC-pinned record (2 nodes and 2 edges added, the token edge's badge tier moves; no minted text changed)
 R4_REREAD_HEADS = {"ethereum": (26466974, "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd"),   # wording-35 r4 re-read pins
                    "base": (60576992, "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30")}
@@ -3547,7 +3550,7 @@ def main(argv=None):
         "V47-02: the command input paints a 2 px inset --ring outline on :focus-visible (both themes)":
             ".cmdk-head input:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; box-shadow: none; }" in css471
             and ".cmdk-head input:focus, .cmdk-head input:focus-visible { outline: none" not in css471,
-        "V47-03: ?basket= keeps underscores (exact <option> values): stable_rwa 70, eth_lst_lrt 46, lending_vaults 124, base 37; combined with ?grade= and ?q= (harness)":
+        "V47-03: ?basket= keeps underscores (exact <option> values): stable_rwa 70, eth_lst_lrt 46, lending_vaults 124, base 38; combined with ?grade= and ?q= (harness)":
             "replace(/[^a-z0-9-]/g" not in appjs and res.get("v471_basket_urls") is True,
     }
     check("v4.7.1 review fixes (V47-01 stable audience-tab height, V47-02 command-input focus ring, V47-03 basket URLs with underscores)",

@@ -14,9 +14,9 @@
  ],
  "sources": {
   "sha256": {
-   "protocols.json": "652d1de37f67020163a54a3751f67ff59e89532497e1c24372787f990f4f9014",
-   "index.json": "4dcbe636554ac1015a19aaae9b1c63410c5b5f8f1f5a8c117b15c7ad85a81515",
-   "rpc-pinned.json": "9f9c8e092ddbcb795a5f066a0c81c56210bbdb87dc2bc57083c105e8cd50a673",
+   "protocols.json": "7ddc49e2aaafed93a14947b11f65f8bf38c1f9a87481f86d484ef3d160ed4cd7",
+   "index.json": "d2457475ce9be56b061a8a97df0f63ecb3e0548c55eb8529c5d6b9992c77a2ef",
+   "rpc-pinned.json": "069272c9eb055e8430f56860309eab47babe4e88fd82fc4e5d60ea6a20f83a85",
    "graph_dependencies.json": "c32f718b692f497f33bd8e50e300b883ae1ce3316215fb5e2d01f2c235bff4fa",
    "graph_controller_facts.json": "2c8f996ca52268e2bb65b65339774b642e5de63153e2f5f90beb69bb0f9b70ff"
   },
@@ -355,17 +355,17 @@
  ],
  "counts": {
   "protocols": 324,
-  "nodes": 1036,
+  "nodes": 1052,
   "nodes_by_kind": {
    "protocol": 324,
-   "controller": 600,
-   "control_plane_gap": 75,
+   "controller": 607,
+   "control_plane_gap": 84,
    "eas_attestation": 37
   },
-  "edges": 900,
+  "edges": 916,
   "edges_by_relation": {
-   "governed_by_controller": 605,
-   "exhibits_control_plane_gap": 75,
+   "governed_by_controller": 612,
+   "exhibits_control_plane_gap": 84,
    "attested_by_base_eas": 213,
    "collateral_contagion_upstream": 7
   },
@@ -477,6 +477,11 @@
    "id": "pacta-ctrl-base-3b60f7f2",
    "kind": "controller",
    "text": "BeefyStrategyOwnerTimelock_Base 0x3B60..2AC9 [8453, checked] Strategy owner and upgrades: timelock; getMinDelay(); documented in docs.beefy.finance (contracts and timelocks): / Base address book: 'strategyOwner."
+  },
+  {
+   "id": "pacta-ctrl-base-3cb4653f",
+   "kind": "controller",
+   "text": "Compound V3 Community Pause Guardian Gnosis Safe (Base) 0x3cb4..d2ee [8453, checked] Multi-Sig expanded at block 64,616,440; Safe via pauseGuardian() on Compound III cUSDbCv3 (Base)."
   },
   {
    "id": "pacta-ctrl-base-42000000",
@@ -597,6 +602,11 @@
    "id": "pacta-ctrl-base-9c4ec768",
    "kind": "controller",
    "text": "Compound III cUSDbCv3 (Base) 0x9c4e..58bf [8453, checked] Pause Guardian of both Base markets = Safe with the Community Multi-Sig's owners; pauseGuardian(); documented in docs.compound.finance (governance)."
+  },
+  {
+   "id": "pacta-ctrl-base-a0392d11",
+   "kind": "controller",
+   "text": "LayerZero OneSig (Base) 0xa039..9B7E [8453, checked] EndpointV2 owner: threshold and 9-signer parity with Ethereum retained after block 60,132,660 rotation."
   },
   {
    "id": "pacta-ctrl-base-a1b5f2cc",
@@ -1999,6 +2009,11 @@
    "text": "ArrakisMetaVaultFactory 0x820F..3982 [Ethereum 1, primary/checked of Arrakis Modular] owner(); documented at docs.arrakis.finance."
   },
   {
+   "id": "pacta-ctrl-ethereum-8236a870",
+   "kind": "controller",
+   "text": "Lombard LBTC TransparentUpgradeableProxy 0x8236..4494 [Ethereum 1, checked] LBTC TransparentUpgradeableProxy implementation upgraded to 0x78C6f7B9... via TimelockController at block 26,440,758; LBTC on Lombard TimelockController."
+  },
+  {
    "id": "pacta-ctrl-ethereum-827e8607",
    "kind": "controller",
    "text": "STEAKHOUSE Co-Signer Gnosis Safe (on 3F_PM_OWNER) 0x827e..eCdB [Ethereum 1, checked] getThreshold()."
@@ -2619,6 +2634,11 @@
    "text": "Morpho Blue Singleton 0xBBBB..FFCb [Ethereum 1, primary/checked] Sampled Singleton Owner & Fee/LLTV Bounds; owner(); documented in Morpho Blue core singleton ownership and immutable fee/LLTV bound specification."
   },
   {
+   "id": "pacta-ctrl-ethereum-bbf3f142",
+   "kind": "controller",
+   "text": "Compound V3 Community Pause Guardian Gnosis Safe (Ethereum) 0xbbf3..012c [1, checked] Multi-Sig expanded through block 26,496,579; Community Pause Safe on cUSDCv3."
+  },
+  {
    "id": "pacta-ctrl-ethereum-bc841b0d",
    "kind": "controller",
    "text": "DeFi Saver Owner Safe 0xBc84..6F00 [Ethereum 1, primary/checked] getThreshold()."
@@ -2637,6 +2657,11 @@
    "id": "pacta-ctrl-ethereum-bd6e434d",
    "kind": "controller",
    "text": "Gravity by Galxe Bridge Safe 0xbD6e..fB6D [Ethereum 1, primary/checked] Gravity by Galxe Bridge multisig: Safe, as documented; getThreshold(); documented in (docs.gravity.xyz/llms-full.txt)."
+  },
+  {
+   "id": "pacta-ctrl-ethereum-be010a7e",
+   "kind": "controller",
+   "text": "LayerZero OneSig (Ethereum) 0xBe01..2478 [1, checked] EndpointV2 owner: threshold retained after synchronized 2-signer rotation at block 26,459,559; OneSig via owner() on LayerZero EndpointV2 (Ethereum)."
   },
   {
    "id": "pacta-ctrl-ethereum-be10adce",
@@ -2832,6 +2857,11 @@
    "id": "pacta-ctrl-ethereum-cacd6fd2",
    "kind": "controller",
    "text": "frxUSD (TransparentUpgradeableProxy) 0xCAcd..6E29 [Ethereum 1, primary/checked] frxUSD upgrades: ProxyAdmin owned by a timelock run by the Frax Safe; documented in docs.frax.com (frxUSD): / addresses."
+  },
+  {
+   "id": "pacta-ctrl-ethereum-cad001c3",
+   "kind": "controller",
+   "text": "Euler DAO Operational / Timelock-Proposer Gnosis Safe 0xcAD0..1DCe [Ethereum 1, checked] Safe on EulerEVaultFactory (GenericFactory)."
   },
   {
    "id": "pacta-ctrl-ethereum-cafea606",
@@ -3369,6 +3399,11 @@
    "text": "Amp 0xfF20..95C2 [Ethereum 1, primary/checked of Flexa] owner(); documented at docs.amp.xyz."
   },
   {
+   "id": "pacta-ctrl-ethereum-ffe21561",
+   "kind": "controller",
+   "text": "Lido Dual Governance Reseal Committee Gnosis Safe 0xFFe2..9081 [Ethereum 1, checked] signer rotation to drdr_zz at block 26,539,705, co-updated in committees.md; Reseal on EmergencyProtectedTimelock."
+  },
+  {
    "id": "pacta-ctrl-ethereum-ffffffae",
    "kind": "controller",
    "text": "SynthetixCoreProxy 0xffff..5847 [Ethereum 1, primary/checked of Synthetix V3 Core] owner(); documented at docs.synthetix.io/v/v3/for-developers/addresses."
@@ -3689,6 +3724,11 @@
    "text": "Control-plane gap ethena-minting-rlusd-usat-onboarding-ops: Ethena (USDe / sUSDe) — EthenaTimelockController 1d delay — queued RLUSD & USAT collateral onboarding. Observed: getMinDelay() = 86400s (1d). Operations 0x1fe5..d85b (ETA 1794651635, 2026-11-14 10:20:35 UTC) and 0x0ca0..7a90 (ETA 1794651743, 2026-11-14 10:22:23 UTC) are pending. Both call EthenaMinting (0xe349..62D3).addSupportedAsset (0x7cfbc42f) for RLUSD and USAT as STABLE with 200M / 20M USDe-per-block mint / redeem caps, the same as the USDC / USDT configuration. EthenaMinting.stablesDeltaLimit() = 0. Documented: key-trust-assumptions.md lists 7-day time-locks (see the Sprint 7 record); public brief https://pacta.wtf/briefs/ethena-ops-0x0ca0-0x1fe5/. Sprint 14, Ethereum block 26406106."
   },
   {
+   "id": "pacta-gap-euler-v2-operational-safe-4-of-7-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap euler-v2-operational-safe-4-of-7-rpc-20261202: Euler V2 (EVK) — Operational Proposer Safe (4-of-7) and FactoryGovernor Unpause Safe (2-of-3). Observed: Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): Operational / Timelock-Proposer Gnosis Safe 0xcAD0..1DCe (hasRole(PROPOSER_ROLE, 0xcAD0..1DCe) = true on the 4-day TimelockController 0xfb03..A968, getMinDelay() = 345,600 s, which holds DEFAULT_ADMIN_ROLE on FactoryGovernor 0x2F13..1f3d) has getThreshold() = 4 of getOwners() = 7 owners (rotated from 4-of-8 at Ethereum block 26,514,085, tx 0xacba..1904). Separately, FactoryGovernor Unpause Gnosis Safe 0xB134..ba27 (hasRole(UNPAUSE_ADMIN_ROLE, 0xB134..ba27) = true; PAUSE_GUARDIAN_ROLE = false at block 26,544,112) rotated from 2-of-6 to 2-of-3 (getThreshold() = 2 of getOwners() = 3) at Ethereum block 26,507,648 (tx 0xc0db..7b94). Documented: '6 Euler Labs signers and 2 Foundation Directors, with a 4/8 threshold' (forum.euler.finance/t/euler-foundation-multisig-update/1703, snapshot retrieved 4 December 2026; neither that topic snapshot nor the retained 4 December 2026 docs.euler.finance/llms-full.txt snapshot publishes a newer multisig… RPC-pinned, not EAS-attested, Ethereum block 26544112."
+  },
+  {
    "id": "pacta-gap-f-x-protocol-v2-router-owner-safe-s29",
    "kind": "control_plane_gap",
    "text": "Control-plane gap f-x-protocol-v2-router-owner-safe-s29: f(x) Protocol v2 — V2 Router (Diamond) owner: docs put queued transactions behind a 3-day timelock (oracle updates excepted); owner() is the 6-of-9 Safe. Observed: f(x) V2 Router 0x3363..C708 (Ethereum, an EIP-2535 Diamond): owner() = Safe 0x26B2..7BbF with getThreshold() = 6 of getOwners() = 9 owners (Safe v1.3.0), no Safe guard; facetAddress(diamondCut 0x1f931c1c) = 0x221f..fA63. The timelock the docs name, 0x6886..E61a, reads getMinDelay() = 259,200 s and is not the Router's owner. Documented: 'Once queued, every transaction enter a mandatory 3-day public timelock before execution giving the community time to review, question, or flag concerns.' (fxprotocol.gitbook.io/fx-docs/more/resources/multisig) Sprint 29, Ethereum block 26448221."
@@ -3714,6 +3754,11 @@
    "text": "Control-plane gap goldfinch-safe-threshold-s30: Goldfinch — Goldfinch multisig: docs state 6-of-10, the Safe is 6-of-12. Observed: Goldfinch Safe 0xBEb2..981f (Ethereum): getThreshold() = 6 of getOwners() = 12 owners (Safe v1.1.1). Documented: 'The Goldfinch Council is a 6-of-10 multisig with 10 members who represent all stakeholders of the protocol' (docs.goldfinch.finance/goldfinch/goldfinch-v1/governance.md) Sprint 30, Ethereum block 26449594."
   },
   {
+   "id": "pacta-gap-hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202: Hakka Finance — HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page. Current reading of 2 December 2026, Ethereum block 26544176 (RPC-pinned, not EAS-attested), replacing an earlier record; documented at hakkafinance.gitbook.io/hakka-wiki/governance/multi-sig.md."
+  },
+  {
    "id": "pacta-gap-hakka-multisig-undocumented-signer-s34",
    "kind": "control_plane_gap",
    "text": "Control-plane gap hakka-multisig-undocumented-signer-s34: Hakka Finance — Multi-sig: docs name 3 keyholders; the Safe is 2-of-4 with 1 unnamed owner. Observed: Hakka multi-sig 0xF2B8..500A (Ethereum Safe, the address the page gives): getThreshold() = 2 of getOwners() = 4; guard slot empty; getModulesPaginated() lists no module. Owners: 0x9033..0926, 0x1D07..65B2, 0xF9aC..05A4, 0x784e..BEfb, all accounts with no code; the three documented keyholders are owners, and 0x9033..0926 is an owner the page does not name. With a threshold of 2, that key and any one documented keyholder can execute. HAKKA token 0x0E29..3bcd owner() = this Safe. Documented: 'The keyholders are as follows.' (hakkafinance.gitbook.io/hakka-wiki/governance/multi-sig.md) Sprint 34, Ethereum block 26453551."
@@ -3722,6 +3767,11 @@
    "id": "pacta-gap-hop-l1-eth-bridge-governance-2-of-3-safe-s34",
    "kind": "control_plane_gap",
    "text": "Control-plane gap hop-l1-eth-bridge-governance-2-of-3-safe-s34: Hop Protocol — L1 ETH Bridge governance: 24h Timelock whose admin is a 2-of-3 key Safe. Observed: Hop L1_ETH_Bridge 0xb890..727f (Ethereum, not a proxy; verified source; the SDK's Ethereum ETH l1Bridge): addBonder(), removeBonder(), setGovernance(), setChallengePeriod(), setChainIdDepositsPaused() and rescueTransferRoot() are onlyGovernance, and governance() = 0x22e3..96e7, a Compound-style Timelock (verified) with delay() = 86,400 s, pendingAdmin() empty and admin() = Safe 0x1ec0..6E9d: getThreshold() = 2 of getOwners() = 3; guard slot empty; getModulesPaginated() lists no module; all 3 owners are accounts wi… Documented: 'In summary, the Hop DAO controls every aspect of the protocol.' (docs.hop.exchange/governance/into-to-hop-dao); '0xeeA8..bd7a' (docs.hop.exchange/governance/important-links); 'l1Bridge: '0xb890..727f'' (raw.githubusercontent.com/hop-protocol/hop/develop/packages/sdk/src/addresses/mainnet.ts) Sprint 34, Ethereum block 26453551."
+  },
+  {
+   "id": "pacta-gap-infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202: infiniFi — InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table. Current reading of 2 December 2026, Ethereum block 26544176 (RPC-pinned, not EAS-attested), replacing an earlier record; documented at docs.infinifi.xyz/llms-full.txt."
   },
   {
    "id": "pacta-gap-infinifi-pause-role-admin-minor-roles-s20",
@@ -3737,6 +3787,11 @@
    "id": "pacta-gap-inverse-firm-policy-safe-3of6-s30",
    "kind": "control_plane_gap",
    "text": "Control-plane gap inverse-firm-policy-safe-3of6-s30: Inverse Finance (FiRM) — Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876. Observed: Inverse Finance Policy Committee Safe 0x4b6c..F1B7 (Ethereum): getThreshold() = 3 of 6 owners at this pin. It was 4-of-7 at Pacta's surface pin #26,399,876 (record inverse-finance-firm-policy-safe) and already 3-of-6 at #26,406,106 and at the protocol's latest pin #26,441,165: the change falls between #26,399,876 and #26,406,106, not after #26,441,165. Documented: '| **Policy Committee** | 5 of 9 | Governance guardian role (can cancel proposals), manages reward rate policies, operates as BondsManager |' (docs.inverse.finance/inverse-finance/inverse-finance/governance/governance-overview.md) Sprint 30, Ethereum block 26449594."
+  },
+  {
+   "id": "pacta-gap-ipor-fusion-base-factory-impl-rotated-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap ipor-fusion-base-factory-impl-rotated-rpc-20261202: IPOR Fusion — Base IporFusionFactoryProxy EIP-1967 implementation upgraded to 0x8ae881b3... versus 0x378fEb2E... in deployed-contracts table (in-place proxy upgradeability itself is disclosed). Observed: Read on 2 December 2026 at finalized Base block 65,219,528 (two independent archive RPC providers, identical responses): Base IporFusionFactoryProxy 0x1455..e922 (163-byte ERC1967Proxy) holds EIP-1967 implementation slot = 0x8AE8..8DB2 (upgraded from 0x378f..4014 at Base block 61,454,604 on 24 November 2026, tx 0x2d34..91ea). IPOR documentation explicitly discloses that the factory proxy is upgraded in place, so only the published implementation address row lags the chain. Documented: '| Base | 8453 | `0x1455..e922` | `0x378f..4014` | validated | implementation slot |' (docs.ipor.io/llms-full.txt Base deployed-contracts table, re-checked 4 December 2026; documentation explicitly discloses that IporFusionFactoryProxy 0x1455..e922 is an upgradeable ERC1967 proxy upgraded in place). RPC-pinned, not EAS-attested, Base block 65219528."
   },
   {
    "id": "pacta-gap-k3-capital-cbbtc-beacon-implementation-rpc-20261202",
@@ -3787,6 +3842,11 @@
    "id": "pacta-gap-odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
    "kind": "control_plane_gap",
    "text": "Control-plane gap odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37: Odyssey Finance — Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base). Observed: PositionRegistry 0xeE15..9534 (Ethereum; the contracts page lists it as PositionRegistry_Proxy for Mainnet and Base): TransparentUpgradeableProxy whose EIP-1967 admin slot = 0x3F6d..488D, the PositionRegistry_ProxyAdmin the page lists (OZ 5 ProxyAdmin, verified on Sourcify, exact match; upgradeAndCall onlyOwner). owner() of that ProxyAdmin and of the five other *_ProxyAdmin contracts the page lists (ApyTieredFeePolicy_1000_5_5_ProxyAdmin, ApyTieredFeePolicy_600_5_5_ProxyAdmin, PerformanceFeePolicy_1000_5_5_ProxyAd… Documented: 'Control of upgrades and emergency actions rests with a designated **governor**, currently managed through a secure multi-signature wallet **(3/5)**.' (docs.odyssey.finance/architecture/protocol.md); '## Mainnet' (docs.odyssey.finance/resources/contracts.md) Sprint 37, Ethereum block 26458556."
+  },
+  {
+   "id": "pacta-gap-odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap odyssey-governor-safe-2-of-4-live-docs-rpc-20261202: Odyssey Finance — Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md. Current reading of 2 December 2026, Ethereum block 26544176 (RPC-pinned, not EAS-attested), replacing an earlier record; documented at docs.odyssey.finance/architecture/protocol.md."
   },
   {
    "id": "pacta-gap-ondo-ousg-rate-limiter-and-flux-timelock",
@@ -3869,6 +3929,11 @@
    "text": "Control-plane gap stake-dao-treasury-safe-3of5-s22: Stake DAO — Treasury wallet (Ethereum): a 3-of-5 multisig. Observed: Treasury Safe 0xF930..3063: 3-of-5 (getThreshold() = 3, getOwners() = 5 owners; Safe v1.3.0, no modules), the same five signers as the Governance Safe 0xB055..C765. Documented: docs.stakedao.org (treasury): 'All wallets use a 4-of-7 multisig structure.' / 'Ethereum | `0xf930..3063`' Sprint 22, Ethereum block 26429396."
   },
   {
+   "id": "pacta-gap-taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap taiko-dao-council-4-of-5-live-docs-rpc-20261202: Taiko Bridge — Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides. Current reading of 2 December 2026, Ethereum block 26544176 (RPC-pinned, not EAS-attested), replacing an earlier record; documented at dao-docs.taiko.xyz/guides/making-an-emergency-proposal."
+  },
+  {
    "id": "pacta-gap-taiko-dao-emergency-multisig-4-of-5-s34",
    "kind": "control_plane_gap",
    "text": "Control-plane gap taiko-dao-emergency-multisig-4-of-5-s34: Taiko Bridge — Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5). Observed: Taiko DAO 0x9CDf..f261 (owner of controller.taiko.eth in the taiko-mono deployment log): hasPermission() grants EXECUTE_PERMISSION on the DAO to the OptimisticTokenVoting plugin 0x989E..50BE (and not to either council plugin), and PROPOSER_PERMISSION on that plugin to the Emergency Multisig 0x2Aff..7ECd and the Multisig 0xD7dA..0321; all three return dao() = the DAO (EIP-1967 proxies, implementations 0x437E..514b, 0x8510..3C25, 0x5B0D..f085, verified). EmergencyMultisig multisigSettings() = (onlyListed true, minAp… Documented: 'The proposal must receive 6 approvals within 14 days from Security Council members to be executable.' (dao-docs.taiko.xyz/guides/making-an-emergency-proposal); 'The proposal must receive 5 approvals within 14 days from Security Council members to move to the public stage' (dao-docs.taiko.xyz/guide… Sprint 34, Ethereum block 26453551."
@@ -3904,9 +3969,19 @@
    "text": "Control-plane gap vesper-v1-governor-safe-s28: Vesper V1 — Pool governor multisig: docs state 3 of 5 signers, the Safe is 3-of-6. Observed: Vesper governor Safe 0x9520..807A (Ethereum): getThreshold() = 3 of getOwners() = 6 owners (Safe v1.3.0); governor() of the Vesper pools 0xd1C1..05F2, 0x3aEd..2A81, 0x025a..4F65 is this Safe, which is also the published controller of the VSP token record. Documented: 'Multisig is a contract where n people vote on transaction before it gets executed. The Vesper multisig has 5 signers and requires 3 yes votes for a transaction to execute.' (docs.vesper.finance/vesper-pools-and-strategies/vespers-modular-pool-architecture) Sprint 28, Ethereum block 26441165."
   },
   {
+   "id": "pacta-gap-whales-market-premarket-proxy-live-docs-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap whales-market-premarket-proxy-live-docs-rpc-20261202: Whales Market — Official Ethereum Pre-Market contract 0x1eCdB32e... is an upgradeable TransparentUpgradeableProxy versus immutable escrow claim in live docs. Current reading of 2 December 2026, Ethereum block 26544208 (RPC-pinned, not EAS-attested), replacing an earlier record; documented at docs.whales.market/llms-full.txt."
+  },
+  {
    "id": "pacta-gap-whales-market-upgradeability-s28",
    "kind": "control_plane_gap",
    "text": "Control-plane gap whales-market-upgradeability-s28: Whales Market — Whales Market TransparentUpgradeableProxy: docs describe it as immutable, but it is an upgradeable proxy. Observed: Whales Market TransparentUpgradeableProxy 0x1eCd..6603 (Ethereum): EIP-1967 implementation slot = 0x6236..2EeB, admin slot = 0xeB5E..05E6; upgradeable (EIP-1967 implementation + admin slot (transparent proxy)). Documented: 'Your deposited funds will be sent to and stored in an escrow secured by **an immutable smart contract,**' (docs.whales.market/llms-full.txt) Sprint 28, Ethereum block 26441165."
+  },
+  {
+   "id": "pacta-gap-yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202: Yearn V3 — yChad Governance Gnosis Safe: 6-of-9 threshold retained >14 days after signer rotation while multisig.md still lists 0x6F2A8Ee9.... Current reading of 2 December 2026, Ethereum block 26544112 (RPC-pinned, not EAS-attested), replacing an earlier record; documented at docs.yearn.fi/developers/security/multisig."
   },
   {
    "id": "pacta-gap-yearn-v3-ychad-safe-signers-s28",
@@ -3922,6 +3997,11 @@
    "id": "pacta-gap-yo-protocol-approval-registry-owner-admin-safe-s22",
    "kind": "control_plane_gap",
    "text": "Control-plane gap yo-protocol-approval-registry-owner-admin-safe-s22: YO Protocol — Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock. Observed: YoApprovalRegistry 0xB4b3..7021: owner() = YO Admin Multisig 0x67b6..FCd2 (4-of-6 Safe, v1.4.1, no modules), not the YO Timelock 0x38cE..6F48; pendingOwner() = 0; not a proxy (Sourcify exact match). It is the approvalRegistry() of yoETH 0x3A43..9De7 and yoUSD 0x0000..8a65; the Pool, BridgeRoute, MorphoMarket, SwapPair and ERC4626Vault registries are also owned directly by the Admin Multisig. Documented: docs.yo.xyz (YO V2 Security Framework): 'Approval Registry: Onchain, timelocked caps on how much of each asset a vault may approve to each contract' and 'Every path a dollar can take is written into immutable adapters and timelocked registries' Sprint 22, Base block 58315414."
+  },
+  {
+   "id": "pacta-gap-yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202: YO Protocol — YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework. Current reading of 2 December 2026, Base block 65225321 (RPC-pinned, not EAS-attested), replacing an earlier record; documented at docs.yo.xyz/llms-full.txt."
   },
   {
    "id": "pacta-gap-zama-operator-staking-upgradeable-rpc-20261201",
@@ -14390,6 +14470,41 @@
    "content_hash": "4e42879b140a0beacd52219adc977b51ceb92bc822f91f6196d5b2583ec0f6b5"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-euler-v2-evk->pacta-gap-euler-v2-operational-safe-4-of-7-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-euler-v2-evk",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-euler-v2-operational-safe-4-of-7-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-euler-v2-evk->pacta-gap-euler-v2-operational-safe-4-of-7-rpc-20261202",
+    "protocol_slug": "euler-v2-evk",
+    "surface_id": "euler-v2-operational-safe-4-of-7-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "cad001c30e96765ac90307669d578219d4fb1dce",
+    "block_number": 26544112,
+    "block_hash_hex": "7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+    "surface": "Operational Proposer Safe (4-of-7) and FactoryGovernor Unpause Safe (2-of-3)",
+    "observed_delay_seconds": 345600,
+    "documented_delay_seconds": 345600,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "4f7bf88ad4509d16f0d9f9032abe5cf2cb7afbcff1ac69e3204767e1b4336200"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-f-x-protocol-v2->pacta-gap-f-x-protocol-v2-router-owner-safe-s29",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -14560,6 +14675,41 @@
    "content_hash": "802dc42138719990876c361ff306bd44138420d56da51116e0848cd599099392"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-hakka-finance->pacta-gap-hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-hakka-finance",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-hakka-finance->pacta-gap-hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+    "protocol_slug": "hakka-finance",
+    "surface_id": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "f2b8f214dc81b849ed3bdcaeda6c8c39625c500a",
+    "block_number": 26544176,
+    "block_hash_hex": "883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+    "surface": "HAKKA owner Gnosis Safe: 2-of-4 with one owner absent from the live 3-keyholder multi-sig.md page",
+    "observed_delay_seconds": null,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "c1b823fcfbb424d40ef5242b8fbbfa8a4ce7e5aad15a009efa6490f76a8775cb"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-hakka-finance->pacta-gap-hakka-multisig-undocumented-signer-s34",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -14589,9 +14739,10 @@
     "surface": "Multi-sig: docs name 3 keyholders; the Safe is 2-of-4 with 1 unnamed owner",
     "observed_delay_seconds": null,
     "documented_delay_seconds": null,
-    "summary_sha256_hex": "0f68f60a5ab92cd74ca0fe2221ebf9c75e59ce7f9e5cf24d80488fd38eac6c6c"
+    "summary_sha256_hex": "0f68f60a5ab92cd74ca0fe2221ebf9c75e59ce7f9e5cf24d80488fd38eac6c6c",
+    "superseded_by": "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202"
    },
-   "content_hash": "003cc1abe73f1941885ec496fc0af7bad854c66d30ecdb0e44bd2735c2faf654"
+   "content_hash": "e2c00bbc2722d52502f5bb9bcf147394b5d579de124fa9429922e4c225fd1075"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-hop-protocol->pacta-gap-hop-l1-eth-bridge-governance-2-of-3-safe-s34",
@@ -14628,6 +14779,41 @@
    "content_hash": "25d962244aabdc242f79d980a367f23965dda4b7bd67aa65998bd6e29f611106"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-infinifi->pacta-gap-infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-infinifi",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-infinifi->pacta-gap-infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+    "protocol_slug": "infinifi",
+    "surface_id": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "f6d48735eccf12bdc1df2674b1ce3fcb3bd25490",
+    "block_number": 26544176,
+    "block_hash_hex": "883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+    "surface": "InfiniFiCore PAUSE and UNPAUSE role admin is MINOR_ROLES_MANAGER (held by 0s 4-of-7 Team Gnosis Safe) versus GOVERNOR in live roles table",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "4c8351b45a23c3c01c44363406aa37e9db94d90136cf350f76840ae2a5e080a1"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-infinifi->pacta-gap-infinifi-pause-role-admin-minor-roles-s20",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -14657,9 +14843,10 @@
     "surface": "PAUSE / UNPAUSE role admin: MINOR_ROLES_MANAGER, not GOVERNOR",
     "observed_delay_seconds": null,
     "documented_delay_seconds": null,
-    "summary_sha256_hex": "ecf3ff31366c88541b265c13153f7dd3cd087d7f1f6ae7a801b63669d2fc94af"
+    "summary_sha256_hex": "ecf3ff31366c88541b265c13153f7dd3cd087d7f1f6ae7a801b63669d2fc94af",
+    "superseded_by": "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202"
    },
-   "content_hash": "8fdb33f13f19d705146853f58a968d9e8daa720a2328b8d864b6a13e14935aec"
+   "content_hash": "deae34385f622640a3ede2514edb8b6ad78a06a4e73d9ba962795cd344a4291e"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-inverse-finance-firm->pacta-gap-bounty-slot-4-inverse-finance-firm",
@@ -14759,6 +14946,41 @@
     "summary_sha256_hex": "f51c2033847f5012027468eea28660c59c270c5f2592f06a248483f4c7c040fc"
    },
    "content_hash": "e62679fb97de8810f2f1c7e0ba5879b91bb6534a6e0ec4c486b911fcaaf68c09"
+  },
+  {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-ipor-fusion->pacta-gap-ipor-fusion-base-factory-impl-rotated-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-ipor-fusion",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-ipor-fusion-base-factory-impl-rotated-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-ipor-fusion->pacta-gap-ipor-fusion-base-factory-impl-rotated-rpc-20261202",
+    "protocol_slug": "ipor-fusion",
+    "surface_id": "ipor-fusion-base-factory-impl-rotated-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "base",
+    "target_contract_hex": "1455717668fa96534f675856347a973fa907e922",
+    "block_number": 65219528,
+    "block_hash_hex": "eec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+    "surface": "Base IporFusionFactoryProxy EIP-1967 implementation upgraded to 0x8ae881b3... versus 0x378fEb2E... in deployed-contracts table (in-place proxy upgradeability itself is disclosed)",
+    "observed_delay_seconds": null,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "6b2bc4ee58e0f2b4461af6fe7861c498660177dbcd8a149dd41701f7a74a9235"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-k3-capital->pacta-gap-k3-capital-cbbtc-beacon-implementation-rpc-20261202",
@@ -15096,9 +15318,45 @@
     "surface": "Upgrade governor: docs state a 3/5 multisig; every ProxyAdmin owner is one Safe, 2-of-4 (Ethereum and Base)",
     "observed_delay_seconds": null,
     "documented_delay_seconds": null,
-    "summary_sha256_hex": "14758a8d891e0d55321017f25f0caa9f87eb200875a21cf26e47e43404c7a285"
+    "summary_sha256_hex": "14758a8d891e0d55321017f25f0caa9f87eb200875a21cf26e47e43404c7a285",
+    "superseded_by": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202"
    },
-   "content_hash": "d915f2b4738ae63729f11602e8b17a7e847e86ec5feda3576077dcbaaacd762a"
+   "content_hash": "bbb815336c2612013c72896c4f92aa4947ca3f291aeb44ff92458ef5f6b76968"
+  },
+  {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-odyssey-finance->pacta-gap-odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-odyssey-finance",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-odyssey-finance->pacta-gap-odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+    "protocol_slug": "odyssey-finance",
+    "surface_id": "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "3f6da0a118b3a0ddfdbab4690cc96b2cf73b488d",
+    "block_number": 26544176,
+    "block_hash_hex": "883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+    "surface": "Odyssey PositionRegistry and five fee-policy ProxyAdmins owned by 2-of-4 Gnosis Safe versus 3/5 governor in live protocol.md",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "ed1dcd6620d8d6033769af67064c213dee34c88c932081b14ed9d4afb3106cc4"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-ondo-finance-ousg-flux-finance->pacta-gap-ondo-ousg-rate-limiter-and-flux-timelock",
@@ -15707,6 +15965,41 @@
    "content_hash": "8557ceed648330ed756ead3e81e5f3c54ce6e8c9569813da8caa1656ca4e4123"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-taiko-bridge->pacta-gap-taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-taiko-bridge",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-taiko-bridge->pacta-gap-taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+    "protocol_slug": "taiko-bridge",
+    "surface_id": "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "2affadeb2ef5e1f2a7f58964ee191f1e88317ecd",
+    "block_number": 26544176,
+    "block_hash_hex": "883306ccc921e635cb6aef1f5a76770ce5279216ddf2e8e6c43f4c12b37d9027",
+    "surface": "Taiko DAO Security Council plugins require 4-of-5 (emergency) and 3-of-5 (standard) approvals versus 6 and 5 in live guides",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "f36716c78aa21d9decab71a51d2f57849fea009719310a01f798eff1580deebc"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-taiko-bridge->pacta-gap-taiko-dao-emergency-multisig-4-of-5-s34",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -15736,9 +16029,10 @@
     "surface": "Emergency Multisig: minApprovals 4 of 5 signers (docs: 6); standard 3 (docs: 5)",
     "observed_delay_seconds": null,
     "documented_delay_seconds": null,
-    "summary_sha256_hex": "0f68f60a5ab92cd74ca0fe2221ebf9c75e59ce7f9e5cf24d80488fd38eac6c6c"
+    "summary_sha256_hex": "0f68f60a5ab92cd74ca0fe2221ebf9c75e59ce7f9e5cf24d80488fd38eac6c6c",
+    "superseded_by": "taiko-dao-council-4-of-5-live-docs-rpc-20261202"
    },
-   "content_hash": "c3600adbfa6d5806b0680ad59b901019a4bd376895b5572e5243c225f8e3a686"
+   "content_hash": "8973a731b52f117ee040621b08962a25ecc73c11e939c0e0f15763cd3d8ace3b"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-tori-finance->pacta-gap-tori-trusd-timelock-admin-undocumented-timelock-s32",
@@ -15770,9 +16064,10 @@
     "surface": "trUSD TIMELOCK_ADMIN_ROLE: current documentation names the same 24-hour controller (0xcd3c…667b) as the retained observation",
     "observed_delay_seconds": 86400,
     "documented_delay_seconds": 86400,
-    "summary_sha256_hex": "d743b19a325763801e120af7b3bd48775dec49dd9a3a3888fbe32192d7f20094"
+    "summary_sha256_hex": "d743b19a325763801e120af7b3bd48775dec49dd9a3a3888fbe32192d7f20094",
+    "superseded_by": "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202"
    },
-   "content_hash": "598ad07bbccec9eabecd54446157d368b4a471657467a4ad2186a8ae72af8cdc"
+   "content_hash": "3c73ab6e4c69b178ca6b62d42d67d2e2dc34fb53710e824291bf4f0a045d9f96"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-treehouse-tree-teth->pacta-gap-treehouse-tree-teth-tree-blacklister-safe-s27",
@@ -15945,6 +16240,41 @@
    "content_hash": "fd8da59dea7c0890558d9fdb47df596c073013af33d3eb123c064ea573bbfd85"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-whales-market->pacta-gap-whales-market-premarket-proxy-live-docs-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-whales-market",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-whales-market-premarket-proxy-live-docs-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-whales-market->pacta-gap-whales-market-premarket-proxy-live-docs-rpc-20261202",
+    "protocol_slug": "whales-market",
+    "surface_id": "whales-market-premarket-proxy-live-docs-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "1ecdb32e59e948c010a189a0798c674a2d0c6603",
+    "block_number": 26544208,
+    "block_hash_hex": "76a7dc151104c3ca04835d29142fe14a42e4e2c8c3ddad148ee05d9feb87d25a",
+    "surface": "Official Ethereum Pre-Market contract 0x1eCdB32e... is an upgradeable TransparentUpgradeableProxy versus immutable escrow claim in live docs",
+    "observed_delay_seconds": null,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "41055e434763ebe8778d290e253174f73f60d610b8dff6db5d66d874f411b588"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-whales-market->pacta-gap-whales-market-upgradeability-s28",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -15974,9 +16304,45 @@
     "surface": "Sampled Whales Market proxy is upgradeable; coverage by the pre-market escrow immutability promise is unverified",
     "observed_delay_seconds": null,
     "documented_delay_seconds": null,
-    "summary_sha256_hex": "062632d4abf0411664883823e185de5f974c9e989bf8497c0e8863b557b878bd"
+    "summary_sha256_hex": "062632d4abf0411664883823e185de5f974c9e989bf8497c0e8863b557b878bd",
+    "superseded_by": "whales-market-premarket-proxy-live-docs-rpc-20261202"
    },
-   "content_hash": "727f55307bc486bbddf7a9bfb67ab58736f388fbabb613c3204d4fb883099cc5"
+   "content_hash": "6cd0fe7dbc75c33e6c6a46c9e92ffbf960cb5593499236fd0213c687627fd20b"
+  },
+  {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-yearn-v3->pacta-gap-yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-yearn-v3",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-yearn-v3->pacta-gap-yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+    "protocol_slug": "yearn-v3",
+    "surface_id": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "feb4acf3df3cdea7399794d0869ef76a6efaff52",
+    "block_number": 26544112,
+    "block_hash_hex": "7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+    "surface": "yChad Governance Gnosis Safe: 6-of-9 threshold retained >14 days after signer rotation while multisig.md still lists 0x6F2A8Ee9...",
+    "observed_delay_seconds": null,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "e8dbbd74efda8f95443572ca7a1840276d6e0d32c8b585f35f9505b4b8c86ea5"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-yearn-v3->pacta-gap-yearn-v3-ychad-safe-signers-s28",
@@ -16008,9 +16374,10 @@
     "surface": "yChad governance Safe: 6-of-9 threshold retained; signer 0x6F2A…eAD6 rotated to 0x3839…a7F7 41h before pin (docs not yet updated)",
     "observed_delay_seconds": null,
     "documented_delay_seconds": null,
-    "summary_sha256_hex": "062632d4abf0411664883823e185de5f974c9e989bf8497c0e8863b557b878bd"
+    "summary_sha256_hex": "062632d4abf0411664883823e185de5f974c9e989bf8497c0e8863b557b878bd",
+    "superseded_by": "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202"
    },
-   "content_hash": "f93139d8b6d672c273c1d302f3a48811a1b73d05e1673c9f3ae30349d3fdba52"
+   "content_hash": "9fea54fad194b913776bf1df6dd8e49043a605dc73dce1f550abe5c0a180e2ca"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-yieldnest->pacta-gap-yieldnest-safe-threshold-df51b7-s26",
@@ -16106,9 +16473,45 @@
     "surface": "Approval Registry owner: the Admin Multisig directly, not the 48-hour timelock",
     "observed_delay_seconds": 0,
     "documented_delay_seconds": 172800,
-    "summary_sha256_hex": "a6a933827b5c74a6d1839d747fd3d09b8c6b3ef11c278f7b395ca18aa26da35b"
+    "summary_sha256_hex": "a6a933827b5c74a6d1839d747fd3d09b8c6b3ef11c278f7b395ca18aa26da35b",
+    "superseded_by": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202"
    },
-   "content_hash": "7eee0411e64854b62dec1aca081e53980310294175805c023b9ac0aab396c300"
+   "content_hash": "a785fe36fc225460964cdaabba60a0e399bf767f53292d616c1ee06d62b4de15"
+  },
+  {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-yo-protocol->pacta-gap-yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-yo-protocol",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-yo-protocol->pacta-gap-yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+    "protocol_slug": "yo-protocol",
+    "surface_id": "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "base",
+    "target_contract_hex": "b4b3f5c964a360bbd7201f72a55d0c48b8ad7021",
+    "block_number": 65225321,
+    "block_hash_hex": "e2b32223c2ecb2d72b458cfde855b755ee4a8558ee46a8e025bcba21337bec58",
+    "surface": "YoApprovalRegistry owned directly by 0-second 4-of-6 Admin Gnosis Safe versus 'behind the timelock' in live V2 Security Framework",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": 172800,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "42e149aeff9e490755e9b328b7b3c419a17d174ae0b680eaa71c3acea204ffd5"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-zama->pacta-gap-zama-operator-staking-upgradeable-rpc-20261201",
@@ -21162,14 +21565,53 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 57908310,
      "code_bytes": 6546,
      "code_keccak_hex": "25d3aee38b54d0bcb11f5e23594828690be0e57e8849f5af48ce479801e8d29a"
     }
    },
-   "content_hash": "3a6111547ca616f3ec0492139402f4660157f7f34de6b055b4e266e36d1f67a0"
+   "content_hash": "956fc106a8671ad1ffc5c7fd6ead483e803c00b39bc8b4f992c5ecbc2e5e4ff6"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-compound-v3-base->pacta-ctrl-base-3cb4653f",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-compound-v3-base",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-base-3cb4653f",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-compound-v3-base->pacta-ctrl-base-3cb4653f",
+    "protocol_slug": "compound-v3-base",
+    "chain": "base",
+    "chain_id": 8453,
+    "contract_hex": "3cb4653f3b45f448d9100b118b75a1503281d2ee",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "compound-v3-base-pause-safe-5-of-11-rpc-20261202"
+    ],
+    "target_labels": [
+     "Compound V3 Community Pause Guardian Gnosis Safe (Base)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_pinned",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "a9ec85ac1eced5b46e4e377c333a02115604b0f65892fb84e8cc936df1007c2b"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-compound-v3-base->pacta-ctrl-base-9c4ec768",
@@ -21205,14 +21647,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 57908310,
      "code_bytes": 1878,
      "code_keccak_hex": "64952234eab8f3aed74355c49119f627965640b1efeb6b28430b5a31b0d3b192"
     }
    },
-   "content_hash": "de9eb58e76243c374cc9744e588f16c30df62dab1069ac6c66ae94da8bfe54d8"
+   "content_hash": "85fa44d3b2b54277a9472af9eeebb5a1c7a22648362b1a8ad861add5da3c6ae6"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-compound-v3-base->pacta-ctrl-base-cc3e7c85",
@@ -21244,14 +21686,14 @@
     "target_labels": [],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 57908310,
      "code_bytes": 3480,
      "code_keccak_hex": "4c07e061b0150a1cddad82199ebc03c5c08e11a7e6459c09d72f8c5953a639ca"
     }
    },
-   "content_hash": "5e9a3a83eec49ed13296799297499e359f4405a30fd69c64ba5cf7f608a8257b"
+   "content_hash": "96e279014afb3954a8b6ad83b5e7bd8423ff0708d7d0c4a99f08189197e6c617"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-compound-v3-comet->pacta-ctrl-ethereum-6d903f60",
@@ -21283,14 +21725,53 @@
     "target_labels": [],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 5988,
      "code_keccak_hex": "78d36c8468d3af5a49c072e6ae2de71779fe97ef5866b6d6197046024fd14d04"
     }
    },
-   "content_hash": "5cb73847b765aa4faf1abd3d34657ae57b709643998a352c0b2630ed2fee6728"
+   "content_hash": "27957102066521307c87f8afd43855faf1dd2ec1f659f17779558b37d0266d7a"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-compound-v3-comet->pacta-ctrl-ethereum-bbf3f142",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-compound-v3-comet",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-bbf3f142",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-compound-v3-comet->pacta-ctrl-ethereum-bbf3f142",
+    "protocol_slug": "compound-v3-comet",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "bbf3f1421d886e9b2c5d716b5192ac998af2012c",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "compound-v3-eth-pause-safe-5-of-11-rpc-20261202"
+    ],
+    "target_labels": [
+     "Compound V3 Community Pause Guardian Gnosis Safe (Ethereum)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_pinned",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "eb0b51b2c184ccae59bc06d0db303d1c9c9cb644d6225ec7a87cab7a97edf8e9"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-compound-v3-comet->pacta-ctrl-ethereum-c3d688b6",
@@ -21327,14 +21808,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 1878,
      "code_keccak_hex": "64952234eab8f3aed74355c49119f627965640b1efeb6b28430b5a31b0d3b192"
     }
    },
-   "content_hash": "872f3565e357f23bcae104621c38dc79f1fc1aa1260861bf86ab303f74363ab4"
+   "content_hash": "4f77310cca3b4be4e3475a6b90f9fc4224432041e84bc0563e9601b9ddce4d43"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-concentrator->pacta-ctrl-ethereum-a0fb1b11",
@@ -23896,11 +24377,13 @@
      "surface_target"
     ],
     "surface_ids": [
+     "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
      "etherfi-core-timelock-op-0x244e",
      "etherfi-core-timelocks"
     ],
     "target_labels": [
      "EtherFiTimelock",
+     "EtherFiTimelock (Upgrade Timelock)",
      "ether.fi Upgrade Timelock"
     ],
     "controller_kind": "timelock",
@@ -23913,7 +24396,7 @@
      "timelock_delay_seconds": 864000
     }
    },
-   "content_hash": "d54f8b9c28da09e818578ab873f5de48303a4e9329df906e82b39fe0a0810390"
+   "content_hash": "e39c655bf510fbdaec8c09d9cb0f3f98abaa15486c4adfbd50f49308aab0e353"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-ether-fi-liquid-veda-boringvault->pacta-ctrl-ethereum-485bde66",
@@ -24035,14 +24518,53 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 5631,
      "code_keccak_hex": "eae381444da7aebe662b6ab22300b74f721b0e4fdabc514d0bcf88a484e552b2"
     }
    },
-   "content_hash": "feb1d2e4744a2cbe5ad54f1dde20a74a6f0abe6d8144ede4d6f840e0f4cc9da9"
+   "content_hash": "1039d2f8bd7ac6818aa7f39ae57dbb9caa83a5072bbe762865d4b317b620d158"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-euler-v2-evk->pacta-ctrl-ethereum-cad001c3",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-euler-v2-evk",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-cad001c3",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-euler-v2-evk->pacta-ctrl-ethereum-cad001c3",
+    "protocol_slug": "euler-v2-evk",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "cad001c30e96765ac90307669d578219d4fb1dce",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "euler-v2-operational-safe-4-of-7-rpc-20261202"
+    ],
+    "target_labels": [
+     "Euler DAO Operational / Timelock-Proposer Gnosis Safe"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_pinned",
+    "badge_tier": "parameter_delta",
+    "observed_controller": null
+   },
+   "content_hash": "edc1083272a46a7e44f8d26c909df568eead34baac1ea9fdcad802e9a7df8f7a"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-euler-v2-evk->pacta-ctrl-ethereum-fb034c1c",
@@ -24074,7 +24596,7 @@
     "target_labels": [],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 7866,
@@ -24082,7 +24604,7 @@
      "timelock_delay_seconds": 345600
     }
    },
-   "content_hash": "e2da8e5934033e3e2497a577eaa8ae3efdcd1bd18a394699595b8823afd39b9c"
+   "content_hash": "ea45cb3797410059b866424c8f5bf69c7add7118f01ee6d5d230a22b77d70c28"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-exactly->pacta-ctrl-ethereum-310a2694",
@@ -26262,7 +26784,7 @@
     "target_labels": [],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 3943,
@@ -26273,7 +26795,7 @@
      "hakka-finance-control-plane"
     ]
    },
-   "content_hash": "7dec8dbdb8e8e7ed0c31d0447da38629b01d77afcf0fba33d0f444685a242d0f"
+   "content_hash": "23237ca255bddb0f87fea66bf2de4eb38195a74ee6b07241e8c59e9b8e74c553"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-hakka-finance->pacta-ctrl-ethereum-f2b8f214",
@@ -26304,14 +26826,16 @@
      "surface_target"
     ],
     "surface_ids": [
+     "hakka-multisig-2-of-4-live-docs-recheck-rpc-20261202",
      "hakka-multisig-undocumented-signer-s34"
     ],
     "target_labels": [
+     "Hakka Finance multi-sig (Gnosis Safe)",
      "Hakka Finance multi-sig (Safe)"
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 170,
@@ -26325,7 +26849,7 @@
      "hakka-finance-control-plane"
     ]
    },
-   "content_hash": "1bf66f827b6b5f41aefb8b277efb9470b50896d0dfcb580a27429b62e7273580"
+   "content_hash": "599a60caa88026202db3c1672afea37c93883ced764e11963d65e69bb73286f4"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-harvest-finance->pacta-ctrl-ethereum-a0246c90",
@@ -27272,7 +27796,7 @@
     ],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26425374,
      "code_bytes": 8444,
@@ -27280,7 +27804,7 @@
      "timelock_delay_seconds": 604800
     }
    },
-   "content_hash": "201f3fb9338eea02784f086c81f18b4b363329d8c55d86d2b959f509bb03ee5a"
+   "content_hash": "f80db3a51d27239c98ca17161d9918d3b0acdf4e395153e388ae1388c5afa608"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-infinifi->pacta-ctrl-ethereum-80608f85",
@@ -27316,7 +27840,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26425374,
      "code_bytes": 171,
@@ -27327,7 +27851,7 @@
      "safe_owners_digest_hex": "0a9496f6a5f4a066e88223125fa56d4e7508ff0b9a891c0590b4c6d4efacbbbb"
     }
    },
-   "content_hash": "d2988f3962bfe55eb76c25e30be31a8eb3398d8512f78fbd466edd7110a84371"
+   "content_hash": "50c6f66bbbe08262444d4e8cfa80650a79907c965e6efe435afc290acc71c9d7"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-infinifi->pacta-ctrl-ethereum-f6d48735",
@@ -27357,6 +27881,7 @@
     ],
     "surface_ids": [
      "infinifi-core-governance-token-roles-rotated-s30",
+     "infinifi-pause-role-admin-minor-roles-live-docs-rpc-20261202",
      "infinifi-pause-role-admin-minor-roles-s20"
     ],
     "target_labels": [
@@ -27365,14 +27890,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26425374,
      "code_bytes": 3117,
      "code_keccak_hex": "2978af1cfe1095fce3f74de5f52fe3e51a6e4b855f45e08ab181c94a67d22d87"
     }
    },
-   "content_hash": "7c0dd6751497d5f080f915f4e7ce9e9dcf383b12846bf1fec49049f96bc286f2"
+   "content_hash": "03083faa72c0690f9dc19fd63be71aeeb4becc7ca900c9f92416e4d52ed4f45f"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-injective-bridge->pacta-ctrl-ethereum-e28b3b32",
@@ -27660,21 +28185,23 @@
      "surface_target"
     ],
     "surface_ids": [
+     "ipor-fusion-base-factory-impl-rotated-rpc-20261202",
      "ipor-fusion-upgradeability-s26"
     ],
     "target_labels": [
-     "IPOR Fusion ERC1967Proxy"
+     "IPOR Fusion ERC1967Proxy",
+     "IPOR Fusion Factory ERC1967Proxy (Base)"
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 58885628,
      "code_bytes": 163,
      "code_keccak_hex": "201c515279ef89b8de275d50b663541468ed73258d082d86abb7bd46a75539b0"
     }
    },
-   "content_hash": "de2ffcb95ed7d94cd51e94ff407a1ea976f9eb3d58172ef5017781a2f0706865"
+   "content_hash": "4dfc4a85e3b8b64fb433d7c9ad799d0b056bc8f06e62a1f1b95e4882d4f85bdd"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-jpy-defi->pacta-ctrl-ethereum-6042755e",
@@ -28058,7 +28585,7 @@
     ],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 7621,
@@ -28066,7 +28593,7 @@
      "timelock_delay_seconds": 864000
     }
    },
-   "content_hash": "6a7a9dab875b69f4436c6db9ba0ec3dd53095443e9f66efd1ab939aab2ed9381"
+   "content_hash": "7fd92acdd622809306782d6ecb13daf51d5c5d3685c3bd88047aa427fd73c6c6"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-kelp-dao-rseth->pacta-ctrl-ethereum-85d456b2",
@@ -28095,14 +28622,16 @@
      "surface_target"
     ],
     "surface_ids": [
+     "kelp-rseth-oft-adapter-10d-timelock-and-safe-6-of-10-rpc-20261202",
      "kelp-rseth-oft-adapter-owner-safe-s32"
     ],
     "target_labels": [
+     "Kelp RSETH_OFTAdapter",
      "Kelp RSETH_OFTAdapter (Ethereum)"
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26451608,
      "code_bytes": 10771,
@@ -28110,7 +28639,7 @@
      "owner_hex": "b3696a817d01c8623e66d156b6798291fa10a46d"
     }
    },
-   "content_hash": "fff5e5057754e4c9467a79038a4c8deb085c9b36f0a4d291275de4488214ba98"
+   "content_hash": "792e2b7849bf1da12cd9b99f2f88866f4cf0ac1363fb2f9af1c1bd819994372c"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-kelp-dao-rseth->pacta-ctrl-ethereum-947cb493",
@@ -28146,14 +28675,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26449594,
      "code_bytes": 2837,
      "code_keccak_hex": "df933b8ebe298b318bc9de3d68a1775d2d498e44a8c99f6e2dad04fa1ba747b8"
     }
    },
-   "content_hash": "47ef097d11a36b6511554fc8727a376de5a1fd0951b4a1bf87a61017cf1cd484"
+   "content_hash": "31fc76b7b5f4cda5e402517f45002205453837474f17b91bbc6058517938efea"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-kelp-dao-rseth->pacta-ctrl-ethereum-a1290d69",
@@ -28189,14 +28718,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 2837,
      "code_keccak_hex": "df933b8ebe298b318bc9de3d68a1775d2d498e44a8c99f6e2dad04fa1ba747b8"
     }
    },
-   "content_hash": "68a1b00bab681d0486af04c58e09de048f073dcad3ec77d6677bd30a573093e3"
+   "content_hash": "b9eb8ae60fd0ae7bc53b76742658d02f41a41cc7f8b4d12335151e798fa6f124"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-kine-finance->pacta-ctrl-ethereum-9e8e622e",
@@ -28686,6 +29215,45 @@
    "content_hash": "ce1effe29dc5bcf0e97289de450310d23a400ff846baa66440e275b5aa3d28e1"
   },
   {
+   "edge_key": "governed_by_controller:pacta-proto-layerzero-v2->pacta-ctrl-base-a0392d11",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-layerzero-v2",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-base-a0392d11",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-layerzero-v2->pacta-ctrl-base-a0392d11",
+    "protocol_slug": "layerzero-v2",
+    "chain": "base",
+    "chain_id": 8453,
+    "contract_hex": "a0392d116d71ed3b75086194aba6de3cd1e39b7e",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "layerzero-v2-base-onesig-5-of-9-rotated-rpc-20261202"
+    ],
+    "target_labels": [
+     "LayerZero OneSig (Base)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_pinned",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "8bb4a0d1aecefe27fd5384fc8abcd3e60daf601b6804317db6be4cdcb45935aa"
+  },
+  {
    "edge_key": "governed_by_controller:pacta-proto-layerzero-v2->pacta-ctrl-ethereum-1a440760",
    "relation": "governed_by_controller",
    "direction": "directed",
@@ -28721,7 +29289,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26434786,
      "code_bytes": 24005,
@@ -28729,7 +29297,7 @@
      "owner_hex": "be010a7e3686fdf65e93344ab664d065a0b02478"
     }
    },
-   "content_hash": "7fc3564ef82f3a1f219c975749f8b8b9a280f21c728e365a22b6ad3f3b3be677"
+   "content_hash": "5ff39736180406be3faeca7d6f20e3add2e4921330c4b01374480f26a8154c59"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-layerzero-v2->pacta-ctrl-ethereum-bb2ea70c",
@@ -28765,7 +29333,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26434786,
      "code_bytes": 22995,
@@ -28773,7 +29341,46 @@
      "owner_hex": "be010a7e3686fdf65e93344ab664d065a0b02478"
     }
    },
-   "content_hash": "8e14d74e0c131ff414440d246287771db2bdd124ee406567c4a0d20060e88c79"
+   "content_hash": "827e26c052e54a734277e461ed61ee519b43d23d00a4be972d756e61ff9b5925"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-layerzero-v2->pacta-ctrl-ethereum-be010a7e",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-layerzero-v2",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-be010a7e",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-layerzero-v2->pacta-ctrl-ethereum-be010a7e",
+    "protocol_slug": "layerzero-v2",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "be010a7e3686fdf65e93344ab664d065a0b02478",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "layerzero-v2-eth-onesig-5-of-9-rotated-rpc-20261202"
+    ],
+    "target_labels": [
+     "LayerZero OneSig (Ethereum)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_pinned",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "4b893026560e14e01e7218646cad0133e332684e7450710036d32277c08f65e5"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-lazy->pacta-ctrl-ethereum-d53b68fb",
@@ -29106,7 +29713,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26448221,
      "code_bytes": 171,
@@ -29117,7 +29724,7 @@
      "safe_owners_digest_hex": "f00ceeebee07c1280f68ba7f1228ddc4de45d5237f633f02ed620ec57876a179"
     }
    },
-   "content_hash": "37a01fd55a31928cc863d9eb686cc49ac4c492bc61a2f5f100af1acf61a83149"
+   "content_hash": "d3235f6c243215f6437c588c0b0b55d480df44b3707dff77dae13ed67bb7545c"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-lido-steth-dual-governance->pacta-ctrl-ethereum-c7792b3f",
@@ -29153,7 +29760,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26448221,
      "code_bytes": 171,
@@ -29164,7 +29771,7 @@
      "safe_owners_digest_hex": "f00ceeebee07c1280f68ba7f1228ddc4de45d5237f633f02ed620ec57876a179"
     }
    },
-   "content_hash": "129d34e4292927a20d05f7a8cb3effa94c9999aa5d6ec141ac0905b6d09abd12"
+   "content_hash": "c236201cfe4f71d67b2776d6466a3adca468d895f14da17f28a2639b64c4a087"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-lido-steth-dual-governance->pacta-ctrl-ethereum-ce042530",
@@ -29202,14 +29809,53 @@
     ],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 9996,
      "code_keccak_hex": "e386040dec7b4dd086dec6b8d22f36b80c546018d08042bae689842190b1d377"
     }
    },
-   "content_hash": "cef5259c71d2ff9fa4a2a6a70566772be19752079949efefc6d481d542425779"
+   "content_hash": "68eeea01d86c0c721ff98fed8d66dd8966a171fe41cde9f7cf33b72d2d1beaae"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-lido-steth-dual-governance->pacta-ctrl-ethereum-ffe21561",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-lido-steth-dual-governance",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-ffe21561",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-lido-steth-dual-governance->pacta-ctrl-ethereum-ffe21561",
+    "protocol_slug": "lido-steth-dual-governance",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "ffe21561251c49adccfad065c94fb4931df49081",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "lido-dual-governance-reseal-safe-5-of-6-rotated-rpc-20261202"
+    ],
+    "target_labels": [
+     "Lido Dual Governance Reseal Committee Gnosis Safe"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_pinned",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "f028176197b807464b764ba7d005c663af0561aa4367690b56a4eec03809bc6a"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-lighter-bridge->pacta-ctrl-ethereum-232ce3bd",
@@ -29640,7 +30286,7 @@
     ],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 11076,
@@ -29648,7 +30294,46 @@
      "timelock_delay_seconds": 86400
     }
    },
-   "content_hash": "2db7307ca5dcd4461a1fc450685847638d16c395b00536b41c7c0959ebe8ac47"
+   "content_hash": "e7f68754441c0c184262b3da8bbac286523ab739260be5a99d0a2e36faee948a"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-lombard-lbtc->pacta-ctrl-ethereum-8236a870",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-lombard-lbtc",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-8236a870",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-lombard-lbtc->pacta-ctrl-ethereum-8236a870",
+    "protocol_slug": "lombard-lbtc",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "8236a87084f8b84306f72007f36f2618a5634494",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "lombard-lbtc-impl-rotated-behind-24h-timelock-rpc-20261202"
+    ],
+    "target_labels": [
+     "Lombard LBTC TransparentUpgradeableProxy"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_pinned",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "9f69d0f0166fe484af37b16822b2c64f6123d7da7f9589485caeb73be74873e2"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-lombard-lbtc->pacta-ctrl-ethereum-c3ecfe77",
@@ -29684,7 +30369,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 7014,
@@ -29692,7 +30377,7 @@
      "owner_hex": "055e84e7fe8955e2781010b866f10ef6e1e77e59"
     }
    },
-   "content_hash": "26e21288399e8da5ab40782fee9dacd60eb76315eeb17fd8f825f3aebe181003"
+   "content_hash": "53d4660bb0a6225854472b51d143d19bb23987bc936805b1a729ec29bbe378a8"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-lusd-chickenbonds->pacta-ctrl-ethereum-b9d7dddc",
@@ -31948,14 +32633,15 @@
      "surface_target"
     ],
     "surface_ids": [
-     "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37"
+     "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+     "odyssey-governor-safe-2-of-4-live-docs-rpc-20261202"
     ],
     "target_labels": [
      "PositionRegistry ProxyAdmin (Ethereum)"
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26458556,
      "code_bytes": 1063,
@@ -31963,7 +32649,7 @@
      "owner_hex": "d44a3e93a256c445f17a12f35a0ffef975ec6817"
     }
    },
-   "content_hash": "90c6b5dfb57f8ee502b26efea31dfa6c646914b77d8eb23684759e82cbc70da8"
+   "content_hash": "4c3c94277a73954faa77caa9d6852d120d28fe29f454193b4303bfba0f361d76"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-ondo-finance-ousg-flux-finance->pacta-ctrl-ethereum-2c5898da",
@@ -38755,7 +39441,7 @@
     "target_labels": [],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 170,
@@ -38766,7 +39452,7 @@
      "taiko-bridge-control-plane"
     ]
    },
-   "content_hash": "8927490beabb5e47574cd33e02e88d582ff081f349a1032c6822a6ad9ca8471c"
+   "content_hash": "866fb9c61829c80fc8f79797325fe116fa078e7e14823b966a6cf8cfff2235c3"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-taiko-bridge->pacta-ctrl-ethereum-2affadeb",
@@ -38796,6 +39482,7 @@
      "surface_target"
     ],
     "surface_ids": [
+     "taiko-dao-council-4-of-5-live-docs-rpc-20261202",
      "taiko-dao-emergency-multisig-4-of-5-s34"
     ],
     "target_labels": [
@@ -38803,14 +39490,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26453551,
      "code_bytes": 699,
      "code_keccak_hex": "2621bdf6479890e4ff56940d9adac10d46d921eab1e8093afe06493c5d217d4b"
     }
    },
-   "content_hash": "b302c57cd47a2e88df9e84137d74a241175a104e89a3d9426d45ee3b3c8cc154"
+   "content_hash": "fb31ef08141b614efc05b5034eabffea33e833298d753bc45b59ee05123bcffd"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-taiko-bridge->pacta-ctrl-ethereum-75ba7640",
@@ -38842,7 +39529,7 @@
     "target_labels": [],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 170,
@@ -38853,7 +39540,7 @@
      "taiko-bridge-control-plane"
     ]
    },
-   "content_hash": "325a2f37f530dce1a1a0f91bbc04b6815de456a7e0eebb6c30c05d0017f45350"
+   "content_hash": "b3d8474b92ecd66e04afb9cf0f18bfc2e99ef4b9f1872647307284ac3ba408e5"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-tangent-finance->pacta-ctrl-ethereum-214c8a10",
@@ -39373,7 +40060,7 @@
     "target_labels": [],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "docs_updated",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 171,
@@ -39387,7 +40074,7 @@
      "tori-finance-control-plane"
     ]
    },
-   "content_hash": "339c75be0626b84f011235abb2d5177a80b9c00cd886bb9b964da11cd708ba18"
+   "content_hash": "87dcc48ba71bf867211660c7062a687e3552977486c47c47cb7c24898a8b060e"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-tori-finance->pacta-ctrl-ethereum-cd3c66e7",
@@ -39419,10 +40106,10 @@
     "target_labels": [],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "docs_updated",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": null
    },
-   "content_hash": "0d2105817223f676fea1c0d50d65423f9778677408b9bf5a214183439aff7d00"
+   "content_hash": "f5f008e0e78f1291b8faea76c1db4a5d0cdd264b8fdd2fba59506a59ed11e93b"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-tori-finance->pacta-ctrl-ethereum-d0580192",
@@ -39452,6 +40139,7 @@
      "surface_target"
     ],
     "surface_ids": [
+     "tori-trusd-24h-timelock-aligned-recheck-rpc-20261202",
      "tori-trusd-timelock-admin-undocumented-timelock-s32"
     ],
     "target_labels": [
@@ -39459,7 +40147,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "docs_updated",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 170,
@@ -39470,7 +40158,7 @@
      "tori-finance-control-plane"
     ]
    },
-   "content_hash": "759a68d8ecc419c92b79d81e2caa14799232cc198d13feb3080dc8900ae5be9a"
+   "content_hash": "c62c2d47e60a24b76ed2e04aa12d3ee31ac85983226b12099a61f9feb015d0b7"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-tornado-cash->pacta-ctrl-ethereum-77777fed",
@@ -39852,21 +40540,23 @@
      "surface_target"
     ],
     "surface_ids": [
+     "umia-market-core-v120-impl-rotated-rpc-20261202",
      "umia-upgradeability-s27"
     ],
     "target_labels": [
+     "UmiaMarketCore ERC1967Proxy (Base)",
      "UmiaMarketCore proxy"
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 58956515,
      "code_bytes": 130,
      "code_keccak_hex": "109ec408fa0cf10d61553eb0b40e4eb42b53ad8d717299d75ebb86430325ee17"
     }
    },
-   "content_hash": "7ade85afc8f775200c15abc7a3e095040b686af71abf3e960ead88cae37de784"
+   "content_hash": "7dd40557c64030754603415e6d761568691ba1250a955d9457f38f4cdd71810b"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-umia->pacta-ctrl-base-d0193ffa",
@@ -39904,7 +40594,7 @@
     ],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "aligned",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 58956515,
      "code_bytes": 5448,
@@ -39912,7 +40602,7 @@
      "timelock_delay_seconds": 172800
     }
    },
-   "content_hash": "e4c9bd2fe77df2d61657f1f253cd73da57646ba8dcfd9e40d80976353c48e286"
+   "content_hash": "2b012acf264173826ed07987bf49fca1f7c2408bd23c724d1d7ffc4f5a073b26"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-uncx-network-v2->pacta-ctrl-ethereum-60e2e1b2",
@@ -41116,14 +41806,16 @@
      "surface_target"
     ],
     "surface_ids": [
+     "whales-market-premarket-proxy-live-docs-rpc-20261202",
      "whales-market-upgradeability-s28"
     ],
     "target_labels": [
+     "Whales Market Official Pre-Market Proxy (Ethereum)",
      "Whales Market TransparentUpgradeableProxy"
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 2227,
@@ -41131,7 +41823,7 @@
      "owner_hex": "914b776bf3c8915fd47fd31b960f5f3990aa35b3"
     }
    },
-   "content_hash": "52124e376772c504be6cdd7b70bac5f396b3a39cbea73bdcca92b0b2452dd25c"
+   "content_hash": "6cfd3b4448aaee4f69d2207fcf68d84db4b12151321a6be0812c06c18481879d"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-wildcat-protocol->pacta-ctrl-ethereum-c15be521",
@@ -41824,7 +42516,7 @@
     "target_labels": [],
     "controller_kind": "timelock",
     "evidence_basis": "eas_attested",
-    "badge_tier": "recent_change",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 13082,
@@ -41832,7 +42524,7 @@
      "timelock_delay_seconds": 604800
     }
    },
-   "content_hash": "01e94ae36bdf3f4bad0aa9339b25e6094d4a4f05bc2c1e0da863cffb2e13593d"
+   "content_hash": "e69564d041c491f60a74dcef011b5b0b42a8b31570833e00acc063fdbfe24944"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-yearn-v3->pacta-ctrl-ethereum-b3bd6b2e",
@@ -41869,14 +42561,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "recent_change",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 12130,
      "code_keccak_hex": "227571be0c61a7b6b9923842d5a9ffbf6c33193ff14fc0003fb596a3ad35cf8a"
     }
    },
-   "content_hash": "740a15a8d3fe6205e475cec7f8453169de5305452adf2fa05d60acd31df74b6a"
+   "content_hash": "499cc430c4be2c13e8009435cf926cd3389f8d457b0e74727eb8412e99a79c42"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-yearn-v3->pacta-ctrl-ethereum-feb4acf3",
@@ -41905,14 +42597,16 @@
      "surface_target"
     ],
     "surface_ids": [
+     "yearn-v3-ychad-6-of-9-recheck-past-72h-rpc-20261202",
      "yearn-v3-ychad-safe-signers-s28"
     ],
     "target_labels": [
+     "Yearn yChad Governance Gnosis Safe",
      "yChad Governance Safe"
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "recent_change",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 170,
@@ -41923,7 +42617,7 @@
      "safe_owners_digest_hex": "db7752c6bf2d962a07a75f32be94d0eaecb45db9e4ac7a124557012ea4a58fc9"
     }
    },
-   "content_hash": "9b20a3b014441b44cd4596d2a5244857190fd0bdff90a8719dd8ebef34ff2bdf"
+   "content_hash": "49cdf8b9abb85200394c748c0c9a2226f1169d14696a415f5c3bdfb8ee8f2204"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-yield-basis->pacta-ctrl-ethereum-01791f72",
@@ -42188,7 +42882,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 58315414,
      "code_bytes": 7102,
@@ -42196,7 +42890,7 @@
      "timelock_delay_seconds": 172800
     }
    },
-   "content_hash": "095d0b91fc1a8f359c905de90246ff8ef72a2c513fb5a85e1e181403c4735f51"
+   "content_hash": "63725ad18684413fbd55797245f3b23262ed492ac1e6a76e83d2f3581002555f"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-yo-protocol->pacta-ctrl-base-b4b3f5c9",
@@ -42226,14 +42920,15 @@
      "surface_target"
     ],
     "surface_ids": [
-     "yo-protocol-approval-registry-owner-admin-safe-s22"
+     "yo-protocol-approval-registry-owner-admin-safe-s22",
+     "yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202"
     ],
     "target_labels": [
      "YoApprovalRegistry"
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 58315414,
      "code_bytes": 1408,
@@ -42241,7 +42936,7 @@
      "owner_hex": "67b6f699f1c8040414032a3c2c88a54db144fcd2"
     }
    },
-   "content_hash": "762ef6f352e7325fbfa77b5d49e342dff71dbdf9c5ea12519ce6910c0acf44fc"
+   "content_hash": "b8bbfc1f054ac4d7cfea742116372403775d5a96eb247db5520e195634e08d1d"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-yo-protocol->pacta-ctrl-base-d460cf1f",
@@ -42277,7 +42972,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 58315414,
      "code_bytes": 1159,
@@ -42285,7 +42980,7 @@
      "owner_hex": "38ce5e45d0f5d03e83863bb19b3b1a272c186f48"
     }
    },
-   "content_hash": "f3115c7907ccb46a19743ee4f96fc40e667e9c2c035fee4233435e4bf9c55272"
+   "content_hash": "5677574f0f2aba204ed8b95486cc472dde027ae3a5b6fa992f319cb16a1f713b"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-yuzu-money->pacta-ctrl-ethereum-1af1878e",
@@ -42769,5 +43464,5 @@
    "content_hash": "05ef371295b62fdb44d9ca5283d2bb88c8b04b97efbd3cd97341b187a3797141"
   }
  ],
- "manifest_sha256": "408115fd0085cc430ba4df21077d4744d807d261826c901281351b4b75668d0b"
+ "manifest_sha256": "60418a58d7cc71728e344261c10a2ddcf669fa27e1737c86441fe983d3306af1"
 }

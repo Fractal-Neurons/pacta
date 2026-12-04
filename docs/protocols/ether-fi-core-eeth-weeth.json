@@ -10,20 +10,20 @@
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26405302,
- "blockHash": "0xe05f4fd5698556131e7514b3a8eb24960962a768f8e0bfe0e99e3f1681127f65",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-13",
- "readTimeUtc": "2026-11-13T09:59:47Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "etherfi-core-timelock-op-0x244e",
- "finding": "Core Upgrade Timelock (10d) — queued LayerZero V2 setDelegate to Timelock",
+ "pinnedBlock": 26544112,
+ "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
+ "finding": "EtherFiTimelock operation 0x244e executed at block 26,479,113: EtherfiL1SyncPoolETH LayerZero V2 delegate moved behind 10-day timelock",
  "differences": [
   {
-   "parameter": "Core Upgrade Timelock (10d) — queued LayerZero V2 setDelegate to Timelock",
-   "onChain": "getMinDelay() = 864000s (10d);",
-   "documented": "Public pre-execution brief https://pacta.wtf/briefs/etherfi-op-0x244e/ (decoded calldata, storage-layout and delegate trace).",
-   "recordId": "etherfi-core-timelock-op-0x244e",
+   "parameter": "EtherFiTimelock operation 0x244e executed at block 26,479,113: EtherfiL1SyncPoolETH LayerZero V2 delegate moved behind 10-day timelock",
+   "onChain": "Read at finalized Ethereum block 26,544,112 (two independent archive RPC providers, identical responses): EtherFiTimelock 0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761 getMinDelay() = 864,000 s (10 days), isOperationDone(0…",
+   "documented": "etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts.md (read on 2 December 2026): lists EtherFiTimelock 0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761;",
+   "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
    "classification": "protective_delta",
    "structured": false
   }
@@ -36,11 +36,11 @@
   }
  ],
  "counts": {
-  "records": 2,
+  "records": 3,
   "currentRecords": 2,
-  "supersededRecords": 0,
+  "supersededRecords": 1,
   "baseEasAttestedRecords": 2,
-  "rpcPinnedRecords": 0,
+  "rpcPinnedRecords": 1,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -66,9 +66,9 @@
   {
    "recordId": "etherfi-core-timelock-op-0x244e",
    "surface": "Core Upgrade Timelock (10d) — queued LayerZero V2 setDelegate to Timelock",
-   "status": "Protective",
+   "status": "Superseded",
    "classification": "protective_delta",
-   "current": true,
+   "current": false,
    "readMethod": "Base-EAS-attested",
    "chain": "ethereum",
    "pinnedBlock": 26405302,
@@ -80,7 +80,35 @@
    "targetLabel": "EtherFiTimelock",
    "page": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/#etherfi-core-timelock-op-0x244e",
    "sprint": 13,
-   "baseEasUid": "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c"
+   "baseEasUid": "0x6afd266541ea1643b680ce6ec15d218874356598820987c6b3eaf16342cd075c",
+   "supersededBy": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-02",
+    "changedAtBlock": 26479113,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "The queued operation 0x244e executed at Ethereum block 26,479,113 (transaction 0x434ac427845f9404e93494286aafea257e9cb002ad23d4bf0967b5556fdfe99c); the re-read of 2 December 2026 at Ethereum block 26,544,112 finds it done and the EtherfiL1SyncPoolETH LayerZero V2 delegate set to the 10-day EtherFiTimelock, still more protective than documented."
+   }
+  },
+  {
+   "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
+   "surface": "EtherFiTimelock operation 0x244e executed at block 26,479,113: EtherfiL1SyncPoolETH LayerZero V2 delegate moved behind 10-day timelock",
+   "status": "Protective",
+   "classification": "protective_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
+   "targetLabel": "EtherFiTimelock (Upgrade Timelock)",
+   "page": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/#etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
+   "supersedes": "etherfi-core-timelock-op-0x244e"
   }
  ],
  "sources": {

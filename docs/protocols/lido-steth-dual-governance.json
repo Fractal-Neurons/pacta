@@ -10,13 +10,13 @@
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26448221,
- "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-19",
- "readTimeUtc": "2026-11-19T09:26:47Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "lido-dual-governance-emergency-execution-safe-s29",
+ "pinnedBlock": 26544112,
+ "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-02",
+ "readTimeUtc": "2026-12-02T18:22:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "lido-dual-governance-reseal-safe-5-of-6-rotated-rpc-20261202",
  "finding": "EmergencyProtectedTimelock Delays, DualGovernance & Committee Safes",
  "differences": [],
  "contracts": [
@@ -34,14 +34,19 @@
    "chain": "ethereum",
    "address": "0xC7792b3F2B399bB0EdF53fECDceCeB97FBEB18AF",
    "label": "Lido Dual Governance Emergency Execution Committee Safe"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xFFe21561251c49AdccFad065C94Fb4931dF49081",
+   "label": "Lido Dual Governance Reseal Committee Gnosis Safe"
   }
  ],
  "counts": {
-  "records": 3,
-  "currentRecords": 3,
+  "records": 4,
+  "currentRecords": 4,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 3,
-  "rpcPinnedRecords": 0,
+  "rpcPinnedRecords": 1,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -101,6 +106,23 @@
    "page": "https://pacta.wtf/protocols/lido-steth-dual-governance/#lido-dual-governance-emergency-execution-safe-s29",
    "sprint": 29,
    "baseEasUid": "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
+  },
+  {
+   "recordId": "lido-dual-governance-reseal-safe-5-of-6-rotated-rpc-20261202",
+   "surface": "Lido Dual Governance Reseal Committee Gnosis Safe: 5-of-6 signer rotation to drdr_zz at block 26,539,705, co-updated in committees.md",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26544112,
+   "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+   "readDate": "2026-12-02",
+   "readTimeUtc": "2026-12-02T18:22:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xFFe21561251c49AdccFad065C94Fb4931dF49081",
+   "targetLabel": "Lido Dual Governance Reseal Committee Gnosis Safe",
+   "page": "https://pacta.wtf/protocols/lido-steth-dual-governance/#lido-dual-governance-reseal-safe-5-of-6-rotated-rpc-20261202"
   }
  ],
  "sources": {
