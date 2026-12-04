@@ -6647,7 +6647,7 @@
       "sprint": 29,
       "summary_doc": "audits/sprint-29/block-26448221-summary.md",
       "summary_sha256": "0xba61b61feb65e1b23d10c998f70bcabce22a8b27203581542ef1cc3b68a4507f",
-      "summary_short": "Legacy cbBTC beacon upgrades have no delay; 24h Opt-in doc coverage unverified",
+      "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
       "surface": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified",
       "target_contract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
       "target_label": "Lagoon cbBTC vault UpgradeableBeacon",
@@ -9389,10 +9389,6 @@
       "status": "unresolved",
       "label": "Unresolved"
     },
-    "lagoon-vault-beacon-upgrade-delay-s29": {
-      "status": "unresolved",
-      "label": "Unresolved"
-    },
     "metamorpho-re7-weth-guardian-parity": {
       "status": "unresolved",
       "label": "Unresolved"
@@ -9472,14 +9468,6 @@
       "pinnedBlock": 26403523,
       "scope": "At Ethereum block 26,403,523, LegacyTimelock enforced 36 hours versus the V3.0 technical-change page's two days, and InstanceManager was owned by a 4-of-21 Safe versus the instance-owner page's 4-of-12 example explicitly subject to chain-specific configuration; the separate Veto Guard Safe was 4-of-12 as documented, and the owner-roster difference alone does not establish a breach of that qualified example.",
       "unresolved": false,
-      "recentChange": false,
-      "docsUpdated": false
-    },
-    "lagoon-vault-beacon-upgrade-delay-s29": {
-      "headline": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified",
-      "pinnedBlock": 26448221,
-      "scope": "Lagoon's Opt-in/DelayProxyAdmin documentation describes a 24-hour minimum upgrade wait (24 hours to 30 days), while Pacta's snapshot at Ethereum block 26,448,221 records a different, legacy cbBTC beacon-vault design controlled by a 3-of-6 Safe with no enforced wait on the recorded beacon upgrade path; whether that deployment is covered by the documented promise remains unverified.",
-      "unresolved": true,
       "recentChange": false,
       "docsUpdated": false
     },
@@ -9618,6 +9606,14 @@
       "reason": "still_delta",
       "label": "Superseded",
       "readDate": "2026-12-02",
+      "changedAtBlock": null,
+      "notifiedByPacta": false
+    },
+    "lagoon-vault-beacon-upgrade-delay-s29": {
+      "by": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+      "reason": "still_delta",
+      "label": "Superseded",
+      "readDate": "2026-12-04",
       "changedAtBlock": null,
       "notifiedByPacta": false
     },

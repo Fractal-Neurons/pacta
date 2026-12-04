@@ -4,29 +4,30 @@
  "protocols": 324,
  "byStatus": {
   "Aligned": 153,
-  "Delta": 57,
+  "Delta": 58,
   "Observed": 101,
   "Protective": 7,
-  "Unresolved": 6
+  "Unresolved": 5
  },
  "byReadMethod": {
-  "Base-EAS-attested": 167,
-  "RPC-pinned": 157
+  "Base-EAS-attested": 166,
+  "RPC-pinned": 158
  },
  "deltaCountKey": {
-  "deltaProtocols": 57,
-  "openDeltaRecords": 61,
+  "deltaProtocols": 58,
+  "openDeltaRecords": 63,
   "byOpenRecords": {
    "1": 53,
-   "2": 4
+   "2": 5
   },
   "withMoreThanOne": [
+   "3F",
    "Ethena (USDe / sUSDe)",
    "f(x) Protocol v2",
    "Polygon Bridge",
    "Stake DAO"
   ],
-  "sentence": "Count key: 57 of the 324 protocols show Delta and carry 61 open Delta records; 53 carry one each and 4 carry two each (Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
+  "sentence": "Count key: 58 of the 324 protocols show Delta and carry 63 open Delta records; 53 carry one each and 5 carry two each (3F, Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
  },
  "items": [
   {
@@ -35,9 +36,9 @@
    "status": "Delta",
    "statusKey": "delta",
    "chain": "ethereum",
-   "pinnedBlock": 26545835,
+   "pinnedBlock": 26558245,
    "readMethod": "RPC-pinned",
-   "readDate": "2026-12-03",
+   "readDate": "2026-12-04",
    "json": "https://pacta.wtf/protocols/3f.json",
    "page": "https://pacta.wtf/protocols/3f/"
   },
@@ -1856,12 +1857,12 @@
   {
    "protocol": "Lagoon",
    "slug": "lagoon",
-   "status": "Unresolved",
-   "statusKey": "unresolved",
+   "status": "Delta",
+   "statusKey": "delta",
    "chain": "ethereum",
-   "pinnedBlock": 26448221,
-   "readMethod": "Base-EAS-attested",
-   "readDate": "2026-11-19",
+   "pinnedBlock": 26558118,
+   "readMethod": "RPC-pinned",
+   "readDate": "2026-12-04",
    "json": "https://pacta.wtf/protocols/lagoon.json",
    "page": "https://pacta.wtf/protocols/lagoon/"
   },

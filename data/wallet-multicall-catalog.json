@@ -5953,7 +5953,16 @@
       "baseEasUids": [
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
       ],
-      "summary_short": "Docs require a 24 h minimum upgrade wait; the vault beacon's owner is a 3-of-6 Safe",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26558118,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204"
+      },
+      "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
       "url": "https://pacta.wtf/protocols/lagoon/",
       "source": "lookup_primary"
     },
@@ -5968,7 +5977,16 @@
       "baseEasUids": [
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
       ],
-      "summary_short": "Docs require a 24 h minimum upgrade wait; the vault beacon's owner is a 3-of-6 Safe",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26558118,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204"
+      },
+      "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
       "url": "https://pacta.wtf/protocols/lagoon/",
       "source": "lookup_related"
     },
@@ -5983,7 +6001,16 @@
       "baseEasUids": [
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
       ],
-      "summary_short": "Docs require a 24 h minimum upgrade wait; the vault beacon's owner is a 3-of-6 Safe",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26558118,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204"
+      },
+      "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
       "url": "https://pacta.wtf/protocols/lagoon/",
       "source": "lookup_related"
     },
@@ -5998,7 +6025,16 @@
       "baseEasUids": [
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
       ],
-      "summary_short": "Docs require a 24 h minimum upgrade wait; the vault beacon's owner is a 3-of-6 Safe",
+      "gapEvidence": {
+        "attestedRecord": null,
+        "baseEasUid": null,
+        "blockNumber": 26558118,
+        "chain": "ethereum",
+        "easAttested": false,
+        "provenance": "rpc_pinned",
+        "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204"
+      },
+      "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
       "url": "https://pacta.wtf/protocols/lagoon/",
       "source": "lookup_related"
     },

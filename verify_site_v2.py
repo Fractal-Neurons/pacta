@@ -51,16 +51,19 @@ RESULTS = []
 EXPECT = {
     "sprints": 37, "records": 309, "eas_attestations": 37,              # index.json sprints_completed / records_indexed; Base EAS sprint UIDs
     "protocols": 324, "eas_protocols": 189, "rpc_protocols": 135,          # /protocols/ pages = EAS-attested + RPC-pinned; badges = protocols
-    "briefs": 18, "badge_tiers": {"aligned": 116, "aligned_rpc_pinned": 37, "parameter_delta": 64, "rpc_observed": 101, "unresolved": 6},
+    "briefs": 18, "badge_tiers": {"aligned": 116, "aligned_rpc_pinned": 37, "parameter_delta": 65, "rpc_observed": 101, "unresolved": 5},
+    # 4 Dec 2026 (DEC04B): Lagoon's RPC-pinned record of 4 December 2026 supersedes its Sprint 29 record: Unresolved -> Delta (6 -> 5)
     # 4 Dec 2026 (DEC04A): the 19 reviewed RPC-pinned records of 18 EAS-attested protocols (tools/staged/rpc-attested-records-20261204.json):
     # 9 Aligned · Base EAS to Delta, 8 to Aligned · RPC-Pinned, 1 Delta to Aligned · RPC-Pinned; the Docs-updated, Changed-recently and six
     # Unresolved protocols move, so those tiers are empty (Unresolved 12 -> 6)
     # 3 Dec 2026: 3F's second record compares the documentation (parameter_delta, RPC-pinned, not EAS-attested). 4 Dec 2026: the 34
     # further compared records (tools/staged/rpc-compared-records-20261203.json) compare it for 33 more RPC-pinned protocols: 170
     # RPC-pinned records of the 135 RPC-pinned protocols, 35 compared (6 parameter_delta, 29 aligned_baseline) for 34 protocols
-    # (6 Delta, 28 Aligned · RPC-Pinned), so 101 stay Observed
-    "rpc_records": 170,
-    "rpc_compared_records": ["3f-pm-owner-steakhouse-safe-quorum-rpc-20261202", "3f-upgrade-timelock-delay-council-rpc-20261202",
+    # (6 Delta, 28 Aligned · RPC-Pinned), so 101 stay Observed. 4 Dec 2026 (DEC04B): 3F's REPAYER Safe record (parameter_delta, compared):
+    # 171 records, 36 compared (7 parameter_delta) for the same 34 protocols
+    "rpc_records": 171,
+    "rpc_compared_records": ["3f-pm-owner-steakhouse-safe-quorum-rpc-20261202", "3f-repayer-safe-owner-set-rpc-20261204",
+                            "3f-upgrade-timelock-delay-council-rpc-20261202",
                             "anemoy-capital-jtrsy-root-timelock-rpc-20261202",
                             "arbitrum-canonical-bridge-core-proxy-admin-rpc-20261202",
                             "arkis-agreementfactory-pauser-role-and-upgrademultisig-rpc-20261203",
@@ -131,7 +134,7 @@ EXPECT = {
 X = EXPECT
 # sha256 of docs/api/v1/graph-manifest.json: changes only through a deliberate re-pin (a Sprint stage / stamp rewrites it after the
 # rebuild); a merged Wave 2 claim or any site-only change must leave it as is
-GRAPH_MANIFEST_SHA256 = "05a717840a4a349d6315f640f7100502f77b2c7ce0a90b18922dc59e99afe5a4"   # re-pinned (4 Dec 2026, DEC04A): the 19 reviewed RPC-pinned records of 18 EAS-attested protocols: 16 nodes (7 controller nodes of their new targets, 9 gap nodes of the nine new Deltas) and 16 edges added, minted in tools/graph_minted.json; badge tiers and the source hashes move; no node or edge removed, no minted text changed. Before: f03628f169a062025cb68ff5f8624f8b437c499e77c992540c754a64bf7290de (the 34 further RPC-pinned records that compare the documentation)
+GRAPH_MANIFEST_SHA256 = "72651a9b296399db87c43ee08a828b4a9d8759a4743092f84f55a581477cb400"   # re-pinned (4 Dec 2026, DEC04B): Lagoon's and 3F's RPC-pinned records of 4 December 2026: 4 nodes (the controller nodes of their targets, the T9cbBTC BeaconProxy and the REPAYER Safe, and their 2 gap nodes) and 4 edges added, minted in tools/graph_minted.json; Lagoon's Sprint 29 gap edge carries superseded_by; badge tiers and the source hashes move; no node or edge removed, no minted text changed. Before: 05a717840a4a349d6315f640f7100502f77b2c7ce0a90b18922dc59e99afe5a4 (the 19 reviewed RPC-pinned records of 18 EAS-attested protocols)
 # before: b374bb9b26002d4fc7ff1a29ed42198c920b3586d1d2e995107215540d7bc0cb, re-pinned (1 Dec 2026): Zama Aligned to Delta on an RPC-pinned record (2 nodes and 2 edges added, the token edge's badge tier moves; no minted text changed)
 R4_REREAD_HEADS = {"ethereum": (26466974, "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd"),   # wording-35 r4 re-read pins
                    "base": (60576992, "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30")}
@@ -1988,8 +1991,10 @@ def main(argv=None):
                 or ld0["distribution"][0]["contentUrl"] != f"{BS.BASE_URL}/api/v1/rpc-pinned.json" or f'--rpc-url &quot;{e["rpc_env_var"]}&quot;' not in pt):
             pin_bad.append(f'{e["id"]}: page provenance')
         # 3 Dec 2026: a Delta resting on an RPC-pinned protocol's own compared record never names an attested surface
+        # (4 Dec 2026, DEC04B: two such Delta records read on two days are named together, "RPC-pinned records read on <day> and <day>")
         if own_blk and e["classification"] == "parameter_delta" and (
-                "at least one Base-EAS-attested surface of" in pt or "an RPC-pinned record read on" not in pt or "has no Base-EAS-attested record" not in pt):
+                "at least one Base-EAS-attested surface of" in pt or not re.search(r"an RPC-pinned record read on|RPC-pinned records read on", pt)
+                or "has no Base-EAS-attested record" not in pt):
             pin_bad.append(f'{e["id"]}: badge basis')
     # 1 Dec 2026: RPC-pinned records of EAS-attested protocols (records_in_attested_protocols): same provenance rules, documentation
     # compared, the protocol's page carries them beside its attested records; never an index.json record or an RPC-pinned protocol

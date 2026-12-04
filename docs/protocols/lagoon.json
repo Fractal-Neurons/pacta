@@ -4,43 +4,57 @@
  "protocol": "Lagoon",
  "slug": "lagoon",
  "page": "https://pacta.wtf/protocols/lagoon/",
- "status": "Unresolved",
- "statusKey": "unresolved",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26448221,
- "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
- "readMethod": "Base-EAS-attested",
- "readDate": "2026-11-19",
- "readTimeUtc": "2026-11-19T09:26:47Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "lagoon-vault-beacon-upgrade-delay-s29",
- "finding": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified (#26,448,221)",
- "differences": [],
+ "pinnedBlock": 26558118,
+ "blockHash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+ "readMethod": "RPC-pinned",
+ "readDate": "2026-12-04",
+ "readTimeUtc": "2026-12-04T17:10:35.086075Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+ "finding": "Flagship cbBTC vault (v0.6.0) takes its logic from a 0s UpgradeableBeacon owned by a 3-of-6 Safe versus the documented 24-hour to 30-day upgrade wait (#26,558,118)",
+ "differences": [
+  {
+   "parameter": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+   "onChain": "0 s (no delay)",
+   "documented": "1 d",
+   "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+   "classification": "parameter_delta",
+   "structured": true
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
    "address": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
    "label": "Lagoon cbBTC vault UpgradeableBeacon"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+   "label": "T9cbBTC Flagship v0.6.0 BeaconProxy"
   }
  ],
  "counts": {
-  "records": 1,
+  "records": 2,
   "currentRecords": 1,
-  "supersededRecords": 0,
+  "supersededRecords": 1,
   "baseEasAttestedRecords": 1,
-  "rpcPinnedRecords": 0,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 1,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
    "recordId": "lagoon-vault-beacon-upgrade-delay-s29",
    "surface": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified",
-   "status": "Unresolved",
+   "status": "Superseded",
    "classification": "parameter_delta",
-   "current": true,
+   "current": false,
    "readMethod": "Base-EAS-attested",
    "chain": "ethereum",
    "pinnedBlock": 26448221,
@@ -52,7 +66,35 @@
    "targetLabel": "Lagoon cbBTC vault UpgradeableBeacon",
    "page": "https://pacta.wtf/protocols/lagoon/#lagoon-vault-beacon-upgrade-delay-s29",
    "sprint": 29,
-   "baseEasUid": "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
+   "baseEasUid": "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
+   "supersededBy": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+   "supersession": {
+    "reason": "still_delta",
+    "label": "Superseded",
+    "readDate": "2026-12-04",
+    "changedAtBlock": null,
+    "changedAt": null,
+    "notifiedByPacta": false,
+    "note": "The re-read of 4 December 2026 at Ethereum block 26,558,118 reads this record's surface again against the documentation published that day and holds the current reading: T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin."
+   }
+  },
+  {
+   "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+   "surface": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26558118,
+   "blockHash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+   "readDate": "2026-12-04",
+   "readTimeUtc": "2026-12-04T17:10:35.086075Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+   "targetLabel": "T9cbBTC Flagship v0.6.0 BeaconProxy",
+   "page": "https://pacta.wtf/protocols/lagoon/#lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+   "supersedes": "lagoon-vault-beacon-upgrade-delay-s29"
   }
  ],
  "sources": {

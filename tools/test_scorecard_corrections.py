@@ -52,7 +52,8 @@ class Registry(unittest.TestCase):
         # 25 Nov 2026: 40-acres-base joins (its prior documentation sentence is no longer published; current docs make no upgradeability claim)
         # 4 Dec 2026 (DEC04A): hakka-finance, infinifi, odyssey-finance, taiko-bridge, whales-market and yo-protocol leave (Delta on their
         # re-reads of 2 December 2026 against the documentation published that day)
-        self.assertEqual(UNRES, ["40-acres-base", "concrete", "lagoon", "metamorpho-re7-weth-vs-re7-usdt", "renzo-protocol-ezeth",
+        # 4 Dec 2026 (DEC04B): lagoon leaves (Delta on its RPC-pinned record of 4 December 2026, which supersedes its Sprint 29 record)
+        self.assertEqual(UNRES, ["40-acres-base", "concrete", "metamorpho-re7-weth-vs-re7-usdt", "renzo-protocol-ezeth",
                                  "seamless-protocol-base"])
 
 
@@ -60,12 +61,13 @@ class Grades(unittest.TestCase):
     def test_totals(self):
         from collections import Counter
         self.assertEqual(Counter(c["grade"] for c in CARDS.values()),
-                         Counter({"aligned": 153, "protective": 7, "delta": 57, "unresolved": 6, "observed": 101}))
+                         Counter({"aligned": 153, "protective": 7, "delta": 58, "unresolved": 5, "observed": 101}))
         # 2 Dec 2026: chainlink-ccip Delta -> Aligned (the chain changed at block 26,508,507; RPC-pinned re-read, not EAS-attested)
         # 3 Dec 2026 (F3): 3f Observed -> Delta (its RPC-pinned record compares the documentation with the chain; not EAS-attested)
         # 4 Dec 2026 (DEC04): 33 Observed protocols gain a compared RPC-pinned record (not EAS-attested): 5 -> Delta, 28 -> Aligned
         # 4 Dec 2026 (DEC04A): 19 RPC-pinned records of 18 EAS-attested protocols: euler-v2-evk, ipor-fusion (Aligned), yearn-v3 (Changed
         # recently) and six Unresolved protocols -> Delta; tori-finance (Docs updated) -> Aligned; 153 + 7 + 57 + 6 + 101 = 324
+        # 4 Dec 2026 (DEC04B): lagoon Unresolved -> Delta; 153 + 7 + 58 + 5 + 101 = 324
 
     def test_unresolved_is_neither_delta_nor_aligned(self):
         for s in UNRES:
@@ -115,11 +117,12 @@ class Breakdown(unittest.TestCase):
         # 4 Dec 2026 (DEC04A): euler-v2-evk and ipor-fusion join as real differences; hakka-finance and infinifi (Unresolved) move to real
         # differences, odyssey-finance, taiko-bridge, whales-market and yo-protocol (Unresolved) to weaker protections, yearn-v3 (Changed
         # recently) to bookkeeping; tori-finance (Docs updated) leaves (Aligned); 62 -> 63 reviewed, 48 -> 57 Deltas
-        self.assertEqual(CORR.breakdown(), {"reviewed": 63, "delta": 57, "clearWeaker": 22, "realDifference": 21, "bookkeeping": 14,
-                                            "recentChange": 0, "docsUpdated": 0, "unresolved": 6})
+        # 4 Dec 2026 (DEC04B): lagoon (Unresolved) moves to weaker protections; 63 reviewed, 57 -> 58 Deltas
+        self.assertEqual(CORR.breakdown(), {"reviewed": 63, "delta": 58, "clearWeaker": 23, "realDifference": 21, "bookkeeping": 14,
+                                            "recentChange": 0, "docsUpdated": 0, "unresolved": 5})
         self.assertEqual(j("api", "v1", "scorecards.json")["findingBreakdown"], CORR.breakdown())
         deltas = sorted(s for s, c in CARDS.items() if c.get("deltaSubcategory"))
-        self.assertEqual(len(deltas), 57)
+        self.assertEqual(len(deltas), 58)
         self.assertTrue(all(CARDS[s]["grade"] == "delta" for s in deltas))
 
     def test_no_adverse_claim_on_home_radar_scorecards_scan_curators(self):
@@ -174,8 +177,8 @@ class Polish(unittest.TestCase):
         self.assertLess(lead, page.find('data-wd-scope>Upshift describes the ProxyAdmin Safe as generally 4-of-6'))
 
 
-# 4 Dec 2026 (DEC04A): whales-market and yearn-v3 are Deltas (they carry the seal), tori-finance is Aligned
-NEUTRAL7 = ["concrete", "lagoon", "renzo-protocol-ezeth", "metamorpho-re7-weth-vs-re7-usdt"]
+# 4 Dec 2026 (DEC04A): whales-market and yearn-v3 are Deltas (they carry the seal), tori-finance is Aligned; DEC04B: lagoon is a Delta
+NEUTRAL7 = ["concrete", "renzo-protocol-ezeth", "metamorpho-re7-weth-vs-re7-usdt"]
 
 
 def page(slug):
@@ -190,7 +193,7 @@ class V4(unittest.TestCase):
                 self.assertNotIn(bad, t, (s, bad))
             self.assertIn('id="issuer-clearance"', t, s)                      # the free notice and dossier path remain
         self.assertIn('id="seal-cta"', page("usual-money-usd0-usd0"))           # a Delta page keeps the seal
-        for s in ("whales-market", "yearn-v3"):                                     # DEC04A: Deltas now
+        for s in ("whales-market", "yearn-v3", "lagoon"):                           # DEC04A, DEC04B: Deltas now
             self.assertIn('id="seal-cta"', page(s), s)
         self.assertNotIn('id="seal-cta"', page("tori-finance"))                    # DEC04A: Aligned
 
@@ -370,7 +373,8 @@ class V6(unittest.TestCase):
     def test_c13_tabs_equal_row_counts(self):
         import re
         # 3 Dec 2026 (F3): 3f; 4 Dec 2026: DEC04; DEC04A: the 19 records (an empty status keeps its tab, with 0 rows)
-        want = {"delta": 57, "recent_change": 0, "docs_updated": 0, "unresolved": 6, "protective": 7, "aligned": 153, "observed": 101}
+        # DEC04B: lagoon Unresolved -> Delta
+        want = {"delta": 58, "recent_change": 0, "docs_updated": 0, "unresolved": 5, "protective": 7, "aligned": 153, "observed": 101}
         hub = _read(os.path.join(ROOT, "docs", "protocols", "index.html"), encoding="utf-8")
         rows = Counter_(re.findall(r'<tr data-ptier="([a-z_]+)"', hub))
         tabs = {k: int(n) for k, n in re.findall(r'data-pfilter-status="([a-z_]+)"[^>]*>[^<]+ <span class="num">\((\d+)\)', hub) if k != "all"}
@@ -380,7 +384,7 @@ class V6(unittest.TestCase):
             t = _read(os.path.join(ROOT, "docs", *page_), encoding="utf-8")
             got = {k: int(n) for k, n in re.findall(r'data-sc-f="([a-z_]+)"[^>]*>[^<]+ <span class="num">\((\d+)\)', t) if k != "all"}
             self.assertEqual(got, want, page_)
-        for label in ("Deltas (57)", "Changed recently (0)", "Docs updated (0)", "Unresolved (6)"):
+        for label in ("Deltas (58)", "Changed recently (0)", "Docs updated (0)", "Unresolved (5)"):      # DEC04B: lagoon moved
             self.assertIn(label, visible(hub).replace("  ", " "))
 
     def test_c13_neutral_pages_carry_no_delta_or_seal(self):
@@ -410,7 +414,7 @@ class V6(unittest.TestCase):
             v = visible(_read(os.path.join(ROOT, "docs", *page_), encoding="utf-8"))
             # 4 Dec 2026 (DEC04): "13 bookkeeping changes" is today's count again; the 3 Dec counts (43 Deltas, 11 bookkeeping) are stale
             for bad in ("17 real differences", "11 bookkeeping", "10 unresolved", "Unresolved (6)", "Deltas (49)", "49 Deltas", "Deltas (43)",
-                        "43 Deltas", "Observed (134)"):
+                        "43 Deltas", "Observed (134)", "Deltas (57)", "57 Deltas"):
                 self.assertNotIn(bad, v, (page_, bad))
 
     # ---- A1–A8
@@ -431,11 +435,19 @@ class V6(unittest.TestCase):
 
     def test_a3_lagoon_rows(self):
         f = {x["key"]: x for x in CARDS["lagoon"]["factors"]}
-        self.assertEqual(f["upgrade"]["value"], "Upgradeable · Immediate beacon upgrades via 3-of-6 Safe (0s delay on UpgradeableBeacon; coverage by "
-                                                "documented 24h Opt-in ProxyDelay unverified)")
+        # 4 Dec 2026 (DEC04B): the rows follow the RPC-pinned record of 4 December 2026, which finds the live v0.6.0 vault on the 0s beacon
+        # (the documented 24h-30d DelayProxyAdmin wait is not on that path); the record words the Safe "getThreshold() = 3 of 6 owners",
+        # so the registry sets the upgrade and quorum states with evidence quoted from the record
+        self.assertEqual(f["upgrade"]["value"], "Upgradeable · Immediate beacon upgrades via 3-of-6 Safe (0s delay on UpgradeableBeacon; the documented "
+                                                "24h-30d DelayProxyAdmin wait is not on that path)")
         self.assertEqual(f["quorum"]["value"], "3-of-6 Safe (UpgradeableBeacon owner)")
-        self.assertNotEqual(f["upgrade"]["state"], "n")       # the generator now reads the BeaconProxy path itself
-        self.assertNotEqual(f["quorum"]["state"], "n")        # and "getThreshold() = 3 of getOwners() = 6"
+        self.assertEqual((f["upgrade"]["state"], f["timelock"]["state"], f["quorum"]["state"], f["parity"]["state"]), ("a", "a", "g", "a"))
+        rec = next(e for e in j("api", "v1", "rpc-pinned.json")["records_in_attested_protocols"]["entries"]
+                   if e["id"] == "lagoon-vault-beacon-upgrade-delay-rpc-20261204")
+        for k in ("upgrade", "timelock", "quorum"):
+            self.assertEqual(f[k]["evidenceRecordId"], rec["id"], k)
+            for part in f[k]["evidence"].split(": ", 1)[1].strip("… ").split(" … "):
+                self.assertIn(part, rec["onchain_observed"] + " observed_delay_seconds = 0", k)
 
     def test_a4_beefy_both_pins(self):
         sc = CARDS["beefy-finance-base"]["scopeNote"]
@@ -639,7 +651,7 @@ class V7(unittest.TestCase):
         # 3 Dec 2026 (F3): 3f joins; 4 Dec 2026 (DEC04): five more; DEC04A: euler-v2-evk and ipor-fusion join, tori-finance leaves (Aligned)
         self.assertEqual(len(rows), 63)
         self.assertEqual(sorted(r["slug"] for r in rows), sorted(RULINGS["partition"]))
-        self.assertEqual(Counter(r["grade"] for r in rows), Counter({"DELTA": 57, "UNRESOLVED": 6}))
+        self.assertEqual(Counter(r["grade"] for r in rows), Counter({"DELTA": 58, "UNRESOLVED": 5}))   # DEC04B: lagoon Unresolved -> Delta
         # 1 Dec 2026: zama's row cites its RPC-pinned record and says so (the listed Base EAS UIDs are the protocol's Sprint 33 attestation)
         # 2 Dec 2026: polygon-bridge's row likewise (its 4-of-12 re-read); chainlink-ccip has left (Aligned); every row and the Inverse
         # Finance priority entry cite the protocol's current evidence record, never a superseded one
@@ -648,8 +660,14 @@ class V7(unittest.TestCase):
         # 4 Dec 2026 (DEC04A): and the rows of the nine Deltas whose card leads with a record of 4 December 2026 (EAS-attested protocols:
         # their Base EAS UIDs stay listed, as zama's and polygon-bridge's)
         self.assertEqual([r["slug"] for r in rows if r.get("recordProvenance") == "rpc_pinned"],
-                         ["3f", "concentrator", "euler-v2-evk", "hakka-finance", "infinifi", "ipor-fusion", "k3-capital", "linea-rollup", "nftx",
-                          "odyssey-finance", "polygon-bridge", "smardex-usdn", "taiko-bridge", "whales-market", "yearn-v3", "yo-protocol", "zama"])
+                         ["3f", "concentrator", "euler-v2-evk", "hakka-finance", "infinifi", "ipor-fusion", "k3-capital", "lagoon", "linea-rollup",
+                          "nftx", "odyssey-finance", "polygon-bridge", "smardex-usdn", "taiko-bridge", "whales-market", "yearn-v3", "yo-protocol",
+                          "zama"])
+        # 4 Dec 2026 (DEC04B): lagoon's row cites its RPC-pinned record of 4 December 2026 (an EAS-attested protocol: its Base EAS UID
+        # stays listed, as polygon-bridge's)
+        lg = next(r for r in rows if r["slug"] == "lagoon")
+        self.assertEqual((lg["grade"], lg["easAttested"], lg["recordId"], lg["surface"], lg["pinnedBlock"], bool(lg["baseEasUids"])),
+                         ("DELTA", True, CARDS["lagoon"]["evidence"]["recordId"], CARDS["lagoon"]["evidence"]["surface"], 26558118, True))
         dec04a = {e["slug"] for e in _load(os.path.join(ROOT, "tools", "staged", "rpc-attested-records-20261204.json"), encoding="utf-8")["entries"]}
         for r_ in rows:
             if r_["slug"] in dec04a:
@@ -1320,6 +1338,19 @@ class Scorecard87(unittest.TestCase):
                    "finding:yo-protocol:S22:unresolved_scope": "finding:yo-protocol:S22:adverse_delta"}
     DEC04A_FEED_FIELDS = {"feedId", "kind", "recordId", "sprint", "easUid", "attestationUrl", "pinnedBlock", "blockHash", "summaryShort", "docsSay",
                           "chainSays", "mainPostText", "replyPostText"}
+    # 4 Dec 2026 (DEC04B): Lagoon's RPC-pinned record of 4 December 2026 (tools/staged/rpc-records-lagoon-3f-20261204.json, under
+    # rpc-pinned.json records_in_attested_protocols) reads its Sprint 29 record's surface again against the documentation of the day and
+    # supersedes it (still_delta): lagoon moves Unresolved -> Delta. Against BASE that adds exactly the 4 slices below, each moved
+    # evidence citing the new record; its page and card; and its feed item, under a new feedId (unresolved_scope -> adverse_delta) at its
+    # priority. 3F's REPAYER Safe record (the same file, under entries) adds a second open Delta record to 3F and moves none of its slices
+    # (3F's lead record, the STEAKHOUSE Safe's, stays: F3).
+    DEC04B_SLICES = {"lagoon:parity": {"state", "value"},
+                     "lagoon:quorum": {"evidence", "evidenceRecordId", "evidenceCaption"},
+                     "lagoon:timelock": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "lagoon:upgrade": {"value", "evidence", "evidenceRecordId", "evidenceCaption"}}
+    DEC04B_RPC = "lagoon-vault-beacon-upgrade-delay-rpc-20261204"
+    DEC04B_PAGES = {"lagoon"}
+    DEC04B_FEED = {"finding:lagoon:S29:unresolved_scope": "finding:lagoon:S29:adverse_delta"}
 
     @staticmethod
     def _dec04a_records():
@@ -1462,7 +1493,7 @@ class Scorecard87(unittest.TestCase):
         self.assertEqual(len(self.N), 1580)
         self.assertEqual(set(self.B), set(self.N))
         self.assertEqual(self.changed, set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES) | set(self.CTRL02_SLICES)
-                         | set(self.F3_SLICES) | set(self.DEC04_SLICES) | set(self.DEC04A_SLICES))
+                         | set(self.F3_SLICES) | set(self.DEC04_SLICES) | set(self.DEC04A_SLICES) | set(self.DEC04B_SLICES))
         # 1 Dec 2026 (REQ30): 1441 -> 1439 unchanged slices, Zama's upgrade and parity
         # 2 Dec 2026 (DEC02): 1439 -> 1436, chainlink-ccip's parity, inverse-finance-firm's timelock and polygon-bridge's quorum (the other
         # two are reference slices)
@@ -1471,7 +1502,22 @@ class Scorecard87(unittest.TestCase):
         # 4 Dec 2026 (DEC04): 1432 -> 1365, the 67 DEC04 slices of 28 protocols
         # 4 Dec 2026 (DEC04A): 1365 -> 1339, the 26 DEC04A slices of 14 protocols (the 8 DEC04A_REF slices and the DEC04A_REREAD slice are
         # reference slices)
-        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1339))
+        # 4 Dec 2026 (DEC04B): 1339 -> 1335, Lagoon's 4 DEC04B slices
+        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1335))
+        self.assertFalse(set(self.DEC04B_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)
+                                                  | set(self.CTRL02_SLICES) | set(self.F3_SLICES) | set(self.DEC04_SLICES) | set(self.DEC04A_SLICES)))
+        sup_b = CORR.data()["supersededRecords"]["records"]
+        self.assertEqual((sup_b["lagoon-vault-beacon-upgrade-delay-s29"]["by"], sup_b["lagoon-vault-beacon-upgrade-delay-s29"]["reason"]),
+                         (self.DEC04B_RPC, "still_delta"))
+        for sid, moved in self.DEC04B_SLICES.items():
+            s, k = sid.rsplit(":", 1)
+            f, b = self.N[(s, k)], self.B[(s, k)]
+            self.assertEqual({x for x in set(f) | set(b) if f.get(x) != b.get(x)}, moved, sid)
+            if "evidenceRecordId" in moved:
+                self.assertEqual((b["evidenceRecordId"], f["evidenceRecordId"]), ("lagoon-vault-beacon-upgrade-delay-s29", self.DEC04B_RPC), sid)
+                self.assertTrue(f["evidenceCaption"].endswith(" — Ethereum block #26,558,118"), sid)
+            if k == "parity":
+                self.assertEqual((b["state"], f["state"]), ("n", "a"), sid)
         self.assertFalse(set(self.DEC04A_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)
                                                   | set(self.CTRL02_SLICES) | set(self.F3_SLICES) | set(self.DEC04_SLICES)))
         self.assertTrue(self.DEC04A_REF <= set(self.EXP) and {sid.rsplit(":", 1)[0] for sid in set(self.DEC04A_SLICES) | self.DEC04A_REF} <= self.DEC04A_PAGES)
@@ -1657,6 +1703,7 @@ class Scorecard87(unittest.TestCase):
             if f"{key[0]}:{key[1]}" in self.A40_SLICES or f"{key[0]}:{key[1]}" in self.REQ30_SLICES or \
                     f"{key[0]}:{key[1]}" in self.CTRL02_SLICES or f"{key[0]}:{key[1]}" in self.F3_SLICES or \
                     f"{key[0]}:{key[1]}" in self.DEC04_SLICES or f"{key[0]}:{key[1]}" in self.DEC04A_SLICES or \
+                    f"{key[0]}:{key[1]}" in self.DEC04B_SLICES or \
                     (f"{key[0]}:{key[1]}" in self.DEC02_SLICES and f"{key[0]}:{key[1]}" not in self.EXP):
                 self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone; REQ30, CTRL02, F3, DEC04: the new record
             elif f"{key[0]}:{key[1]}" not in self.EXP:
@@ -1671,8 +1718,11 @@ class Scorecard87(unittest.TestCase):
 
     def test_clean_pages_and_cards_byte_identical_and_every_feed_rosette_follows_its_scorecard(self):
         clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS - self.REQ30_PAGES - self.DEC02_PAGES - self.CTRL02_PAGES
-                       - self.F3_PAGES - self.DEC04_PAGES - self.DEC04A_PAGES)
-        self.assertEqual(len(clean), 188)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02); 3 Dec 2026: less 3f (F3); 4 Dec 2026: less the 23 DEC04 pages that were clean; DEC04A: less its 12 pages that were clean
+                       - self.F3_PAGES - self.DEC04_PAGES - self.DEC04A_PAGES - self.DEC04B_PAGES)
+        self.assertEqual(len(clean), 187)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02); 3 Dec 2026: less 3f (F3); 4 Dec 2026: less the 23 DEC04 pages that were clean; DEC04A: less its 12 pages that were clean; DEC04B: less lagoon
+        for s in sorted(self.DEC04B_PAGES):                       # DEC04B: the page reads the new record (Delta); its card is redrawn
+            for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
+                self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
         for s in sorted(self.DEC04A_PAGES):                       # DEC04A: the page reads the new record; its card is redrawn
             for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
                 self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
@@ -1724,9 +1774,12 @@ class Scorecard87(unittest.TestCase):
         self.assertNotIn(self.F3_FEED[0], feed)
         self.assertTrue(set(self.DEC04_FEED) <= set(base_feed) and not set(self.DEC04_FEED) & set(feed))
         self.assertTrue(set(self.DEC04A_FEED) <= set(base_feed) and not set(self.DEC04A_FEED) & set(feed))
-        self.assertEqual(set(base_feed) - {self.A40_FEED[0], self.REQ30_FEED[0], self.DEC02_FEED[0], self.F3_FEED[0]} - set(self.DEC04_FEED) - set(self.DEC04A_FEED),
+        self.assertTrue(set(self.DEC04B_FEED) <= set(base_feed) and not set(self.DEC04B_FEED) & set(feed))
+        self.assertEqual(set(base_feed) - {self.A40_FEED[0], self.REQ30_FEED[0], self.DEC02_FEED[0], self.F3_FEED[0]} - set(self.DEC04_FEED) - set(self.DEC04A_FEED)
+                         - set(self.DEC04B_FEED),
                          set(feed) - {self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1]} - set(self.DEC04_FEED.values())
-                         - set(self.DEC04A_FEED.values()) - qb)
+                         - set(self.DEC04A_FEED.values()) - set(self.DEC04B_FEED.values()) - qb)
+        dec04b_old = {n: o for o, n in self.DEC04B_FEED.items()}
         dec04a_old = {n: o for o, n in self.DEC04A_FEED.items()}
         dec04a_lead = {s_: c_["evidence"]["recordId"] for s_, c_ in CARDS.items() if s_ in self.DEC04A_PAGES}
         recs_a = self._dec04a_records()
@@ -1821,6 +1874,22 @@ class Scorecard87(unittest.TestCase):
                             if r["key"] not in moved_keys and r[k] != rb[k]:
                                 repaired[(r["key"], k)] += 1
                                 items.add(fid)
+            elif fid in dec04b_old:
+                # DEC04B: Lagoon's item takes the new record's kind (unresolved_scope -> adverse_delta, a new feedId) at its priority; it
+                # cites the RPC-pinned record of 4 December 2026 (no sprint, no Base EAS UID, no attestation link)
+                b = base_feed[dec04b_old[fid]]
+                self.assertTrue({k for k in set(it) | set(b) if k != "rosette" and it.get(k) != b.get(k)} <= self.DEC04A_FEED_FIELDS, fid)
+                self.assertEqual((it["kind"], it["recordId"], it["sprint"], it["easUid"], it["attestationUrl"], it["pinnedBlock"], it["priority"]),
+                                 ("adverse_delta", self.DEC04B_RPC, None, None, None, 26558118, b["priority"]), fid)
+                self.assertNotIn("easscan", it["replyPostText"], fid)
+                self.assertNotIn("attested on Base", it["mainPostText"], fid)
+                self.assertLessEqual(len(it["mainPostText"]), 270, fid)
+                moved_keys = {sid.rsplit(":", 1)[1] for sid in self.DEC04B_SLICES}
+                for r, rb in zip(it["rosette"], b["rosette"]):   # its other rosette entries count with the x-feed repair below
+                    for k in ("state", "cue", "value"):
+                        if r["key"] not in moved_keys and r[k] != rb[k]:
+                            repaired[(r["key"], k)] += 1
+                            items.add(fid)
             elif it["slug"] in self.DEC04A_PAGES and it["kind"] != "radar_timelock":
                 # DEC04A: the item cites the protocol's lead RPC-pinned record of 4 December 2026 (no sprint, no Base EAS UID, no attestation
                 # link) and keeps its priority number; a new kind is a new feedId
@@ -1895,12 +1964,14 @@ class Scorecard87(unittest.TestCase):
         feed = [i for i in feed if i["slug"] not in QUICK_BATCH_SLUGS]   # new cards: rendered once, checked below with the rest
         texted = {i["slug"] for i in feed if i["feedId"] not in (self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1])
                   and i["feedId"] not in set(self.DEC04_FEED.values()) and i["slug"] not in self.DEC04A_CARDS
+                  and i["feedId"] not in set(self.DEC04B_FEED.values())
                   and any(i.get(k) != base_feed[i["feedId"]].get(k) for k in ("docsSay", "chainSays"))}
         self.assertTrue(texted <= self.pages, sorted(texted - self.pages))
         # x-feed repair: a clean protocol's card is redrawn only where a drawn rosette field (cue / state word) moved: aave-v3-gho alone
         redrawn = {i["slug"] for i in feed if i["slug"] not in self.pages and i["slug"] != self.A40 and i["feedId"] != self.REQ30_FEED[1]
                    and i["slug"] not in self.CTRL02_CARDS and i["feedId"] != self.F3_FEED[1] and i["slug"] not in self.DEC04_CARDS
                    and i["slug"] not in self.DEC04A_CARDS and i.get("protocolSlug") not in self.DEC04A_CARDS
+                   and i["feedId"] not in set(self.DEC04B_FEED.values())
                    and any((r["state"], r["cue"]) != (rb["state"], rb["cue"]) for r, rb in zip(i["rosette"], base_feed[i["feedId"]]["rosette"]))}
         self.assertEqual(redrawn, self.REDRAWN)
         # the /seal/ social card (make_og.py, 1200 x 628) is redrawn once: its copy now offers the free re-check after a fix and keeps
@@ -1914,7 +1985,7 @@ class Scorecard87(unittest.TestCase):
             self.assertEqual((b[:8], struct.unpack(">II", b[16:24])), (b"\x89PNG\r\n\x1a\n", (1200, 628)), s)
         diff -= social
         want = (moved | texted | redrawn | {self.A40} | QUICK_BATCH_SLUGS | self.REQ30_CARDS | self.DEC02_CARDS | self.CTRL02_CARDS | self.F3_CARDS
-                | self.DEC04_CARDS | self.DEC04A_CARDS | self.DEC04A_RADAR_CARDS)
+                | self.DEC04_CARDS | self.DEC04A_CARDS | self.DEC04A_RADAR_CARDS | self.DEC04B_PAGES)    # DEC04B: Lagoon's card
         self.assertEqual(diff, want, sorted(diff ^ want))   # + A40 + the quick batch's 8 new cards + REQ30 (Zama) + DEC02 (three) + CTRL02 (Harvest) + F3 (3F) + DEC04 (33)
         for s in diff:
             b = _read(os.path.join(ROOT, "docs", "cards", f"{s}.png"), "rb")
@@ -1995,6 +2066,18 @@ class Scorecard87(unittest.TestCase):
         for x in n_p["protocols"]:
             x["record_ids"] = [r for r in x["record_ids"] if r not in dec04]
         n_p["entries"] = [e for e in n_p["entries"] if e["id"] not in dec04]
+        # 4 Dec 2026 (DEC04B): 3F's REPAYER Safe record (47 keys, compared, parameter_delta, RPC-pinned without a Sprint or UID) sits right
+        # after 3F's record of 3 December 2026 and closes 3F's row's record_ids; taken out here, as the DEC04 records are
+        staged_b = _load(os.path.join(ROOT, "tools", "staged", "rpc-records-lagoon-3f-20261204.json"), encoding="utf-8")["entries"]
+        rep = next(e for e in staged_b if e["slug"] == "3f")
+        ids = [e["id"] for e in n_p["entries"]]
+        self.assertEqual((n_p["entries"][ids.index(rep["id"])], ids[ids.index(rep["id"]) - 1]), (rep, self.F3_RPC))
+        self.assertEqual((len(rep), rep["classification"], rep["documentation_comparison"], rep["base_eas_uid"], "sprint" in rep),
+                         (47, "parameter_delta", "compared", None, False))
+        self.assertEqual(rows_["3f"]["record_ids"][-1], rep["id"])
+        for x in n_p["protocols"]:
+            x["record_ids"] = [r for r in x["record_ids"] if r != rep["id"]]
+        n_p["entries"] = [e for e in n_p["entries"] if e["id"] != rep["id"]]
         ids = [e["id"] for e in n_p["entries"]]
         f3 = n_p["entries"].pop(ids.index(self.F3_RPC))
         self.assertEqual(ids[ids.index(self.F3_RPC) - 1], "3f-control-plane")
@@ -2022,13 +2105,14 @@ class Scorecard87(unittest.TestCase):
                          {"entries", "protocols", "summary", "description", "verification", "records_in_attested_protocols"})
         sec = n_p["records_in_attested_protocols"]
         # 2 Dec 2026 (DEC02): + the re-read's three records; 4 Dec 2026 (DEC04A): + the 19 records of 18 protocols
+        # DEC04B: + Lagoon's record of 4 December 2026
         self.assertEqual((sorted(e["id"] for e in sec["entries"]), n_p["summary"]["records_in_attested_protocols"]),
-                         (sorted([self.REQ30_RPC] + self.DEC02_RPC + [r for v in self._dec04a_records().values() for r in v]), 23))
+                         (sorted([self.REQ30_RPC] + self.DEC02_RPC + [r for v in self._dec04a_records().values() for r in v] + [self.DEC04B_RPC]), 24))
         self.assertTrue(all(e["provenance"] == "rpc_pinned" and e["base_eas_uid"] is None and "sprint" not in e for e in sec["entries"]))
         # F3: records counts every entry (136, 3F's second record included); protocols, ethereum and base count the protocol rows
-        # DEC04: 170 with the 34 master records
+        # DEC04: 170 with the 34 master records; DEC04B: 171 with 3F's REPAYER Safe record
         self.assertEqual({k: v for k, v in n_p["summary"].items() if k != "records_in_attested_protocols"},
-                         {"protocols": len(n_p["protocols"]), "records": len(n_p["entries"]) + 1 + len(dec04),
+                         {"protocols": len(n_p["protocols"]), "records": len(n_p["entries"]) + 2 + len(dec04),
                           "ethereum": sum(x["chain"] == "ethereum" for x in n_p["protocols"]), "base": sum(x["chain"] == "base" for x in n_p["protocols"])})
         self.assertEqual((len(n_p["protocols"]), len(n_p["entries"])), (135, 135))
         paths = ["docs/api/v1/onboarding.json", "docs/api/v1/radar.json", "audits/",
@@ -2073,7 +2157,8 @@ class Scorecard87(unittest.TestCase):
         gone = sorted(set(base_ix["scorecard_wording_overrides"]) - set(ix["scorecard_wording_overrides"]))
         # 4 Dec 2026 (DEC04A): so do the eight attested records the re-reads of 2 December 2026 supersede (Tori's closed_in_docs included)
         self.assertEqual(gone, ["ethena-minting-rlusd-usat-onboarding-ops", "hakka-multisig-undocumented-signer-s34",
-                                "infinifi-pause-role-admin-minor-roles-s20", "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
+                                "infinifi-pause-role-admin-minor-roles-s20", "lagoon-vault-beacon-upgrade-delay-s29",
+                                "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37",
                                 "taiko-dao-emergency-multisig-4-of-5-s34", "tori-trusd-timelock-admin-undocumented-timelock-s32",
                                 "whales-market-upgradeability-s28", "yearn-v3-ychad-safe-signers-s28", "yo-protocol-approval-registry-owner-admin-safe-s22"])
         self.assertEqual(set(ix["scorecard_wording_overrides"]) - set(base_ix["scorecard_wording_overrides"]), set())
@@ -2085,6 +2170,8 @@ class Scorecard87(unittest.TestCase):
                       "odyssey-finance-governor-safe-2-of-4-vs-3-of-5-s37": "odyssey-finance", "taiko-dao-emergency-multisig-4-of-5-s34": "taiko-bridge",
                       "tori-trusd-timelock-admin-undocumented-timelock-s32": "tori-finance", "whales-market-upgradeability-s28": "whales-market",
                       "yearn-v3-ychad-safe-signers-s28": "yearn-v3", "yo-protocol-approval-registry-owner-admin-safe-s22": "yo-protocol"}
+        # 4 Dec 2026 (DEC04B): and Lagoon's Sprint 29 record, superseded by its RPC-pinned record of 4 December 2026 (still Delta)
+        dec04a_sup["lagoon-vault-beacon-upgrade-delay-s29"] = "lagoon"
         for r in dec04a_sup:
             self.assertIn(r, so)
             self.assertNotIn(r, ix["scorecard_status_overrides"])
@@ -2097,7 +2184,7 @@ class Scorecard87(unittest.TestCase):
                 self.assertEqual(n_e["summary_short"], CORR.get(s_)["summaryShort"], r)
                 b_e["summary_short"] = n_e["summary_short"]
                 moved_ss.append(s_)
-        self.assertEqual(moved_ss, ["hakka-finance", "odyssey-finance", "taiko-bridge", "whales-market", "yearn-v3"])
+        self.assertEqual(moved_ss, ["hakka-finance", "odyssey-finance", "taiko-bridge", "whales-market", "yearn-v3", "lagoon"])
         # ... and yearn-v3's other flagged record (the RoleManager timelock, current) carries the protocol's new wording: headline, block
         # and scope of the re-read's entry, no longer a recent change
         yw, bw, yc = ix["scorecard_wording_overrides"]["yearn-v3-role-manager-timelock"], base_ix["scorecard_wording_overrides"]["yearn-v3-role-manager-timelock"], CORR.get("yearn-v3")

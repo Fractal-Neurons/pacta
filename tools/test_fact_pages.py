@@ -394,8 +394,14 @@ class Lists(unittest.TestCase):
     def test_documents_words_are_whole_quotes(self):
         rows = self.w["L"]["docs-vs-chain/"]["rows"]
         self.assertTrue(all(FP.quotes_closed(p["docs"]["documented"]) and FP.quotes_closed(p["docs"]["observed"]) for p in rows))
+        # 4 Dec 2026: Lagoon's first whole part (two quotes joined by "and", then their one source bracket) runs to 385 characters and is
+        # shown whole (doc_words' first-whole-part rule); every other row stays within the limit
+        over = {p["slug"]: len(p["docs"]["documented"]) for p in rows if len(p["docs"]["documented"]) > FP.DOC_WORDS}
+        self.assertEqual(over, {"lagoon": 385})
         for p in rows:
-            self.assertLessEqual(len(p["docs"]["documented"]), FP.DOC_WORDS, p["slug"])
+            self.assertLessEqual(len(p["docs"]["documented"]), 2 * FP.DOC_WORDS, p["slug"])
+            if p["slug"] in over:
+                self.assertTrue(p["docs"]["documented"].endswith(", read on 4 December 2026)"), p["slug"])
         t = self.w["out"]["docs-vs-chain/"]
         cells = re.findall(r'<td data-label="The documents say">(.*?)</td>', t)
         self.assertEqual(len(cells), len(rows))
@@ -416,6 +422,10 @@ class Lists(unittest.TestCase):
         # 4 Dec 2026: quoted sources joined only by " and " / ", " are cut right after a whole source, never inside a quote
         self.assertEqual(FP.doc_words("'a b c' (x.org/1) and 'd e f g h' (y.org/2)", 24), ("'a b c' (x.org/1)", True))
         self.assertEqual(FP.doc_words("'a b c' (x.org/1), 'd e f' (L2), and 'g h i j' (L3)", 32), ("'a b c' (x.org/1), 'd e f' (L2)", True))
+        # 4 Dec 2026 (Lagoon): no part fits the limit: the first whole part with its source bracket, within twice the limit
+        self.assertEqual(FP.doc_words("'a b. c' and 'd e' (x.org/1, read 4 Dec); 'f g' (y.org)", 30), ("'a b. c' and 'd e' (x.org/1, read 4 Dec)", True))
+        with self.assertRaises(AssertionError):   # past twice the limit it still fails
+            FP.doc_words("'a b. c' and 'd e' (x.org/1, read 4 Dec); 'f g' (y.org)", 15)
         self.assertTrue(FP.quotes_closed("'Puffer's multisig' (docs.puffer.fi)"))
         self.assertFalse(FP.quotes_closed("'Before any minting action occurs."))
         self.assertTrue(FP.quotes_closed("'l1Bridge: '0xb8901acB165ed027E32754E0FFe830802919727f'' (raw.githubusercontent.com/x)"))

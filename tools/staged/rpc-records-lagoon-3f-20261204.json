@@ -1,0 +1,155 @@
+{
+  "description": "2 RPC-pinned records (47 keys each) that compare the documentation with the chain, read at finalized Ethereum blocks on 4 December 2026 (2 parameter_delta): Lagoon's Flagship cbBTC vault beacon upgrade path (Lagoon has Base-EAS-attested Sprint records) and 3F's REPAYER Safe owner set (3F is an RPC-pinned protocol). The entries are copied from the reviewed file (reviewed_source_sha256) verbatim; entries_sha256 is the sha256 of the entries as compact sorted-key UTF-8 JSON. Not EAS-attested: no Base EAS UID, no sprint number. tools/apply_rpc_records_lagoon_3f_20261204.py writes Lagoon's into docs/api/v1/rpc-pinned.json under records_in_attested_protocols and 3F's under entries.",
+  "reviewed_source_sha256": "209da64bc3cd6a103045be51cf7d167a84e1e8df9417300b57ec7fa7732cab7a",
+  "entries_sha256": "d6e232769bca8115c72a9fd1b20ce475df6313d7ff039b987f987eb014ff5ec9",
+  "entries": [
+    {
+      "base_eas_uid": null,
+      "block_hash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+      "block_number": 26558118,
+      "block_time_utc": "2026-12-04T16:54:47Z",
+      "bytecode_bytes": 283,
+      "bytecode_keccak256": "0x4c4044a8ca509f3b3e94beabb25ecd5c9903fb6f3144e3deff2a23ca8b48f88b",
+      "caip2": "eip155:1",
+      "call_args": [],
+      "call_signature": null,
+      "category": "Curated vault infrastructure: ERC-7540 vaults behind upgradeable proxies",
+      "chain": "ethereum",
+      "chain_id": 1,
+      "chain_label": "Ethereum",
+      "check_type": "eth_getStorageAt",
+      "classification": "parameter_delta",
+      "controller_address": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
+      "controller_kind": "UpgradeableBeacon",
+      "docs_url": "https://docs.lagoon.finance/vault/upgradability-and-opt-in-proxy.md",
+      "documentation_comparison": "compared",
+      "documented_delay_seconds": 86400,
+      "documented_reference": "'Every upgrade is subject to a mandatory waiting period before it takes effect. This gives investors time to evaluate the incoming change and exit the vault if needed.' and 'The delay window is **configurable by the vault admin**, within the protocol bounds of 24 hours (minimum) to 30 days (maximum).' (docs.lagoon.finance/vault/upgradability-and-opt-in-proxy.md, read on 4 December 2026); 'Vault operators opt in to new versions through the delay-based upgrade mechanism.' (docs.lagoon.finance/resources/version-history.md, read on 4 December 2026; also notes v0.3.0 introduced BeaconProxyFactory and v0.5.1 introduced OptinProxy and DelayProxyAdmin); Logic v0.6.0 listed on Ethereum at 0x6C77c47FB8168E22976C3B0338CB1769c952249f (docs.lagoon.finance/resources/networks-and-addresses.md, read on 4 December 2026).",
+      "eip1967_admin": null,
+      "eip1967_implementation": null,
+      "extra_calls": [
+        {
+          "to": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+          "signature": "name()(string)"
+        },
+        {
+          "to": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+          "signature": "symbol()(string)"
+        },
+        {
+          "to": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+          "signature": "version()(string)"
+        },
+        {
+          "to": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
+          "signature": "implementation()(address)"
+        },
+        {
+          "to": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
+          "signature": "owner()(address)"
+        },
+        {
+          "to": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+          "signature": "getThreshold()(uint256)"
+        },
+        {
+          "to": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+          "signature": "getOwners()(address[])"
+        },
+        {
+          "to": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+          "signature": "VERSION()(string)"
+        }
+      ],
+      "family": "lagoon",
+      "governance_url": "https://docs.lagoon.finance/resources/networks-and-addresses.md",
+      "id": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+      "is_eip1967_proxy": true,
+      "observed_delay_seconds": 0,
+      "onchain_observed": "Read on 4 December 2026 at finalized Ethereum block 26,558,118 (two RPC providers, identical responses): Flagship cbBTC vault 0xB09F761Cb13baCa8eC087Ac476647361b6314F98 (name()='Flagship cbBTC', symbol()='T9cbBTC', version()='v0.6.0', 283-byte EIP-1967 BeaconProxy) has empty EIP-1967 implementation and admin slots and EIP-1967 beacon slot = UpgradeableBeacon 0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27 (644 bytes; runtime selectors strictly upgradeTo(address), implementation(), owner(), transferOwnership(address), renounceOwnership() with zero delay logic). The beacon's implementation() = 0x6C77c47FB8168E22976C3B0338CB1769c952249f (the Ethereum Logic v0.6.0 contract listed on docs.lagoon.finance/resources/networks-and-addresses.md) and owner() = 0x6D46e28aB34622d9A39d0F306a37a8dC270951aF (Safe v1.3.0, getThreshold() = 3 of 6 owners, empty guard slot, 1 enabled module 0x7a97544aab9a7a6aE6ad8023269a25a9250785A8). Because the live v0.6.0 vault uses BeaconProxy -> UpgradeableBeacon rather than OptinProxy -> DelayProxyAdmin, beacon upgrades carry 0 seconds of on-chain delay versus the 24-hour (86,400s) minimum stated on upgradability-and-opt-in-proxy.md.",
+      "paired_contract": "0x6C77c47FB8168E22976C3B0338CB1769c952249f",
+      "paired_label": "Lagoon Ethereum Logic v0.6.0 (docs.lagoon.finance/resources/networks-and-addresses.md)",
+      "protocol": "Lagoon",
+      "provenance": "rpc_pinned",
+      "read_at_utc": "2026-12-04T17:10:35.086075Z",
+      "repro_calldata": null,
+      "rpc_env_var": "$ETH_RPC_URL",
+      "safe_quorum": "3 of 6",
+      "selector_or_slot": "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50",
+      "slug": "lagoon",
+      "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
+      "surface": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+      "target_contract": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+      "target_label": "T9cbBTC Flagship v0.6.0 BeaconProxy",
+      "upstream_controller": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+      "upstream_kind": "Safe 3-of-6 (v1.3.0)",
+      "verification": "the two-provider Ethereum capture, sha256:702f5053bbc8"
+    },
+    {
+      "base_eas_uid": null,
+      "block_hash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+      "block_number": 26558245,
+      "block_time_utc": "2026-12-04T17:20:23Z",
+      "bytecode_bytes": 171,
+      "bytecode_keccak256": "0xd7d408ebcd99b2b70be43e20253d6d92a8ea8fab29bd3be7f55b10032331fb4c",
+      "caip2": "eip155:1",
+      "call_args": [],
+      "call_signature": "getOwners()",
+      "category": "Leveraged exposure vaults over tokenized real-world assets, built on Morpho (Ethereum)",
+      "chain": "ethereum",
+      "chain_id": 1,
+      "chain_label": "Ethereum",
+      "check_type": "eth_call",
+      "classification": "parameter_delta",
+      "controller_address": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+      "controller_kind": "Safe 2-of-3 (v1.4.1)",
+      "docs_url": "https://docs.3f.xyz/llms-full.txt",
+      "documentation_comparison": "compared",
+      "documented_delay_seconds": null,
+      "documented_reference": "'| `REPAYER` | [`0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5`](https://etherscan.io/address/0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5) | 2 of 3 | `3F_LABS`, `3F_FOUNDATION`, `ARAGON_REPAYER` |' (docs.3f.xyz/llms-full.txt, read on 4 December 2026); 'The Repayer Safe is a 2 of 3 between 3F, the 3F Foundation and Aragon, with a different signer set from the other three Safes.' (docs.3f.xyz/protocol/verification-council.md, read on 4 December 2026); named signers listed on docs.3f.xyz/llms-full.txt: 3F_LABS=0x9e2f211E5e8cAaD07F2E2210928Aa274b458042D, 3F_FOUNDATION=0xdb15A55bCBb05d2bF64bB5F8D8fD79FBb850b982, ARAGON_REPAYER=0x6FfF2908C25030Bf21112EC8E545c650A5792996, FAC_FUND=0xf1C632965888ABA4612EbcD00AB6d2898Cae147b.",
+      "eip1967_admin": null,
+      "eip1967_implementation": null,
+      "extra_calls": [
+        {
+          "to": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+          "signature": "getThreshold()(uint256)"
+        },
+        {
+          "to": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+          "signature": "VERSION()(string)"
+        },
+        {
+          "to": "0xf1C632965888ABA4612EbcD00AB6d2898Cae147b",
+          "signature": "getThreshold()(uint256)"
+        },
+        {
+          "to": "0xf1C632965888ABA4612EbcD00AB6d2898Cae147b",
+          "signature": "getOwners()(address[])"
+        }
+      ],
+      "family": "3f",
+      "governance_url": "https://docs.3f.xyz/protocol/verification-council.md",
+      "id": "3f-repayer-safe-owner-set-rpc-20261204",
+      "is_eip1967_proxy": false,
+      "observed_delay_seconds": null,
+      "onchain_observed": "Read on 4 December 2026 at finalized Ethereum block 26,558,245 (two RPC providers, identical responses): REPAYER Safe 0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5 (171-byte Safe v1.4.1, empty guard slot, no modules) returns getThreshold() = 2 and getOwners() = 3 owners: FAC_FUND (0xf1C632965888ABA4612EbcD00AB6d2898Cae147b, 2-of-3 Safe signed by CHAINSECURITY 0xe9DB188CdeE033a2837b1964B00082695fB7eCe2, ARAGON 0xe8B545678da773d2E865dc28e40566b07445C14e, and 3F_OWNER 0xC82003FC812F8eFE93cdA63d9f8Ee8c0A3EF5d60), ARAGON_REPAYER (0x6FfF2908C25030Bf21112EC8E545c650A5792996, 833-byte smart account), and 3F_LABS (0x9e2f211E5e8cAaD07F2E2210928Aa274b458042D, 171-byte Safe). Documented signer 3F_FOUNDATION (0xdb15A55bCBb05d2bF64bB5F8D8fD79FBb850b982, 171-byte Safe) is not in getOwners(); FAC_FUND holds that third seat instead.",
+      "paired_contract": "0xf1C632965888ABA4612EbcD00AB6d2898Cae147b",
+      "paired_label": "FAC_FUND Safe (2-of-3, actual third owner of REPAYER)",
+      "protocol": "3F",
+      "provenance": "rpc_pinned",
+      "read_at_utc": "2026-12-04T17:41:37Z",
+      "repro_calldata": "0xa0e67e2b",
+      "rpc_env_var": "$ETH_RPC_URL",
+      "safe_quorum": "2 of 3",
+      "selector_or_slot": "0xa0e67e2b",
+      "slug": "3f",
+      "summary_short": "REPAYER Safe (2-of-3) lists 3F_FOUNDATION in docs, but on-chain owners include FAC_FUND instead",
+      "surface": "REPAYER Safe owner set: FAC_FUND replaces documented 3F_FOUNDATION",
+      "target_contract": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+      "target_label": "3F REPAYER Safe (Ethereum)",
+      "upstream_controller": "0xf1C632965888ABA4612EbcD00AB6d2898Cae147b",
+      "upstream_kind": "Safe 2-of-3",
+      "verification": "the two-provider Ethereum capture, sha256:b1992f362a9f"
+    }
+  ]
+}

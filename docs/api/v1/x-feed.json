@@ -14,10 +14,10 @@
   "radarBlockBase": 59999187
  },
  "counts": {
-  "adverse_delta": 57,
+  "adverse_delta": 58,
   "recent_change": 0,
   "docs_updated": 0,
-  "unresolved_scope": 6,
+  "unresolved_scope": 5,
   "protective_delta": 7,
   "radar_timelock": 3,
   "aligned_baseline": 153,
@@ -3445,33 +3445,33 @@
    "priority": 57
   },
   {
-   "feedId": "finding:lagoon:S29:unresolved_scope",
+   "feedId": "finding:lagoon:S29:adverse_delta",
    "slug": "lagoon",
    "protocolName": "Lagoon",
    "xHandle": null,
    "xUrl": null,
-   "kind": "unresolved_scope",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26448221,
-   "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
-   "easUid": "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
-   "sprint": 29,
-   "recordId": "lagoon-vault-beacon-upgrade-delay-s29",
-   "summaryShort": "Legacy cbBTC beacon upgrades have no delay; 24h Opt-in doc coverage unverified",
+   "pinnedBlock": 26558118,
+   "blockHash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+   "summaryShort": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
      "state": "a",
      "cue": "W",
-     "value": "Upgradeable · Immediate beacon upgrades via 3-of-6 Safe (0s delay on UpgradeableBeacon; coverage by documented 24h Opt-in ProxyDelay unverified)"
+     "value": "Upgradeable · Immediate beacon upgrades via 3-of-6 Safe (0s delay on UpgradeableBeacon; the documented 24h-30d DelayProxyAdmin wait is not on that path)"
     },
     {
      "key": "timelock",
      "label": "Timelock floor",
      "state": "a",
      "cue": "W",
-     "value": "0s on the legacy cbBTC vault beacon upgrade path (3-of-6 Safe); whether the documented 24h Opt-in delay covers this vault is unverified"
+     "value": "0s on the Flagship cbBTC vault beacon upgrade path (UpgradeableBeacon owned by a 3-of-6 Safe); the documented 24h-30d DelayProxyAdmin wait is not on that path"
     },
     {
      "key": "quorum",
@@ -3490,18 +3490,18 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "cue": "—",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "documentation scope not verified; a documented breach is not established",
-   "chainSays": "Legacy cbBTC beacon upgrades have no delay; 24h Opt-in doc coverage unverified",
-   "mainPostText": "Lagoon: Legacy cbBTC beacon upgrades have no delay; 24h Opt-in doc coverage unverified. On-chain at Ethereum block #26,448,221. Observed on chain; a breach of a documented commitment is not established. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/lagoon/ · Base attestation: https://base.easscan.org/attestation/view/0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
+   "docsSay": "every upgrade waits 24 hours to 30 days",
+   "chainSays": "the Flagship cbBTC vault upgrades through a beacon with no delay, owned by a 3-of-6 Safe",
+   "mainPostText": "Lagoon. Docs say: Every upgrade waits 24 hours to 30 days. On-chain at Ethereum block #26,558,118: The Flagship cbBTC vault upgrades through a beacon with no delay, owned by a 3-of-6 Safe. Docs and chain differ. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/lagoon/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "lagoon.png",
    "receiptUrl": "https://pacta.wtf/protocols/lagoon/",
-   "attestationUrl": "https://base.easscan.org/attestation/view/0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
+   "attestationUrl": null,
    "priority": 58
   },
   {

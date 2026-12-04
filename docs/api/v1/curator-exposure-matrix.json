@@ -8,26 +8,26 @@
     "base_eas_attested_protocols": 189,
     "grades_breakdown": {
       "ALIGNED": 153,
-      "DELTA_adverse_gaps": 57,
+      "DELTA_adverse_gaps": 58,
       "CHANGED_RECENTLY": 0,
       "DOCS_UPDATED": 0,
-      "UNRESOLVED": 6,
+      "UNRESOLVED": 5,
       "PROTECTIVE": 7,
       "OBSERVED_rpc_pinned": 101
     },
-    "graph_nodes": 1052,
-    "graph_edges": 916,
+    "graph_nodes": 1056,
+    "graph_edges": 920,
     "collateral_contagion_upstream_edges": 7,
     "flagged_comparisons_breakdown": {
       "historically_flagged": 56,
       "reviewed": 63,
-      "delta": 57,
-      "clearWeaker": 22,
+      "delta": 58,
+      "clearWeaker": 23,
       "realDifference": 21,
       "bookkeeping": 14,
       "recentChange": 0,
       "docsUpdated": 0,
-      "unresolved": 6
+      "unresolved": 5
     }
   },
   "curators_and_institutional_allocators": [
@@ -1157,12 +1157,13 @@
         "upshift",
         "treehouse-tree-teth",
         "maple-finance-v2-syrup",
-        "euler-v2-evk"
+        "euler-v2-evk",
+        "lagoon"
       ],
       "verified_contagion_edges": [
         "mev-capital-weth-metamorpho -> morpho-blue-core (curated_vault_allocates_to_markets, Ethereum #26,458,556)"
       ],
-      "curator_exposure_insight": "MEV Capital curates active lending, PT-collateral, and basis-trade strategies across Morpho, Euler V2, Mellow, Pendle, Lagoon, and Upshift. Its core strategy stack spans 6 verified Base-EAS DELTAs (USDe 1d timelock, USD0++ 1s DEFAULT_ADMIN handover delay, Upshift 2-of-3 vault ProxyAdmin, syrupUSDC 4-of-7 Safe proxy admin) and 2 Unresolved comparisons (Lagoon legacy cbBTC beacon upgrades; Renzo DepositQueue fee parameter).",
+      "curator_exposure_insight": "MEV Capital curates active lending, PT-collateral, and basis-trade strategies across Morpho, Euler V2, Mellow, Pendle, Lagoon, and Upshift. Its core strategy stack spans 6 verified Base-EAS DELTAs (USDe 1d timelock, USD0++ 1s DEFAULT_ADMIN handover delay, Upshift 2-of-3 vault ProxyAdmin, syrupUSDC 4-of-7 Safe proxy admin) and 1 Unresolved comparison (Renzo DepositQueue fee parameter); Lagoon is a Delta on an RPC-pinned record of 4 December 2026 (not EAS-attested): its Flagship cbBTC vault upgrades through a 0-second UpgradeableBeacon owned by a 3-of-6 Safe, while its docs state a 24-hour to 30-day upgrade wait.",
       "wrapper_counts": {
         "total": 1,
         "aligned_or_protective": 1,
@@ -1172,9 +1173,9 @@
       },
       "underlying_182_eas_counts": {
         "aligned_or_protective": 6,
-        "adverse_gaps_delta": 7,
-        "adverse_gap_share_pct": 53.8,
-        "unresolved": 2
+        "adverse_gaps_delta": 8,
+        "adverse_gap_share_pct": 57.1,
+        "unresolved": 1
       },
       "direct_wrappers": [
         {
@@ -1477,29 +1478,27 @@
           "baseEasUids": [],
           "summary_short": "Forum states a 4/8 Foundation multisig; Proposer Safe is 4-of-7, Unpause Safe 2-of-3",
           "url": "https://pacta.wtf/protocols/euler-v2-evk/"
-        }
-      ],
-      "underlying_unresolved": [
+        },
         {
           "slug": "lagoon",
           "name": "Lagoon",
-          "grade": "UNRESOLVED",
+          "grade": "DELTA",
           "easAttested": true,
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26448221,
+          "pinnedBlock": 26558118,
           "primaryContract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
           "targetLabel": "Lagoon cbBTC vault UpgradeableBeacon",
           "tokens": [
             "Lagoon"
           ],
-          "baseEasUids": [
-            "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
-          ],
-          "summary_short": "Legacy cbBTC beacon upgrades have no delay; 24h Opt-in doc coverage unverified",
+          "baseEasUids": [],
+          "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
           "url": "https://pacta.wtf/protocols/lagoon/"
-        },
+        }
+      ],
+      "underlying_unresolved": [
         {
           "slug": "renzo-protocol-ezeth",
           "name": "Renzo Protocol (ezETH)",
@@ -1524,7 +1523,6 @@
         }
       ],
       "underlying_unresolved_slugs": [
-        "lagoon",
         "renzo-protocol-ezeth"
       ]
     },
@@ -2546,12 +2544,12 @@
         "lagoon (0x707D...6A27, ETH #26,448,221): legacy cbBTC vault beacon owned directly by a 3-of-6 Safe; coverage by the 24h Opt-in delay docs is unverified",
         "concrete (0xB9DC...8f20, ETH #26,425,374): ctDeltaWeETH owner and manager roles share a 1-of-2 Safe; a single-key drain is not established"
       ],
-      "curator_exposure_insight": "Both vault factories are Unresolved after Pacta's scoping review: Lagoon's legacy cbBTC beacon vault upgrades with no enforced delay under a 3-of-6 Safe (coverage by the documented 24h Opt-in delay is unverified), and Concrete's ctDeltaWeETH owner and manager roles share a 1-of-2 Safe (a single-key drain is not established). Holders of these vault shares inherit that control-plane exposure regardless of underlying weETH/USDC alignment.",
+      "curator_exposure_insight": "Lagoon is a Delta on an RPC-pinned record of 4 December 2026 (not EAS-attested): at Ethereum #26,558,118 its Flagship cbBTC vault (v0.6.0) upgrades through a 0-second UpgradeableBeacon owned by a 3-of-6 Safe, while its upgradability docs state a 24-hour to 30-day wait before every upgrade. Concrete stays Unresolved after Pacta's scoping review: its ctDeltaWeETH owner and manager roles share a 1-of-2 Safe (a single-key drain is not established). Holders of these vault shares inherit that control-plane exposure regardless of underlying weETH/USDC alignment.",
       "wrapper_counts": {
         "total": 2,
         "aligned_or_protective": 0,
-        "delta": 0,
-        "unresolved": 2,
+        "delta": 1,
+        "unresolved": 1,
         "observed": 0
       },
       "underlying_182_eas_counts": {
@@ -2564,21 +2562,19 @@
         {
           "slug": "lagoon",
           "name": "Lagoon",
-          "grade": "UNRESOLVED",
+          "grade": "DELTA",
           "easAttested": true,
           "chains": [
             "ethereum"
           ],
-          "pinnedBlock": 26448221,
+          "pinnedBlock": 26558118,
           "primaryContract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
           "targetLabel": "Lagoon cbBTC vault UpgradeableBeacon",
           "tokens": [
             "Lagoon"
           ],
-          "baseEasUids": [
-            "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
-          ],
-          "summary_short": "Legacy cbBTC beacon upgrades have no delay; 24h Opt-in doc coverage unverified",
+          "baseEasUids": [],
+          "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
           "url": "https://pacta.wtf/protocols/lagoon/"
         },
         {
@@ -5956,12 +5952,12 @@
     {
       "slug": "lagoon",
       "name": "Lagoon",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26448221,
+      "pinnedBlock": 26558118,
       "primaryContract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
       "targetLabel": "Lagoon cbBTC vault UpgradeableBeacon",
       "tokens": [
@@ -5970,11 +5966,12 @@
       "baseEasUids": [
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
       ],
-      "summary_short": "Legacy cbBTC beacon upgrades have no delay; 24h Opt-in doc coverage unverified",
+      "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
       "url": "https://pacta.wtf/protocols/lagoon/",
       "category": "Curated vault infrastructure: ERC-7540 vaults behind upgradeable proxies",
-      "surface": "Legacy cbBTC vault beacon upgrades: no enforced delay under a 3-of-6 Safe; coverage by the 24 h Opt-in delay docs is unverified",
-      "recordId": "lagoon-vault-beacon-upgrade-delay-s29"
+      "surface": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+      "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "linea-rollup",
@@ -7463,12 +7460,12 @@
     {
       "slug": "lagoon",
       "name": "Lagoon",
-      "grade": "UNRESOLVED",
+      "grade": "DELTA",
       "easAttested": true,
       "chains": [
         "ethereum"
       ],
-      "pinnedBlock": 26448221,
+      "pinnedBlock": 26558118,
       "primaryContract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
       "targetLabel": "Lagoon cbBTC vault UpgradeableBeacon",
       "tokens": [
@@ -7477,11 +7474,12 @@
       "baseEasUids": [
         "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
       ],
-      "summary_short": "Legacy cbBTC beacon upgrades have no delay; 24h Opt-in doc coverage unverified",
+      "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
       "url": "https://pacta.wtf/protocols/lagoon/",
       "category": "Curated vault infrastructure: ERC-7540 vaults behind upgradeable proxies",
-      "surface": "Legacy cbBTC vault beacon upgrades: no enforced delay under a 3-of-6 Safe; coverage by the 24 h Opt-in delay docs is unverified",
-      "recordId": "lagoon-vault-beacon-upgrade-delay-s29"
+      "surface": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+      "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "linea-rollup",

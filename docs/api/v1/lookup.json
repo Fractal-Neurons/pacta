@@ -15,7 +15,7 @@
    "kind": "protocol",
    "name": "3F",
    "observedDelaySeconds": null,
-   "pinnedBlock": 26545835,
+   "pinnedBlock": 26558245,
    "preflightArgs": {
     "address": "0x54F862fa0612A8709F6Dec4A7B39AF015CD4E82E",
     "chain": "ethereum"
@@ -67,6 +67,15 @@
      "surface": "Solady Upgrade Timelock minDelay(), roleHolders(), ERC1967Factory.adminOf(Facility), and Verification Council 2-of-3 Safes",
      "targetContract": "0xC1abf27242829D4c8a4dE2704Fa1bC3D29836fA5",
      "targetLabel": "Upgrade Timelock (Solady Timelock)"
+    },
+    {
+     "blockNumber": 26558245,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "id": "3f-repayer-safe-owner-set-rpc-20261204",
+     "surface": "REPAYER Safe owner set: FAC_FUND replaces documented 3F_FOUNDATION",
+     "targetContract": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+     "targetLabel": "3F REPAYER Safe (Ethereum)"
     }
    ],
    "targetLabel": "ERC1967Factory",
@@ -83,6 +92,13 @@
       "paired": true,
       "parameter": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table",
       "recordId": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"
+     },
+     {
+      "classification": "parameter_delta",
+      "documented": "'| `REPAYER` | [`0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5`](https://etherscan.io/address/0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5) | 2 of 3 | `3F_LABS`, `3F_FOUNDATION`, `ARAGON_REPAYER` |' (docs.3f.xyz/llms-full.tx…",
+      "observed": "Read on 4 December 2026 at finalized Ethereum block 26,558,245 (two RPC providers, identical responses): REPAYER Safe 0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5 (171-byte Safe v1.4.1, empty guard slot, no modules) retur…",
+      "parameter": "REPAYER Safe owner set: FAC_FUND replaces documented 3F_FOUNDATION",
+      "recordId": "3f-repayer-safe-owner-set-rpc-20261204"
      }
     ],
     "matched": [
@@ -8490,18 +8506,17 @@
    "kind": "protocol",
    "name": "Lagoon",
    "observedDelaySeconds": 0,
-   "pinnedBlock": 26448221,
+   "pinnedBlock": 26558118,
    "preflightArgs": {
     "address": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
     "chain": "ethereum"
    },
    "primaryContract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
    "relatedContracts": [
-    "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
     "0x6C77c47FB8168E22976C3B0338CB1769c952249f",
-    "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF"
+    "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+    "0x7a97544aab9a7a6aE6ad8023269a25a9250785A8"
    ],
-   "scorecardStatus": "unresolved",
    "slug": "lagoon",
    "sprints": [
     29
@@ -8512,9 +8527,21 @@
      "chain": "ethereum",
      "classification": "parameter_delta",
      "id": "lagoon-vault-beacon-upgrade-delay-s29",
+     "supersededBy": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
      "surface": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified",
      "targetContract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
      "targetLabel": "Lagoon cbBTC vault UpgradeableBeacon"
+    },
+    {
+     "blockNumber": 26558118,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "easAttested": false,
+     "id": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+     "provenance": "rpc_pinned",
+     "surface": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+     "targetContract": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+     "targetLabel": "T9cbBTC Flagship v0.6.0 BeaconProxy"
     }
    ],
    "targetLabel": "Lagoon cbBTC vault UpgradeableBeacon",
@@ -8529,8 +8556,8 @@
       "documented": "1 d",
       "observed": "0 s (no delay)",
       "paired": true,
-      "parameter": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified",
-      "recordId": "lagoon-vault-beacon-upgrade-delay-s29"
+      "parameter": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+      "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204"
      }
     ],
     "matched": []

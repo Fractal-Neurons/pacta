@@ -2,19 +2,20 @@
  "schema": "pacta.resolutions.v1",
  "description": "Resolved reports and record closures, as on /request/. kind report_from_outside: a report that came in through the public request queue (POST /v1/requests) and what Pacta checked (source: /api/v1/request-resolutions.json). kind record_closed_on_chain: a record whose chain state changed to match the documentation, found in Pacta's own re-read with no request; notifiedByPacta false means Pacta had not sent the protocol the record. deltaCountKey: Delta protocols against their open Delta records (superseded records are not open).",
  "deltaCountKey": {
-  "deltaProtocols": 57,
-  "openDeltaRecords": 61,
+  "deltaProtocols": 58,
+  "openDeltaRecords": 63,
   "byOpenRecords": {
    "1": 53,
-   "2": 4
+   "2": 5
   },
   "withMoreThanOne": [
+   "3F",
    "Ethena (USDe / sUSDe)",
    "f(x) Protocol v2",
    "Polygon Bridge",
    "Stake DAO"
   ],
-  "sentence": "Count key: 57 of the 324 protocols show Delta and carry 61 open Delta records; 53 carry one each and 4 carry two each (Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
+  "sentence": "Count key: 58 of the 324 protocols show Delta and carry 63 open Delta records; 53 carry one each and 5 carry two each (3F, Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
  },
  "items": [
   {
@@ -64,6 +65,38 @@
    "reported": "3F's documentation lists its STEAKHOUSE co-signer Safe as 2 of 7, while the Safe on Ethereum requires 3 of 9 owners.",
    "finding": "3F's documentation (docs.3f.xyz/llms-full.txt, read on 2 and 3 December 2026) lists the STEAKHOUSE Safe 0x827e86072B06674a077f592A531dcE4590aDeCdB as “Safe (2 of 7)” in its Signers table, as a co-signer of the 3F_PM_OWNER Safe 0xA0f6CbC8dBa8B106473E5F70fe04a3ea6c3bFD26 (documented 2 of 3). At finalized Ethereum block 26,545,835 (read on 3 December 2026, two RPC providers with identical responses) and at block 26,545,384 (two archive RPC providers with identical responses), the STEAKHOUSE Safe returns getThreshold() = 3 with 9 owners: a 3-of-9 Safe. 3F_PM_OWNER returns getThreshold() = 2 with 3 owners, as documented.",
    "resolution": "3F's status changed from Observed to Delta: a new RPC-pinned record (not EAS-attested) of the STEAKHOUSE Safe at finalized Ethereum block 26,545,835 records the difference between the documented Signers table and the chain. 3F's earlier RPC-pinned record (the ERC1967Factory owner, documentation not compared) is unchanged."
+  },
+  {
+   "kind": "report_from_outside",
+   "requestId": "REQ-2026-4f0c1346",
+   "protocol": "3F",
+   "slug": "3f",
+   "chain": "ethereum",
+   "page": "https://pacta.wtf/protocols/3f/",
+   "submittedDate": "2026-12-04",
+   "checkedDate": "2026-12-04",
+   "outcome": "checked_record_updated",
+   "outcomeLabel": "Checked 4 Dec 2026, record updated",
+   "protocolStatus": "Delta",
+   "reported": "3F's documentation lists the Repayer Safe as 2 of 3 signed by 3F_LABS, 3F_FOUNDATION and ARAGON_REPAYER, while on chain getOwners() returns 3F_LABS, ARAGON_REPAYER and FAC_FUND (3F_FOUNDATION is not an owner).",
+   "finding": "3F's documentation (docs.3f.xyz/developer/roles.md, docs.3f.xyz/protocol/verification-council.md and docs.3f.xyz/llms-full.txt, read on 4 December 2026) lists the REPAYER Safe 0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5 as a 2-of-3 Safe signed by 3F_LABS (0x9e2f211E5e8cAaD07F2E2210928Aa274b458042D), 3F_FOUNDATION (0xdb15A55bCBb05d2bF64bB5F8D8fD79FBb850b982) and ARAGON_REPAYER (0x6FfF2908C25030Bf21112EC8E545c650A5792996). At finalized Ethereum block 26,558,245 (read on 4 December 2026, two RPC providers with identical responses), 0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5 (Safe v1.4.1, empty guard, no modules) returns getThreshold() = 2 with 3 owners: FAC_FUND (0xf1C632965888ABA4612EbcD00AB6d2898Cae147b, a 2-of-3 Safe signed by CHAINSECURITY 0xe9DB188CdeE033a2837b1964B00082695fB7eCe2, ARAGON 0xe8B545678da773d2E865dc28e40566b07445C14e and 3F_OWNER 0xC82003FC812F8eFE93cdA63d9f8Ee8c0A3EF5d60), ARAGON_REPAYER (0x6FfF2908C25030Bf21112EC8E545c650A5792996) and 3F_LABS (0x9e2f211E5e8cAaD07F2E2210928Aa274b458042D). 3F_FOUNDATION (0xdb15A55bCBb05d2bF64bB5F8D8fD79FBb850b982) is not an owner on chain; FAC_FUND occupies the third seat.",
+   "resolution": "3F stays Delta with a second open Delta record: a new RPC-pinned record (not EAS-attested) of the REPAYER Safe at finalized Ethereum block 26,558,245 records the difference between the documented signers and the Safe's owners on chain. 3F's record of the STEAKHOUSE Safe (3 December 2026) stays open, and its other RPC-pinned records are unchanged."
+  },
+  {
+   "kind": "report_from_outside",
+   "requestId": "REQ-2026-2623f12b",
+   "protocol": "3F",
+   "slug": "3f",
+   "chain": "ethereum",
+   "page": "https://pacta.wtf/protocols/3f/",
+   "submittedDate": "2026-12-04",
+   "checkedDate": "2026-12-04",
+   "outcome": "checked_record_updated",
+   "outcomeLabel": "Checked 4 Dec 2026, record updated",
+   "protocolStatus": "Delta",
+   "reported": "Duplicate submission (1 second after REQ-2026-4f0c1346) reporting that 3F's Repayer Safe on chain has FAC_FUND instead of documented signer 3F_FOUNDATION.",
+   "finding": "3F's documentation (docs.3f.xyz/developer/roles.md, docs.3f.xyz/protocol/verification-council.md and docs.3f.xyz/llms-full.txt, read on 4 December 2026) lists the REPAYER Safe 0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5 as a 2-of-3 Safe signed by 3F_LABS (0x9e2f211E5e8cAaD07F2E2210928Aa274b458042D), 3F_FOUNDATION (0xdb15A55bCBb05d2bF64bB5F8D8fD79FBb850b982) and ARAGON_REPAYER (0x6FfF2908C25030Bf21112EC8E545c650A5792996). At finalized Ethereum block 26,558,245 (read on 4 December 2026, two RPC providers with identical responses), 0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5 (Safe v1.4.1, empty guard, no modules) returns getThreshold() = 2 with 3 owners: FAC_FUND (0xf1C632965888ABA4612EbcD00AB6d2898Cae147b, a 2-of-3 Safe signed by CHAINSECURITY 0xe9DB188CdeE033a2837b1964B00082695fB7eCe2, ARAGON 0xe8B545678da773d2E865dc28e40566b07445C14e and 3F_OWNER 0xC82003FC812F8eFE93cdA63d9f8Ee8c0A3EF5d60), ARAGON_REPAYER (0x6FfF2908C25030Bf21112EC8E545c650A5792996) and 3F_LABS (0x9e2f211E5e8cAaD07F2E2210928Aa274b458042D). 3F_FOUNDATION (0xdb15A55bCBb05d2bF64bB5F8D8fD79FBb850b982) is not an owner on chain; FAC_FUND occupies the third seat.",
+   "resolution": "Resolved with REQ-2026-4f0c1346, sent 1 second earlier about the same Safe: the same RPC-pinned record at finalized Ethereum block 26,558,245."
   },
   {
    "kind": "record_closed_on_chain",

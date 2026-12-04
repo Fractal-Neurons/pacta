@@ -84,6 +84,18 @@
      "surface": "Solady Upgrade Timelock minDelay(), roleHolders(), ERC1967Factory.adminOf(Facility), and Verification Council 2-of-3 Safes",
      "targetContract": "0xC1abf27242829D4c8a4dE2704Fa1bC3D29836fA5",
      "targetLabel": "Upgrade Timelock (Solady Timelock)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+     "blockNumber": 26558245,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "id": "3f-repayer-safe-owner-set-rpc-20261204",
+     "sprint": null,
+     "surface": "REPAYER Safe owner set: FAC_FUND replaces documented 3F_FOUNDATION",
+     "targetContract": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+     "targetLabel": "3F REPAYER Safe (Ethereum)"
     }
    ],
    "targetLabel": "ERC1967Factory",
@@ -8823,10 +8835,10 @@
   },
   {
    "badge": {
-    "label": "Unresolved · Unverified Scope",
+    "label": "Delta",
     "live": "https://api.pacta.wtf/v1/badges/lagoon.svg",
     "svg": "https://pacta.wtf/badges/lagoon.svg",
-    "tier": "unresolved"
+    "tier": "parameter_delta"
    },
    "baseEasUids": [
     "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13"
@@ -8847,11 +8859,10 @@
    },
    "primaryContract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
    "relatedContracts": [
-    "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
     "0x6C77c47FB8168E22976C3B0338CB1769c952249f",
-    "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF"
+    "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+    "0x7a97544aab9a7a6aE6ad8023269a25a9250785A8"
    ],
-   "scorecardStatus": "unresolved",
    "slug": "lagoon",
    "sprints": [
     29
@@ -8865,9 +8876,24 @@
      "classification": "parameter_delta",
      "id": "lagoon-vault-beacon-upgrade-delay-s29",
      "sprint": 29,
+     "supersededBy": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
      "surface": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified",
      "targetContract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
      "targetLabel": "Lagoon cbBTC vault UpgradeableBeacon"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+     "blockNumber": 26558118,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "easAttested": false,
+     "id": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+     "provenance": "rpc_pinned",
+     "sprint": null,
+     "surface": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+     "targetContract": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+     "targetLabel": "T9cbBTC Flagship v0.6.0 BeaconProxy"
     }
    ],
    "targetLabel": "Lagoon cbBTC vault UpgradeableBeacon",
@@ -19164,13 +19190,13 @@
   "badgeTiers": {
    "aligned": 116,
    "aligned_rpc_pinned": 37,
-   "parameter_delta": 64,
+   "parameter_delta": 65,
    "rpc_observed": 101,
-   "unresolved": 6
+   "unresolved": 5
   },
   "easAttested": 189,
   "protocols": 324,
   "rpcObserved": 135,
-  "surfaces": 502
+  "surfaces": 504
  }
 }

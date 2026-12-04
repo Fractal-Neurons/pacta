@@ -16,6 +16,9 @@ to Aligned (badge "Aligned · RPC-Pinned").
 4 Dec 2026 (DEC04A): the 19 reviewed RPC-pinned records of 18 EAS-attested protocols supersede nine more attested records (eight still
 Delta or re-read, Tori's closed in the docs): nine more Delta protocols with one open Delta record each, the Changed-recently, Docs-updated
 and six Unresolved protocols move, and records_in_attested_protocols grows from 4 to 23.
+4 Dec 2026 (DEC04B): Lagoon's RPC-pinned record of 4 December 2026 supersedes its Sprint 29 record (still Delta): Lagoon moves from
+Unresolved to Delta with one open Delta record (records_in_attested_protocols 24); 3F's REPAYER Safe record gives 3F a second open Delta
+record; two more reports from outside (REQ-2026-4f0c1346, REQ-2026-2623f12b).
 
     python3 tools/test_reread_json_20261202.py
 """
@@ -69,7 +72,9 @@ SUPERSEDED = {"chainlink-ccip-timelock-proposers-s24": ("chainlink-ccip-timelock
               "taiko-dao-emergency-multisig-4-of-5-s34": ("taiko-dao-council-4-of-5-live-docs-rpc-20261202", "still_delta", "Superseded"),
               "whales-market-upgradeability-s28": ("whales-market-premarket-proxy-live-docs-rpc-20261202", "still_delta", "Superseded"),
               "yo-protocol-approval-registry-owner-admin-safe-s22": ("yo-protocol-approval-registry-untimed-safe-live-docs-rpc-20261202",
-                                                                     "still_delta", "Superseded")}
+                                                                     "still_delta", "Superseded"),
+              # 4 Dec 2026 (DEC04B): Lagoon's Sprint 29 record, re-read on 4 December 2026
+              "lagoon-vault-beacon-upgrade-delay-s29": ("lagoon-vault-beacon-upgrade-delay-rpc-20261204", "still_delta", "Superseded")}
 # 4 Dec 2026 (DEC04A): their reviewed records carry no "supersedes" key (the registry links them) and follow the protocol's attested records
 DEC04A_SUP = set(list(SUPERSEDED)[4:])
 STATUS_WORD = {"delta": "Delta", "aligned": "Aligned", "protective": "Protective", "observed": "Observed", "unresolved": "Unresolved",
@@ -105,7 +110,7 @@ class Reread(unittest.TestCase):
             self.assertIn(rid, {e["id"] for e in self.idx["entries"]}, rid)          # the attested record stays attested in index.json
             self.assertIn(by, self.records, by)
             self.assertFalse(reg[rid]["notifiedByPacta"])
-            if by.endswith("-rpc-20261202"):
+            if by.endswith(("-rpc-20261202", "-rpc-20261204")):
                 n = self.records[by]
                 if rid in DEC04A_SUP:
                     self.assertEqual((n["provenance"], n.get("supersedes", "-"), n["base_eas_uid"]), ("rpc_pinned", "-", None), by)
@@ -113,7 +118,7 @@ class Reread(unittest.TestCase):
                     self.assertEqual((n["provenance"], n["supersedes"], n["base_eas_uid"]), ("rpc_pinned", rid, None), by)
                 self.assertIn(by, {e["id"] for e in self.pin["records_in_attested_protocols"]["entries"]})
                 self.assertNotIn(by, {e["id"] for e in self.pin["entries"]})
-        self.assertEqual(self.pin["summary"]["records_in_attested_protocols"], 23)   # 4 Dec 2026 (DEC04A): + 19
+        self.assertEqual(self.pin["summary"]["records_in_attested_protocols"], 24)   # 4 Dec 2026 (DEC04A): + 19; DEC04B: + Lagoon's
 
     def test_superseded_records_are_labelled_on_their_pages(self):
         for rid, (by, _, label) in SUPERSEDED.items():
@@ -127,7 +132,7 @@ class Reread(unittest.TestCase):
             later = re.search(r'<article class="memo-sec" id="%s">(.*?)</article>' % re.escape(by), page, re.S)
             self.assertIn(f'<dt>Supersedes</dt><dd><a href="#{rid}">', later.group(1))
             # the later record directly follows the superseded one when it is an RPC-pinned record of the re-read
-            if by.endswith("-rpc-20261202"):
+            if by.endswith(("-rpc-20261202", "-rpc-20261204")):
                 ids = re.findall(r'<article class="memo-sec" id="([^"]+)"', page)
                 if rid in DEC04A_SUP:   # after the protocol's attested records (sorted by id), so after the one it supersedes
                     self.assertGreater(ids.index(by), ids.index(rid), slug)
@@ -166,8 +171,8 @@ class Reread(unittest.TestCase):
         prot = {p["slug"]: p for p in j("api", "v1", "protocols.json")["protocols"]}
         self.assertEqual(prot["chainlink-ccip"]["badge"]["tier"], "aligned_rpc_pinned")
         self.assertEqual(j("api", "v1", "protocols.json")["totals"]["badgeTiers"],
-                         # 4 Dec 2026 (DEC04A): the 18 protocols of the 19 reviewed RPC-pinned records
-                         {"aligned": 116, "aligned_rpc_pinned": 37, "parameter_delta": 64, "rpc_observed": 101, "unresolved": 6})
+                         # 4 Dec 2026 (DEC04A): the 18 protocols of the 19 reviewed RPC-pinned records; DEC04B: lagoon Unresolved -> Delta
+                         {"aligned": 116, "aligned_rpc_pinned": 37, "parameter_delta": 65, "rpc_observed": 101, "unresolved": 5})
         feed = {i["slug"]: i for i in j("api", "v1", "x-feed.json")["items"] if i["kind"] != "radar_timelock"}
         self.assertEqual((feed["chainlink-ccip"]["kind"], feed["chainlink-ccip"]["easUid"]), ("aligned_baseline", None))
         self.assertNotIn("attested on Base", feed["chainlink-ccip"]["mainPostText"])
@@ -236,8 +241,8 @@ class Reread(unittest.TestCase):
         for d in self.docs.values():
             by[d["status"]] = by.get(d["status"], 0) + 1
         self.assertEqual(self.index["byStatus"], dict(sorted(by.items())))
-        # 4 Dec 2026 (DEC04A): the 18 protocols of the 19 reviewed RPC-pinned records
-        self.assertEqual(self.index["byStatus"], {"Aligned": 153, "Delta": 57, "Observed": 101, "Protective": 7, "Unresolved": 6})
+        # 4 Dec 2026 (DEC04A): the 18 protocols of the 19 reviewed RPC-pinned records; DEC04B: lagoon Unresolved -> Delta
+        self.assertEqual(self.index["byStatus"], {"Aligned": 153, "Delta": 58, "Observed": 101, "Protective": 7, "Unresolved": 5})
 
     def test_status_header_on_every_page_equals_its_json(self):
         for s, d in self.docs.items():
@@ -294,11 +299,12 @@ class Reread(unittest.TestCase):
         ck = self.index["deltaCountKey"]
         self.assertEqual((ck["deltaProtocols"], ck["openDeltaRecords"], ck["byOpenRecords"]), (len(per), sum(per.values()), dict(sorted(hist.items()))))
         # 4 Dec 2026 (DEC04A): nine more Delta protocols with one open Delta record each
-        self.assertEqual((ck["deltaProtocols"], ck["openDeltaRecords"], ck["byOpenRecords"]), (57, 61, {"1": 53, "2": 4}))
-        self.assertEqual(ck["withMoreThanOne"], ["Ethena (USDe / sUSDe)", "f(x) Protocol v2", "Polygon Bridge", "Stake DAO"])
+        # DEC04B: lagoon joins with one open Delta record, 3F gains its REPAYER Safe record (two)
+        self.assertEqual((ck["deltaProtocols"], ck["openDeltaRecords"], ck["byOpenRecords"]), (58, 63, {"1": 53, "2": 5}))
+        self.assertEqual(ck["withMoreThanOne"], ["3F", "Ethena (USDe / sUSDe)", "f(x) Protocol v2", "Polygon Bridge", "Stake DAO"])
         self.assertEqual(self.res["deltaCountKey"], ck)
         self.assertIn(f'<p class="s" data-count-key>{html.escape(ck["sentence"])}</p>', read("request", "index.html"))
-        self.assertEqual(sum(d["counts"]["openDeltaRecords"] for d in self.docs.values()), 61)
+        self.assertEqual(sum(d["counts"]["openDeltaRecords"] for d in self.docs.values()), 63)
 
     def test_closure_row_and_resolutions_json(self):
         page = read("request", "index.html")
@@ -311,11 +317,15 @@ class Reread(unittest.TestCase):
         self.assertEqual(page.count("data-closure="), 1)
         kinds = [(i["kind"], i.get("requestId") or i.get("recordId")) for i in self.res["items"]]
         self.assertEqual(kinds, [("report_from_outside", "REQ-2026-d4da343e"), ("report_from_outside", "REQ-2026-41721446"),
-                                 ("report_from_outside", "REQ-2026-600f33ba"), ("record_closed_on_chain", "chainlink-ccip-timelock-proposers-s24")])
+                                 ("report_from_outside", "REQ-2026-600f33ba"), ("report_from_outside", "REQ-2026-4f0c1346"),
+                                 ("report_from_outside", "REQ-2026-2623f12b"), ("record_closed_on_chain", "chainlink-ccip-timelock-proposers-s24")])
+        for rq in self.res["items"][3:5]:     # 4 Dec 2026: the REPAYER Safe reports (the second sent 1 second after the first)
+            self.assertEqual((rq["slug"], rq["submittedDate"], rq["checkedDate"], rq["outcome"], rq["protocolStatus"]),
+                             ("3f", "2026-12-04", "2026-12-04", "checked_record_updated", "Delta"))
         f3 = self.res["items"][2]
         self.assertEqual((f3["slug"], f3["submittedDate"], f3["checkedDate"], f3["outcome"], f3["protocolStatus"]),
                          ("3f", "2026-12-02", "2026-12-03", "checked_record_updated", "Delta"))
-        cl = self.res["items"][3]
+        cl = self.res["items"][5]
         self.assertEqual((cl["notifiedByPacta"], cl["requestReceived"], cl["changedAtBlock"], cl["pinnedBlock"], cl["readMethod"],
                           cl["protocolStatus"]), (False, False, 26508507, 26541944, "RPC-pinned", "Aligned"))
         self.assertEqual(self.res["schema"], "pacta.resolutions.v1")

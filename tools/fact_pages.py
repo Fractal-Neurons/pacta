@@ -494,7 +494,8 @@ def doc_words(text, limit=DOC_WORDS, whole=False):
     bracket that ", " or " and " follows), so a shown quote always ends with its own mark and the source that follows it. Returns
     (text, cut). When neither fits and whole is not set, the last "; " that fits inside the source bracket after the quotes (outside
     every quotation, one bracket deep) ends it and the bracket is closed there, so the quote keeps its source. whole: when no whole
-    part fits, the words whole (never cut inside a quote), up to twice the limit; else that fails."""
+    part fits, the words whole (never cut inside a quote), up to twice the limit. Without whole, when none of these fits, the first whole
+    part ending in its source bracket, up to twice the limit; else that fails."""
     t = re.sub(r"\s+", " ", (text or "").strip())
     if len(t) <= limit:
         return t, False
@@ -516,6 +517,11 @@ def doc_words(text, limit=DOC_WORDS, whole=False):
                 and quote_marks(t[:m.start()])]
         if semi:
             return t[:semi[-1]].rstrip() + ")", True
+        # 4 Dec 2026 (Lagoon): else the first whole part when it runs past the limit but within twice it (two quotes joined by "and"
+        # and their one source bracket, then "; "): shown whole, never cut inside a quote or its source
+        first = next((m.start() for m in re.finditer(r"; ", t) if not inside[m.start()]), None)
+        if first is not None and first <= 2 * limit and t[:first].endswith(")") and quote_marks(t[:first]):
+            return t[:first].rstrip(), True
     if not ends and whole and len(t) <= 2 * limit:
         return t, False
     assert ends, ("no whole part of the documents' words fits", t[:120])

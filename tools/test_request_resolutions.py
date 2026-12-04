@@ -4,7 +4,9 @@ time promise. 1 Dec 2026 rulings: each status is a code plus the label /request/
 "now", no "staged"; the /request/ page prints every item in its "Reports from outside" table (section "Resolved Reports & Record
 Closures") and says the queue is unscheduled. 2 Dec 2026 (v2): the keys checked_date / finding replace verified_date / verified_finding,
 the Seamless status code is checked_unresolved_canonical_docs, and no key or value carries the word "verified". 3 Dec 2026: the third
-report from outside (REQ-2026-600f33ba, 3F, submitted 2 Dec 2026, checked 3 Dec 2026, record updated) is appended.
+report from outside (REQ-2026-600f33ba, 3F, submitted 2 Dec 2026, checked 3 Dec 2026, record updated) is appended. 4 Dec 2026: the
+fourth and fifth (REQ-2026-4f0c1346 and REQ-2026-2623f12b, 3F's REPAYER Safe, both submitted and checked 4 Dec 2026, record updated; the
+second was sent 1 second after the first) are appended.
 
     python3 -m pytest tools/test_request_resolutions.py   (or: python3 tools/test_request_resolutions.py)
 """
@@ -20,9 +22,12 @@ ITEM = ["request_id", "submitted_date", "checked_date", "protocol_slug", "protoc
         "submitted_claim_summary", "finding", "status", "status_label", "action_taken"]
 STATUS = {"REQ-2026-d4da343e": ("checked_record_updated", "Checked 1 Dec 2026, record updated"),
           "REQ-2026-41721446": ("checked_unresolved_canonical_docs", "Checked 1 Dec 2026, unresolved (canonical docs not established)"),
-          "REQ-2026-600f33ba": ("checked_record_updated", "Checked 3 Dec 2026, record updated")}
+          "REQ-2026-600f33ba": ("checked_record_updated", "Checked 3 Dec 2026, record updated"),
+          "REQ-2026-4f0c1346": ("checked_record_updated", "Checked 4 Dec 2026, record updated"),
+          "REQ-2026-2623f12b": ("checked_record_updated", "Checked 4 Dec 2026, record updated")}
 DATES = {"REQ-2026-d4da343e": ("2026-11-30", "2026-12-01"), "REQ-2026-41721446": ("2026-11-30", "2026-12-01"),
-         "REQ-2026-600f33ba": ("2026-12-02", "2026-12-03")}
+         "REQ-2026-600f33ba": ("2026-12-02", "2026-12-03"), "REQ-2026-4f0c1346": ("2026-12-04", "2026-12-04"),
+         "REQ-2026-2623f12b": ("2026-12-04", "2026-12-04")}
 REQUEST_PAGE = os.path.join(HERE, "..", "docs", "request", "index.html")
 
 
@@ -57,7 +62,7 @@ class RequestResolutions(unittest.TestCase):
         self.assertEqual(set(self.d), TOP)
         self.assertEqual(self.d["schema"], "pacta.request_resolutions.v2")
         self.assertRegex(self.d["updated_at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
-        self.assertEqual(len(self.d["items"]), 3)
+        self.assertEqual(len(self.d["items"]), 5)
         for it in self.d["items"]:
             self.assertEqual(list(it), ITEM, it.get("request_id"))
             self.assertRegex(it["request_id"], r"^REQ-\d{4}-[0-9a-f]{8}$")
@@ -71,9 +76,19 @@ class RequestResolutions(unittest.TestCase):
                 self.assertIsInstance(it[k], str, k)
                 self.assertTrue(it[k].strip(), k)
 
-    def test_the_three_requests(self):
+    def test_the_five_requests(self):
         self.assertEqual([(i["request_id"], i["protocol_slug"]) for i in self.d["items"]],
-                         [("REQ-2026-d4da343e", "zama"), ("REQ-2026-41721446", "seamless-protocol-base"), ("REQ-2026-600f33ba", "3f")])
+                         [("REQ-2026-d4da343e", "zama"), ("REQ-2026-41721446", "seamless-protocol-base"), ("REQ-2026-600f33ba", "3f"),
+                          ("REQ-2026-4f0c1346", "3f"), ("REQ-2026-2623f12b", "3f")])
+
+    def test_the_repayer_reports_point_at_the_record(self):
+        # 4 Dec 2026: both REPAYER Safe reports cite the same RPC-pinned record (Ethereum block 26,558,245); the second names the first
+        a, b = (next(i for i in self.d["items"] if i["request_id"] == r) for r in ("REQ-2026-4f0c1346", "REQ-2026-2623f12b"))
+        for it in (a, b):
+            self.assertIn("26,558,245", it["action_taken"], it["request_id"])
+        self.assertTrue(b["action_taken"].startswith("Resolved with REQ-2026-4f0c1346, sent 1 second earlier about the same Safe"))
+        self.assertEqual(a["finding"], b["finding"])
+        self.assertIn("Five reports came in from outside", self.d["note"])
 
     def test_nothing_that_identifies_a_caller(self):
         for s in strings(self.d):

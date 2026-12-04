@@ -14,9 +14,9 @@
  ],
  "sources": {
   "sha256": {
-   "protocols.json": "7ddc49e2aaafed93a14947b11f65f8bf38c1f9a87481f86d484ef3d160ed4cd7",
-   "index.json": "d2457475ce9be56b061a8a97df0f63ecb3e0548c55eb8529c5d6b9992c77a2ef",
-   "rpc-pinned.json": "069272c9eb055e8430f56860309eab47babe4e88fd82fc4e5d60ea6a20f83a85",
+   "protocols.json": "646ab8834202e5deea1a0ffc5826cfbf8f2961f79de0463093d9897ae6124069",
+   "index.json": "0b976cbb37d93edda3318916027b124961806dcd77d6ce6a68b811f95452f17a",
+   "rpc-pinned.json": "6622f444b6f78e057921cafe496f3c79287e65e218d93dc48559511de1d1b817",
    "graph_dependencies.json": "c32f718b692f497f33bd8e50e300b883ae1ce3316215fb5e2d01f2c235bff4fa",
    "graph_controller_facts.json": "2c8f996ca52268e2bb65b65339774b642e5de63153e2f5f90beb69bb0f9b70ff"
   },
@@ -355,17 +355,17 @@
  ],
  "counts": {
   "protocols": 324,
-  "nodes": 1052,
+  "nodes": 1056,
   "nodes_by_kind": {
    "protocol": 324,
-   "controller": 607,
-   "control_plane_gap": 84,
+   "controller": 609,
+   "control_plane_gap": 86,
    "eas_attestation": 37
   },
-  "edges": 916,
+  "edges": 920,
   "edges_by_relation": {
-   "governed_by_controller": 612,
-   "exhibits_control_plane_gap": 84,
+   "governed_by_controller": 614,
+   "exhibits_control_plane_gap": 86,
    "attested_by_base_eas": 213,
    "collateral_contagion_upstream": 7
   },
@@ -2454,6 +2454,11 @@
    "text": "contract controller 0xb076..4605 [Ethereum 1 of Punks Terminal] controls StashFactory."
   },
   {
+   "id": "pacta-ctrl-ethereum-b09f761c",
+   "kind": "controller",
+   "text": "T9cbBTC Flagship v0.6.0 BeaconProxy 0xB09F..4F98 [Ethereum 1, checked] Lagoon cbBTC vault on Lagoon cbBTC vault UpgradeableBeacon."
+  },
+  {
    "id": "pacta-ctrl-ethereum-b0afc836",
    "kind": "controller",
    "text": "CvgControlTowerV2 0xB0Af..aeE7 [Ethereum 1, primary/checked of Convergence Fi] no direct read."
@@ -3124,6 +3129,11 @@
    "text": "SOL Staking Yield Vault 0xe1b1..5b4f [Ethereum 1, primary/checked of Sierra Protocol] admin(); documented at docs.sierra.money."
   },
   {
+   "id": "pacta-ctrl-ethereum-e1dd48d8",
+   "kind": "controller",
+   "text": "3F REPAYER Safe (Ethereum) 0xe1dD..0cb5 [1, checked] getOwners()."
+  },
+  {
    "id": "pacta-ctrl-ethereum-e26e1d2a",
    "kind": "controller",
    "text": "contract controller 0xE26E..17B9 [Ethereum 1] controls YieldFi yUSD (YToken)."
@@ -3599,6 +3609,11 @@
    "text": "Control-plane gap 3f-pm-owner-steakhouse-safe-quorum-rpc-20261202: 3F — Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e..eCdB versus published Signers table. Observed: Read on 3 December 2026 at finalized Ethereum block 26,545,835 (two independent RPC providers, identical responses) and at historical block 26,545,384 (two independent archive RPC providers, identical responses): 3F_PM_OWNER 0xA0f6..FD26 (171 bytes, Gnosis Safe v1.4.1 singleton 0x4167..461a) returns getThreshold() = 2 with 3 owners [0xe8B5..C14e, 0x827e..eCdB, 0xC820..5d60] (a 2-of-3 Safe). On co-signer Gnosis Safe STEAKHOUSE 0x827e..eCdB (171 bytes, singleton 0x4167..461a), getThreshold() (0xe75235b8) returns 3 (0x3) and getOwners() (0xa0e67e2b) returns 9 owners [0x1710..04f6, 0x44e6..5871, 0xfB3e..Ce3c, 0x7307..6E4B, 0x1936..F16d, 0xd824..B2Db, 0x4c23..27DE, 0x5868..488d, 0x1Dc4..35A3] — a 3-of-9 Gnosis Safe rather than the published 'Safe (2 of 7)'. Documented: '| 3F_PM_OWNER | 0xA0f6..FD26 | 2 of 3 | 3F_OWNER, ARAGON, STEAKHOUSE | None |' (docs.3f.xyz/llms-full.txt L8918) and '| STEAKHOUSE | 0x827e..eCdB | Safe (2 of 7) | 3F_PM_OWNER |' (docs.3f.xyz/llms-full.txt L8946, read on 2-3 December 2026) RPC-pinned, not EAS-attested, Ethereum block 26545835."
   },
   {
+   "id": "pacta-gap-3f-repayer-safe-owner-set-rpc-20261204",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap 3f-repayer-safe-owner-set-rpc-20261204: 3F — REPAYER Safe owner set: FAC_FUND replaces documented 3F_FOUNDATION. Observed: Read on 4 December 2026 at finalized Ethereum block 26,558,245 (two RPC providers, identical responses): REPAYER Safe 0xe1dD..0cb5 (171-byte Safe v1.4.1, empty guard slot, no modules) returns getThreshold() = 2 and getOwners() = 3 owners: FAC_FUND (0xf1C6..147b, 2-of-3 Safe signed by CHAINSECURITY 0xe9DB..eCe2, ARAGON 0xe8B5..C14e, and 3F_OWNER 0xC820..5d60), ARAGON_REPAYER (0x6FfF..2996, 833-byte smart account), and 3F_LABS (0x9e2f..042D, 171-byte Safe). Documented signer 3F_FOUNDATION (0xdb15..b982, 171-byte Safe) is not in getOwners(); FAC_FUND holds that third seat instead. Documented: '| `REPAYER` | [`0xe1dD..0cb5`](https://etherscan.io/address/0xe1dD..0cb5) | 2 of 3 | `3F_LABS`, `3F_FOUNDATION`, `ARAGON_REPAYER` |' (docs.3f.xyz/llms-full.txt, read on 4 December 2026); 'The Repayer Safe is a 2 of 3 between 3F, the 3F Foundation and Aragon, with a different signer set from the ot… RPC-pinned, not EAS-attested, Ethereum block 26558245."
+  },
+  {
    "id": "pacta-gap-40-acres-base-upgradeability-s28",
    "kind": "control_plane_gap",
    "text": "Control-plane gap 40-acres-base-upgradeability-s28: 40 Acres (Base) — AERO USDC Loan contract (UUPS proxy): 2-of-3 Safe upgrade owner; prior upgradeability line removed by 25 Nov 2026. Observed: 40 Acres AERO USDC Loan proxy 0x87f1..EFD0 (Base): EIP-1967 implementation slot = 0xb43b..0735; the implementation's proxiableUUID() = the EIP-1967 slot (UUPS), UPGRADE_INTERFACE_VERSION() = '5.0.0'; owner() = 0xfF16..BD23, a Safe 2-of-3. Documented: Prior snapshot (last seen 24 November 2026, 10:40 UTC): '40 Acres has completed four independent audits with Sherlock. Smart contracts are immutable and non-upgradeable post-deployment.' (docs.40acres.finance/index.md). Retrieved 25 November 2026 (07:35–07:42 UTC across index.md, security.md and all 21 pages in llms.txt): the second sentence is absent, and current documentation states only Sherlock audit completion and deployed contract addresses, with no statement on upgradeability or delays. Sprint 28, Base block 59025642."
@@ -3797,6 +3812,11 @@
    "id": "pacta-gap-k3-capital-cbbtc-beacon-implementation-rpc-20261202",
    "kind": "control_plane_gap",
    "text": "Control-plane gap k3-capital-cbbtc-beacon-implementation-rpc-20261202: K3 Capital — UpgradeableBeacon.implementation() and BeaconProxy.smartAccount() code state on K3 cbBTC Vault versus published K3 Vault Infrastructure addresses and trust-assumptions pages. Observed: Read on 2 December 2026 at finalized Ethereum block 26,545,229 (two independent archive RPC providers, identical responses): K3 cbBTC Vault BeaconProxy 0x009c..3709 (283 bytes) stores EIP-1967 beacon slot 0x7b80..80B8 (UpgradeableBeacon, 644 bytes), whose owner() is zero-code EOA 0x349b..5504 with no timelock. Calling implementation() (0x5c60da1b) on UpgradeableBeacon 0x7b80..80B8 returns 0xa1E6..B4d4 (19,167 bytes runtime bytecode) rather than the documented implementation 0xC768..831a. As a separate cross-time drift observation relative to the docs' historical snapshot at block 25,682,656 (not proving the historical snapshot was inaccurate at that earlier block), smartAccount() on 0x009c..3709 returns 0x034d..0470, which has 0 bytes runtime code at block 26,545,229 rather than an active 23-byte EIP-7702 delegation designator. Documented: Deployment-table transcription (docs.k3.capital/vault-infra/reference/addresses.html): Vault proxy (integrator entrypoint) 0x009c..3709, Beacon (UpgradeableBeacon) 0x7b80..80B8, Implementation (SmartAccountWrapper) 0xC768..831a; security-assumptions transcription (docs.k3.capit…"
+  },
+  {
+   "id": "pacta-gap-lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap lagoon-vault-beacon-upgrade-delay-rpc-20261204: Lagoon — T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin. Current reading of 4 December 2026, Ethereum block 26558118 (RPC-pinned, not EAS-attested), replacing an earlier record; documented at docs.lagoon.finance/vault/upgradability-and-opt-in-proxy.md."
   },
   {
    "id": "pacta-gap-lagoon-vault-beacon-upgrade-delay-s29",
@@ -13753,6 +13773,40 @@
    "content_hash": "685416e267c1da5fd0b1897dac13cb8ece0242c27ff3cfb61c1256485a5acf5d"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-3f->pacta-gap-3f-repayer-safe-owner-set-rpc-20261204",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-3f",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-3f-repayer-safe-owner-set-rpc-20261204",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-3f->pacta-gap-3f-repayer-safe-owner-set-rpc-20261204",
+    "protocol_slug": "3f",
+    "surface_id": "3f-repayer-safe-owner-set-rpc-20261204",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "e1dd48d8797d83bb98ada9b4cf8a1c39554d0cb5",
+    "block_number": 26558245,
+    "block_hash_hex": "d476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+    "surface": "REPAYER Safe owner set: FAC_FUND replaces documented 3F_FOUNDATION",
+    "observed_delay_seconds": null,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null
+   },
+   "content_hash": "56eef7956f3faeb13fb992ac432534236c7d0ee58854994ae8bd737f5fc05a93"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-40-acres-base->pacta-gap-40-acres-base-upgradeability-s28",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -15017,6 +15071,41 @@
    "content_hash": "8ec2719daee9763036f29629c1c87926bf3c57fd83f378ea24a680d3a16f3a49"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-lagoon->pacta-gap-lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-lagoon",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-lagoon->pacta-gap-lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+    "protocol_slug": "lagoon",
+    "surface_id": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "b09f761cb13baca8ec087ac476647361b6314f98",
+    "block_number": 26558118,
+    "block_hash_hex": "9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+    "surface": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": 86400,
+    "summary_sha256_hex": null,
+    "provenance": "rpc_pinned"
+   },
+   "content_hash": "1e10be70c2c94c0af8dba54b6f57b5d1e397818e98ab65082493d5336675eed5"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-lagoon->pacta-gap-lagoon-vault-beacon-upgrade-delay-s29",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -15046,9 +15135,10 @@
     "surface": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified",
     "observed_delay_seconds": 0,
     "documented_delay_seconds": 86400,
-    "summary_sha256_hex": "ba61b61feb65e1b23d10c998f70bcabce22a8b27203581542ef1cc3b68a4507f"
+    "summary_sha256_hex": "ba61b61feb65e1b23d10c998f70bcabce22a8b27203581542ef1cc3b68a4507f",
+    "superseded_by": "lagoon-vault-beacon-upgrade-delay-rpc-20261204"
    },
-   "content_hash": "6e2e546f6002e5b8de8fe58b701485f294724a478f575d7bd662c32482c28ffa"
+   "content_hash": "ca52db742b148998f27adfc7f17f1a026a9f0a84bbdc748ff2c3a4cb35208ac6"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-linea-rollup->pacta-gap-linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
@@ -16703,6 +16793,45 @@
     "observed_controller": null
    },
    "content_hash": "d4676a4933e112abd3fdfa6f5fef7477fa673a680a9a76acefaa2c9b474a142e"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-3f->pacta-ctrl-ethereum-e1dd48d8",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-3f",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-e1dd48d8",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-3f->pacta-ctrl-ethereum-e1dd48d8",
+    "protocol_slug": "3f",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "e1dd48d8797d83bb98ada9b4cf8a1c39554d0cb5",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "3f-repayer-safe-owner-set-rpc-20261204"
+    ],
+    "target_labels": [
+     "3F REPAYER Safe (Ethereum)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "parameter_delta",
+    "observed_controller": null
+   },
+   "content_hash": "a20f3c4fb820bbce3ed3e042fde780041342e91108097e502ef97151f5ae6435"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-3jane-lending->pacta-ctrl-ethereum-3d3c4141",
@@ -29116,7 +29245,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "eas_attested",
-    "badge_tier": "unresolved",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26448221,
      "code_bytes": 644,
@@ -29124,7 +29253,46 @@
      "owner_hex": "6d46e28ab34622d9a39d0f306a37a8dc270951af"
     }
    },
-   "content_hash": "e4cffc61cf07ceea03e011f7a8fb5d69deca0064fc66367f11d062d300b031cc"
+   "content_hash": "4c171ffddf8e0adef58794d9ea53b0728a9cac0edb9237d12189323289ac1e82"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-lagoon->pacta-ctrl-ethereum-b09f761c",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-lagoon",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-b09f761c",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-lagoon->pacta-ctrl-ethereum-b09f761c",
+    "protocol_slug": "lagoon",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "b09f761cb13baca8ec087ac476647361b6314f98",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "lagoon-vault-beacon-upgrade-delay-rpc-20261204"
+    ],
+    "target_labels": [
+     "T9cbBTC Flagship v0.6.0 BeaconProxy"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_pinned",
+    "badge_tier": "parameter_delta",
+    "observed_controller": null
+   },
+   "content_hash": "befe2c0d9fc11f48b6f1c5c8b0e29f76829002bee4d447f84e9093451cf3b939"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-landx-finance->pacta-ctrl-ethereum-08a1c30b",
@@ -43464,5 +43632,5 @@
    "content_hash": "05ef371295b62fdb44d9ca5283d2bb88c8b04b97efbd3cd97341b187a3797141"
   }
  ],
- "manifest_sha256": "60418a58d7cc71728e344261c10a2ddcf669fa27e1737c86441fe983d3306af1"
+ "manifest_sha256": "bca1bcc96fda49db7a8feb226dacaf25c974bdcd548c3d49bb1a13e8e5f61410"
 }

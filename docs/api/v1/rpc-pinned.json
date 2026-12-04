@@ -1,7 +1,7 @@
 {
   "schema": "pacta.rpc_pinned_records.v1",
   "title": "Pacta RPC-pinned control-plane records",
-  "description": "Read-only control-plane observations of 135 protocols (122 Ethereum, 13 Base), each pinned to a canonical block number and block hash and reproducible with cast. These records are NOT EAS-attested: they have no sprint number, no summary document and no Base EAS UID. The Base-EAS-attested Sprint records are in /api/v1/index.json. Euler V2 (EVK) and Moonwell Lending (Base) were re-scanned in Sprint 18, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Pendle Finance V2 and Rocket Pool (rETH) were re-scanned in Sprint 19, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Frax Ether (frxETH / sfrxETH) and Puffer Finance (pufETH) were re-scanned in Sprint 20, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Aerodrome Finance (Base) and Balancer V2 Vault & TimelockAuthorizer were re-scanned in Sprint 21, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Across Protocol (HubPool) and Beefy Finance (Base) were re-scanned in Sprint 22, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Uniswap V3 & Governance Timelock and Reserve Protocol (eUSD RToken) were re-scanned in Sprint 23, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Synthetix V3 Core and Centrifuge V3 Root (Base) were re-scanned in Sprint 24, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Bedrock (uniETH) and Safe Smart Account (v1.4.1 Singleton) were re-scanned in Sprint 25, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Sprint 26 published 44 further protocols here (bulk harvester v1.3 promotion, documentation not compared) and moved every record to the Sprint 26 pinned heads, each stated fact re-read unchanged. Sprint 27 published 82 further protocols here (bulk harvester v1.3 promotion, documentation not compared) and moved every record to the Sprint 27 pinned heads, each stated fact re-read unchanged. Sprint 28 published 69 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 3 to Base-EAS records (strata-markets, vesper-v1, zircuit-staking) and moved every other record to the Sprint 28 pinned heads, each stated fact re-read (a controller Safe quorum changed: world-chain-bridge 3-of-8 -> 3-of-6). Sprint 29 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 1 to Base-EAS records (flaunch) and moved every other record to the Sprint 29 pinned heads, each stated fact re-read. Sprint 30 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 15 to Base-EAS records (abracadabra-spell, arrakis-modular, exactly, flying-tulip-lend, goldfinch, iaero-protocol, jpy-defi, kpk, makina, meta-pool-eth, nuva, panoptic-v2, shift-defi, spectra-metavaults, vetro) and moved every other record to the Sprint 30 pinned heads, each stated fact re-read. Sprint 31 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 10 to Base-EAS records (alchemix-v3, bancor-v3, cian-yield-layer, decentralized-euro, dolomite, idle, noon, origin-superoeth-base, sonic-gateway, trueo) and moved every other record to the Sprint 31 pinned heads, each stated fact re-read. Sprint 32 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 12 to Base-EAS records (benddao-ape-staking, bio-protocol, dydx-v3, ekubo, hashport, inceptionlrt-isolated-restaking, lista-lending, metric-v1, morpheusai, pickle, superform-v2-base, tori-finance) and moved every other record to the Sprint 32 pinned heads, each stated fact re-read. Sprint 33 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 13 to Base-EAS records (cbridge, cvault-finance, debridge, index-coop, orderly-bridge, parallel-protocol-v3, peapods-finance, pooltogether-v3, sosovalue-basis, synfutures-v3, the-idols, yield-basis, zama) and moved every other record to the Sprint 33 pinned heads, each stated fact re-read. Sprint 34 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 12 to Base-EAS records (aegis-yusd, angstrom, gamma, hakka-finance, hop-protocol, lusd-chickenbonds, piku-finance, sofa-org, stakestone-stone, taiko-bridge, tangent-finance, xdai-stake-bridge) and moved every other record to the Sprint 34 pinned heads, each stated fact re-read. Sprint 35 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (seamless-protocol-base, sushiswap-v3) and moved every other record to the Sprint 35 pinned heads, each stated fact re-read. Sprint 36 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (aura, sommelier) and moved every other record to the Sprint 36 pinned heads, each stated fact re-read. Sprint 37 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (anvil, bitfi-basis) and moved every other record to the Sprint 37 pinned heads, each stated fact re-read. On 25 November 2026, 8 further protocols were published here (WETH9 on Ethereum and Base, four canonical bridges, two Base MetaMorpho vaults; documentation not compared), each read on two independent RPC providers at the re-read heads Ethereum #26,466,974 and Base #60,576,992 and re-read unchanged at a later finalized block. Entries that compare the documentation with the chain (documentation_comparison: compared): 35 records of 34 protocols, 6 parameter_delta (3F, Concentrator, K3 Capital, NFTX, SMARDEX USDN, Linea Rollup) and 29 aligned_baseline, each listed in its protocol row's record_ids; like every record here they are not EAS-attested. Every other record in entries records the control plane only (documentation_comparison: not_assessed, classification rpc_observed). Further RPC-pinned records of EAS-attested protocols: 23 (Chainlink CCIP, Compound V3 (Base), Compound V3 (Comet), Ethena (USDe / sUSDe), Euler V2 (EVK), Hakka Finance, IPOR Fusion, Kelp DAO (rsETH), LayerZero V2, Lido (stETH / Dual Governance), Lombard (LBTC), Odyssey Finance, Polygon Bridge, Taiko Bridge, Tori Finance, Umia, Whales Market, YO Protocol, Yearn V3, Zama, ether.fi Core (eETH / weETH), infiniFi), listed under records_in_attested_protocols; not EAS-attested and not counted above.",
+  "description": "Read-only control-plane observations of 135 protocols (122 Ethereum, 13 Base), each pinned to a canonical block number and block hash and reproducible with cast. These records are NOT EAS-attested: they have no sprint number, no summary document and no Base EAS UID. The Base-EAS-attested Sprint records are in /api/v1/index.json. Euler V2 (EVK) and Moonwell Lending (Base) were re-scanned in Sprint 18, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Pendle Finance V2 and Rocket Pool (rETH) were re-scanned in Sprint 19, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Frax Ether (frxETH / sfrxETH) and Puffer Finance (pufETH) were re-scanned in Sprint 20, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Aerodrome Finance (Base) and Balancer V2 Vault & TimelockAuthorizer were re-scanned in Sprint 21, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Across Protocol (HubPool) and Beefy Finance (Base) were re-scanned in Sprint 22, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Uniswap V3 & Governance Timelock and Reserve Protocol (eUSD RToken) were re-scanned in Sprint 23, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Synthetix V3 Core and Centrifuge V3 Root (Base) were re-scanned in Sprint 24, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Bedrock (uniETH) and Safe Smart Account (v1.4.1 Singleton) were re-scanned in Sprint 25, compared against their documentation and moved to the Base-EAS-attested index (same /protocols/ slugs); they are no longer RPC-pinned records here. Sprint 26 published 44 further protocols here (bulk harvester v1.3 promotion, documentation not compared) and moved every record to the Sprint 26 pinned heads, each stated fact re-read unchanged. Sprint 27 published 82 further protocols here (bulk harvester v1.3 promotion, documentation not compared) and moved every record to the Sprint 27 pinned heads, each stated fact re-read unchanged. Sprint 28 published 69 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 3 to Base-EAS records (strata-markets, vesper-v1, zircuit-staking) and moved every other record to the Sprint 28 pinned heads, each stated fact re-read (a controller Safe quorum changed: world-chain-bridge 3-of-8 -> 3-of-6). Sprint 29 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 1 to Base-EAS records (flaunch) and moved every other record to the Sprint 29 pinned heads, each stated fact re-read. Sprint 30 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 15 to Base-EAS records (abracadabra-spell, arrakis-modular, exactly, flying-tulip-lend, goldfinch, iaero-protocol, jpy-defi, kpk, makina, meta-pool-eth, nuva, panoptic-v2, shift-defi, spectra-metavaults, vetro) and moved every other record to the Sprint 30 pinned heads, each stated fact re-read. Sprint 31 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 10 to Base-EAS records (alchemix-v3, bancor-v3, cian-yield-layer, decentralized-euro, dolomite, idle, noon, origin-superoeth-base, sonic-gateway, trueo) and moved every other record to the Sprint 31 pinned heads, each stated fact re-read. Sprint 32 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 12 to Base-EAS records (benddao-ape-staking, bio-protocol, dydx-v3, ekubo, hashport, inceptionlrt-isolated-restaking, lista-lending, metric-v1, morpheusai, pickle, superform-v2-base, tori-finance) and moved every other record to the Sprint 32 pinned heads, each stated fact re-read. Sprint 33 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 13 to Base-EAS records (cbridge, cvault-finance, debridge, index-coop, orderly-bridge, parallel-protocol-v3, peapods-finance, pooltogether-v3, sosovalue-basis, synfutures-v3, the-idols, yield-basis, zama) and moved every other record to the Sprint 33 pinned heads, each stated fact re-read. Sprint 34 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 12 to Base-EAS records (aegis-yusd, angstrom, gamma, hakka-finance, hop-protocol, lusd-chickenbonds, piku-finance, sofa-org, stakestone-stone, taiko-bridge, tangent-finance, xdai-stake-bridge) and moved every other record to the Sprint 34 pinned heads, each stated fact re-read. Sprint 35 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (seamless-protocol-base, sushiswap-v3) and moved every other record to the Sprint 35 pinned heads, each stated fact re-read. Sprint 36 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (aura, sommelier) and moved every other record to the Sprint 36 pinned heads, each stated fact re-read. Sprint 37 published 0 further protocols here (bulk harvester v2.0 promotion, documentation not compared), converted 2 to Base-EAS records (anvil, bitfi-basis) and moved every other record to the Sprint 37 pinned heads, each stated fact re-read. On 25 November 2026, 8 further protocols were published here (WETH9 on Ethereum and Base, four canonical bridges, two Base MetaMorpho vaults; documentation not compared), each read on two independent RPC providers at the re-read heads Ethereum #26,466,974 and Base #60,576,992 and re-read unchanged at a later finalized block. Entries that compare the documentation with the chain (documentation_comparison: compared): 36 records of 34 protocols, 7 parameter_delta (3F, Concentrator, K3 Capital, NFTX, SMARDEX USDN, Linea Rollup) and 29 aligned_baseline, each listed in its protocol row's record_ids; like every record here they are not EAS-attested. Every other record in entries records the control plane only (documentation_comparison: not_assessed, classification rpc_observed). Further RPC-pinned records of EAS-attested protocols: 24 (Chainlink CCIP, Compound V3 (Base), Compound V3 (Comet), Ethena (USDe / sUSDe), Euler V2 (EVK), Hakka Finance, IPOR Fusion, Kelp DAO (rsETH), Lagoon, LayerZero V2, Lido (stETH / Dual Governance), Lombard (LBTC), Odyssey Finance, Polygon Bridge, Taiko Bridge, Tori Finance, Umia, Whales Market, YO Protocol, Yearn V3, Zama, ether.fi Core (eETH / weETH), infiniFi), listed under records_in_attested_protocols; not EAS-attested and not counted above.",
   "attestation": {
     "eas_attested": false,
     "base_eas_uid": null,
@@ -25,10 +25,10 @@
   "verification": "Captured by one Pacta seat over public JSON-RPC and independently re-read at the same pinned blocks by a second seat (block hash, runtime bytecode size and keccak256, EIP-1967 implementation / admin slots, controller getter, Safe getThreshold / getOwners, timelock delay). Two records were corrected by the re-read (Moonwell admin contract, Uniswap V3 factory owner contract). The 8 records published on 25 November 2026 were read on two independent providers per chain; their second-seat re-read at the same pinned blocks is pending.",
   "summary": {
     "protocols": 135,
-    "records": 170,
+    "records": 171,
     "ethereum": 122,
     "base": 13,
-    "records_in_attested_protocols": 23
+    "records_in_attested_protocols": 24
   },
   "source_pack_sha256": "857179d8c3024fae3b2204fcae4b542f96cba9b03777cfb6f56095a607f00950",
   "protocols": [
@@ -42,7 +42,8 @@
       "record_ids": [
         "3f-control-plane",
         "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
-        "3f-upgrade-timelock-delay-council-rpc-20261202"
+        "3f-upgrade-timelock-delay-council-rpc-20261202",
+        "3f-repayer-safe-owner-set-rpc-20261204"
       ]
     },
     {
@@ -1767,6 +1768,72 @@
       "upstream_controller": null,
       "upstream_kind": null,
       "verification": "Read once on 3 December 2026 on two independent public RPC providers at the same finalized block 26,545,835 (0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2; https://ethereum-rpc.publicnode.com and https://eth.blockrazor.xyz) and on two independent archive RPC providers at block 26,545,384 (https://eth.drpc.org and https://rpc.mevblocker.io), with identical answers on every provider; not re-read by a second seat. Input SHA-256 ce76d414605d17698e94168f06ec8bd7d9cf974a46c441cf2ef146258490bf4b."
+    },
+    {
+      "base_eas_uid": null,
+      "block_hash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+      "block_number": 26558245,
+      "block_time_utc": "2026-12-04T17:20:23Z",
+      "bytecode_bytes": 171,
+      "bytecode_keccak256": "0xd7d408ebcd99b2b70be43e20253d6d92a8ea8fab29bd3be7f55b10032331fb4c",
+      "caip2": "eip155:1",
+      "call_args": [],
+      "call_signature": "getOwners()",
+      "category": "Leveraged exposure vaults over tokenized real-world assets, built on Morpho (Ethereum)",
+      "chain": "ethereum",
+      "chain_id": 1,
+      "chain_label": "Ethereum",
+      "check_type": "eth_call",
+      "classification": "parameter_delta",
+      "controller_address": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+      "controller_kind": "Safe 2-of-3 (v1.4.1)",
+      "docs_url": "https://docs.3f.xyz/llms-full.txt",
+      "documentation_comparison": "compared",
+      "documented_delay_seconds": null,
+      "documented_reference": "'| `REPAYER` | [`0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5`](https://etherscan.io/address/0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5) | 2 of 3 | `3F_LABS`, `3F_FOUNDATION`, `ARAGON_REPAYER` |' (docs.3f.xyz/llms-full.txt, read on 4 December 2026); 'The Repayer Safe is a 2 of 3 between 3F, the 3F Foundation and Aragon, with a different signer set from the other three Safes.' (docs.3f.xyz/protocol/verification-council.md, read on 4 December 2026); named signers listed on docs.3f.xyz/llms-full.txt: 3F_LABS=0x9e2f211E5e8cAaD07F2E2210928Aa274b458042D, 3F_FOUNDATION=0xdb15A55bCBb05d2bF64bB5F8D8fD79FBb850b982, ARAGON_REPAYER=0x6FfF2908C25030Bf21112EC8E545c650A5792996, FAC_FUND=0xf1C632965888ABA4612EbcD00AB6d2898Cae147b.",
+      "eip1967_admin": null,
+      "eip1967_implementation": null,
+      "extra_calls": [
+        {
+          "to": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+          "signature": "getThreshold()(uint256)"
+        },
+        {
+          "to": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+          "signature": "VERSION()(string)"
+        },
+        {
+          "to": "0xf1C632965888ABA4612EbcD00AB6d2898Cae147b",
+          "signature": "getThreshold()(uint256)"
+        },
+        {
+          "to": "0xf1C632965888ABA4612EbcD00AB6d2898Cae147b",
+          "signature": "getOwners()(address[])"
+        }
+      ],
+      "family": "3f",
+      "governance_url": "https://docs.3f.xyz/protocol/verification-council.md",
+      "id": "3f-repayer-safe-owner-set-rpc-20261204",
+      "is_eip1967_proxy": false,
+      "observed_delay_seconds": null,
+      "onchain_observed": "Read on 4 December 2026 at finalized Ethereum block 26,558,245 (two RPC providers, identical responses): REPAYER Safe 0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5 (171-byte Safe v1.4.1, empty guard slot, no modules) returns getThreshold() = 2 and getOwners() = 3 owners: FAC_FUND (0xf1C632965888ABA4612EbcD00AB6d2898Cae147b, 2-of-3 Safe signed by CHAINSECURITY 0xe9DB188CdeE033a2837b1964B00082695fB7eCe2, ARAGON 0xe8B545678da773d2E865dc28e40566b07445C14e, and 3F_OWNER 0xC82003FC812F8eFE93cdA63d9f8Ee8c0A3EF5d60), ARAGON_REPAYER (0x6FfF2908C25030Bf21112EC8E545c650A5792996, 833-byte smart account), and 3F_LABS (0x9e2f211E5e8cAaD07F2E2210928Aa274b458042D, 171-byte Safe). Documented signer 3F_FOUNDATION (0xdb15A55bCBb05d2bF64bB5F8D8fD79FBb850b982, 171-byte Safe) is not in getOwners(); FAC_FUND holds that third seat instead.",
+      "paired_contract": "0xf1C632965888ABA4612EbcD00AB6d2898Cae147b",
+      "paired_label": "FAC_FUND Safe (2-of-3, actual third owner of REPAYER)",
+      "protocol": "3F",
+      "provenance": "rpc_pinned",
+      "read_at_utc": "2026-12-04T17:41:37Z",
+      "repro_calldata": "0xa0e67e2b",
+      "rpc_env_var": "$ETH_RPC_URL",
+      "safe_quorum": "2 of 3",
+      "selector_or_slot": "0xa0e67e2b",
+      "slug": "3f",
+      "summary_short": "REPAYER Safe (2-of-3) lists 3F_FOUNDATION in docs, but on-chain owners include FAC_FUND instead",
+      "surface": "REPAYER Safe owner set: FAC_FUND replaces documented 3F_FOUNDATION",
+      "target_contract": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+      "target_label": "3F REPAYER Safe (Ethereum)",
+      "upstream_controller": "0xf1C632965888ABA4612EbcD00AB6d2898Cae147b",
+      "upstream_kind": "Safe 2-of-3",
+      "verification": "the two-provider Ethereum capture, sha256:b1992f362a9f"
     },
     {
       "base_eas_uid": null,
@@ -10388,6 +10455,88 @@
         "upstream_controller": "0xb3696a817D01C8623E66D156B6798291fa10a46d",
         "upstream_kind": "safe",
         "verification": "Read at finalized Ethereum block #26,544,112 across two independent archive RPC providers with byte-identical responses (the two-provider Ethereum capture, sha256:0b68cf636378bda7d914e77718c32d81493abe16d0dd81f8ed0237fb20671136); zero result disagreements."
+      },
+      {
+        "base_eas_uid": null,
+        "block_hash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+        "block_number": 26558118,
+        "block_time_utc": "2026-12-04T16:54:47Z",
+        "bytecode_bytes": 283,
+        "bytecode_keccak256": "0x4c4044a8ca509f3b3e94beabb25ecd5c9903fb6f3144e3deff2a23ca8b48f88b",
+        "caip2": "eip155:1",
+        "call_args": [],
+        "call_signature": null,
+        "category": "Curated vault infrastructure: ERC-7540 vaults behind upgradeable proxies",
+        "chain": "ethereum",
+        "chain_id": 1,
+        "chain_label": "Ethereum",
+        "check_type": "eth_getStorageAt",
+        "classification": "parameter_delta",
+        "controller_address": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
+        "controller_kind": "UpgradeableBeacon",
+        "docs_url": "https://docs.lagoon.finance/vault/upgradability-and-opt-in-proxy.md",
+        "documentation_comparison": "compared",
+        "documented_delay_seconds": 86400,
+        "documented_reference": "'Every upgrade is subject to a mandatory waiting period before it takes effect. This gives investors time to evaluate the incoming change and exit the vault if needed.' and 'The delay window is **configurable by the vault admin**, within the protocol bounds of 24 hours (minimum) to 30 days (maximum).' (docs.lagoon.finance/vault/upgradability-and-opt-in-proxy.md, read on 4 December 2026); 'Vault operators opt in to new versions through the delay-based upgrade mechanism.' (docs.lagoon.finance/resources/version-history.md, read on 4 December 2026; also notes v0.3.0 introduced BeaconProxyFactory and v0.5.1 introduced OptinProxy and DelayProxyAdmin); Logic v0.6.0 listed on Ethereum at 0x6C77c47FB8168E22976C3B0338CB1769c952249f (docs.lagoon.finance/resources/networks-and-addresses.md, read on 4 December 2026).",
+        "eip1967_admin": null,
+        "eip1967_implementation": null,
+        "extra_calls": [
+          {
+            "to": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+            "signature": "name()(string)"
+          },
+          {
+            "to": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+            "signature": "symbol()(string)"
+          },
+          {
+            "to": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+            "signature": "version()(string)"
+          },
+          {
+            "to": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
+            "signature": "implementation()(address)"
+          },
+          {
+            "to": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
+            "signature": "owner()(address)"
+          },
+          {
+            "to": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+            "signature": "getThreshold()(uint256)"
+          },
+          {
+            "to": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+            "signature": "getOwners()(address[])"
+          },
+          {
+            "to": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+            "signature": "VERSION()(string)"
+          }
+        ],
+        "family": "lagoon",
+        "governance_url": "https://docs.lagoon.finance/resources/networks-and-addresses.md",
+        "id": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+        "is_eip1967_proxy": true,
+        "observed_delay_seconds": 0,
+        "onchain_observed": "Read on 4 December 2026 at finalized Ethereum block 26,558,118 (two RPC providers, identical responses): Flagship cbBTC vault 0xB09F761Cb13baCa8eC087Ac476647361b6314F98 (name()='Flagship cbBTC', symbol()='T9cbBTC', version()='v0.6.0', 283-byte EIP-1967 BeaconProxy) has empty EIP-1967 implementation and admin slots and EIP-1967 beacon slot = UpgradeableBeacon 0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27 (644 bytes; runtime selectors strictly upgradeTo(address), implementation(), owner(), transferOwnership(address), renounceOwnership() with zero delay logic). The beacon's implementation() = 0x6C77c47FB8168E22976C3B0338CB1769c952249f (the Ethereum Logic v0.6.0 contract listed on docs.lagoon.finance/resources/networks-and-addresses.md) and owner() = 0x6D46e28aB34622d9A39d0F306a37a8dC270951aF (Safe v1.3.0, getThreshold() = 3 of 6 owners, empty guard slot, 1 enabled module 0x7a97544aab9a7a6aE6ad8023269a25a9250785A8). Because the live v0.6.0 vault uses BeaconProxy -> UpgradeableBeacon rather than OptinProxy -> DelayProxyAdmin, beacon upgrades carry 0 seconds of on-chain delay versus the 24-hour (86,400s) minimum stated on upgradability-and-opt-in-proxy.md.",
+        "paired_contract": "0x6C77c47FB8168E22976C3B0338CB1769c952249f",
+        "paired_label": "Lagoon Ethereum Logic v0.6.0 (docs.lagoon.finance/resources/networks-and-addresses.md)",
+        "protocol": "Lagoon",
+        "provenance": "rpc_pinned",
+        "read_at_utc": "2026-12-04T17:10:35.086075Z",
+        "repro_calldata": null,
+        "rpc_env_var": "$ETH_RPC_URL",
+        "safe_quorum": "3 of 6",
+        "selector_or_slot": "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50",
+        "slug": "lagoon",
+        "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
+        "surface": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+        "target_contract": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+        "target_label": "T9cbBTC Flagship v0.6.0 BeaconProxy",
+        "upstream_controller": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF",
+        "upstream_kind": "Safe 3-of-6 (v1.3.0)",
+        "verification": "the two-provider Ethereum capture, sha256:702f5053bbc8"
       },
       {
         "base_eas_uid": null,

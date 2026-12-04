@@ -1,0 +1,47 @@
+{
+ "schema": "pacta.staged.block_reads.v1",
+ "description": "eth_getBlockByNumber(<block>, false) as two independent RPC providers answered it, for every block a record of tools/staged/rpc-records-lagoon-3f-20261204.json pins: cut from two two-provider Ethereum RPC captures of 4 December 2026; each block's hash and timestamp are identical on both providers.",
+ "inputs_sha256": {
+  "rpc_captures_ethereum": "702f5053bbc8763e15b62022b0761c1481facf9281c5fb7d1c3f8d479c3d03a1",
+  "rpc_captures_ethereum_repayer": "b1992f362a9f1817c7c726ed57600abd62a7b84972abc65a2384557203b20fb9",
+  "reviewed_source": "209da64bc3cd6a103045be51cf7d167a84e1e8df9417300b57ec7fa7732cab7a"
+ },
+ "blocks": [
+  {
+   "chain": "ethereum",
+   "block_number": 26558118,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "number": "0x1953ea6",
+     "hash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+     "timestamp": "0x6b12f057"
+    },
+    {
+     "url": "https://eth-pokt.nodies.app",
+     "number": "0x1953ea6",
+     "hash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+     "timestamp": "0x6b12f057"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "block_number": 26558245,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "number": "0x1953f25",
+     "hash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+     "timestamp": "0x6b12f657"
+    },
+    {
+     "url": "https://1rpc.io/eth",
+     "number": "0x1953f25",
+     "hash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+     "timestamp": "0x6b12f657"
+    }
+   ]
+  }
+ ]
+}

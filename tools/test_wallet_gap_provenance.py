@@ -120,8 +120,9 @@ class BuiltCatalog(unittest.TestCase):
         rpc_lead = sorted(s for s, p in self.wt["protocols"].items()
                           if (((p.get("whatDiffers") or {}).get("changed") or [{}])[0].get("recordId")) in self.rec)
         # 4 Dec 2026 (DEC04A): the nine Deltas and ether.fi's Protective whose card leads with an RPC-pinned record of 4 December 2026
-        lead = ["ether-fi-core-eeth-weeth", "euler-v2-evk", "hakka-finance", "infinifi", "ipor-fusion", "polygon-bridge", "taiko-bridge",
-                "whales-market", "yearn-v3", "yo-protocol", "zama"]
+        # DEC04B: and lagoon, whose card leads with its RPC-pinned record of 4 December 2026 (Delta)
+        lead = ["ether-fi-core-eeth-weeth", "euler-v2-evk", "hakka-finance", "infinifi", "ipor-fusion", "lagoon", "polygon-bridge",
+                "taiko-bridge", "whales-market", "yearn-v3", "yo-protocol", "zama"]
         self.assertEqual(with_ev, lead)
         self.assertEqual(rpc_lead, lead)
         flagged = sorted(c["recordId"] for p in self.wt["protocols"].values() for k in ("changed", "matched", "uncompared")
@@ -160,7 +161,7 @@ class BuiltCatalog(unittest.TestCase):
         # 4 Dec 2026 (DEC04A): + the rows of the ten protocols whose wallet gap now leads with a record of 4 December 2026 (46 rows)
         ev_slugs = sorted(s for s, p in self.wt["protocols"].items() if "gapEvidence" in p)
         self.assertEqual(sorted({x["slug"] for ch in ("ethereum", "base") for x in self.cat[ch] if "gapEvidence" in x}), ev_slugs)
-        self.assertEqual(sum("gapEvidence" in x for ch in ("ethereum", "base") for x in self.cat[ch]), 51)
+        self.assertEqual(sum("gapEvidence" in x for ch in ("ethereum", "base") for x in self.cat[ch]), 55)   # DEC04B: + Lagoon's 4 rows
         for ch in ("ethereum", "base"):
             for x in self.cat[ch]:
                 if x["slug"] in ev_slugs:
@@ -190,7 +191,8 @@ class RequestEvidenceWrap(unittest.TestCase):
         with open(os.path.join(DOCS, "api", "v1", "request-resolutions.json"), encoding="utf-8") as fh:
             items = json.load(fh)["items"]
         want = [a for it in items for k in ("action_taken", "finding") for a in addr.findall(it[k])]
-        self.assertEqual(len(want), 10)                         # 3 Dec 2026: + the two Safes of REQ-2026-600f33ba's finding (3F)
+        # 3 Dec 2026: + the two Safes of REQ-2026-600f33ba's finding (3F); 4 Dec 2026: + the 12 addresses of each REPAYER Safe finding
+        self.assertEqual(len(want), 34)
         sec = page[page.index('id="resolutions"'):page.index("</section>", page.index('id="resolutions"'))]
         # every address of the resolutions is printed once, inside its own span, in data order
         self.assertEqual(re.findall(r'<span class="rr-addr">(0x[0-9a-fA-F]{40})</span>', sec), want)

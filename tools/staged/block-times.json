@@ -1,6 +1,6 @@
 {
  "schema": "pacta.staged_block_times.v1",
- "description": "The UTC timestamp of the pinned block of every published record (Base-EAS-attested Sprint records in docs/api/v1/index.json, RPC-pinned records in docs/api/v1/rpc-pinned.json), read on 2 December 2026 with eth_getBlockByNumber on two public RPC providers per chain: both answers carry the record's block hash and the same timestamp. Where a Sprint summary document states the pin's timestamp, it equals the chain's (summary_states_time true). A block header is immutable; no state is read. The pin of Ethereum #26,545,835 (3F's second RPC-pinned record) was read on 3 December 2026 the same way. The pins of Ethereum #26,545,229, #26,545,612 and #26,547,942 and Base #65,283,074, #65,327,002 and #65,450,093 (34 RPC-pinned records that compare the documentation) were read on 3 December 2026 the same way. The pins of Ethereum #26,544,112, #26,544,176 and #26,544,208 and Base #65,219,528, #65,225,321 and #65,227,349 (19 RPC-pinned records of EAS-attested protocols that compare the documentation) were read on 2 December 2026 the same way.",
+ "description": "The UTC timestamp of the pinned block of every published record (Base-EAS-attested Sprint records in docs/api/v1/index.json, RPC-pinned records in docs/api/v1/rpc-pinned.json), read on 2 December 2026 with eth_getBlockByNumber on two public RPC providers per chain: both answers carry the record's block hash and the same timestamp. Where a Sprint summary document states the pin's timestamp, it equals the chain's (summary_states_time true). A block header is immutable; no state is read. The pin of Ethereum #26,545,835 (3F's second RPC-pinned record) was read on 3 December 2026 the same way. The pins of Ethereum #26,545,229, #26,545,612 and #26,547,942 and Base #65,283,074, #65,327,002 and #65,450,093 (34 RPC-pinned records that compare the documentation) were read on 3 December 2026 the same way. The pins of Ethereum #26,544,112, #26,544,176 and #26,544,208 and Base #65,219,528, #65,225,321 and #65,227,349 (19 RPC-pinned records of EAS-attested protocols that compare the documentation) were read on 2 December 2026 the same way. The pins of Ethereum #26,558,118 and #26,558,245 (the RPC-pinned records of Lagoon and 3F that compare the documentation) were read on 4 December 2026 the same way.",
  "read_at_utc": "2026-12-02T16:09:01Z",
  "pins": [
   {
@@ -1226,6 +1226,54 @@
      "url": "https://eth-pokt.nodies.app",
      "hash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
      "timestamp": "0x6b1111d7"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "block_number": 26558118,
+   "block_hash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+   "timestamp": 1796403287,
+   "block_time_utc": "2026-12-04T16:54:47Z",
+   "records": [
+    "rpc_pinned"
+   ],
+   "sprints": [],
+   "summary_states_time": false,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "hash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+     "timestamp": "0x6b12f057"
+    },
+    {
+     "url": "https://eth-pokt.nodies.app",
+     "hash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+     "timestamp": "0x6b12f057"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "block_number": 26558245,
+   "block_hash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+   "timestamp": 1796404823,
+   "block_time_utc": "2026-12-04T17:20:23Z",
+   "records": [
+    "rpc_pinned"
+   ],
+   "sprints": [],
+   "summary_states_time": false,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "hash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+     "timestamp": "0x6b12f657"
+    },
+    {
+     "url": "https://1rpc.io/eth",
+     "hash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+     "timestamp": "0x6b12f657"
     }
    ]
   },

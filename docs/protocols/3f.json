@@ -10,13 +10,13 @@
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26545835,
- "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+ "pinnedBlock": 26558245,
+ "blockHash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
  "readMethod": "RPC-pinned",
- "readDate": "2026-12-03",
- "readTimeUtc": "2026-12-03T00:06:17Z",
+ "readDate": "2026-12-04",
+ "readTimeUtc": "2026-12-04T17:41:37Z",
  "readTimeBasis": "read_at_utc",
- "statusRecordId": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
+ "statusRecordId": "3f-repayer-safe-owner-set-rpc-20261204",
  "finding": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table: 3-of-9 on chain vs 2-of-7 in the documentation",
  "differences": [
   {
@@ -26,6 +26,14 @@
    "recordId": "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202",
    "classification": "parameter_delta",
    "structured": true
+  },
+  {
+   "parameter": "REPAYER Safe owner set: FAC_FUND replaces documented 3F_FOUNDATION",
+   "onChain": "Read on 4 December 2026 at finalized Ethereum block 26,558,245 (two RPC providers, identical responses): REPAYER Safe 0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5 (171-byte Safe v1.4.1, empty guard slot, no modules) retur…",
+   "documented": "'| `REPAYER` | [`0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5`](https://etherscan.io/address/0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5) | 2 of 3 | `3F_LABS`, `3F_FOUNDATION`, `ARAGON_REPAYER` |' (docs.3f.xyz/llms-full.tx…",
+   "recordId": "3f-repayer-safe-owner-set-rpc-20261204",
+   "classification": "parameter_delta",
+   "structured": false
   }
  ],
  "contracts": [
@@ -43,15 +51,20 @@
    "chain": "ethereum",
    "address": "0xC1abf27242829D4c8a4dE2704Fa1bC3D29836fA5",
    "label": "Upgrade Timelock (Solady Timelock)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+   "label": "3F REPAYER Safe (Ethereum)"
   }
  ],
  "counts": {
-  "records": 3,
-  "currentRecords": 3,
+  "records": 4,
+  "currentRecords": 4,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 3,
-  "openDeltaRecords": 1
+  "rpcPinnedRecords": 4,
+  "openDeltaRecords": 2
  },
  "findings": [
   {
@@ -104,6 +117,23 @@
    "targetContract": "0xC1abf27242829D4c8a4dE2704Fa1bC3D29836fA5",
    "targetLabel": "Upgrade Timelock (Solady Timelock)",
    "page": "https://pacta.wtf/protocols/3f/#3f-upgrade-timelock-delay-council-rpc-20261202"
+  },
+  {
+   "recordId": "3f-repayer-safe-owner-set-rpc-20261204",
+   "surface": "REPAYER Safe owner set: FAC_FUND replaces documented 3F_FOUNDATION",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26558245,
+   "blockHash": "0xd476e790e9d5a5d71de3daf105ed4dbf3d42667aea5acd5b5e36fbf9ac6698a7",
+   "readDate": "2026-12-04",
+   "readTimeUtc": "2026-12-04T17:41:37Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xe1dD48D8797D83bB98AdA9b4cf8A1c39554d0cb5",
+   "targetLabel": "3F REPAYER Safe (Ethereum)",
+   "page": "https://pacta.wtf/protocols/3f/#3f-repayer-safe-owner-set-rpc-20261204"
   }
  ],
  "sources": {

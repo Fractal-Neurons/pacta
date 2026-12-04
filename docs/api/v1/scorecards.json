@@ -7,7 +7,7 @@
  "description": "One canonical grade per published protocol (DELTA / CHANGED RECENTLY / UNRESOLVED / PROTECTIVE / ALIGNED / OBSERVED) and a 5-factor control-plane rosette derived deterministically from Pacta's published records (index.json, rpc-pinned.json) and controller facts. A factor the published evidence does not decide is 'n' (not determined); docs-vs-chain parity is 'u' (uncompared) for every RPC-observed protocol. States: g strong, b moderate, a weak, n not determined, u uncompared.",
  "factorCoverage": {
   "emergency": 23,
-  "parity": 217,
+  "parity": 218,
   "quorum": 198,
   "timelock": 150,
   "upgrade": 99
@@ -36,13 +36,13 @@
  ],
  "findingBreakdown": {
   "bookkeeping": 14,
-  "clearWeaker": 22,
-  "delta": 57,
+  "clearWeaker": 23,
+  "delta": 58,
   "docsUpdated": 0,
   "realDifference": 21,
   "recentChange": 0,
   "reviewed": 63,
-  "unresolved": 6
+  "unresolved": 5
  },
  "grades": {
   "aligned": {
@@ -53,7 +53,7 @@
   "delta": {
    "label": "DELTA",
    "meaning": "Docs and chain differ",
-   "protocols": 57
+   "protocols": 58
   },
   "docs_updated": {
    "label": "DOCS UPDATED",
@@ -78,7 +78,7 @@
   "unresolved": {
    "label": "UNRESOLVED",
    "meaning": "Observed on chain; document breach not established",
-   "protocols": 6
+   "protocols": 5
   }
  },
  "protocols": [
@@ -91,7 +91,7 @@
     "ethereum"
    ],
    "deltaSubcategory": "real_difference",
-   "deltas": 1,
+   "deltas": 2,
    "easAttested": false,
    "evidence": {
     "baseEasUid": null,
@@ -151,7 +151,7 @@
    "grade": "delta",
    "gradeLabel": "DELTA",
    "name": "3F",
-   "pinnedBlock": 26545835,
+   "pinnedBlock": 26558245,
    "probe": {
     "block_hash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
     "block_number": 26545835,
@@ -183,9 +183,9 @@
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 3,
+   "records": 4,
    "rosetteAria": "3F control-strength graphic: Upgradeability not determined; Timelock floor weak; Signer quorum moderate; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
-   "search": "3f 3f leveraged exposure vaults over tokenized real-world assets, built on morpho (ethereum) 3f 0x1710932cf538f38e7bcfc30aaae389b24dd004f6 0x1936552b58be97ffd9c7c1dd28e675b7b022f16d 0x1dc4354b39554251d4a2c4b571906e7ebae535a3 0x41675c099f32341bf84bfc5382af534df5c7461a 0x44e6e4152a60d594c175bfed42e68ad62ffb5871 0x4c23e86a9d8506a43046c15be1b7fa0b6f3427de 0x4e013ca8ff612a58f53c822904cdd0ec538a4a4f 0x54f862fa0612a8709f6dec4a7b39af015cd4e82e 0x5868aaa8d66023137365adae9634a9d8834d488d 0x7307bf07641a794fdbc2391d0983a7f1cfa36e4b 0x827e86072b06674a077f592a531dce4590adecdb 0xa0f6cbc8dba8b106473e5f70fe04a3ea6c3bfd26 0xa9f5262c1aa97c6e519d6f8837658c8f9979ba24 0xc1abf27242829d4c8a4de2704fa1bc3d29836fa5 0xc82003fc812f8efe93cda63d9f8ee8c0a3ef5d60 0xd824031d4a115590e6ff26e4e23fc346ab4cb2db 0xe8b545678da773d2e865dc28e40566b07445c14e 0xf1c632965888aba4612ebcd00ab6d2898cae147b 0xfb3e98b5d59505ceb259e9874b4553fd27fcce3c",
+   "search": "3f 3f leveraged exposure vaults over tokenized real-world assets, built on morpho (ethereum) 3f 0x1710932cf538f38e7bcfc30aaae389b24dd004f6 0x1936552b58be97ffd9c7c1dd28e675b7b022f16d 0x1dc4354b39554251d4a2c4b571906e7ebae535a3 0x41675c099f32341bf84bfc5382af534df5c7461a 0x44e6e4152a60d594c175bfed42e68ad62ffb5871 0x4c23e86a9d8506a43046c15be1b7fa0b6f3427de 0x4e013ca8ff612a58f53c822904cdd0ec538a4a4f 0x54f862fa0612a8709f6dec4a7b39af015cd4e82e 0x5868aaa8d66023137365adae9634a9d8834d488d 0x6fff2908c25030bf21112ec8e545c650a5792996 0x7307bf07641a794fdbc2391d0983a7f1cfa36e4b 0x827e86072b06674a077f592a531dce4590adecdb 0x9e2f211e5e8caad07f2e2210928aa274b458042d 0xa0f6cbc8dba8b106473e5f70fe04a3ea6c3bfd26 0xa9f5262c1aa97c6e519d6f8837658c8f9979ba24 0xc1abf27242829d4c8a4de2704fa1bc3d29836fa5 0xc82003fc812f8efe93cda63d9f8ee8c0a3ef5d60 0xd824031d4a115590e6ff26e4e23fc346ab4cb2db 0xdb15a55bcbb05d2bf64bb5f8d8fd79fbb850b982 0xe1dd48d8797d83bb98ada9b4cf8a1c39554d0cb5 0xe8b545678da773d2e865dc28e40566b07445c14e 0xe9db188cdee033a2837b1964b00082695fb7ece2 0xf1c632965888aba4612ebcd00ab6d2898cae147b 0xfb3e98b5d59505ceb259e9874b4553fd27fcce3c",
    "slug": "3f",
    "summary_short": "Docs list STEAKHOUSE co-signer Safe as 2-of-7; Ethereum Safe is 3-of-9",
    "tvlUsd": 38370897,
@@ -14364,6 +14364,7 @@
    "url": "https://pacta.wtf/protocols/kyberswap-classic/"
   },
   {
+   "attestedPinnedBlock": 26448221,
    "baskets": [
     "lending_vaults"
    ],
@@ -14371,43 +14372,45 @@
    "chains": [
     "ethereum"
    ],
+   "deltaSubcategory": "clear_weaker",
    "deltas": 1,
    "easAttested": true,
    "evidence": {
-    "baseEasUid": "0x32400a47c56a0522d26e7e83a45b0743a5b67c1e756672f875f09db0d93dec13",
-    "block": 26448221,
-    "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
+    "baseEasUid": null,
+    "block": 26558118,
+    "blockHash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
     "chain": "ethereum",
-    "documented": "'Every upgrade is subject to a mandatory waiting period before it takes effect. This gives investors time to evaluate the incoming change and exit the vault if needed.' and 'The delay window is configurable by the vault admin , within the protocol bounds of 24 hours (minimum) to 30 days (maximum).' (docs.lagoon.finance/vault/upgradability-and-opt-in-proxy)",
-    "observed": "Lagoon cbBTC vault 0xB09F761Cb13baCa8eC087Ac476647361b6314F98 (Ethereum) is an EIP-1967 BeaconProxy: beacon slot = UpgradeableBeacon 0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27 (implementation() = 0x6C77c47FB8168E22976C3B0338CB1769c952249f), admin slot empty. The beacon's owner() = Safe 0x6D46e28aB34622d9A39d0F306a37a8dC270951aF with getThreshold() = 3 of getOwners() = 6 owners (Safe v1.3.0), no Safe guard; the beacon exposes no delay(). An upgrade of the beacon applies to the vault at once.",
-    "recordId": "lagoon-vault-beacon-upgrade-delay-s29",
-    "sprint": 29,
-    "surface": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified",
-    "target": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27"
+    "documented": "'Every upgrade is subject to a mandatory waiting period before it takes effect. This gives investors time to evaluate the incoming change and exit the vault if needed.' and 'The delay window is **configurable by the vault admin**, within the protocol bounds of 24 hours (minimum) to 30 days (maximum).' (docs.lagoon.finance/vault/upgradability-and-opt-in-proxy.md, read on 4 December 2026); 'Vault operators opt in to new versions through the delay-based upgrade mechanism.' (docs.lagoon.finance/resources/version-history.md, read on 4 December 2026; also notes v0.3.0 introduced BeaconProxyFactory and v0.5.1 introduced OptinProxy and DelayProxyAdmin); Logic v0.6.0 listed on Ethereum at 0x6C77c47FB8168E22976C3B0338CB1769c952249f (docs.lagoon.finance/resources/networks-and-addresses.md, read on 4 December 2026).",
+    "observed": "Read on 4 December 2026 at finalized Ethereum block 26,558,118 (two RPC providers, identical responses): Flagship cbBTC vault 0xB09F761Cb13baCa8eC087Ac476647361b6314F98 (name()='Flagship cbBTC', symbol()='T9cbBTC', version()='v0.6.0', 283-byte EIP-1967 BeaconProxy) has empty EIP-1967 implementation and admin slots and EIP-1967 beacon slot = UpgradeableBeacon 0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27 (644 bytes; runtime selectors strictly upgradeTo(address), implementation(), owner(), transferOwnership(address), renounceOwnership() with zero delay logic). The beacon's implementation() = 0x6C77c47FB8168E22976C3B0338CB1769c952249f (the Ethereum Logic v0.6.0 contract listed on docs.lagoon.finance/resources/networks-and-addresses.md) and owner() = 0x6D46e28aB34622d9A39d0F306a37a8dC270951aF (Safe v1.3.0, getThreshold() = 3 of 6 owners, empty guard slot, 1 enabled module 0x7a97544aab9a7a6aE6ad8023269a25a9250785A8). Because the live v0.6.0 vault uses BeaconProxy -> UpgradeableBeacon rather than OptinProxy -> DelayProxyAdmin, beacon upgrades carry 0 seconds of on-chain delay versus the 24-hour (86,400s) minimum stated on upgradability-and-opt-in-proxy.md.",
+    "provenance": "rpc_pinned",
+    "recordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+    "sprint": null,
+    "surface": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin",
+    "target": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98"
    },
    "factors": [
     {
-     "evidence": "lagoon-vault-beacon-upgrade-delay-s29: Lagoon cbBTC vault 0xB09F761Cb13baCa8eC087Ac476647361b6314F98 (Ethereum) is an EIP-1967 BeaconProxy: beacon slot = UpgradeableBeacon …",
-     "evidenceCaption": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified — Ethereum block #26,448,221",
-     "evidenceRecordId": "lagoon-vault-beacon-upgrade-delay-s29",
+     "evidence": "lagoon-vault-beacon-upgrade-delay-rpc-20261204: … EIP-1967 beacon slot = UpgradeableBeacon 0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27 (644 bytes; runtime selectors strictly upgradeTo(address), implementation(), owner(), transferOwnership(address), renounceOwnership() with zero delay logic) …",
+     "evidenceCaption": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin — Ethereum block #26,558,118",
+     "evidenceRecordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
      "key": "upgrade",
      "label": "Upgradeability",
      "state": "a",
-     "value": "Upgradeable · Immediate beacon upgrades via 3-of-6 Safe (0s delay on UpgradeableBeacon; coverage by documented 24h Opt-in ProxyDelay unverified)"
+     "value": "Upgradeable · Immediate beacon upgrades via 3-of-6 Safe (0s delay on UpgradeableBeacon; the documented 24h-30d DelayProxyAdmin wait is not on that path)"
     },
     {
-     "evidence": "lagoon-vault-beacon-upgrade-delay-s29: Lagoon cbBTC vault 0xB09F761Cb13baCa8eC087Ac476647361b6314F98 (Ethereum) is an EIP-1967 BeaconProxy: beacon slot = UpgradeableBeacon …",
-     "evidenceCaption": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified — Ethereum block #26,448,221",
-     "evidenceRecordId": "lagoon-vault-beacon-upgrade-delay-s29",
+     "evidence": "lagoon-vault-beacon-upgrade-delay-rpc-20261204: observed_delay_seconds = 0",
+     "evidenceCaption": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin — Ethereum block #26,558,118",
+     "evidenceRecordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
      "key": "timelock",
      "label": "Timelock floor",
      "state": "a",
-     "value": "0s on the legacy cbBTC vault beacon upgrade path (3-of-6 Safe); whether the documented 24h Opt-in delay covers this vault is unverified"
+     "value": "0s on the Flagship cbBTC vault beacon upgrade path (UpgradeableBeacon owned by a 3-of-6 Safe); the documented 24h-30d DelayProxyAdmin wait is not on that path"
     },
     {
-     "evidence": "lagoon-vault-beacon-upgrade-delay-s29: … 0x6D46e28aB34622d9A39d0F306a37a8dC270951aF with getThreshold() = 3 of getOwners() = 6 owners (Safe v1.3.0), no Safe guard; …",
-     "evidenceCaption": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified — Ethereum block #26,448,221",
-     "evidenceRecordId": "lagoon-vault-beacon-upgrade-delay-s29",
+     "evidence": "lagoon-vault-beacon-upgrade-delay-rpc-20261204: … owner() = 0x6D46e28aB34622d9A39d0F306a37a8dC270951aF (Safe v1.3.0, getThreshold() = 3 of 6 owners, empty guard slot, 1 enabled module 0x7a97544aab9a7a6aE6ad8023269a25a9250785A8) …",
+     "evidenceCaption": "T9cbBTC v0.6.0 live Logic binding: 0s UpgradeableBeacon vs 24h-30d DelayProxyAdmin — Ethereum block #26,558,118",
+     "evidenceRecordId": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
@@ -14424,39 +14427,73 @@
      "evidence": null,
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "n",
-     "value": "Observed onchain state pinned; a breach of a documented commitment is not established"
+     "state": "a",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "finding": "Legacy cbBTC vault: immediate beacon upgrades; coverage by the documented 24-hour Opt-in delay is unverified (#26,448,221)",
-   "grade": "unresolved",
-   "gradeLabel": "UNRESOLVED",
+   "finding": "Flagship cbBTC vault (v0.6.0) takes its logic from a 0s UpgradeableBeacon owned by a 3-of-6 Safe versus the documented 24-hour to 30-day upgrade wait (#26,558,118)",
+   "grade": "delta",
+   "gradeLabel": "DELTA",
    "name": "Lagoon",
-   "pinnedBlock": 26448221,
+   "pinnedBlock": 26558118,
    "probe": {
-    "block_hash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
-    "block_number": 26448221,
+    "block_hash": "0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3",
+    "block_number": 26558118,
     "call_args": [],
-    "call_signature": "owner()",
+    "call_signature": null,
     "chain": "ethereum",
-    "check_type": "eth_call",
-    "extra_calls": [],
-    "id": "lagoon-vault-beacon-upgrade-delay-s29",
-    "repro_calldata": "0x8da5cb5b",
+    "check_type": "eth_getStorageAt",
+    "extra_calls": [
+     {
+      "signature": "name()(string)",
+      "to": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98"
+     },
+     {
+      "signature": "symbol()(string)",
+      "to": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98"
+     },
+     {
+      "signature": "version()(string)",
+      "to": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98"
+     },
+     {
+      "signature": "implementation()(address)",
+      "to": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27"
+     },
+     {
+      "signature": "owner()(address)",
+      "to": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27"
+     },
+     {
+      "signature": "getThreshold()(uint256)",
+      "to": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF"
+     },
+     {
+      "signature": "getOwners()(address[])",
+      "to": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF"
+     },
+     {
+      "signature": "VERSION()(string)",
+      "to": "0x6D46e28aB34622d9A39d0F306a37a8dC270951aF"
+     }
+    ],
+    "id": "lagoon-vault-beacon-upgrade-delay-rpc-20261204",
+    "repro_calldata": null,
     "rpc_env_var": "$ETH_RPC_URL",
-    "selector_or_slot": "0x8da5cb5b",
-    "target_contract": "0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27",
-    "target_label": "Lagoon cbBTC vault UpgradeableBeacon"
+    "selector_or_slot": "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50",
+    "target_contract": "0xB09F761Cb13baCa8eC087Ac476647361b6314F98",
+    "target_label": "T9cbBTC Flagship v0.6.0 BeaconProxy"
    },
    "reconciled": false,
    "reconciledFrom": [],
    "reconciledTo": [],
-   "records": 1,
-   "rosetteAria": "Lagoon control-strength graphic: Upgradeability weak; Timelock floor weak; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity not determined",
-   "scopeNote": "Lagoon's Opt-in/DelayProxyAdmin documentation describes a 24-hour minimum upgrade wait (24 hours to 30 days), while Pacta's snapshot at Ethereum block 26,448,221 records a different, legacy cbBTC beacon-vault design controlled by a 3-of-6 Safe with no enforced wait on the recorded beacon upgrade path; whether that deployment is covered by the documented promise remains unverified.",
-   "search": "lagoon lagoon curated vault infrastructure: erc-7540 vaults behind upgradeable proxies lagoon 0x6c77c47fb8168e22976c3b0338cb1769c952249f 0x6d46e28ab34622d9a39d0f306a37a8dc270951af 0x707d622cda4b5459e7dcee8ba8e429f154f96a27 0xb09f761cb13baca8ec087ac476647361b6314f98",
+   "records": 2,
+   "rosetteAria": "Lagoon control-strength graphic: Upgradeability weak; Timelock floor weak; Signer quorum strong; Emergency / freeze scope not determined; Docs-vs-chain parity weak",
+   "rpcPinnedBlock": 26558118,
+   "rpcPinnedRecords": 1,
+   "search": "lagoon lagoon curated vault infrastructure: erc-7540 vaults behind upgradeable proxies lagoon 0x6c77c47fb8168e22976c3b0338cb1769c952249f 0x6d46e28ab34622d9a39d0f306a37a8dc270951af 0x707d622cda4b5459e7dcee8ba8e429f154f96a27 0x7a97544aab9a7a6ae6ad8023269a25a9250785a8 0xb09f761cb13baca8ec087ac476647361b6314f98",
    "slug": "lagoon",
-   "summary_short": "Legacy cbBTC beacon upgrades have no delay; 24h Opt-in doc coverage unverified",
+   "summary_short": "T9cbBTC v0.6.0 runs Logic 0x6C77..249f via 0s beacon instead of 24h-30d DelayProxyAdmin",
    "tvlUsd": 143965972,
    "url": "https://pacta.wtf/protocols/lagoon/"
   },
@@ -30614,6 +30651,6 @@
   }
  ],
  "recentChangeRule": "Any finding observed within 48 hours of an on-chain change carries Changed recently (changed on chain recently; documents not yet updated) and is re-checked after 72 hours before it counts as a Delta. When the 72-hour window elapses, the protocol is due for a fresh chain-and-documentation re-read; expiry never reinstates Delta without that re-read.",
- "reviewedFindingsSentence": "Of 63 reviewed findings, 57 are Deltas (22 weaker protections, 21 other differences and 14 bookkeeping changes) and 6 are Unresolved; these statuses use retained chain observations.",
+ "reviewedFindingsSentence": "Of 63 reviewed findings, 58 are Deltas (23 weaker protections, 21 other differences and 14 bookkeeping changes) and 5 are Unresolved; these statuses use retained chain observations.",
  "schema": "pacta.scorecards.v1"
 }
