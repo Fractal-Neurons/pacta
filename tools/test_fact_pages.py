@@ -101,6 +101,42 @@ class Parse(unittest.TestCase):
         self.assertEqual(FP.banned("<td>(docs.<wbr>parallel.<wbr>best/<wbr>governance)</td><td>safe-deployments registry</td>"), [])
         self.assertEqual(FP.banned("<td>for safe upgrade paths</td><td>it is safe.</td>"), ["safe", "safe"])
 
+    def test_fewest_signers_is_the_smallest_resolved_quorum(self):
+        # 4 Dec 2026 (DEC04A): the order of the clauses never decides; a documented quorum never decides; a role holder that is not
+        # resolved, not enumerable or not enumerated leaves the minimum not determined
+        Q = FP.quorum_kind
+        a = "Known role-scoped quorums: 4-of-7 Timelock proposer Safe and 2-of-3 FactoryGovernor Unpause Safe (block #26,544,112)"
+        b = "Known role-scoped quorums: 2-of-3 FactoryGovernor Unpause Safe and 4-of-7 Timelock proposer Safe (block #26,544,112)"
+        self.assertEqual(Q("b", a), ("listed", 2, 3))
+        self.assertEqual(Q("b", b), Q("b", a))
+        self.assertEqual(Q("g", "Known controlling quorum: 4-of-5 on EmergencyMultisig for immediate DAO execution (3-of-5 moves standard "
+                                "proposals to 7d veto stage)"), ("listed", 3, 5))
+        self.assertEqual(Q("g", "InstanceManager owner Safe: 4-of-21; separate Veto Guard Safe: 4-of-12 (Ethereum block 26,403,523)."),
+                         ("listed", 4, 12))
+        self.assertEqual(Q("g", "Known controlling quorums: 6-of-9 OpsSafe (block #26,448,221) and 3-of-4 EmergencySafe (block #26,400,152)"),
+                         ("listed", 3, 4))
+        # the documents' number is not a reading, above or below the chain's
+        self.assertEqual(Q("b", "Lowest controlling quorum: 3-of-6 (documented 2-of-9)"), ("listed", 3, 6))
+        self.assertEqual(Q("b", "Lowest controlling quorum: 3-of-6 (documented 5-of-9)"), ("listed", 3, 6))
+        # a single key is 1 of 1, before or after a multisig clause
+        self.assertEqual(Q("a", "Lowest controlling quorum: a single key (owner() account with no contract code; multisig() manager is 2-of-3)"),
+                         ("listed", 1, 1))
+        self.assertEqual(Q("a", "Lowest controlling quorum: 2-of-3 owner Safe; the pauser role is a single key"), ("listed", 1, 1))
+        # an open role holder: not determined, whatever quorums the fact names
+        for st, v in (("b", a + "; 2-of-3 Timelock canceller Safe (block #26,421,541); 2 PAUSE_GUARDIAN_ROLE members of block #26,421,541 "
+                             "not resolved"),
+                      ("g", "Known controlling quorum: 4-of-9 via ProtocolGuardian; other ward holders are not enumerable"),
+                      ("g", "Known controlling quorum: 3-of-5 owner() Safe (alternate Auth.isAuthorized authority callers are not resolved "
+                            "in the published records)"),
+                      ("g", "Known controlling quorum: 5-of-8 Base Admin Safe proposer on VaultProxy TimelockController (other proposers "
+                            "not enumerated)"),
+                      ("b", "Known controlling quorum: 3-of-5 on Governance Safe (documented 4-of-7; 3 Safe modules enabled and role "
+                            "holders not enumerable)")):
+            self.assertEqual(Q(st, v), ("doubt", None, None), v)
+        self.assertEqual(Q("n", "Not determined from the published records"), ("nd", None, None))
+        self.assertEqual(Q("b", "DAO Governor (token vote)"), ("governor", None, None))
+        self.assertEqual(Q("g", "Signer set not in the published records"), ("doubt", None, None))
+
 
 class Times(unittest.TestCase):
     def test_block_times_agree_and_cover_the_pins(self):
@@ -160,6 +196,34 @@ class Lists(unittest.TestCase):
         for rel, key in (("control/timelock/", "timelock"), ("control/multisig/", "quorum")):
             self.assertFalse([p["slug"] for p in L[rel]["rows"] if FP._factor(cards[p["slug"]], key)["state"] == "n"], rel)
         self.assertTrue(all(cards[p["slug"]]["grade"] == "delta" for p in L["docs-vs-chain/"]["rows"]))
+
+    def test_fewest_signers_on_the_pages(self):
+        # 4 Dec 2026 (DEC04A): euler-v2-evk's quorum fact leaves two PAUSE_GUARDIAN_ROLE members open, so no page states its fewest
+        # signers: no link from its page, "not determined" in its chain and kind rows, left out of /control/multisig/; its record
+        # prose keeps the re-read's rotation from 2-of-6 to 2-of-3. Every listed quorum is quorum_kind() of the protocol's card.
+        cards = {c["slug"]: c for c in BS.scorecards(self.idx)}
+        F, L = self.w["F"], self.w["L"]
+        e = F["euler-v2-evk"]["quorum"]
+        self.assertEqual((e["kind"], e.get("doubt")), ("nd", True))
+        t = read("docs", "protocols", "euler-v2-evk", "index.html")
+        nav = re.search(r"data-fact-links>(.*?)</nav>", t).group(1)
+        self.assertNotIn("control/multisig/", nav)
+        self.assertNotIn("Fewest signers needed on any control", t)
+        self.assertIn("rotated from 2-of-6 to 2-of-3", t)
+        for rel in ("chains/ethereum/", "kinds/lending/"):
+            row = re.search(r'<tr><td data-label="Protocol"><a href="\.\./\.\./protocols/euler-v2-evk/">.*?</tr>', self.w["out"][rel]).group(0)
+            self.assertIn('<td data-label="Fewest signers needed">not determined</td>', row, rel)
+        ms = L["control/multisig/"]
+        self.assertIn("euler-v2-evk", [p["slug"] for p in ms["nd"]])
+        self.assertNotIn("euler-v2-evk", [p["slug"] for p in ms["rows"]])
+        self.assertEqual((F["taiko-bridge"]["quorum"]["k"], F["taiko-bridge"]["quorum"]["n"]), (3, 5))
+        self.assertEqual((F["gearbox-v3-v3-1"]["quorum"]["k"], F["gearbox-v3-v3-1"]["quorum"]["n"]), (4, 12))
+        for slug, p in F.items():
+            f = FP._factor(cards[slug], "quorum")
+            k_, k, n = FP.quorum_kind(f["state"], f["value"])
+            self.assertEqual(p["quorum"]["kind"], "listed" if k_ == "listed" else "governor" if k_ == "governor" else "nd", slug)
+            if k_ == "listed":
+                self.assertEqual((p["quorum"]["k"], p["quorum"]["n"]), (k, n), slug)
 
     def test_rule_a_check_catches_a_changed_count(self):
         self.assertEqual(len(self.w["check"]), 5 + len(FP.CHAIN_PAGES) + 3 * len(FP.KIND_PAGES) + 3)  # + a side-by-side line per kind page and the hub

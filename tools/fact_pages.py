@@ -208,6 +208,11 @@ _UP_NONE = re.compile(r"^Upgradeable with no enforced delay\b")
 _DUR_ANY = re.compile(r"(?<![\w≥–.])" + _DUR + r"(?![\w–])")     # any duration in a sentence, not the class labels ≥48h and 1h–47h
 _Q_NOF = re.compile(r"\b(\d{1,2})-of-(\d{1,2})\b")
 _Q_CANON = re.compile(r"^Lowest controlling quorum: (?:\d{1,2}-of-\d{1,2}|a single key)$")
+# 4 Dec 2026 (DEC04A): the fewest signers needed on any control is the smallest quorum the quorum fact names, whatever the order of
+# its clauses, and never a documented one ("(documented 5-of-9)" is the documents' number, not a reading); a fact that leaves a control
+# role holder open (not resolved, not enumerable, not enumerated) leaves the minimum open too: that holder may need fewer signers
+_Q_OPEN = re.compile(r"\bnot (?:resolved|enumerable|enumerated)\b")
+_Q_DOCUMENTED = re.compile(r"\(documented\b[^()]*\)")
 
 
 def dur_seconds(tok):
@@ -256,6 +261,24 @@ def timelock_kind(state, value, up):
     if _TL_ZERO.match(value) or zero_on(value):
         return "zero", 0
     return "doubt", None
+
+
+def quorum_kind(state, value):
+    """(kind, k, n) of a protocol's fewest signers needed on any sampled control (scorecard.factors() "quorum"). kind: "listed" (the
+    smallest quorum the fact names, by (k, n), in any clause order; a single key counts as 1 of 1), "governor" (a token vote), "nd"
+    (not determined) or "doubt" (the fact names no quorum, or leaves a control role holder open: not determined too)."""
+    if state == "n":
+        return "nd", None, None
+    if value.startswith("DAO Governor"):
+        return "governor", None, None
+    if _Q_OPEN.search(value):
+        return "doubt", None, None
+    v = _Q_DOCUMENTED.sub("", value)
+    qs = [(int(a), int(b)) for a, b in _Q_NOF.findall(v)] + ([(1, 1)] if "a single key" in v else [])
+    if not qs:
+        return "doubt", None, None
+    k, n = min(qs)
+    return "listed", k, n
 
 
 def say_dur(s):
@@ -385,22 +408,18 @@ def protocol_facts(H, idx, sp, cards):
             p["timelock"] = {"kind": "zero", "seconds": 0, "text": f["value"]}
         else:
             p["timelock"] = {"kind": "nd", "text": f["value"], **({"doubt": True} if k_ == "doubt" else {})}   # not determined: out
-        # signer quorum
+        # signer quorum: the smallest quorum the fact names, not determined while it leaves a role holder open (quorum_kind())
         f = _factor(card, "quorum")
         v_ = f["value"]
-        m = _Q_NOF.search(v_)
-        single = v_.find("a single key")
-        if f["state"] == "n":
-            p["quorum"] = {"kind": "nd", "text": v_}
-        elif v_.startswith("DAO Governor"):
-            p["quorum"] = {"kind": "governor", "text": v_}
-        elif m or single >= 0:
-            k, n = (1, 1) if single >= 0 and (not m or single < m.start()) else (int(m.group(1)), int(m.group(2)))
+        q_, k, n = quorum_kind(f["state"], v_)
+        if q_ == "listed":
             assert 1 <= k <= n, (slug, v_)
             p["quorum"] = {"kind": "listed", "k": k, "n": n, "text": v_, "canonical": bool(_Q_CANON.match(v_)),
                            **where(f, lambda c, k=k: c.get("safe_threshold") == k)}
+        elif q_ == "governor":
+            p["quorum"] = {"kind": "governor", "text": v_}
         else:
-            p["quorum"] = {"kind": "nd", "doubt": True, "text": v_}
+            p["quorum"] = {"kind": "nd", "text": v_, **({"doubt": True} if q_ == "doubt" else {})}
         # documents against the chain
         par = _factor(card, "parity")
         if par["state"] == "u":
