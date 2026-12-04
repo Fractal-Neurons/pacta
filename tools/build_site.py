@@ -4099,6 +4099,60 @@ def page(idx, radar):
     return head(TITLE, home_desc(s["protocols"]), BASE_URL + "/", rich=True, alt_json="api/v1/scorecards.json") + "\n" + body
 
 
+# 4 Dec 2026: the badge-tier table of /integrations/vault-factories/ is derived from the catalog. Each populated tier shows the badge of
+# one protocol in that tier (the first by slug), so the example badge, its alt text, the count and the row's meaning cannot disagree
+# when a protocol changes tier (Lagoon's Unresolved example showed a Delta badge); a tier with no protocol shows its label as text, no
+# example badge. The meanings name the evidence basis of the protocols counted: Base-EAS-attested, or RPC-pinned (not EAS-attested).
+VF_TIER_ORDER = ("aligned", "aligned_rpc_pinned", "parameter_delta", "rpc_observed", "unresolved", "docs_updated", "recent_change")
+
+
+def badge_tier_rows(items):
+    """[(tier, label, count, example slug or None, meaning)] for the badge-tier table, in VF_TIER_ORDER, from lookup items
+    ({slug: item}, build_lookup.badge_tier), plus the evidence split {"eas": n, "rpc": n, "rpc_observed": n, "rpc_compared": n}."""
+    by = {t: [] for t in VF_TIER_ORDER}
+    for slug_, it in items.items():
+        t = LK.badge_tier(it)
+        if t:
+            by[t].append(it)
+    assert set(by) == set(LK.BADGE_TIERS), sorted(by)
+    rpc = lambda it: it.get("evidenceBasis") == "rpc_observed"          # noqa: E731  RPC-pinned, not EAS-attested
+    split = {"eas": sum(1 for v in by.values() for it in v if not rpc(it)), "rpc": sum(1 for v in by.values() for it in v if rpc(it)),
+             "rpc_observed": sum(1 for v in by.values() for it in v if rpc(it) and it.get("documentationComparison") != "compared"),
+             "rpc_compared": sum(1 for v in by.values() for it in v if rpc(it) and it.get("documentationComparison") == "compared")}
+    rows = []
+    for t in VF_TIER_ORDER:
+        its = sorted(by[t], key=lambda it: it["slug"])
+        e = sum(1 for it in its if not rpc(it))
+        r = len(its) - e
+        # the split says "N are ..." (never "N RPC-pinned" / "N Base-EAS-attested"): those phrases are site-wide counts for verify_site_v2 M4
+        parts = ([f"{e:,} {'is' if e == 1 else 'are'} Base-EAS-attested"] if e else []) + \
+                ([f"{r:,} {'is' if r == 1 else 'are'} RPC-pinned (not EAS-attested) and compared with {'its' if r == 1 else 'their'} documentation"]
+                 if r else [])
+        split_txt = ("; of these protocols, " + ", ".join(parts)) if parts else ""
+        if t == "aligned":
+            assert r == 0, [it["slug"] for it in its if rpc(it)]
+            d = "Base-EAS-attested; every current record is an aligned baseline: on-chain state matches the documentation."
+        elif t == "aligned_rpc_pinned":
+            d = "Every current record matches the documentation and at least one is RPC-pinned, not EAS-attested" + split_txt + "."
+        elif t == "parameter_delta":
+            d = ("At least one current surface differs from the documentation, weaker or stricter (the Delta and Protective statuses of the "
+                 "scorecards)" + split_txt + ".")
+        elif t == "rpc_observed":
+            assert e == 0 and all(it.get("documentationComparison") != "compared" for it in its), [it["slug"] for it in its]
+            d = "RPC-pinned only: control plane pinned at an archive block; documentation not assessed; not EAS-attested."
+        elif t == "unresolved":
+            d = "Observed on chain; the comparison does not establish that a documented commitment is broken (neither Delta nor Aligned)."
+        elif t == "docs_updated":
+            d = "The documentation now names the observed controller; neutral until a fresh finalized-block chain read."
+        else:
+            d = "Observed within 48 hours of an on-chain change; due for a fresh chain-and-documentation re-read once the 72-hour window elapses."
+        if not its:
+            d += " No protocol is in this tier now, so no example badge is shown."
+        rows.append((t, LK.BADGE_TIERS[t][0], len(its), its[0]["slug"] if its else None, d))
+    assert split["rpc"] == split["rpc_observed"] + split["rpc_compared"] and split["rpc_observed"] == len(by["rpc_observed"]), split
+    return rows, split
+
+
 def vault_factories_page(idx, sp):
     """/integrations/vault-factories/: the zero-cost Control-Plane & Role Map tab (api/v1/protocols.json), status badges and
     PactaSentinelGuard.sol wiring for vault factories and curators. Platform-neutral; no claim of any partner integration."""
@@ -4106,14 +4160,12 @@ def vault_factories_page(idx, sp):
     count_line = coverage_line(idx)
     reg = idx["onchain_anchoring"]["commitment_registry"]
     # each protocol's badge tier as its badge shows it (build_lookup.badge_tier over the lookup.json this build just wrote), so the
-    # counts equal /api/v1/protocols.json totals.badgeTiers (2 Dec 2026: the neutral tiers were counted as 0 and Delta)
-    tiers = {}
-    for it in lookup_items().values():
-        t = LK.badge_tier(it)
-        if t:
-            tiers[t] = tiers.get(t, 0) + 1
-    assert sum(tiers.values()) == len(sp), tiers
+    # counts equal /api/v1/protocols.json totals.badgeTiers (2 Dec 2026: the neutral tiers were counted as 0 and Delta); 4 Dec 2026: the
+    # example badges and the evidence split come from the same catalog (badge_tier_rows())
+    tier_rows, split = badge_tier_rows(lookup_items())
+    assert sum(r[2] for r in tier_rows) == len(sp), tier_rows
     n_eas = sum(1 for v in sp.values() if not v["pinned"])
+    assert (split["eas"], split["rpc"]) == (n_eas, len(sp) - n_eas), (split, n_eas)
     url = f"{BASE_URL}/integrations/vault-factories/"
     title = "Vault factories: control-plane tab, status badges and PactaSentinelGuard"
     desc = "Free building blocks for vault factories and curators: a Control-Plane & Role Map tab from one static JSON file, embeddable status badges, and a cap-increase tripwire."
@@ -4133,15 +4185,11 @@ def vault_factories_page(idx, sp):
            'guard.bind(collateral, sprintId, easUid);       // from protocols.json `sprints` / `baseEasUids`\n'
            'guard.validateCapIncrease(collateral, currentCap, newCap); // reverts only on an unhealthy increase')
     md = f"[![{LK.BADGE_TITLE}]({BASE_URL}/badges/aave-v3-gho.svg)]({BASE_URL}/protocols/aave-v3-gho/)"
-    rows = "".join(f'<tr><td><img class="cp-badge" src="../../badges/{s_}.svg" alt="{E(LK.BADGE_TITLE)}: {E(LK.BADGE_TIERS[t][0])}" height="20"></td>'
-                   f'<td class="num">{tiers.get(t, 0)}</td><td>{E(d)}</td></tr>'
-                   for t, s_, d in (("aligned", "aave-v3-gho", "Every record is a Base-EAS-attested aligned baseline: on-chain state matches the documentation."),
-                                    ("aligned_rpc_pinned", "chainlink-ccip", "Base-EAS-attested protocol whose every current record matches the documentation; at least one of them is RPC-pinned, not EAS-attested."),
-                                    ("parameter_delta", "curve-finance-crvusd", "Base-EAS-attested; at least one surface differs from the documentation."),
-                                    ("rpc_observed", "bedrock-unieth", "RPC-pinned only: control plane pinned at an archive block; documentation not assessed; not EAS-attested."),
-                                    ("unresolved", "lagoon", "Observed on chain; the comparison does not establish that a documented commitment is broken (neither Delta nor Aligned)."),
-                                    ("docs_updated", "tori-finance", "The documentation now names the observed controller; neutral until a fresh finalized-block chain read."),
-                                    ("recent_change", "yearn-v3", "Observed within 48 hours of an on-chain change; due for a fresh chain-and-documentation re-read once the 72-hour window elapses.")))
+    rows = "".join(f'<tr data-tier="{t}"><td>'
+                   + (f'<img class="cp-badge" src="../../badges/{s_}.svg" alt="{E(LK.BADGE_TITLE)}: {E(lab)} (example: {E(s_)})" height="20">' if s_
+                      else f'{E(lab)}<br><small>no protocol now</small>')
+                   + f'</td><td class="num">{k:,}</td><td>{E(d)}</td></tr>'
+                   for t, lab, k, s_, d in tier_rows)
     plat = "".join(f"<tr><td><b>{E(a)}</b></td><td><code>{E(b)}</code></td><td>{E(d)}</td></tr>" for a, b, d in (
         ("Morpho Vault V2", "checkMorphoV2AbsoluteCapIncrease(vault, collateral, idData, newCap)",
          "Before a curator submits increaseAbsoluteCap. Reads absoluteCap(keccak256(idData)); decreaseAbsoluteCap and sentinel revoke are never gated."),
@@ -4159,7 +4207,7 @@ def vault_factories_page(idx, sp):
 <header><span class="tier">Integrations</span><h1>{E(title)}</h1>
 <p class="lede">Free building blocks for vault factories and curator tooling: a <b>Control-Plane &amp; Role Map</b> tab from one static JSON file, embeddable status badges, and <code>PactaSentinelGuard.sol</code>, an on-chain tripwire that refuses cap increases for collateral without a healthy Pacta attestation and never blocks a decrease.</p></header>
 <section class="memo-sec" id="control-plane-tab"><h2>1. Control-Plane &amp; Role Map tab (free, no key)</h2>
-<p>The <a href="../../api/v1/protocols.json">protocol data</a> (<code>/api/v1/protocols.json</code>, schema <code>pacta.protocols.v1</code>) lists every published protocol record: {len(sp)} protocols, of which {n_eas} are Base-EAS-attested (<code>evidenceBasis: "eas_attested"</code>, documentation compared) and {len(sp) - n_eas} are Observed only (<code>evidenceBasis: "rpc_observed"</code>, <code>documentationComparison: "not_assessed"</code>). Each record carries the checksummed target and controller, every pinned surface with its block number and block hash, the badge URLs and ready-to-use <code>preflightArgs</code>.</p>
+<p>The <a href="../../api/v1/protocols.json">protocol data</a> (<code>/api/v1/protocols.json</code>, schema <code>pacta.protocols.v1</code>) lists every published protocol record: {len(sp)} protocols, of which {n_eas} are Base-EAS-attested (<code>evidenceBasis: "eas_attested"</code>, documentation compared) and {split["rpc"]} are RPC-pinned, not EAS-attested (<code>evidenceBasis: "rpc_observed"</code>): {split["rpc_observed"]} of those are Observed only (<code>documentationComparison: "not_assessed"</code>) and {split["rpc_compared"]} {"was" if split["rpc_compared"] == 1 else "were"} compared with their documentation (<code>documentationComparison: "compared"</code>). Each record carries the checksummed target and controller, every pinned surface with its block number and block hash, the badge URLs and ready-to-use <code>preflightArgs</code>.</p>
 {snippet(js, "JavaScript", "Copy JavaScript")}
 <p>Show Observed protocols as observed control planes only: never present them as aligned or as having a documentation delta. For a live re-read of any contract, call the free <code>{E(API)}/v1/check/preflight</code> with <code>preflightArgs</code>.</p></section>
 <section class="memo-sec" id="badges"><h2>2. Control-plane status badges</h2>
@@ -4170,7 +4218,7 @@ def vault_factories_page(idx, sp):
 <p>An MIT, zero-dependency, non-custodial Solidity <code>^0.8.24</code> contract (source and offline Foundry tests in <a href="{E(REPO)}/tree/main/packages/sentinel-guard"><code>packages/sentinel-guard</code></a>; not audited, review before production use). A cap increase passes only if the collateral's binding resolves to:</p>
 <ul><li>a Sprint receipt in PactaCommitmentRegistry {hexref(reg)} on Base with <code>driftCount == 0</code> (the receipt covers the whole Sprint, so drift anywhere in it blocks increases);</li>
 <li>a Base EAS attestation with the Pacta schema, made by the registry's current attester, not revoked or expired, younger than <code>maxStaleness</code> (default 30 days), whose payload matches the registry receipt.</li></ul>
-<p>Decreases, equal caps and zeroing always pass, so curators and sentinels can de-risk during an incident. Pacta deploys no shared instance: each curator deploys one on Base, where the registry and EAS live (vaults on other chains can run the same checks from an off-chain bot), and binds collateral with Sprint ids and UIDs from <code>protocols.json</code>. Observed protocols have no attestation to bind, so an increase guarded for them always reverts.</p>
+<p>Decreases, equal caps and zeroing always pass, so curators and sentinels can de-risk during an incident. Pacta deploys no shared instance: each curator deploys one on Base, where the registry and EAS live (vaults on other chains can run the same checks from an off-chain bot), and binds collateral with Sprint ids and UIDs from <code>protocols.json</code>. RPC-pinned protocols (Observed or compared, never EAS-attested) have no attestation to bind, so an increase guarded for them always reverts.</p>
 {snippet(sol, "Solidity", "Copy Solidity")}
 <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Platform</th><th>Call</th><th>Where</th></tr></thead><tbody>{plat}</tbody></table></div></section>
 </article>
