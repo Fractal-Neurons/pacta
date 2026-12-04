@@ -1363,7 +1363,10 @@ class Scorecard87(unittest.TestCase):
     @staticmethod
     def _unheaded(b):
         """a protocol page without its 2 Dec 2026 status header: the header's style block in <head>, the <dl class="status-head">
-        after the <h1> and the page's /protocols/<slug>.json download, last in the JSON-LD distribution, each exactly once"""
+        after the <h1> and the page's /protocols/<slug>.json download, last in the JSON-LD distribution, each exactly once; and
+        without its 4 Dec 2026 <link rel="alternate" type="application/json"> to that JSON (tools/test_json_alternate_link.py)"""
+        b, j = re.subn(rb'\n<link rel="alternate" type="application/json" href="\.\./[a-z0-9-]+\.json">', b"", b)
+        assert j == 1, j
         b, k = re.subn(re.escape(b"\n" + BS.STATUS_HEAD_CSS.encode("utf-8")), b"", b)
         b, m = re.subn(rb', \{"@type": "DataDownload", "contentUrl": "https://pacta\.wtf/protocols/[a-z0-9-]+\.json", "encodingFormat": "application/json"\}\]', b"]", b)
         b, n = re.subn(rb'\n<dl class="status-head" id="status" data-status="[a-z_]+" data-status-record="[^"]+">.*?</dl>(?=\n<p class="lede">)', b"", b, flags=re.S)

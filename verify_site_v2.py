@@ -4,7 +4,7 @@
   python3 verify_site_v2.py        # exit 0 = all checks passed
   python3 verify_site_v2.py --verify-sync-receipt PATH --verify-memory-centre http://127.0.0.1:<port>/mcp [--memory-env-file F]
 
-Checks: <head> budget (<body> before byte 3000; OG + X tags inside the first 1.2 KB of <head>), zero data:image blobs,
+Checks: <head> budget (<body> before byte 3100; OG + X tags inside the first 1.2 KB of <head>), zero data:image blobs,
 required Open Graph / X card / canonical tags, zero "Security Quarantine" wording, count parity (sprints / records)
 across index.html, llms.txt, README.md and /api/v1/index.json, summary SHA-256 digests, EIP-55 checksums, matrix row
 count, og-preview.png = 1200x628 PNG, favicon sizes, discovery files (llms.txt, robots.txt, sitemap.xml,
@@ -1066,8 +1066,9 @@ def main(argv=None):
     raw = read("docs/index.html", "rb")
     page = raw.decode()
     hpos, bpos = raw.find(b"<head>"), raw.find(b"<body")
-    # v4: + Inter preload (V4) and a light / dark theme-color pair (U2): the budget moves from 2500 to 3000 bytes
-    check("<body> starts before byte 3000", 0 <= bpos < 3000, f"<body> at byte {bpos}")
+    # v4: + Inter preload (V4) and a light / dark theme-color pair (U2): the budget moves from 2500 to 3000 bytes; 4 Dec 2026: + the
+    # rel="alternate" type="application/json" link to api/v1/scorecards.json (73 bytes, after the 1.2 KB social block): 3000 -> 3100
+    check("<body> starts before byte 3100", 0 <= bpos < 3100, f"<body> at byte {bpos}")
     tw_end = raw.find(b">", raw.find(b'name="twitter:image"')) + 1
     check("OG + X card tags inside the first 1.2 KB of <head>", 0 < tw_end - hpos <= 1200, f"twitter:image ends {tw_end - hpos} bytes into <head>")
     check("zero data:image/ blobs in index.html", b"data:image/" not in raw)

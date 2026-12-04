@@ -441,8 +441,10 @@ def asset_v(name):
 
 
 def head(title, desc, url, prefix="", og_title=OG_TITLE, og_type="website", image=f"{BASE_URL}/og-preview.png", extra="", robots=ROBOTS_META,
-         rich=False, canonical=True, image_size=SOCIAL_SIZE, early_script=""):
+         rich=False, canonical=True, image_size=SOCIAL_SIZE, early_script="", alt_json=""):
     """Order matters: everything social/agent-relevant comes first and stays inside the first 1.2 KB.
+    alt_json (4 Dec 2026): a relative href to the page's machine-readable JSON twin, emitted as <link rel="alternate"
+    type="application/json"> beside the other alternates (after the 1.2 KB social block; relative, so a --base-path mount keeps it).
     T3: summary_large_image (the og:image is 1200x628, X's 1.91:1 Website card). T4: error pages pass canonical=False. V4: Inter is self-hosted and
     preloaded (font-src 'self'). b.js is the first-party beacon (docs/b.js, < 2 KB): no cookies, no storage ids, honours DNT."""
     t, d = E(title), E(desc)
@@ -485,6 +487,7 @@ def head(title, desc, url, prefix="", og_title=OG_TITLE, og_type="website", imag
         f'<link rel="stylesheet" href="{prefix}styles.css?v={asset_v("styles.css")}">',
         f'<link rel="alternate" type="text/markdown" href="{prefix}llms.txt">',
         f'<link rel="alternate" type="text/html" href="{prefix}llms/"' + (' title="llms.txt (HTML mirror)">' if rich else '>'),
+    ] + ([f'<link rel="alternate" type="application/json" href="{E(alt_json)}">'] if alt_json else []) + [
         f'<script src="{prefix}theme.js?v={asset_v("theme.js")}"></script>',
         f'<script src="{prefix}app.js?v={asset_v("app.js")}" defer></script>',
         f'<script src="{prefix}b.js" defer></script>',
@@ -3727,7 +3730,7 @@ def protocol_page(name, entries, idx, radar, digest=None, slug=None):
 </body></html>
 """
     return (head(f"{name} control-plane safety · Pacta", desc, url, prefix="../../", og_title=title, og_type="article",
-                 image=f"{BASE_URL}/cards/{slug}.png", image_size=CARD_SIZE, extra=STATUS_HEAD_CSS) + "\n" + body)
+                 image=f"{BASE_URL}/cards/{slug}.png", image_size=CARD_SIZE, extra=STATUS_HEAD_CSS, alt_json=f"../{slug}.json") + "\n" + body)
 
 
 def briefs_block(prefix="../"):
@@ -4093,7 +4096,7 @@ def page(idx, radar):
 {app_ld_script(idx)}
 </body></html>
 """
-    return head(TITLE, home_desc(s["protocols"]), BASE_URL + "/", rich=True) + "\n" + body
+    return head(TITLE, home_desc(s["protocols"]), BASE_URL + "/", rich=True, alt_json="api/v1/scorecards.json") + "\n" + body
 
 
 def vault_factories_page(idx, sp):
