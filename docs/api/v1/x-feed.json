@@ -10576,14 +10576,14 @@
      "label": "Signer quorum",
      "state": "b",
      "cue": "M",
-     "value": "Known role-scoped quorums: 4-of-8 Timelock proposer Safe, 2-of-3 Timelock canceller Safe, and 2-of-6 pause/unpause Safe (2 additional PAUSE_GUARDIAN_ROLE members not resolved)"
+     "value": "Known role-scoped quorums: 4-of-7 Timelock proposer Safe and 2-of-3 FactoryGovernor Unpause Safe (block #26,544,112); 2-of-3 Timelock canceller Safe (block #26,421,541); 2 PAUSE_GUARDIAN_ROLE members of block #26,421,541 not resolved"
     },
     {
      "key": "emergency",
      "label": "Emergency / freeze scope",
      "state": "n",
      "cue": "—",
-     "value": "PAUSE_GUARDIAN_ROLE held by 3 addresses (one 2-of-6 Safe; 2 other role members not resolved in the published records)"
+     "value": "PAUSE_GUARDIAN_ROLE had 3 members at block #26,421,541 (2 not resolved in the published records); at block #26,544,112 the 2-of-3 FactoryGovernor Unpause Safe holds UNPAUSE_ADMIN_ROLE, not PAUSE_GUARDIAN_ROLE"
     },
     {
      "key": "parity",

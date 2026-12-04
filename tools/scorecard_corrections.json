@@ -853,8 +853,21 @@
     },
     "quorum": {
      "state": "b",
-     "value": "Known role-scoped quorums: 4-of-8 Timelock proposer Safe, 2-of-3 Timelock canceller Safe, and 2-of-6 pause/unpause Safe (2 additional PAUSE_GUARDIAN_ROLE members not resolved)",
-     "evidence": "euler-v2-evk-factorygovernor-4d-timelock-s18: GenericFactory (0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e).upgradeAdmin() = FactoryGovernor 0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d; its only …"
+     "value": "Known role-scoped quorums: 4-of-7 Timelock proposer Safe and 2-of-3 FactoryGovernor Unpause Safe (block #26,544,112); 2-of-3 Timelock canceller Safe (block #26,421,541); 2 PAUSE_GUARDIAN_ROLE members of block #26,421,541 not resolved",
+     "evidence": "euler-v2-operational-safe-4-of-7-rpc-20261202: … Operational / Timelock-Proposer Gnosis Safe 0xcAD001c30E96765aC90307669d578219D4fb1DCe (hasRole(PROPOSER_ROLE, 0xcAD001c30E96765aC90307669d578219D4fb1DCe) = true on the 4-day TimelockController 0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968, getMinDelay() = 345,600 s, which holds DEFAULT_ADMIN_ROLE on FactoryGovernor 0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d) has getThreshold() = 4 of getOwners() = 7 owners (rotated from 4-of-8 at Ethereum block 26,514,085, tx 0xacba2d2ed400466bdc59606a84fe2ebe1cdac1e4727531fbcecf122edf1a1904). Separately, FactoryGovernor Unpause Gnosis Safe 0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27 (hasRole(UNPAUSE_ADMIN_ROLE, 0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27) = true; PAUSE_GUARDIAN_ROLE = false at block 26,544,112) rotated from 2-of-6 to 2-of-3 (getThreshold() = 2 of getOwners() = 3) …",
+     "evidenceCaption": "Timelock proposer Safe 4-of-7 and Unpause Safe 2-of-3 at Ethereum block #26,544,112 + Timelock canceller Safe 2-of-3 at Ethereum block #26,421,541",
+     "additionalEvidenceRecordIds": [
+      "euler-v2-evk-factorygovernor-4d-timelock-s18"
+     ]
+    },
+    "emergency": {
+     "state": "n",
+     "value": "PAUSE_GUARDIAN_ROLE had 3 members at block #26,421,541 (2 not resolved in the published records); at block #26,544,112 the 2-of-3 FactoryGovernor Unpause Safe holds UNPAUSE_ADMIN_ROLE, not PAUSE_GUARDIAN_ROLE",
+     "evidence": "euler-v2-operational-safe-4-of-7-rpc-20261202: … FactoryGovernor Unpause Gnosis Safe 0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27 (hasRole(UNPAUSE_ADMIN_ROLE, 0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27) = true; PAUSE_GUARDIAN_ROLE = false at block 26,544,112) rotated from 2-of-6 to 2-of-3 (getThreshold() = 2 of getOwners() = 3) …",
+     "evidenceCaption": "Unpause Safe 2-of-3 holds UNPAUSE_ADMIN_ROLE, not PAUSE_GUARDIAN_ROLE, at Ethereum block #26,544,112 + PAUSE_GUARDIAN_ROLE members at Ethereum block #26,421,541",
+     "additionalEvidenceRecordIds": [
+      "euler-v2-evk-factorygovernor-4d-timelock-s18"
+     ]
     }
    },
    "f-x-protocol-v2": {

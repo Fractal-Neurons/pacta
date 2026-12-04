@@ -425,3 +425,15 @@ test("0.1.5 footer (v3): stripCitationFootersDeep removes the key at any depth, 
     [{ results: [{}], count: 2, citationFooter: "f" }, false], [{ results: [{}], count: "1", citationFooter: "f" }, false],
     [{ results: [{}], count: 1, citationFooter: "" }, false], [[{ results: [{}], citationFooter: "f" }], false]]) assert.equal(lookupFooterBlock(r), want, JSON.stringify(r));
 });
+
+test("empty-query ranking: a superseded Delta surface highlights nothing; a protocol whose Delta surfaces are all superseded ranks with the rest", () => {
+  // 4 Dec 2026 (DEC04A): supersededBy marks a surface whose current reading is a later record of the same surface
+  const all = lookupProtocols({ query: "", kind: "protocol", limit: LOOKUP_LIMITS.maxLimit }).results;
+  const first = (x) => x.classification === "parameter_delta" || (x.surfaces || []).some((s) => !s.supersededBy && s.classification === "parameter_delta");
+  const n = all.filter(first).length;
+  assert.ok(n > 0);
+  assert.deepEqual(all.slice(0, n).map(first), Array(n).fill(true));
+  const sup = all.filter((x) => !first(x) && (x.surfaces || []).some((s) => s.supersededBy && s.classification === "parameter_delta"));
+  assert.ok(sup.length >= 1);
+  for (const x of sup) assert.ok(all.indexOf(x) >= n, x.slug);
+});

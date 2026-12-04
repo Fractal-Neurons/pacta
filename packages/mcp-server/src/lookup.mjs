@@ -425,7 +425,8 @@ const lookupIndex = LOOKUP_CATALOG.map((x) => {
   const related = (x.relatedContracts || []).map(lc);     // other contracts the records name (tokens, ProxyAdmins, Safes, timelocks)
   const words = name.split(/[^a-z0-9+.]+/).filter(Boolean);
   const hay = [x.slug, name, ...tokens, lc(x.category), lc(x.targetLabel), lc(x.venue), ...(x.surfaces || []).flatMap((s) => [lc(s.surface), lc(s.targetLabel)]), ...addrs].join(" ");
-  const highlight = x.kind === "brief" ? 2 : (x.classification === "parameter_delta" || (x.surfaces || []).some((s) => s.classification === "parameter_delta")) ? 1 : 3;
+  // a superseded surface (supersededBy: a later record of the same surface holds the current reading) highlights nothing (DEC04A)
+  const highlight = x.kind === "brief" ? 2 : (x.classification === "parameter_delta" || (x.surfaces || []).some((s) => !s.supersededBy && s.classification === "parameter_delta")) ? 1 : 3;
   return { item: x, name, tokens, addrs, related, words, hay, highlight };
 });
 

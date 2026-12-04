@@ -803,7 +803,13 @@ class V9(unittest.TestCase):
         f = self._em("euler-v2-evk-factorygovernor-4d-timelock-s18", "aligned")
         self.assertEqual((f["state"], f["value"]), want)
         e = next(x for x in CARDS["euler-v2-evk"]["factors"] if x["key"] == "emergency")
-        self.assertEqual((e["state"], e["value"]), want)
+        # 4 Dec 2026 (DEC04A): the card follows the re-read of 2 December 2026, which reads the Unpause Safe again (2-of-3, rotated from
+        # 2-of-6; UNPAUSE_ADMIN_ROLE, no PAUSE_GUARDIAN_ROLE at block 26,544,112); the Sprint 18 members stay cited beside it, by block
+        self.assertEqual((e["state"], e["evidenceRecordId"], e["additionalEvidenceRecordIds"]),
+                         ("n", "euler-v2-operational-safe-4-of-7-rpc-20261202", ["euler-v2-evk-factorygovernor-4d-timelock-s18"]))
+        self.assertEqual(e["value"], "PAUSE_GUARDIAN_ROLE had 3 members at block #26,421,541 (2 not resolved in the published records); at "
+                                     "block #26,544,112 the 2-of-3 FactoryGovernor Unpause Safe holds UNPAUSE_ADMIN_ROLE, not PAUSE_GUARDIAN_ROLE")
+        self.assertNotIn("2-of-6", e["value"])
         for word in ("EOA", "single key", "single-key", "exploit"):
             self.assertNotIn(word, e["value"])
 
@@ -1262,12 +1268,16 @@ class Scorecard87(unittest.TestCase):
     # exactly: the 25 slices below (DEC04A_SLICES), every moved evidence citing one of the protocol's 19 records; on 8 reference slices
     # (DEC04A_REF) the superseded record the reference cites gives way to its successor (state and value as the reference); the 18 pages
     # and cards; and the 18 feed items, each citing its RPC-pinned record (no sprint, no Base EAS UID) at its priority, under a new feedId
-    # where the kind moves (DEC04A_FEED).
+    # where the kind moves (DEC04A_FEED). euler-v2-evk's re-read reads two Safes its Sprint 18 record names (the Timelock proposer Safe
+    # 4-of-7, the Unpause Safe 2-of-3 without PAUSE_GUARDIAN_ROLE): its emergency slice is one of the 26 (it cites the re-read, the
+    # Sprint 18 record beside it), and its quorum slice (a reference slice, DEC04A_REREAD) gives the reference's 4-of-8 and 2-of-6
+    # readings of those Safes way to the re-read's, the state as the reference, the Sprint 18 record cited beside it.
     DEC04A_SLICES = {"compound-v3-base:emergency": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
                      "compound-v3-base:quorum": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
                      "compound-v3-comet:emergency": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
                      "compound-v3-comet:quorum": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
                      "ether-fi-core-eeth-weeth:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                     "euler-v2-evk:emergency": {"value", "evidence", "evidenceRecordId", "evidenceCaption", "additionalEvidenceRecordIds"},
                      "euler-v2-evk:parity": {"state", "value"},
                      "hakka-finance:parity": {"state", "value"},
                      "hakka-finance:quorum": {"evidence", "evidenceRecordId", "evidenceCaption"},
@@ -1288,6 +1298,7 @@ class Scorecard87(unittest.TestCase):
                      "yo-protocol:parity": {"state", "value"},
                      "yo-protocol:quorum": {"evidence", "evidenceRecordId", "evidenceCaption"},
                      "yo-protocol:timelock": {"evidence", "evidenceRecordId", "evidenceCaption"}}
+    DEC04A_REREAD = {"euler-v2-evk:quorum"}
     DEC04A_REF = {"infinifi:emergency", "odyssey-finance:emergency", "odyssey-finance:timelock", "odyssey-finance:upgrade", "taiko-bridge:quorum",
                   "taiko-bridge:timelock", "taiko-bridge:upgrade", "tori-finance:upgrade"}
     DEC04A_PAGES = {"compound-v3-base", "compound-v3-comet", "ether-fi-core-eeth-weeth", "euler-v2-evk", "hakka-finance", "infinifi", "ipor-fusion",
@@ -1458,8 +1469,9 @@ class Scorecard87(unittest.TestCase):
         # 2 Dec 2026 (CTRL02): 1436 -> 1435, harvest-finance's quorum
         # 3 Dec 2026 (F3): 1435 -> 1432, 3F's timelock, quorum and parity
         # 4 Dec 2026 (DEC04): 1432 -> 1365, the 67 DEC04 slices of 28 protocols
-        # 4 Dec 2026 (DEC04A): 1365 -> 1340, the 25 DEC04A slices of 14 protocols (the 8 DEC04A_REF slices are reference slices)
-        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1340))
+        # 4 Dec 2026 (DEC04A): 1365 -> 1339, the 26 DEC04A slices of 14 protocols (the 8 DEC04A_REF slices and the DEC04A_REREAD slice are
+        # reference slices)
+        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1339))
         self.assertFalse(set(self.DEC04A_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)
                                                   | set(self.CTRL02_SLICES) | set(self.F3_SLICES) | set(self.DEC04_SLICES)))
         self.assertTrue(self.DEC04A_REF <= set(self.EXP) and {sid.rsplit(":", 1)[0] for sid in set(self.DEC04A_SLICES) | self.DEC04A_REF} <= self.DEC04A_PAGES)
@@ -1475,6 +1487,18 @@ class Scorecard87(unittest.TestCase):
                 self.assertTrue(f["evidenceRecordId"] in recs_[s] or b.get("evidenceRecordId") in sup_, sid)
             if k == "parity":
                 self.assertEqual(f["state"], "a" if CARDS[s]["grade"] == "delta" else "g", sid)
+        for sid in self.DEC04A_REREAD:
+            # the re-read's quorums of the two Safes it reads again, the other readings by block, the reference's record cited beside it
+            s, k = sid.rsplit(":", 1)
+            f, a = self.N[(s, k)], self.EXP[sid]["after"]
+            self.assertTrue(sid in self.EXP and a["evidenceRecordId"] not in sup_, sid)
+            self.assertEqual((f["state"], f["additionalEvidenceRecordIds"]), (a["state"], [a["evidenceRecordId"]]), sid)
+            self.assertIn(f["evidenceRecordId"], recs_[s], sid)
+            self.assertEqual(f["value"], "Known role-scoped quorums: 4-of-7 Timelock proposer Safe and 2-of-3 FactoryGovernor Unpause Safe "
+                                         "(block #26,544,112); 2-of-3 Timelock canceller Safe (block #26,421,541); 2 PAUSE_GUARDIAN_ROLE "
+                                         "members of block #26,421,541 not resolved")
+            self.assertTrue(all(x in a["value"] for x in ("4-of-8 Timelock proposer Safe", "2-of-6 pause/unpause Safe")), sid)
+            self.assertNotRegex(f["value"] + " " + f["evidenceCaption"], self.FORBIDDEN, sid)
         for sid in self.DEC04A_REF:
             s, k = sid.rsplit(":", 1)
             f, a = self.N[(s, k)], self.EXP[sid]["after"]
@@ -1572,8 +1596,8 @@ class Scorecard87(unittest.TestCase):
 
     def test_every_changed_slice_matches_the_reference(self):
         for sid, e in self.EXP.items():
-            if sid in self.DEC02_REF or sid in self.DEC04A_REF:
-                continue                                       # DEC02 / DEC04A: the cited record is superseded (test_exactly_the_130_slices_change)
+            if sid in self.DEC02_REF or sid in self.DEC04A_REF or sid in self.DEC04A_REREAD:
+                continue                                       # DEC02 / DEC04A: the cited record is superseded or read again (test_exactly_the_130_slices_change)
             s, k = sid.rsplit(":", 1)
             f, a = self.N[(s, k)], e["after"]
             self.assertEqual((f["state"], f["value"], f["evidenceRecordId"], f["evidenceCaption"]),
@@ -2140,7 +2164,14 @@ class Scorecard87(unittest.TestCase):
             self.assertIn(f'data-additional-record-ids="{",".join(ids)}"', ev[0], sid)
         others = sum(_read(os.path.join(ROOT, "docs", "protocols", s, "index.html"), encoding="utf-8").count("data-additional-record-ids")
                      for s in CARDS)
-        self.assertEqual(others, len(joined))
+        # DEC04A: euler-v2-evk's quorum and emergency rows cite the re-read and the Sprint 18 record beside it, on one evidence tag
+        html = _read(os.path.join(ROOT, "docs", "protocols", "euler-v2-evk", "index.html"), encoding="utf-8")
+        for k in ("quorum", "emergency"):
+            row = re.search(r'<div[^>]*data-factor="%s"[^>]*>.*?</div>' % k, html, re.S).group(0)
+            ev = re.findall(r'<small class="ev"[^>]*>', row)
+            self.assertEqual(ev, ['<small class="ev" data-record-id="euler-v2-operational-safe-4-of-7-rpc-20261202" '
+                                  'data-additional-record-ids="euler-v2-evk-factorygovernor-4d-timelock-s18">'], k)
+        self.assertEqual(others, len(joined) + 2)
 
 
     def test_sc87_01_citation_links_on_changed_cards_only(self):
