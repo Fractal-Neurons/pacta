@@ -42,6 +42,31 @@ COMPARED_NOTE = " Entries that compare the documentation with the chain (documen
 FURTHER_NOTE = " Further RPC-pinned records of EAS-attested protocols:"
 
 
+def compared_description(description, entries):
+    """The description with its compared-records note rebuilt from entries (shared with tools/apply_rpc_records_compared_20261204.py, so
+    each script's output is the other's fixed point). The note sits before the "Further RPC-pinned records of EAS-attested protocols"
+    sentence, which the Zama and re-read scripts (tools/apply_rpc_record_zama_20261201.py, tools/apply_rpc_reread_20261202.py) rebuild
+    from the text before it: both keep it. One compared record is named in full; more are counted by classification, the
+    parameter_delta ones named by protocol (each record is listed in its protocol row's record_ids)."""
+    comp = [e for e in entries if e.get("documentation_comparison") == "compared"]
+    assert all(e["documentation_comparison"] == "not_assessed" and e["classification"] == "rpc_observed" for e in entries if e not in comp)
+    head, sep, tail = description.partition(FURTHER_NOTE)
+    head, tail = head.split(COMPARED_NOTE, 1)[0], tail.split(COMPARED_NOTE, 1)[0]
+    if len(comp) == 1:
+        what = f" 1, {comp[0]['protocol']} ({comp[0]['id']}, {comp[0]['classification']})"
+    else:
+        protos = list(dict.fromkeys(e["protocol"] for e in comp))
+        by = {c: [e for e in comp if e["classification"] == c] for c in ("parameter_delta", "protective_delta", "aligned_baseline")}
+        assert sum(len(v) for v in by.values()) == len(comp), "a compared record with an unknown classification"
+        deltas = list(dict.fromkeys(e["protocol"] for e in by["parameter_delta"]))
+        parts = [f"{len(by['parameter_delta'])} parameter_delta ({', '.join(deltas)})"] if by["parameter_delta"] else []
+        parts += [f"{len(by[c])} {c}" for c in ("protective_delta", "aligned_baseline") if by[c]]
+        what = (f" {len(comp)} records of {len(protos)} protocols, {' and '.join(parts)}, each listed in its protocol row's "
+                "record_ids")
+    return (head + COMPARED_NOTE + what + "; like every record here they are not EAS-attested. Every other record in entries records "
+            "the control plane only (documentation_comparison: not_assessed, classification rpc_observed)." + sep + tail)
+
+
 def eip55(a):
     a = a.lower().replace("0x", "")
     h = keccak(a.encode()).hex()
@@ -182,8 +207,8 @@ def render(pinned, staged):
     out["entries"] = es
     rows = []
     for x in pinned["protocols"]:
-        if x["slug"] == SLUG:
-            x = {**x, "record_ids": [r for r in x["record_ids"] if r != RID] + [RID]}
+        if x["slug"] == SLUG and RID not in x["record_ids"]:   # appended once; a later 3F record keeps its place after it
+            x = {**x, "record_ids": x["record_ids"] + [RID]}
         rows.append(x)
     out["protocols"] = rows
     assert {x["slug"] for x in rows} == {e["slug"] for e in es}
@@ -192,17 +217,7 @@ def render(pinned, staged):
     out["summary"] = {**pinned["summary"], "records": len(es)}
     by = {c: sum(x["chain"] == c for x in rows) for c in ("ethereum", "base")}
     assert out["summary"]["protocols"] == len(rows) and all(out["summary"][c] == by[c] for c in by)
-    comp = [e for e in es if e.get("documentation_comparison") == "compared"]
-    assert all(e["documentation_comparison"] == "not_assessed" and e["classification"] == "rpc_observed"
-               for e in es if e not in comp)
-    # the note sits before the "Further RPC-pinned records of EAS-attested protocols" sentence, which the Zama and re-read scripts
-    # (tools/apply_rpc_record_zama_20261201.py, tools/apply_rpc_reread_20261202.py) rebuild from the text before it: both keep it
-    head, sep, tail = pinned["description"].partition(FURTHER_NOTE)
-    head, tail = head.split(COMPARED_NOTE, 1)[0], tail.split(COMPARED_NOTE, 1)[0]
-    names = ", ".join(f"{e['protocol']} ({e['id']}, {e['classification']})" for e in comp)
-    out["description"] = (head + COMPARED_NOTE + f" {len(comp)}, {names}; like every record here they are not EAS-attested. Every "
-                          "other record in entries records the control plane only (documentation_comparison: not_assessed, classification "
-                          "rpc_observed)." + sep + tail)
+    out["description"] = compared_description(pinned["description"], es)
     return out
 
 

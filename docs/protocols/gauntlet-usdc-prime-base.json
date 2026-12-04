@@ -4,19 +4,19 @@
  "protocol": "Gauntlet USDC Prime (Base)",
  "slug": "gauntlet-usdc-prime-base",
  "page": "https://pacta.wtf/protocols/gauntlet-usdc-prime-base/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "base",
  "chains": [
   "base"
  ],
- "pinnedBlock": 60576992,
- "blockHash": "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30",
+ "pinnedBlock": 65283074,
+ "blockHash": "0x26fdb15c935a9c24e4cf3407a16ace75a380418b34f1968708796473a58bad26",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:02:54Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "gauntlet-usdc-prime-base-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "gauntlet-usdc-prime-base-control-roles-rpc-20261202",
  "finding": "Gauntlet MetaMorpho vault · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61",
    "targetLabel": "Gauntlet MetaMorpho vault",
    "page": "https://pacta.wtf/protocols/gauntlet-usdc-prime-base/#gauntlet-usdc-prime-base-control-plane"
+  },
+  {
+   "recordId": "gauntlet-usdc-prime-base-control-roles-rpc-20261202",
+   "surface": "MetaMorpho owner(), curator(), guardian() Gnosis Safes and timelock() duration on Base Mainnet",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "base",
+   "pinnedBlock": 65283074,
+   "blockHash": "0x26fdb15c935a9c24e4cf3407a16ace75a380418b34f1968708796473a58bad26",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61",
+   "targetLabel": "Gauntlet USDC Prime MetaMorpho",
+   "page": "https://pacta.wtf/protocols/gauntlet-usdc-prime-base/#gauntlet-usdc-prime-base-control-roles-rpc-20261202"
   }
  ],
  "sources": {

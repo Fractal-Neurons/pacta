@@ -4,19 +4,19 @@
  "protocol": "Quickswap V4",
  "slug": "quickswap-v4",
  "page": "https://pacta.wtf/protocols/quickswap-v4/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "base",
  "chains": [
   "base"
  ],
- "pinnedBlock": 60070202,
- "blockHash": "0x01b3f5dcecb67c63ba33350ec6942563f6b8a0d8ca9b4f69a752844a5bab4a20",
+ "pinnedBlock": 65450093,
+ "blockHash": "0x51b2f0691c39c50bf4ae86272bb1c80f44cc773dee08e9bf4dd12a261da25e7f",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T19:53:36Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "quickswap-v4-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "quickswap-v4-base-algebrafactory-pooldeployer-safe-rpc-20261203",
  "finding": "AlgebraFactory · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0xC5396866754799B9720125B104AE01d935Ab9C7b",
    "targetLabel": "AlgebraFactory",
    "page": "https://pacta.wtf/protocols/quickswap-v4/#quickswap-v4-control-plane"
+  },
+  {
+   "recordId": "quickswap-v4-base-algebrafactory-pooldeployer-safe-rpc-20261203",
+   "surface": "QuickSwap V4 Base AlgebraFactory 0xC5396866754799B9720125B104AE01d935Ab9C7b poolDeployer() and owner() versus BASE V4 Algebra contract table",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "base",
+   "pinnedBlock": 65450093,
+   "blockHash": "0x51b2f0691c39c50bf4ae86272bb1c80f44cc773dee08e9bf4dd12a261da25e7f",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xC5396866754799B9720125B104AE01d935Ab9C7b",
+   "targetLabel": "QuickSwap V4 Base AlgebraFactory",
+   "page": "https://pacta.wtf/protocols/quickswap-v4/#quickswap-v4-base-algebrafactory-pooldeployer-safe-rpc-20261203"
   }
  ],
  "sources": {

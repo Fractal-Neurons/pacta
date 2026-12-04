@@ -4,19 +4,19 @@
  "protocol": "Wildcat Protocol",
  "slug": "wildcat-protocol",
  "page": "https://pacta.wtf/protocols/wildcat-protocol/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26545835,
+ "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "wildcat-protocol-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "wildcat-protocol-arch-controller-safe-sentinel-rpc-20261202",
  "finding": "WildcatArchController · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0xfEB516d9D946dD487A9346F6fee11f40C6945eE4",
    "targetLabel": "WildcatArchController",
    "page": "https://pacta.wtf/protocols/wildcat-protocol/#wildcat-protocol-control-plane"
+  },
+  {
+   "recordId": "wildcat-protocol-arch-controller-safe-sentinel-rpc-20261202",
+   "surface": "WildcatArchController.owner() (3-of-5 Gnosis Safe) and WildcatSanctionsSentinel.archController() / chainalysisSanctionsList() versus published V2 deployments",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xfEB516d9D946dD487A9346F6fee11f40C6945eE4",
+   "targetLabel": "WildcatArchController (Ethereum Mainnet V2)",
+   "page": "https://pacta.wtf/protocols/wildcat-protocol/#wildcat-protocol-arch-controller-safe-sentinel-rpc-20261202"
   }
  ],
  "sources": {

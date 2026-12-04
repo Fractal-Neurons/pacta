@@ -4,19 +4,19 @@
  "protocol": "Baseline Protocol",
  "slug": "baseline-protocol",
  "page": "https://pacta.wtf/protocols/baseline-protocol/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26547942,
+ "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "baseline-protocol-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "baseline-mercury-singleton-operations-multisig-admin-rpc-20261203",
  "finding": "Baseline (BToken) · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -24,14 +24,19 @@
    "chain": "ethereum",
    "address": "0x9fDbDE76236998Dc2836FE67A9954eDE456A1D63",
    "label": "Baseline (BToken)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xc81Fd894C0acE037d133aF4886550aC8133568E8",
+   "label": "Baseline Mercury Singleton"
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +56,23 @@
    "targetContract": "0x9fDbDE76236998Dc2836FE67A9954eDE456A1D63",
    "targetLabel": "Baseline (BToken)",
    "page": "https://pacta.wtf/protocols/baseline-protocol/#baseline-protocol-control-plane"
+  },
+  {
+   "recordId": "baseline-mercury-singleton-operations-multisig-admin-rpc-20261203",
+   "surface": "Baseline Mercury singleton 0xc81Fd894C0acE037d133aF4886550aC8133568E8 admin() and Protocol Treasury Safe ownership versus contracts documentation",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xc81Fd894C0acE037d133aF4886550aC8133568E8",
+   "targetLabel": "Baseline Mercury Singleton",
+   "page": "https://pacta.wtf/protocols/baseline-protocol/#baseline-mercury-singleton-operations-multisig-admin-rpc-20261203"
   }
  ],
  "sources": {

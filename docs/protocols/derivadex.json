@@ -4,19 +4,19 @@
  "protocol": "DerivaDEX",
  "slug": "derivadex",
  "page": "https://pacta.wtf/protocols/derivadex/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26466974,
- "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+ "pinnedBlock": 26547942,
+ "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:09:59Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "derivadex-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "derivadex-ddx-issuer-diamond-governance-rpc-20261203",
  "finding": "DerivaDAO (DDX) · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0x3A880652F47bFaa771908C07Dd8673A787dAEd3A",
    "targetLabel": "DerivaDAO (DDX)",
    "page": "https://pacta.wtf/protocols/derivadex/#derivadex-control-plane"
+  },
+  {
+   "recordId": "derivadex-ddx-issuer-diamond-governance-rpc-20261203",
+   "surface": "DerivaDAO DDX 0x3A880652F47bFaa771908C07Dd8673A787dAEd3A issuer() and ownershipTransferred() versus contract-addresses table",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x3A880652F47bFaa771908C07Dd8673A787dAEd3A",
+   "targetLabel": "DerivaDAO Token (DDX)",
+   "page": "https://pacta.wtf/protocols/derivadex/#derivadex-ddx-issuer-diamond-governance-rpc-20261203"
   }
  ],
  "sources": {

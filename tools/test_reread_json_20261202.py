@@ -11,6 +11,8 @@
 5. The count key: Delta protocols against their open Delta records, recounted here from the published files.
 3 Dec 2026: 3F's second RPC-pinned record (REQ-2026-600f33ba) moves 3F from Observed to Delta: one more Delta protocol with one open
 Delta record, one Observed and one RPC-observed badge fewer, one more report from outside.
+4 Dec 2026: the 34 further compared RPC-pinned records move 33 more protocols from Observed: 5 to Delta (one open Delta record each) and 28
+to Aligned (badge "Aligned · RPC-Pinned").
 
     python3 tools/test_reread_json_20261202.py
 """
@@ -139,8 +141,8 @@ class Reread(unittest.TestCase):
         prot = {p["slug"]: p for p in j("api", "v1", "protocols.json")["protocols"]}
         self.assertEqual(prot["chainlink-ccip"]["badge"]["tier"], "aligned_rpc_pinned")
         self.assertEqual(j("api", "v1", "protocols.json")["totals"]["badgeTiers"],
-                         {"aligned": 125, "aligned_rpc_pinned": 1, "docs_updated": 1, "parameter_delta": 50, "recent_change": 1,
-                          "rpc_observed": 134, "unresolved": 12})
+                         {"aligned": 125, "aligned_rpc_pinned": 29, "docs_updated": 1, "parameter_delta": 55, "recent_change": 1,
+                          "rpc_observed": 101, "unresolved": 12})
         feed = {i["slug"]: i for i in j("api", "v1", "x-feed.json")["items"] if i["kind"] != "radar_timelock"}
         self.assertEqual((feed["chainlink-ccip"]["kind"], feed["chainlink-ccip"]["easUid"]), ("aligned_baseline", None))
         self.assertNotIn("attested on Base", feed["chainlink-ccip"]["mainPostText"])
@@ -209,7 +211,7 @@ class Reread(unittest.TestCase):
         for d in self.docs.values():
             by[d["status"]] = by.get(d["status"], 0) + 1
         self.assertEqual(self.index["byStatus"], dict(sorted(by.items())))
-        self.assertEqual(self.index["byStatus"], {"Aligned": 126, "Changed recently": 1, "Delta": 43, "Docs updated": 1, "Observed": 134,
+        self.assertEqual(self.index["byStatus"], {"Aligned": 154, "Changed recently": 1, "Delta": 48, "Docs updated": 1, "Observed": 101,
                                                   "Protective": 7, "Unresolved": 12})
 
     def test_status_header_on_every_page_equals_its_json(self):
@@ -266,11 +268,11 @@ class Reread(unittest.TestCase):
             hist[str(n)] = hist.get(str(n), 0) + 1
         ck = self.index["deltaCountKey"]
         self.assertEqual((ck["deltaProtocols"], ck["openDeltaRecords"], ck["byOpenRecords"]), (len(per), sum(per.values()), dict(sorted(hist.items()))))
-        self.assertEqual((ck["deltaProtocols"], ck["openDeltaRecords"], ck["byOpenRecords"]), (43, 47, {"1": 39, "2": 4}))
+        self.assertEqual((ck["deltaProtocols"], ck["openDeltaRecords"], ck["byOpenRecords"]), (48, 52, {"1": 44, "2": 4}))
         self.assertEqual(ck["withMoreThanOne"], ["Ethena (USDe / sUSDe)", "f(x) Protocol v2", "Polygon Bridge", "Stake DAO"])
         self.assertEqual(self.res["deltaCountKey"], ck)
         self.assertIn(f'<p class="s" data-count-key>{html.escape(ck["sentence"])}</p>', read("request", "index.html"))
-        self.assertEqual(sum(d["counts"]["openDeltaRecords"] for d in self.docs.values()), 47)
+        self.assertEqual(sum(d["counts"]["openDeltaRecords"] for d in self.docs.values()), 52)
 
     def test_closure_row_and_resolutions_json(self):
         page = read("request", "index.html")

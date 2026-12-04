@@ -4,19 +4,19 @@
  "protocol": "Starknet Bridge",
  "slug": "starknet-bridge",
  "page": "https://pacta.wtf/protocols/starknet-bridge/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26466974,
- "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+ "pinnedBlock": 26545612,
+ "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:09:59Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "starknet-bridge-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "starknet-bridge-strk-minter-role-rpc-20261202",
  "finding": "StarkNet Token · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0xCa14007Eff0dB1f8135f4C25B34De49AB0d42766",
    "targetLabel": "StarkNet Token",
    "page": "https://pacta.wtf/protocols/starknet-bridge/#starknet-bridge-control-plane"
+  },
+  {
+   "recordId": "starknet-bridge-strk-minter-role-rpc-20261202",
+   "surface": "StarkNetToken MINTER_ROLE and DEFAULT_ADMIN_ROLE wiring to MintManager 0xCa14076A3cec95448BaD179cc19B351A4204B88B",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xCa14007Eff0dB1f8135f4C25B34De49AB0d42766",
+   "targetLabel": "StarkNetToken (STRK)",
+   "page": "https://pacta.wtf/protocols/starknet-bridge/#starknet-bridge-strk-minter-role-rpc-20261202"
   }
  ],
  "sources": {

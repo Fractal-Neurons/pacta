@@ -13,7 +13,7 @@ Disambiguation: Pacta, by Fractal Neurons (`https://pacta.wtf`, `pacta.base.eth`
 - Coverage: 324 DeFi protocols on Ethereum Mainnet and Base Mainnet (189 Base-EAS-attested with documentation comparisons + 135 RPC-observed) and 18 governance & timelock briefs.
 - Static machine-readable JSON feeds (`$0.00`, CDN-served, no rate key):
   - `https://pacta.wtf/api/v1/index.json`: block-pinned control-plane check records (`aligned_baseline`, `parameter_delta`, `protective_delta`) and Base EAS batch attestation UIDs.
-  - `https://pacta.wtf/api/v1/rpc-pinned.json`: 136 RPC-pinned control-plane records on Ethereum and Base (`documentation_comparison`: 135 `"not_assessed"`, 1 `"compared"` with the protocol's documentation).
+  - `https://pacta.wtf/api/v1/rpc-pinned.json`: 170 RPC-pinned control-plane records on Ethereum and Base (`documentation_comparison`: 135 `"not_assessed"`, 35 `"compared"` with the protocol's documentation).
   - `https://pacta.wtf/api/v1/protocols.json` & `https://pacta.wtf/api/v1/scorecards.json`: protocol-level rollups (`Aligned`, `Delta`, `Protective`, `Unresolved`, `Observed`).
   - `https://pacta.wtf/protocols/<slug>.json`: per-protocol static JSON record for direct single-slug agent fetches without downloading the full index.
   - `https://pacta.wtf/api/v1/lookup.json`: name, token symbol, slug, and `0x` address lookup catalog (`324` protocols + `18` briefs).

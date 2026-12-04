@@ -14,9 +14,9 @@
  ],
  "sources": {
   "sha256": {
-   "protocols.json": "a8eba86a06ab0300f84ee22cdb7f7b42c54ec69cc3e30ddf955965b1447bc49a",
+   "protocols.json": "652d1de37f67020163a54a3751f67ff59e89532497e1c24372787f990f4f9014",
    "index.json": "4dcbe636554ac1015a19aaae9b1c63410c5b5f8f1f5a8c117b15c7ad85a81515",
-   "rpc-pinned.json": "4409ebfb6f4f6f246a614d456a0684d06792179eae7ddbb351231a0b886e1bd3",
+   "rpc-pinned.json": "9f9c8e092ddbcb795a5f066a0c81c56210bbdb87dc2bc57083c105e8cd50a673",
    "graph_dependencies.json": "c32f718b692f497f33bd8e50e300b883ae1ce3316215fb5e2d01f2c235bff4fa",
    "graph_controller_facts.json": "2c8f996ca52268e2bb65b65339774b642e5de63153e2f5f90beb69bb0f9b70ff"
   },
@@ -355,17 +355,17 @@
  ],
  "counts": {
   "protocols": 324,
-  "nodes": 1023,
+  "nodes": 1036,
   "nodes_by_kind": {
    "protocol": 324,
-   "controller": 592,
-   "control_plane_gap": 70,
+   "controller": 600,
+   "control_plane_gap": 75,
    "eas_attestation": 37
   },
-  "edges": 887,
+  "edges": 900,
   "edges_by_relation": {
-   "governed_by_controller": 597,
-   "exhibits_control_plane_gap": 70,
+   "governed_by_controller": 605,
+   "exhibits_control_plane_gap": 75,
    "attested_by_base_eas": 213,
    "collateral_contagion_upstream": 7
   },
@@ -1137,6 +1137,11 @@
    "id": "pacta-ctrl-ethereum-245cc372",
    "kind": "controller",
    "text": "Cooler Loans Safe 0x245c..988B [Ethereum 1, primary/checked] Cooler Loans multisig: Safe, as documented; getThreshold(); documented in (docs.olympusdao.finance/main/security/multisigs)."
+  },
+  {
+   "id": "pacta-ctrl-ethereum-25751853",
+   "kind": "controller",
+   "text": "RibbonThetaVault ETH Call (Proxy) 0x2575..644B [Ethereum 1, checked of Ribbon] RibbonThetaVault ETH Call 0x2575..644B owner() and EIP-1967 admin Gnosis Safe roles versus security documentation; owner(); documented at docs.ribbon.finance/llms-full.txt."
   },
   {
    "id": "pacta-ctrl-ethereum-275ac9c6",
@@ -1944,6 +1949,11 @@
    "text": "Eclipse Bridge Safe 0x7B2c..0efC [Ethereum 1, primary/checked] Eclipse Bridge multisig: Safe, as documented; getThreshold(); documented in (docs.eclipse.xyz/architecture/security-architecture-from-assumptions-to-guarantees.md)."
   },
   {
+   "id": "pacta-ctrl-ethereum-7b80bdb8",
+   "kind": "controller",
+   "text": "UpgradeableBeacon (K3 cbBTC Vault) 0x7b80..80B8 [Ethereum 1, checked] implementation() selector 5c60da1b."
+  },
+  {
    "id": "pacta-ctrl-ethereum-7cc6fb28",
    "kind": "controller",
    "text": "RoycoFactory 0x7cC6..253C [Ethereum 1, primary/checked of Royco V2] owner(); documented at docs.royco.org/royco-overview."
@@ -1957,6 +1967,11 @@
    "id": "pacta-ctrl-ethereum-7e3692a6",
    "kind": "controller",
    "text": "MSIG Safe 0x7E36..7cb8 [Ethereum 1, primary/checked of Bancor V3] MSIG: Safe, as documented; getThreshold(); documented in (docs.bancor.network/about-bancor-network/security-and-audits/multisig-rights.md)."
+  },
+  {
+   "id": "pacta-ctrl-ethereum-7ed48c31",
+   "kind": "controller",
+   "text": "Root (Centrifuge v3 Ethereum Root) 0x7Ed4..368f [1, checked of Anemoy Capital] Centrifuge Ethereum Root.delay(), ProtocolGuardian.root(), and JTRSY non-proxy Spoke ward binding; delay(); documented at www.anemoy.io/news/particula-upgrades-jtrsys-rating."
   },
   {
    "id": "pacta-ctrl-ethereum-80226fc0",
@@ -2489,6 +2504,11 @@
    "text": "RoleManager 0xb3bd..9a41 [Ethereum 1, primary/checked of Yearn V3] Sampled RoleManager.governance() Timelock Wiring; governance() selector 5aa6e675; documented in yearn-devdocs security overview previously noted governance was not behind a timelock (live deployment enforces stricter TimelockController)."
   },
   {
+   "id": "pacta-ctrl-ethereum-b4c5b523",
+   "kind": "controller",
+   "text": "NFTX v4 Locker 0xb4C5..2385 [Ethereum 1, checked] launchGate() selector dc1c4cc1."
+  },
+  {
    "id": "pacta-ctrl-ethereum-b5247353",
    "kind": "controller",
    "text": "multisig safe 0xB524..3715 [Ethereum 1] controls AcrossHubPool; governed via forum.across.to."
@@ -2649,6 +2669,11 @@
    "text": "kpk Token 0xbF3F..8D23 [Ethereum 1, primary/checked] documented at docs.kpk.io."
   },
   {
+   "id": "pacta-ctrl-ethereum-c005dc82",
+   "kind": "controller",
+   "text": "Mailbox (Ethereum) 0xc005..D239 [1, checked of Hyperlane] Hyperlane Ethereum Mailbox EIP-1967 ProxyAdmin, defaultIsm(), owner() Safe, and non-timelocked config; owner(); documented at docs.hyperlane.xyz/docs/reference/addresses/deployments/mailbox."
+  },
+  {
    "id": "pacta-ctrl-ethereum-c0263958",
    "kind": "controller",
    "text": "StargatePoolUSDC 0xc026..89C7 [Ethereum 1, primary/checked of Stargate V2] V2 pool, TokenMessaging & Treasurer owner = OneSig multisig; planner sets fees; owner(); documented in stargateprotocol.gitbook.io governance model; V2 README."
@@ -2692,6 +2717,11 @@
    "id": "pacta-ctrl-ethereum-c186fa91",
    "kind": "controller",
    "text": "AcrossHubPool 0xc186..bEda [Ethereum 1, primary/checked of Across Protocol (HubPool)] owner(); documented at docs.across.to/reference/contract-addresses/mainnet-chain-id-1."
+  },
+  {
+   "id": "pacta-ctrl-ethereum-c1abf272",
+   "kind": "controller",
+   "text": "Upgrade Timelock (Solady Timelock) 0xC1ab..6fA5 [Ethereum 1, checked of 3F] Solady Upgrade Timelock minDelay(), roleHolders(), ERC1967Factory.adminOf(Facility), and Verification Council Safes; minDelay() selector c63c4e9b; documented at docs.3f.xyz/deployments.json."
   },
   {
    "id": "pacta-ctrl-ethereum-c26016f1",
@@ -2762,6 +2792,11 @@
    "id": "pacta-ctrl-ethereum-c7792b3f",
    "kind": "controller",
    "text": "Lido Dual Governance Emergency Execution Committee Safe 0xC779..18AF [Ethereum 1, checked] Safe: executes scheduled proposals while emergency mode is active; the activation committee's signers, with a stricter quorum; getOwners(); documented in (docs.lido.fi/multisigs/committees, execution section)."
+  },
+  {
+   "id": "pacta-ctrl-ethereum-c81fd894",
+   "kind": "controller",
+   "text": "Baseline Mercury Singleton 0xc81F..68E8 [Ethereum 1, checked] Baseline Mercury singleton 0xc81F..68E8 admin() and Protocol Treasury Safe ownership versus contracts documentation; admin(); documented at docs.baseline.markets/llms-full.txt."
   },
   {
    "id": "pacta-ctrl-ethereum-c8317a10",
@@ -2912,6 +2947,11 @@
    "id": "pacta-ctrl-ethereum-d53b68fb",
    "kind": "controller",
    "text": "LazyUSD (LazyUSDVault) 0xd53B..3805 [Ethereum 1, primary/checked of Lazy] owner(); documented at getlazy.xyz/docs."
+  },
+  {
+   "id": "pacta-ctrl-ethereum-d6b95c96",
+   "kind": "controller",
+   "text": "TimeLock (LineaRollup ProxyAdmin owner) 0xd6B9..0574 [Ethereum 1, checked] getMinDelay()."
   },
   {
    "id": "pacta-ctrl-ethereum-d6dabbc2",
@@ -3614,6 +3654,11 @@
    "text": "Control-plane gap circle-gateway-wallet-eoa-owner-and-pauser-s32: Circle Gateway — GatewayWallet: EOA owner (UUPS upgrade, withdrawal delay) and EOA pauser over withdrawals. Observed: Circle GatewayWallet 0x7777..00eE (Ethereum; the address the Gateway contract-addresses page lists): UUPS EIP-1967 proxy, implementation 0xF7a6..e798 (GatewayWallet, verified source). owner() = 0x2A6A..58c5 and pauser() = 0x9812..5b19, both accounts with no code (externally owned) at this pin; denylister() = 0x7359..9a94, also without code. In the verified source _authorizeUpgrade, updateWithdrawalDelay and updatePauser are onlyOwner, pause() is onlyPauser, and both initiateWithdrawal() and withdraw() are whenNotP… Documented: 'Users have full control of their deposited assets. Funds can only move with their signature, and withdrawals are trustless.' (www.circle.com/gateway) Sprint 32, Ethereum block 26451608."
   },
   {
+   "id": "pacta-gap-concentrator-governance-safe-owners-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap concentrator-governance-safe-owners-rpc-20261202: Concentrator — Gnosis Safe getOwners() signer set on Concentrator Governance Multisig 0xA0FB..4E99 versus published docs.aladdin.club signer table. Observed: Read on 2 December 2026 at finalized Ethereum block 26,545,612 (two independent RPC providers, identical responses): CTR 0xb3Ad..90B8 (3,412 bytes) returns admin() = 0xA0FB..4E99, and ProxyAdmin 0x12b1..62A0 returns owner() = 0xA0FB..4E99 (6-of-9 Gnosis Safe, 171 bytes). Calling getOwners() (0xa0e67e2b) on 0xA0FB..4E99 returns [0x38a9..fe99, 0x8EcA..ef82, 0xeF0C..4766, 0xe352..8E03, 0x85DB..102B, 0xcdF0..9282, 0xC8Be..6A81, 0x1841..6744, 0x7439..654B] (same 9-owner set on AladdinDAO Management Safe 0xc405..e23F): 4 of the 9 signers listed on docs.aladdin.club (0x423b..8FEF, 0x7904..5B62, 0x4088..42Cb, 0xF483..bDd5) have been rotated out. Documented: Selected-row table transcription (docs.aladdin.club/concentrator/contract-addresses-and-multisig): CTR 0xb3Ad..90B8, ProxyAdmin 0x12b1..62A0, Concentrator Treasury 0xA0FB..4E99 (labeled Concentrator Treasury in origin table); published 9-signer table transcription lists 0x423b..8FEF, 0x7904..5B62,… RPC-pinned, not EAS-attested, Ethereum block 26545612."
+  },
+  {
    "id": "pacta-gap-concrete-vault-owner-safe-1of2-s20",
    "kind": "control_plane_gap",
    "text": "Control-plane gap concrete-vault-owner-safe-1of2-s20: Concrete — Vault owner, VAULT_MANAGER and factory manager Safe threshold: 1-of-2. Observed: Safe 0x8F5f..3381: getThreshold() = 1 with 2 owners; it is the vault owner() (the gate for factory-driven vault upgrades), the only VAULT_MANAGER member and the factory's getFactoryManager(). Documented: docs.concrete.xyz (risks and safety): 'Separated roles. Vault operations are split across distinct roles. No single key has full control or can drain a vault.' Sprint 20, Ethereum block 26425374."
@@ -3694,9 +3739,19 @@
    "text": "Control-plane gap inverse-firm-policy-safe-3of6-s30: Inverse Finance (FiRM) — Policy Committee Safe: 3-of-6 (docs: 5 of 9); 4-of-7 at #26,399,876. Observed: Inverse Finance Policy Committee Safe 0x4b6c..F1B7 (Ethereum): getThreshold() = 3 of 6 owners at this pin. It was 4-of-7 at Pacta's surface pin #26,399,876 (record inverse-finance-firm-policy-safe) and already 3-of-6 at #26,406,106 and at the protocol's latest pin #26,441,165: the change falls between #26,399,876 and #26,406,106, not after #26,441,165. Documented: '| **Policy Committee** | 5 of 9 | Governance guardian role (can cancel proposals), manages reward rate policies, operates as BondsManager |' (docs.inverse.finance/inverse-finance/inverse-finance/governance/governance-overview.md) Sprint 30, Ethereum block 26449594."
   },
   {
+   "id": "pacta-gap-k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap k3-capital-cbbtc-beacon-implementation-rpc-20261202: K3 Capital — UpgradeableBeacon.implementation() and BeaconProxy.smartAccount() code state on K3 cbBTC Vault versus published K3 Vault Infrastructure addresses and trust-assumptions pages. Observed: Read on 2 December 2026 at finalized Ethereum block 26,545,229 (two independent archive RPC providers, identical responses): K3 cbBTC Vault BeaconProxy 0x009c..3709 (283 bytes) stores EIP-1967 beacon slot 0x7b80..80B8 (UpgradeableBeacon, 644 bytes), whose owner() is zero-code EOA 0x349b..5504 with no timelock. Calling implementation() (0x5c60da1b) on UpgradeableBeacon 0x7b80..80B8 returns 0xa1E6..B4d4 (19,167 bytes runtime bytecode) rather than the documented implementation 0xC768..831a. As a separate cross-time drift observation relative to the docs' historical snapshot at block 25,682,656 (not proving the historical snapshot was inaccurate at that earlier block), smartAccount() on 0x009c..3709 returns 0x034d..0470, which has 0 bytes runtime code at block 26,545,229 rather than an active 23-byte EIP-7702 delegation designator. Documented: Deployment-table transcription (docs.k3.capital/vault-infra/reference/addresses.html): Vault proxy (integrator entrypoint) 0x009c..3709, Beacon (UpgradeableBeacon) 0x7b80..80B8, Implementation (SmartAccountWrapper) 0xC768..831a; security-assumptions transcription (docs.k3.capit…"
+  },
+  {
    "id": "pacta-gap-lagoon-vault-beacon-upgrade-delay-s29",
    "kind": "control_plane_gap",
    "text": "Control-plane gap lagoon-vault-beacon-upgrade-delay-s29: Lagoon — cbBTC vault upgrades: docs require a 24 h to 30 day wait; the vault's beacon owner is a 3-of-6 Safe with no delay. Observed: Lagoon cbBTC vault 0xB09F..4F98 (Ethereum) is an EIP-1967 BeaconProxy: beacon slot = UpgradeableBeacon 0x707D..6A27 (implementation() = 0x6C77..249f), admin slot empty. The beacon's owner() = Safe 0x6D46..51aF with getThreshold() = 3 of getOwners() = 6 owners (Safe v1.3.0), no Safe guard; the beacon exposes no delay(). An upgrade of the beacon applies to the vault at once. Documented: 'Every upgrade is subject to a mandatory waiting period before it takes effect. This gives investors time to evaluate the incoming change and exit the vault if needed.' and 'The delay window is configurable by the vault admin , within the protocol bounds of 24 hours (minimum) to 30 days (maximum).'… Sprint 29, Ethereum block 26448221."
+  },
+  {
+   "id": "pacta-gap-linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap linea-rollup-upgrade-timelock-mindelay-rpc-20261202: Linea Rollup — TimeLock.getMinDelay() and PROPOSER_ROLE/EXECUTOR_ROLE assignment over LineaRollup ProxyAdmin versus published Linea upgrade timelock and dual-Safe documentation. Observed: Read on 2 December 2026 at finalized Ethereum block 26,545,612 (two independent RPC providers, identical responses): LineaRollup proxy 0xd19d..876F (2,227 bytes, implementation 0x052b..4645) stores EIP-1967 admin slot 0xF505..66d6 (ProxyAdmin, 1,690 bytes), whose owner() is TimeLock 0xd6B9..0574 (9,871 bytes). Calling getMinDelay() (0xf27a0c92) on TimeLock 0xd6B9..0574 returns 0 seconds (0x0), providing zero exit delay prior to upgrade execution. In addition, 5-of-9 Gnosis Safe 0x892b..1DD3 (Linea Security Council) holds both PROPOSER_ROLE (0xb09a..9cc1) and EXECUTOR_ROLE (0xd8aa..9e63) on TimeLock 0xd6B9..0574, whereas 3-of-5 Gnosis Safe 0xB8F5..0051 holds PROPOSER_ROLE only (EXECUTOR_ROLE = false), allowing 0x892b..1DD3 alone to schedule and execute proxy upgrades with 0-second delay. Documented: 'This timelock contract will be the owner of all upgrades that gives users confidence and an ability to exit should they want to before an upgrade takes place' (docs.linea.build/reference/smart-contracts/messageservice/lib/timelock.md) and 'Upgrading the system requires signatures from both the Lin… RPC-pinned, not EAS-attested,…"
   },
   {
    "id": "pacta-gap-maple-v2-syrup-ppm-admin",
@@ -3717,6 +3772,11 @@
    "id": "pacta-gap-moonwell-pause-guardian-2of4-safe-s18",
    "kind": "control_plane_gap",
    "text": "Control-plane gap moonwell-pause-guardian-2of4-safe-s18: Moonwell Lending (Base) — Comptroller pauseGuardian = 2-of-4 Safe (Constitution: pause = Security Council 3-of-5). Observed: Unitroller (0xfBb2..F26C).pauseGuardian() = 2-of-4 Safe 0x5B71..4026 (v1.4.1); 1 of its 4 owner addresses is also an owner of the 3-of-5 Security Council Safe 0x4463..779E. borrowCapGuardian() = supplyCapGuardian() = 2-of-4 Safe 0x08eD..FC05. Documented: Moonwell DAO Constitution 8.1: 'The Security Council has the power to execute any pause functionality, or perform other required actions with no delay ... Performing any Emergency Action requires a 3-of-5 approval from the Security Council.' Sprint 18, Base block 57842915."
+  },
+  {
+   "id": "pacta-gap-nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203: NFTX — NFTX v4 Locker launchGate() on 0xb4C5..2385 versus published Mainnet WhiteGlove gating statement. Observed: Read on 3 December 2026 at finalized Ethereum block 26,547,942 (two independent RPC providers, identical responses): NFTX v4 Locker 0xb4C5..2385 (19,455 bytes, implementation() = NFTXV4Hook 0xaa49..afC4) returns launchGate() (0xdc1c4cc1) = 0xD8F7..7d75 (424 bytes runtime bytecode, distinct from published WhiteGlove Launch Gate) rather than the published WhiteGlove Launch Gate 0xDB25..7A89 (1,151 bytes). Locker.owner() resolves to 3-of-5 Gnosis Safe 0x0646..fb6e (singleton 0xd9Db..9552, owners ['0xE1aB..1C14', '0x722c..641E', '0xB852..2660', '0x3642..b88B', '0x3CBb..92Cc']). Documented: '| `Locker` | `0xb4C5..2385` |' and '| Launch Gate (`WhiteGlove`) | `0xDB25..7A89` |' (docs.nftx.io/llms-full.txt L636-637), and '* **Launches are open to anyone.** Mainnet is still gated by `WhiteGlove`, which only its owner may launch through. Sepolia has progressed to the `Public` gate, so any a… RPC-pinned, not EAS-attested, Ethereum block 26547942."
   },
   {
    "id": "pacta-gap-obol-network-token-supply-cap-s24",
@@ -3782,6 +3842,11 @@
    "id": "pacta-gap-seamless-community-guardian-safe-2-of-3-s35",
    "kind": "control_plane_gap",
    "text": "Control-plane gap seamless-community-guardian-safe-2-of-3-s35: Seamless Protocol (Base) — Community Guardian Safe: docs state a 3/6 multi-sig; the Safe is 2-of-3. Observed: Guardian 0xA1b5..5A22 (Base Safe, the address the smart-contracts page lists): getThreshold() = 2 of getOwners() = 3; guard slot empty; getModulesPaginated() lists no module. It holds CANCELLER_ROLE on the governance timelock the same page lists as Timelock short (0x639d..5fee; hasRole = true), a Governance Guardian function. The docs state the Community Guardian Multi-Sig is a 3/6 multi-sig; on chain 2 signatures of 3 owners execute. Documented: 'The Community Guardian Multi-Sig currently has ownership over both the Governance Guardian and Protocol Guardian functions.' (raw.githubusercontent.com/seamless-protocol/gitbook/main/governance/seamless-guardians.md); '>0xA1b5..5A22<' (raw.githubusercontent.com/seamless-protocol/gitbook/main/techn… Sprint 35, Base block 59847352."
+  },
+  {
+   "id": "pacta-gap-smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+   "kind": "control_plane_gap",
+   "text": "Control-plane gap smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203: SMARDEX USDN — USDN Protocol getProtocolFeeBps() on 0x656c..f01a versus published 8% _protocolFeeBps documentation. Observed: Read on 3 December 2026 at finalized Ethereum block 26,547,942 (two independent RPC providers, identical responses): USDN Protocol proxy 0x656c..f01a (176 bytes, EIP-1967 implementation 0x271d..c498) returns getProtocolFeeBps() (0xe590cea5) = 3000 (0xbb8, 30.00% in basis points) rather than the published 8% (800 bps). Both owner() and getFeeCollector() resolve to 2-of-3 Gnosis Safe 0x1E3e..79c5 (singleton 0xd9Db..9552, owners ['0x0216..0b74', '0x0112..4692', '0x356B..bE1c']), which also holds DEFAULT_ADMIN_ROLE (0x00). Documented: 'Whenever funding is applied on one side or the other, a fee (`_protocolFeeBps`) of 8% is applied to the transferred amount.' (docs.smardex.io/llms-full.txt L1498), '* **Protocol Fee:** `8%`' (L1540), '1. 8% of each funding rate paid by the vault or long positions is used to purchase and burn SDEX.… RPC-pinned, not EAS-attested, Ethereum block 26547942."
   },
   {
    "id": "pacta-gap-sonic-gateway-fail-safe-200-days-s31",
@@ -14085,6 +14150,40 @@
    "content_hash": "ab6889763eab3d3353bed7967858a3a75cb038619063ce5c2b89399f5d446b48"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-concentrator->pacta-gap-concentrator-governance-safe-owners-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-concentrator",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-concentrator-governance-safe-owners-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-concentrator->pacta-gap-concentrator-governance-safe-owners-rpc-20261202",
+    "protocol_slug": "concentrator",
+    "surface_id": "concentrator-governance-safe-owners-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "a0fb1b11cca5871fb0225b64308e249b97804e99",
+    "block_number": 26545612,
+    "block_hash_hex": "79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+    "surface": "Gnosis Safe getOwners() signer set on Concentrator Governance Multisig 0xA0FB..4E99 versus published docs.aladdin.club signer table",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": 0,
+    "summary_sha256_hex": null
+   },
+   "content_hash": "56e6836602944529f4513c30c5c20f975b776c03308ea34cadc1c3db6e1a1bcc"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-concrete->pacta-gap-concrete-vault-owner-safe-1of2-s20",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -14662,6 +14761,40 @@
    "content_hash": "e62679fb97de8810f2f1c7e0ba5879b91bb6534a6e0ec4c486b911fcaaf68c09"
   },
   {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-k3-capital->pacta-gap-k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-k3-capital",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-k3-capital->pacta-gap-k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+    "protocol_slug": "k3-capital",
+    "surface_id": "k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "7b80bdb8f0777f52a6054a0e48afc15200b780b8",
+    "block_number": 26545229,
+    "block_hash_hex": "6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+    "surface": "UpgradeableBeacon.implementation() and BeaconProxy.smartAccount() code state on K3 cbBTC Vault versus published K3 Vault Infrastructure addresses and trust-assumptions pages",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": 0,
+    "summary_sha256_hex": null
+   },
+   "content_hash": "8ec2719daee9763036f29629c1c87926bf3c57fd83f378ea24a680d3a16f3a49"
+  },
+  {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-lagoon->pacta-gap-lagoon-vault-beacon-upgrade-delay-s29",
    "relation": "exhibits_control_plane_gap",
    "direction": "directed",
@@ -14694,6 +14827,40 @@
     "summary_sha256_hex": "ba61b61feb65e1b23d10c998f70bcabce22a8b27203581542ef1cc3b68a4507f"
    },
    "content_hash": "6e2e546f6002e5b8de8fe58b701485f294724a478f575d7bd662c32482c28ffa"
+  },
+  {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-linea-rollup->pacta-gap-linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-linea-rollup",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-linea-rollup->pacta-gap-linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+    "protocol_slug": "linea-rollup",
+    "surface_id": "linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "d6b95c960779c72b8c6752119849318e5d550574",
+    "block_number": 26545612,
+    "block_hash_hex": "79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+    "surface": "TimeLock.getMinDelay() and PROPOSER_ROLE/EXECUTOR_ROLE assignment over LineaRollup ProxyAdmin versus published Linea upgrade timelock and dual-Safe documentation",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": null,
+    "summary_sha256_hex": null
+   },
+   "content_hash": "2ad9337165c645a5c53ae59a72c151470267d32d0f75ff6d0b3ebf5c7f6973ee"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-maple-finance-v2-syrup->pacta-gap-maple-v2-syrup-ppm-admin",
@@ -14830,6 +14997,40 @@
     "summary_sha256_hex": "fc2f39d1c8c9a0c301f1a664be5fcdee9391971598a24739dccd3fbd0364aeae"
    },
    "content_hash": "63eba708351ff8dd9cb942042725e28a4bbba44dca14f890c6fdf60519f0ce7a"
+  },
+  {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-nftx->pacta-gap-nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-nftx",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-nftx->pacta-gap-nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+    "protocol_slug": "nftx",
+    "surface_id": "nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "b4c5b5235b98114e9dc227b54e088c11680b2385",
+    "block_number": 26547942,
+    "block_hash_hex": "8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+    "surface": "NFTX v4 Locker launchGate() on 0xb4C5..2385 versus published Mainnet WhiteGlove gating statement",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": 0,
+    "summary_sha256_hex": null
+   },
+   "content_hash": "4b5c90073671c42e82abca39739613444ef41003c5f5c5eb2a0a60b8cf97b925"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-obol-network->pacta-gap-obol-network-token-supply-cap-s24",
@@ -15304,6 +15505,40 @@
     "summary_sha256_hex": "e3eb4a636bc03802bbbc731b9e019c8046933939089f9bf68ecb743e6569589c"
    },
    "content_hash": "3747a5e3116420ea896565bf5fa66e7500f25dd3bc4f34005bf44ff973c15d96"
+  },
+  {
+   "edge_key": "exhibits_control_plane_gap:pacta-proto-smardex-usdn->pacta-gap-smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+   "relation": "exhibits_control_plane_gap",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-smardex-usdn",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-gap-smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+     "role": "control_plane_gap",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "exhibits_control_plane_gap:pacta-proto-smardex-usdn->pacta-gap-smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+    "protocol_slug": "smardex-usdn",
+    "surface_id": "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+    "classification": "parameter_delta",
+    "sprint": null,
+    "chain": "ethereum",
+    "target_contract_hex": "656cb8c6d154aad29d8771384089be5b5141f01a",
+    "block_number": 26547942,
+    "block_hash_hex": "8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+    "surface": "USDN Protocol getProtocolFeeBps() on 0x656c..f01a versus published 8% _protocolFeeBps documentation",
+    "observed_delay_seconds": 0,
+    "documented_delay_seconds": 0,
+    "summary_sha256_hex": null
+   },
+   "content_hash": "4f54fcfe44a80ed7a56214b6b566c2d5a4508330b51d4c76f8007a85f8d752d8"
   },
   {
    "edge_key": "exhibits_control_plane_gap:pacta-proto-sonic-gateway->pacta-gap-sonic-gateway-fail-safe-200-days-s31",
@@ -16026,6 +16261,45 @@
     "observed_controller": null
    },
    "content_hash": "102268eff08c6cd28d66322523d12966b9f51e913ba26b61abbc04c08388fb89"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-3f->pacta-ctrl-ethereum-c1abf272",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-3f",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-c1abf272",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-3f->pacta-ctrl-ethereum-c1abf272",
+    "protocol_slug": "3f",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "c1abf27242829d4c8a4de2704fa1bc3d29836fa5",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "3f-upgrade-timelock-delay-council-rpc-20261202"
+    ],
+    "target_labels": [
+     "Upgrade Timelock (Solady Timelock)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "parameter_delta",
+    "observed_controller": null
+   },
+   "content_hash": "d4676a4933e112abd3fdfa6f5fef7477fa673a680a9a76acefaa2c9b474a142e"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-3jane-lending->pacta-ctrl-ethereum-3d3c4141",
@@ -16970,6 +17244,45 @@
    "content_hash": "f8a767211e392e55d766e7878e8d2d40ef64a409b0a202eff3384e40ce3bf82a"
   },
   {
+   "edge_key": "governed_by_controller:pacta-proto-anemoy-capital->pacta-ctrl-ethereum-7ed48c31",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-anemoy-capital",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-7ed48c31",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-anemoy-capital->pacta-ctrl-ethereum-7ed48c31",
+    "protocol_slug": "anemoy-capital",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "7ed48c31f2fdc40d37407cbabf0870b2b688368f",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "anemoy-capital-jtrsy-root-timelock-rpc-20261202"
+    ],
+    "target_labels": [
+     "Root (Centrifuge v3 Ethereum Root)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "ea590c92bdd10cb7a02ddd54b60c23120a8c13db7d939548128810739064c518"
+  },
+  {
    "edge_key": "governed_by_controller:pacta-proto-anemoy-capital->pacta-ctrl-ethereum-8c213ee7",
    "relation": "governed_by_controller",
    "direction": "directed",
@@ -17004,14 +17317,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 9417,
      "code_keccak_hex": "7d02f853cd5ee5a6aa0a08213618a6f3c3d594d4c030be909d0e894b6a37c749"
     }
    },
-   "content_hash": "a1e99fa4cb72fd3e548bacf73048efb3d06061f638056723e9040a02588239b7"
+   "content_hash": "41ab4d8d3de139cf7edb1bea606858f6ce534c6a85aa3624316acae1f86a181d"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-angle->pacta-ctrl-ethereum-31429d18",
@@ -17435,7 +17748,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26466974,
      "code_bytes": 1856,
@@ -17443,7 +17756,7 @@
      "owner_hex": "3fffbadaf827559da092217e474760e2b2c3cedd"
     }
    },
-   "content_hash": "1a07ea2d4cfd04d823fab3592e512f8a4567f08f4823fff0ff1672bda86cafe0"
+   "content_hash": "6e0991c853195d432a2470fa386cff21780c0e2dd514eb7a5ae749f36e84c968"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-arbitrum-canonical-bridge->pacta-ctrl-ethereum-8315177a",
@@ -17473,17 +17786,18 @@
      "surface_target"
     ],
     "surface_ids": [
-     "arbitrum-canonical-bridge-control-plane"
+     "arbitrum-canonical-bridge-control-plane",
+     "arbitrum-canonical-bridge-core-proxy-admin-rpc-20261202"
     ],
     "target_labels": [
      "Bridge (Arbitrum One)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": null
    },
-   "content_hash": "fb17db43b7f960d09f1674ab700b930672464fc899e0ca3d9a0478e719791298"
+   "content_hash": "c2c47cb80b3d09ef8647b8eaeebe1569ca1681f8a6381d32b1c10d714ab5b0d1"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-arkis->pacta-ctrl-ethereum-324add18",
@@ -17515,7 +17829,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 2632,
@@ -17523,7 +17837,7 @@
      "owner_hex": "c0096a2032cd8ad726181d1399c5f20768037fc1"
     }
    },
-   "content_hash": "ca3f23ccce5961123e4169291fefd213b5be47264884ed934ec048075019c4c5"
+   "content_hash": "60e1580302dddc4ebcd6120a40062a4b58483f0502967cdf0c698eb880594810"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-arkis->pacta-ctrl-ethereum-ea623eeb",
@@ -17553,14 +17867,16 @@
      "surface_target"
     ],
     "surface_ids": [
+     "arkis-agreementfactory-pauser-role-and-upgrademultisig-rpc-20261203",
      "arkis-control-plane"
     ],
     "target_labels": [
-     "AgreementFactory"
+     "AgreementFactory",
+     "Arkis AgreementFactory (Proxy)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 2304,
@@ -17568,7 +17884,7 @@
      "owner_hex": "c0096a2032cd8ad726181d1399c5f20768037fc1"
     }
    },
-   "content_hash": "f972ec2bfe8945dcd90126cf247abe2ea48795bb95d27eb0d022af79cff75c23"
+   "content_hash": "5edb5bc57fd8a41e76605e2e757e5436df3d3416c2f39e44a8c82a05268b15e6"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-arrakis-modular->pacta-ctrl-ethereum-5108ef86",
@@ -18774,14 +19090,53 @@
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 2573,
      "code_keccak_hex": "e3a0b45b4ce46850f120cc127182598eed3e806f86c25755fea84623b4573c8d"
     }
    },
-   "content_hash": "73afbcbe75ebd97095ef6cb9a27b2ac6b8f972b0d1f1330d569293d4d65b3a81"
+   "content_hash": "be3216a20b97b72181259096d8b2abe86f0443857797fce619ebd65d80fdcf6b"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-baseline-protocol->pacta-ctrl-ethereum-c81fd894",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-baseline-protocol",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-c81fd894",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-baseline-protocol->pacta-ctrl-ethereum-c81fd894",
+    "protocol_slug": "baseline-protocol",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "c81fd894c0ace037d133af4886550ac8133568e8",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "baseline-mercury-singleton-operations-multisig-admin-rpc-20261203"
+    ],
+    "target_labels": [
+     "Baseline Mercury Singleton"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "b51321bac7530f63b01979a04b631defcbd31d27429e233bf9845bfd80f2099e"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-bedrock-unibtc->pacta-ctrl-ethereum-047d41f2",
@@ -21005,13 +21360,18 @@
     "chain_id": 1,
     "contract_hex": "a0fb1b11cca5871fb0225b64308e249b97804e99",
     "address_roles": [
-     "controller"
+     "controller",
+     "surface_target"
     ],
-    "surface_ids": [],
-    "target_labels": [],
+    "surface_ids": [
+     "concentrator-governance-safe-owners-rpc-20261202"
+    ],
+    "target_labels": [
+     "Concentrator Governance Multisig (Gnosis Safe)"
+    ],
     "controller_kind": "multisig_safe",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 171,
@@ -21022,7 +21382,7 @@
      "safe_owners_digest_hex": "12d15ba5e90e75c4333dc3eb53e77e5d79cfa32458cf6be2727b3257e044119f"
     }
    },
-   "content_hash": "8e6e9b0b93aa2bf48a56190971c6dea82bd8ce94413e910bec4f906e84363352"
+   "content_hash": "124c45a7f8a7b7f90fa6adedd0a5a81d4a452209df5ccb231ca5495f22393ea8"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-concentrator->pacta-ctrl-ethereum-b3ad645d",
@@ -21059,14 +21419,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 3412,
      "code_keccak_hex": "ce1d4da3ce85dfe2287a99b988ea0393a3d3c08472adbb065266e798585682f2"
     }
    },
-   "content_hash": "5e6f25ea59af3269546f591cf8317b5730ff35003728c4daaf16f26241d3b18d"
+   "content_hash": "3c253e02ece738c92954b4c342fc09e7c432421c21a9463cc4988f3ea6ea3481"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-concrete->pacta-ctrl-ethereum-8f5f1d40",
@@ -22148,21 +22508,23 @@
      "surface_target"
     ],
     "surface_ids": [
-     "derivadex-control-plane"
+     "derivadex-control-plane",
+     "derivadex-ddx-issuer-diamond-governance-rpc-20261203"
     ],
     "target_labels": [
-     "DerivaDAO (DDX)"
+     "DerivaDAO (DDX)",
+     "DerivaDAO Token (DDX)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 13644,
      "code_keccak_hex": "90459b94bf726acfb040ffb9f897868235160693e9bc9f2e2aa70d67f7bd6ca2"
     }
    },
-   "content_hash": "cf4c342b907bd5f2a6986384f5732628a3d13b83944748dba9bb1d8118ccc77e"
+   "content_hash": "8b984ad7cc2ed6fffb537b849673e7d94c0951d1f08d9d08b950a5ac9e4b521e"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-derive-v3-options->pacta-ctrl-ethereum-aa7b17c2",
@@ -22590,21 +22952,23 @@
      "surface_target"
     ],
     "surface_ids": [
-     "drakewell-usddw-control-plane"
+     "drakewell-usddw-control-plane",
+     "drakewell-usddw-vault-strategy-rpc-20261202"
     ],
     "target_labels": [
-     "JUSD Credit Vault (AccountableAsyncRedeemVault)"
+     "JUSD Credit Vault (AccountableAsyncRedeemVault)",
+     "USDdw Token (AccountableAsyncRedeemVault)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 18511,
      "code_keccak_hex": "bb70cbce5814331e91f8533edb5153fbccaa65f6ab99f5baf5d9d766c4888309"
     }
    },
-   "content_hash": "c164b0251917cb7efb77400e5421134d1d005b1b66d9762cdb35bef71b85c380"
+   "content_hash": "0f7a49c7276db19a08a01a17858b9c62dbf0ec5f601ce262e0cb853f20afebc3"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-dxsale->pacta-ctrl-ethereum-f063fe1a",
@@ -23881,14 +24245,14 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 57908310,
      "code_bytes": 2041,
      "code_keccak_hex": "6aa938da39dccb325f22f72c6097045493563811162c176de0b819ca68ec8efb"
     }
    },
-   "content_hash": "1811ead48d7a5fe0c3a436bb7a9637aec063f4217977617d9540e625d9a7124d"
+   "content_hash": "94566afd4ae4cc10b8b312942426d2045b9632de94dcdca9cc3106afb38e273b"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-extra-finance-base->pacta-ctrl-base-bb505c54",
@@ -23918,14 +24282,16 @@
      "surface_target"
     ],
     "surface_ids": [
-     "extra-finance-base-control-plane"
+     "extra-finance-base-control-plane",
+     "extra-finance-base-lendingpool-registry-safe-rpc-20261202"
     ],
     "target_labels": [
+     "Extra Finance LendingPool (Base)",
      "ExtraLendingPool_Base"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 57908310,
      "code_bytes": 20198,
@@ -23933,7 +24299,7 @@
      "owner_hex": "5a70429e0e5c7be9e5f83b497c18f5ac82345113"
     }
    },
-   "content_hash": "b0801439b896b7b7716e7c7bab4c86b8db3bd19d4e7d093065f48e8ad6835dd9"
+   "content_hash": "1d10c61bdd716ccf7c141a350f81b9f52a7f910c2a2988e961bd1186de1a4e64"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-f-x-protocol-v2->pacta-ctrl-ethereum-32356fe3",
@@ -25196,7 +25562,7 @@
     "target_labels": [],
     "controller_kind": "multisig_safe",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 60576992,
      "code_bytes": 171,
@@ -25207,7 +25573,7 @@
      "safe_owners_digest_hex": "f94e6c29e4a99777ffc03ed22b3ab87ee5ea20d6338a0359b3fd09b344eef2ff"
     }
    },
-   "content_hash": "5b8f1d782a345deaaac9ab2321ee66fee607b32644eaa07c7ffee9801e9e4d0e"
+   "content_hash": "e8c5fa925edcdd25b1120e5e2cca8d02a73863cdc2fff66428dfc56a866507d1"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-gauntlet-usdc-prime-base->pacta-ctrl-base-ee8f4ec5",
@@ -25237,17 +25603,19 @@
      "surface_target"
     ],
     "surface_ids": [
-     "gauntlet-usdc-prime-base-control-plane"
+     "gauntlet-usdc-prime-base-control-plane",
+     "gauntlet-usdc-prime-base-control-roles-rpc-20261202"
     ],
     "target_labels": [
-     "Gauntlet MetaMorpho vault"
+     "Gauntlet MetaMorpho vault",
+     "Gauntlet USDC Prime MetaMorpho"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": null
    },
-   "content_hash": "589c25e5ad3e329a193337635e344e538775ca68d65e776ee4747c206d55fdeb"
+   "content_hash": "ba80a2b55708b63ed2debdac5f548a4314a817bdfe17c05db46e2ed931563ddb"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-gearbox-v3-v3-1->pacta-ctrl-ethereum-a133c9a9",
@@ -26376,14 +26744,53 @@
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 1563,
      "code_keccak_hex": "a88000255e1f96de07122238840c31fd0b48f520430ff6dd78b7100dfc738358"
     }
    },
-   "content_hash": "76cbed17ac86bef5f5a3840eb26446e9a84180e897efaad4900c1cef9137db58"
+   "content_hash": "f05a214aec1bd5e7ef38cf63808d37883b8b686e814be21449d38d27337bd75c"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-hyperlane->pacta-ctrl-ethereum-c005dc82",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-hyperlane",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-c005dc82",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-hyperlane->pacta-ctrl-ethereum-c005dc82",
+    "protocol_slug": "hyperlane",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "c005dc82818d67af737725bd4bf75435d065d239",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "hyperlane-ethereum-mailbox-owner-rpc-20261202"
+    ],
+    "target_labels": [
+     "Mailbox (Ethereum)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "dc9d286a61ab0cacf92c32cfae98d3ce001d84aff0b151391be34162d7a97169"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-iaero-protocol->pacta-ctrl-base-1039cb48",
@@ -27385,14 +27792,16 @@
      "surface_target"
     ],
     "surface_ids": [
-     "juicebox-v1-control-plane"
+     "juicebox-v1-control-plane",
+     "juicebox-v1-jbx-ticketbooth-multisig-threshold-rpc-20261202"
     ],
     "target_labels": [
-     "Juicebox (Tickets)"
+     "Juicebox (Tickets)",
+     "Juicebox V1 Tickets (JBX ERC-20)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 5940,
@@ -27400,7 +27809,7 @@
      "owner_hex": "ee2ebccb7cdb34a8a822b589f9e8427c24351bfc"
     }
    },
-   "content_hash": "fd79395f8ccd67778ac165a61afe5481dbc3bb43c1af570396cf597926ca7ff7"
+   "content_hash": "da5f2525b0a2c12e270ff1d35d0c9817badbeac34333b5e5cf37f32b7b1920f3"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-juicebox-v1->pacta-ctrl-ethereum-ee2ebccb",
@@ -27432,14 +27841,53 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 17438,
      "code_keccak_hex": "798d27d38c847d6603d8159fb8fa679a43d6f4910a64d10a075cfbbdfd7ecbf8"
     }
    },
-   "content_hash": "73a971ee9b70ab3bd9440dbfc43db37824372928b70e678152bd83e16e13835d"
+   "content_hash": "0e7f9aa91feaa8d2cb3f5d38fc6a47317c11396cd133b815c0376314859c5e9a"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-k3-capital->pacta-ctrl-ethereum-7b80bdb8",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-k3-capital",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-7b80bdb8",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-k3-capital->pacta-ctrl-ethereum-7b80bdb8",
+    "protocol_slug": "k3-capital",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "7b80bdb8f0777f52a6054a0e48afc15200b780b8",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "k3-capital-cbbtc-beacon-implementation-rpc-20261202"
+    ],
+    "target_labels": [
+     "UpgradeableBeacon (K3 cbBTC Vault)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "parameter_delta",
+    "observed_controller": null
+   },
+   "content_hash": "c9a445d592e2a364da98957fec8267da7c16df2a77793efcffd792bb7af18807"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-k3-capital->pacta-ctrl-ethereum-aeb6bdd9",
@@ -27471,7 +27919,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26422627,
      "code_bytes": 4423,
@@ -27479,7 +27927,7 @@
      "owner_hex": "5721ce64ee0d772ce613b62d411350091c544cd0"
     }
    },
-   "content_hash": "72a0ec01dd5834dc9c913ea61f32acbda76fe47ccbb00ca01e03d8ce4b4db0a0"
+   "content_hash": "d810b8fd7cb13d40f52389057a303e6c52861307d74471d4ce4e5a08c71b073d"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-k3-capital->pacta-ctrl-ethereum-dc47953c",
@@ -27516,7 +27964,7 @@
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 808,
@@ -27524,7 +27972,7 @@
      "owner_hex": "8989e3f949df80e8efcbf3372f082699b93e5c09"
     }
    },
-   "content_hash": "d1703b74f972ebbb49fa62382a2186e7a9f3e96f1970b962a122aede8fde2971"
+   "content_hash": "ce9f4e5907ad1841227f7f1e3c3cd2922af0cfa3173742c3c0c4479e77bf0300"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-katana->pacta-ctrl-ethereum-d5125433",
@@ -28842,10 +29290,54 @@
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": null
    },
-   "content_hash": "d6862e3db7907db0b7d69e52c4f693d635bdf6cf2810cab51c9ad0a4842deeb1"
+   "content_hash": "8ce182fd1ee0ed88d5d4fc08b2eee57cb90881f71affef69404b756558b08f5b"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-linea-rollup->pacta-ctrl-ethereum-d6b95c96",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-linea-rollup",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-d6b95c96",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-linea-rollup->pacta-ctrl-ethereum-d6b95c96",
+    "protocol_slug": "linea-rollup",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "d6b95c960779c72b8c6752119849318e5d550574",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "linea-rollup-upgrade-timelock-mindelay-rpc-20261202"
+    ],
+    "target_labels": [
+     "TimeLock (LineaRollup ProxyAdmin owner)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "parameter_delta",
+    "observed_controller": {
+     "facts_block_number": 26466974,
+     "code_bytes": 9871,
+     "code_keccak_hex": "1a75077e4aa8e0f2dece809bd67314fda13aefc5e2a76ca7b26d9b2b59cc13b1",
+     "timelock_delay_seconds": 0
+    }
+   },
+   "content_hash": "045bd04aa4444eb1bc01b06842bc08a39e64aa11640c4612df8f86bb3f785106"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-linea-rollup->pacta-ctrl-ethereum-f5058616",
@@ -28877,7 +29369,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26466974,
      "code_bytes": 1690,
@@ -28885,7 +29377,7 @@
      "owner_hex": "d6b95c960779c72b8c6752119849318e5d550574"
     }
    },
-   "content_hash": "9c79f3d4c0e8b6449dad1ce6df77fee909076f19cdd05ae2012daa4f82d21d80"
+   "content_hash": "278a1a4a1b2235a1bc98c97068b20c9707e5e61b6abac7d9c463f5444182b261"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-liquid-collective-lseth->pacta-ctrl-ethereum-8c1bed5b",
@@ -29998,14 +30490,16 @@
      "surface_target"
     ],
     "surface_ids": [
-     "metronome-synth-control-plane"
+     "metronome-synth-control-plane",
+     "metronome-synth-met-safe-3of5-governance-rpc-20261202"
     ],
     "target_labels": [
-     "Metronome2"
+     "Metronome2",
+     "Metronome2 ($MET Token)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 15045,
@@ -30013,7 +30507,7 @@
      "owner_hex": "d1de3f9cd4ae2f23da941a67ca4c739f8dd9af33"
     }
    },
-   "content_hash": "084560dcead759f795853533ab05559d8eaf3ca55c9446073846824cb2edadfa"
+   "content_hash": "d288237d8341523ff6a3a2ca5ff940ce42d2687246ccc330decb00ff5daae191"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-metronome-synth->pacta-ctrl-ethereum-d1de3f9c",
@@ -30045,7 +30539,7 @@
     "target_labels": [],
     "controller_kind": "multisig_safe",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 171,
@@ -30056,7 +30550,7 @@
      "safe_owners_digest_hex": "09aa0f7d7bea9e31b2c3aef29d5ce31ca399f1424a5f12dccfeb1457da36a0de"
     }
    },
-   "content_hash": "a6c02af3a3a6732f014f3151e0bf9fb50e263ef0091d5222be2ee06cba6980c8"
+   "content_hash": "344bd68e974e53addac32365d2b1d77dcd2d8bcb77d5075354e3f7db58ed0393"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-mev-capital-weth-metamorpho->pacta-ctrl-ethereum-9a8bc3b0",
@@ -30132,21 +30626,23 @@
      "surface_target"
     ],
     "surface_ids": [
-     "monolith-market-control-plane"
+     "monolith-market-control-plane",
+     "monolith-market-v1-factory-operator-wiring-rpc-20261202"
     ],
     "target_labels": [
-     "Factory"
+     "Factory",
+     "Monolith Factory (V1)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 5071,
      "code_keccak_hex": "67cab37d1c7a97e5bd64e10a5e6283e14f2384165e1ba55ed4f0a51aaf8fcc96"
     }
    },
-   "content_hash": "4516566325747a2f96bbf8a8f7645e1fb7b25061ac4e670a8442035cfd7284a1"
+   "content_hash": "40eac92f3e2a37bcbed5109481e55a6c7a6d4d4bace4656e8c56807b5d1a3bd3"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-moonwell-lending-base->pacta-ctrl-base-fbb21d03",
@@ -30223,7 +30719,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 2059,
@@ -30231,7 +30727,7 @@
      "owner_hex": "542675e90e269f20ecbb9e0095d4751ac155b530"
     }
    },
-   "content_hash": "d14196d5902550cd421109f2babacbbbf66dd2649efc4fa116e0db5b6084c663"
+   "content_hash": "3adb00b2a94e7317ec2dbfa4d877b7771ae8dc9f253144879b824b929059eccd"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-morph-bridge->pacta-ctrl-ethereum-dc71366e",
@@ -30261,14 +30757,16 @@
      "surface_target"
     ],
     "surface_ids": [
-     "morph-bridge-control-plane"
+     "morph-bridge-control-plane",
+     "morph-bridge-l1-messenger-rollup-wiring-rpc-20261202"
     ],
     "target_labels": [
-     "L1CrossDomainMessenger"
+     "L1CrossDomainMessenger",
+     "Morph L1CrossDomainMessenger (TransparentUpgradeableProxy)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 2796,
@@ -30276,7 +30774,7 @@
      "owner_hex": "f101f7f59a348c1f971a2bc64fdbda58c7bbd887"
     }
    },
-   "content_hash": "cbca9393d7c8b5ebf217220cabd15b723c824516f2ec2313344170b26a27fad1"
+   "content_hash": "93429c522308d2f7d53894ac47ce46a3284158bdcd32f24c13fd902089883358"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-morpheusai->pacta-ctrl-ethereum-1fe04bc1",
@@ -30799,14 +31297,53 @@
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 7440,
      "code_keccak_hex": "2dda0f3a6bee3e5768e41adb77021f8f5653897a1c65a5f106265b17fa2c299b"
     }
    },
-   "content_hash": "a9481bccddfee9cb8c142638f485d91801453374842303ec582e0e654009ef26"
+   "content_hash": "f5ccfc119d04427cd83a9e608b921a290db96b40b38273be43c6949ce1ccddb1"
+  },
+  {
+   "edge_key": "governed_by_controller:pacta-proto-nftx->pacta-ctrl-ethereum-b4c5b523",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-nftx",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-b4c5b523",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-nftx->pacta-ctrl-ethereum-b4c5b523",
+    "protocol_slug": "nftx",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "b4c5b5235b98114e9dc227b54e088c11680b2385",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203"
+    ],
+    "target_labels": [
+     "NFTX v4 Locker"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "parameter_delta",
+    "observed_controller": null
+   },
+   "content_hash": "a30edb2a8e8378cbbd330b9f4f104c46408cb1976cea829d29207c695d220c3b"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-nodedao->pacta-ctrl-ethereum-16f69252",
@@ -31055,7 +31592,7 @@
     "target_labels": [],
     "controller_kind": "multisig_safe",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 171,
@@ -31066,7 +31603,7 @@
      "safe_owners_digest_hex": "b6f784e7c1be0539f1d991c47ed746f745cfe80fd2ba59f19274cd4357f6a76e"
     }
    },
-   "content_hash": "24da70248bc192796ea89cd8f3dd168f70bf8320f60c8a2e3d54aac71cc7f051"
+   "content_hash": "e97da0a23e83b567309a09f3b46cd3e7d941c8156d731bf9080c9eed9d8ec198"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-nucleus->pacta-ctrl-ethereum-52e4d898",
@@ -31096,14 +31633,16 @@
      "surface_target"
     ],
     "surface_ids": [
+     "nucleus-bobaeth-boringvault-roles-safe-rpc-20261202",
      "nucleus-control-plane"
     ],
     "target_labels": [
-     "Boba Native Yield Nucleus Token (BoringVault)"
+     "Boba Native Yield Nucleus Token (BoringVault)",
+     "Nucleus bobaETH BoringVault (Ethereum)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 7494,
@@ -31111,7 +31650,7 @@
      "owner_hex": "0000000000417626ef34d62c4dc189b021603f2f"
     }
    },
-   "content_hash": "ea22696b577cae7e22e6ff598023f469821458b9e2b16937b255a442ecf453ca"
+   "content_hash": "9e6171afa89da87186ce9fe45e16ef2789e6a2778e65e3bf49201ef0a009b4c7"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-nuva->pacta-ctrl-ethereum-50ae1e4a",
@@ -33202,14 +33741,16 @@
      "surface_target"
     ],
     "surface_ids": [
+     "quickswap-v4-base-algebrafactory-pooldeployer-safe-rpc-20261203",
      "quickswap-v4-control-plane"
     ],
     "target_labels": [
-     "AlgebraFactory"
+     "AlgebraFactory",
+     "QuickSwap V4 Base AlgebraFactory"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 59025642,
      "code_bytes": 10699,
@@ -33217,7 +33758,7 @@
      "owner_hex": "da1077c4b0dd6da1bdf166f30aa4bdbf517d637b"
     }
    },
-   "content_hash": "f29ff9e4bf77443def9f78fe23d3f834b00d26dc87dc9f74139dd5d916e8546a"
+   "content_hash": "d1768e270d5cb321d17995cdf999e0965463d6d879c6a2f8d6ac2b6f127acf50"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-quickswap-v4->pacta-ctrl-base-da1077c4",
@@ -33249,7 +33790,7 @@
     "target_labels": [],
     "controller_kind": "multisig_safe",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 59025642,
      "code_bytes": 171,
@@ -33260,7 +33801,7 @@
      "safe_owners_digest_hex": "4c175d0bb3c7e0beee81051d2345ff027aa9572437d58e194fa10dfc6bd34efc"
     }
    },
-   "content_hash": "5701396ed40f2847d2627317589403d01055cda02fbe495ca2ea2138b1dd7498"
+   "content_hash": "c1fb22463204778472f763193dbb0eebb8c1e63d5fc256a0e7da18a5af440616"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-railgun->pacta-ctrl-ethereum-4f8e20f5",
@@ -33598,14 +34139,16 @@
      "surface_target"
     ],
     "surface_ids": [
-     "reflexer-control-plane"
+     "reflexer-control-plane",
+     "reflexer-flx-authority-ungoverned-zero-owner-rpc-20261203"
     ],
     "target_labels": [
-     "Flex Ungovernance Token (DSDelegateToken)"
+     "Flex Ungovernance Token (DSDelegateToken)",
+     "Flex Ungovernance Token (FLX)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 15011,
@@ -33613,7 +34156,7 @@
      "owner_hex": "0000000000000000000000000000000000000000"
     }
    },
-   "content_hash": "20511ef92c56e534417d695d6bc6ff9d6c25a6202e917027b04cb842464f6312"
+   "content_hash": "a7f343e45265d850532268a42a3af903ad0321e9c4ac259e3136018297f1d608"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-reflexer->pacta-ctrl-ethereum-cb847984",
@@ -33645,7 +34188,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 2638,
@@ -33653,7 +34196,7 @@
      "owner_hex": "0000000000000000000000000000000000000000"
     }
    },
-   "content_hash": "4d1d893326d011f036ca683b5702b9c0dcf80006137a8d18ac42008f4e8e8dab"
+   "content_hash": "f6a8c7993f34305c5583026a9eee62aaca19363821b98fe339fb8e2ffb2d3d7f"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-renzo-protocol-ezeth->pacta-ctrl-ethereum-f2f305d1",
@@ -34137,6 +34680,45 @@
    "content_hash": "1f2b8e94777a920a91f8b12418c7938c3d65fdd3b78fb37a442021b78b71a88f"
   },
   {
+   "edge_key": "governed_by_controller:pacta-proto-ribbon->pacta-ctrl-ethereum-25751853",
+   "relation": "governed_by_controller",
+   "direction": "directed",
+   "participants": [
+    {
+     "id": "pacta-proto-ribbon",
+     "role": "protocol",
+     "side": "source"
+    },
+    {
+     "id": "pacta-ctrl-ethereum-25751853",
+     "role": "controller",
+     "side": "target"
+    }
+   ],
+   "observed_at": 1795204823.0,
+   "evidence": {
+    "edge_id": "governed_by_controller:pacta-proto-ribbon->pacta-ctrl-ethereum-25751853",
+    "protocol_slug": "ribbon",
+    "chain": "ethereum",
+    "chain_id": 1,
+    "contract_hex": "25751853eab4d0eb3652b5eb6ecb102a2789644b",
+    "address_roles": [
+     "surface_target"
+    ],
+    "surface_ids": [
+     "ribbon-theta-vault-eth-call-owner-admin-gnosis-safes-rpc-20261203"
+    ],
+    "target_labels": [
+     "RibbonThetaVault ETH Call (Proxy)"
+    ],
+    "controller_kind": null,
+    "evidence_basis": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
+    "observed_controller": null
+   },
+   "content_hash": "23992c2d38e5f380433d0092c8944b1fdeedc2d372e241c70594413e7cd40777"
+  },
+  {
    "edge_key": "governed_by_controller:pacta-proto-ribbon->pacta-ctrl-ethereum-6123b004",
    "relation": "governed_by_controller",
    "direction": "directed",
@@ -34171,14 +34753,14 @@
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 5288,
      "code_keccak_hex": "06f86d51347023f4971c0638f8cb71cbd7b4de3b92a825904205dd2486591d59"
     }
    },
-   "content_hash": "3028974d964bc81396b400579d2d778f6d201c0b5dbbf717c94fed951f05e673"
+   "content_hash": "4b938a52d480f67a456a273f11946ec98ac9acf08836c0e8791090b1f6c26032"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-ring-few->pacta-ctrl-ethereum-7d863941",
@@ -34208,21 +34790,23 @@
      "surface_target"
     ],
     "surface_ids": [
-     "ring-few-control-plane"
+     "ring-few-control-plane",
+     "ring-few-factory-core-rpc-20261202"
     ],
     "target_labels": [
-     "FewFactory"
+     "FewFactory",
+     "FewFactory (Ring Few Wrapped Token Factory)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 11754,
      "code_keccak_hex": "5126b02f7eec0470df7780456cdcee61bc47bf7bf574f213674c66393fd50ae9"
     }
    },
-   "content_hash": "869bb5bf20fced91495e2991c52ac4efed3deef7c0c26d390895dc65b4cc8638"
+   "content_hash": "55a13c008bdcd05383cbdc5c0b4d3616e2ee5ed874971b01f384fdf6774a4d37"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-rockawayx->pacta-ctrl-ethereum-12917e06",
@@ -34688,21 +35272,22 @@
      "surface_target"
     ],
     "surface_ids": [
-     "saturn-control-plane"
+     "saturn-control-plane",
+     "saturn-usdat-dual-timelock-roles-rpc-20261202"
     ],
     "target_labels": [
      "USDat"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 761,
      "code_keccak_hex": "6d0ce32ba65bd273fcbdc767be5fd8924abd4ce0d6fb5c84ba39c28be05d2457"
     }
    },
-   "content_hash": "1afbc1027b212a131708c31962fd2db3996d39ff23d15483e5fc27e33f23942b"
+   "content_hash": "30799c28822f23fe81e73fc0b29df9b31039a01362f80cdc6af098d2a9094319"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-saturn->pacta-ctrl-ethereum-cf1072da",
@@ -34734,7 +35319,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 881,
@@ -34742,7 +35327,7 @@
      "owner_hex": "fd5782e3bff366601da3973ae30c583de4f08a67"
     }
    },
-   "content_hash": "14cb2c7c01c8118e4a1b996ebeac6e0c37967e775a784fca4a455ada39112f38"
+   "content_hash": "ac8677cca2c0d8ffb920ef135e6b5534bcbaa754676efd1470defeeaf29822f3"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-seamless-protocol-base->pacta-ctrl-base-0e02eb70",
@@ -35076,7 +35661,7 @@
     "target_labels": [],
     "controller_kind": "multisig_safe",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 171,
@@ -35087,7 +35672,7 @@
      "safe_owners_digest_hex": "578de92fef0c11ee57fec0297af40ea46199f8861356481a51c343c9f65e33a6"
     }
    },
-   "content_hash": "1190b605ed90390266a8313658ed9cd99b4a66dacfa8beb77c485e7c475eeca3"
+   "content_hash": "ca280dd9c278911354102ec582479790f42857ab513d69a3443d8a2f67e5561d"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-smardex-usdn->pacta-ctrl-ethereum-656cb8c6",
@@ -35117,14 +35702,16 @@
      "surface_target"
     ],
     "surface_ids": [
-     "smardex-usdn-control-plane"
+     "smardex-usdn-control-plane",
+     "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203"
     ],
     "target_labels": [
+     "USDN Protocol (UsdnProtocol Proxy)",
      "UsdnProtocolImpl"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "parameter_delta",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 176,
@@ -35132,7 +35719,7 @@
      "owner_hex": "1e3e1128f6bc2264a19d7a065982696d356879c5"
     }
    },
-   "content_hash": "253966ac4cf4e9351fdb3964420daf94599419800d9394ace8a5fb5161d5280d"
+   "content_hash": "f0cbc4f74e35c1be0b821f0e91fe2724815a29c9a32c6fe673ebce2a2f4fcb8b"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-sofa-org->pacta-ctrl-ethereum-57b96d4a",
@@ -36669,21 +37256,23 @@
      "surface_target"
     ],
     "surface_ids": [
-     "starknet-bridge-control-plane"
+     "starknet-bridge-control-plane",
+     "starknet-bridge-strk-minter-role-rpc-20261202"
     ],
     "target_labels": [
-     "StarkNet Token"
+     "StarkNet Token",
+     "StarkNetToken (STRK)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 11561,
      "code_keccak_hex": "7ef33cd5b6004a6c025dee0df472999ec54227ba2a7ab0b612537ca5219ee275"
     }
    },
-   "content_hash": "93b0a786efb51a7a3243de2f0c26060e29051fca2a5fc875977ba41068358bd6"
+   "content_hash": "97ac2484499e2834cbed0d65190d049b4ddfe2bc2e6b327b66b22fc509adec65"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-steakhouse-financial-ethereum->pacta-ctrl-ethereum-0a0e559b",
@@ -37160,17 +37749,19 @@
      "surface_target"
     ],
     "surface_ids": [
+     "sui-canonical-bridge-committee-limiter-rpc-20261202",
      "sui-canonical-bridge-control-plane"
     ],
     "target_labels": [
-     "Bridge proxy"
+     "Bridge proxy",
+     "SuiBridge (Ethereum Mainnet)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": null
    },
-   "content_hash": "0a8dd6e74c1041edbc9b54f84afe3e7e44e1a3e76f9c725568ee7177f37ae889"
+   "content_hash": "0046ce1968d61537ff0b48578624996debd204340f3d999bda130df42e4abe5c"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-sui-canonical-bridge->pacta-ctrl-ethereum-ee2d5247",
@@ -37202,14 +37793,14 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26466974,
      "code_bytes": 170,
      "code_keccak_hex": "fc3c26f696152e6e4e4b7ffc2f483b259be216f7253f4847a4acef3d9b54563f"
     }
    },
-   "content_hash": "1e29453b8290d3a82d13e6ff06baad0166a63ada97e621296ec9e23f8368ee83"
+   "content_hash": "6ddb3b02619060854f09bef8f40e1ab0f145612a4e39847cb02f286965497b9c"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-superform-v2-base->pacta-ctrl-base-10ac0b33",
@@ -37329,14 +37920,16 @@
      "surface_target"
     ],
     "surface_ids": [
+     "supernova-cl-algebrafactory-pooldeployer-4of8-safe-rpc-20261203",
      "supernova-cl-control-plane"
     ],
     "target_labels": [
-     "AlgebraFactory"
+     "AlgebraFactory",
+     "Supernova CL AlgebraFactory"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 10874,
@@ -37344,7 +37937,7 @@
      "owner_hex": "b73494c3fb46bf5cfc08f32a704fa180110d9226"
     }
    },
-   "content_hash": "3b9a738237baab3f23e07ba833a4e3bbde4a95486d7cf299d2888d1c5fdaa011"
+   "content_hash": "412adb5149ea2292c7c5b47e2144179a4f288972bcd5be0e0678ce8a2a465745"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-supernova-cl->pacta-ctrl-ethereum-b73494c3",
@@ -37376,7 +37969,7 @@
     "target_labels": [],
     "controller_kind": "multisig_safe",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26441165,
      "code_bytes": 171,
@@ -37387,7 +37980,7 @@
      "safe_owners_digest_hex": "cc8638dda3f8ac74c0cff2ab0cd059e60849cbb181c330625b177991b6ca322c"
     }
    },
-   "content_hash": "5e99dfca1ea39d54bf26e376a3fdaf419ebfa13b37b0a35595c985110148b0de"
+   "content_hash": "0baffffb70036656f2870590c9fd6936d9c24dea3f61c54eb59868afe537a3e3"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-superstate-ustb-uscc->pacta-ctrl-ethereum-43415eb6",
@@ -38566,7 +39159,7 @@
     "target_labels": [],
     "controller_kind": "timelock",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 5450,
@@ -38574,7 +39167,7 @@
      "timelock_delay_seconds": 172800
     }
    },
-   "content_hash": "47ebdd7ea44a298bcb019804e00352b3370031beb751a6f1117ed61477589426"
+   "content_hash": "05ae0fd1b4aba9c5b8bab92ad46e05895b91b01ea3c2d900c981092a5b611f7e"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-theo-network-thusd->pacta-ctrl-ethereum-a3fe5c75",
@@ -38604,14 +39197,15 @@
      "surface_target"
     ],
     "surface_ids": [
-     "theo-network-thusd-control-plane"
+     "theo-network-thusd-control-plane",
+     "theo-network-thusd-timelock-owner-rpc-20261202"
     ],
     "target_labels": [
      "thUSD"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 130,
@@ -38619,7 +39213,7 @@
      "owner_hex": "2bb4b7e6e83fa6b77d0143dad631843cb73dca02"
     }
    },
-   "content_hash": "d929c236bb3134c058b306559310304ce8d8906d4a61912a90cf836baf74ffd0"
+   "content_hash": "53667cd1f9bab9879ea6a306c975c72a53b4dd0891d3dbb51ae68ff319868236"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-threshold-network-tbtc->pacta-ctrl-ethereum-92f2d8b7",
@@ -39428,17 +40022,19 @@
      "surface_target"
     ],
     "surface_ids": [
-     "unichain-canonical-bridge-control-plane"
+     "unichain-canonical-bridge-control-plane",
+     "unichain-canonical-bridge-proxyadmin-owner-rpc-20261202"
     ],
     "target_labels": [
+     "OptimismPortalProxy (Unichain L1 Bridge)",
      "OptimismPortalProxy (Unichain)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": null
    },
-   "content_hash": "6a18a0ee365ca123828a54fa3c20ed2a16fac24f5982ef4df986a52f08065626"
+   "content_hash": "a80c6cb797af85396b01913dbc890ef13976504d61c644bf6a8313fbb9cb18eb"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-unichain-canonical-bridge->pacta-ctrl-ethereum-3b73fa8d",
@@ -39470,7 +40066,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26466974,
      "code_bytes": 6524,
@@ -39478,7 +40074,7 @@
      "owner_hex": "5a0aae59d09fccbddb6c6cceb07b7279367c3d2a"
     }
    },
-   "content_hash": "d9fd166de0f34419351bca2d8c901afafb86f694ed1c13c5fec9661518fcb26e"
+   "content_hash": "9f01634a645ce80d4047dad70ec88c721fe5924125f9f4cd27a47ed14dc0d94e"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-uniswap-governance-timelock->pacta-ctrl-ethereum-1a9c8182",
@@ -40032,7 +40628,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 2632,
@@ -40040,7 +40636,7 @@
      "owner_hex": "4dff9b5b0143e642a3f63a5bcf2d1c328e600bf8"
     }
    },
-   "content_hash": "3c7a4ce55e6e1f7a1bc53daea10491310ea99f81e91cc34bb354cdb2c35cbbb2"
+   "content_hash": "aedf4532f0f94a503c46c0d76dca701133e239d07af8d98312685165b82718a4"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-usdt0->pacta-ctrl-ethereum-6c96de32",
@@ -40070,14 +40666,16 @@
      "surface_target"
     ],
     "surface_ids": [
-     "usdt0-control-plane"
+     "usdt0-control-plane",
+     "usdt0-ethereum-oft-adapter-owner-rpc-20261202"
     ],
     "target_labels": [
-     "OAdapterUpgradeable"
+     "OAdapterUpgradeable",
+     "OAdapterUpgradeable (USDT0 Ethereum)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 2739,
@@ -40085,7 +40683,7 @@
      "owner_hex": "4dff9b5b0143e642a3f63a5bcf2d1c328e600bf8"
     }
    },
-   "content_hash": "b5d42428f89e02cf70e1fe4a4cf1ce7e3652ebbb4c06ae779c3fa32967df4cf1"
+   "content_hash": "8c73f6a96e2f03165717653190337f9b828e1c79275b0284056ec767cf69ed08"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-usual-money-usd0-usd0->pacta-ctrl-ethereum-0d374775",
@@ -40565,7 +41163,7 @@
     "target_labels": [],
     "controller_kind": "multisig_safe",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 171,
@@ -40576,7 +41174,7 @@
      "safe_owners_digest_hex": "b8d4ac714d1493cc43e1a6b962c93a1de879513924002dae6211e3b7634431fe"
     }
    },
-   "content_hash": "8fd43c3175c241db6c21cb7a53f03df1b41166c52e863a76fb037d2964993949"
+   "content_hash": "a0e4f13a76391ecab0725d494d47251b3cf0552e31f84d5e0edccd70b08db750"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-wildcat-protocol->pacta-ctrl-ethereum-feb516d9",
@@ -40606,14 +41204,16 @@
      "surface_target"
     ],
     "surface_ids": [
+     "wildcat-protocol-arch-controller-safe-sentinel-rpc-20261202",
      "wildcat-protocol-control-plane"
     ],
     "target_labels": [
-     "WildcatArchController"
+     "WildcatArchController",
+     "WildcatArchController (Ethereum Mainnet V2)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 8724,
@@ -40621,7 +41221,7 @@
      "owner_hex": "c15be5214978d1fc509ecdd4f9d5bc067c94d9ae"
     }
    },
-   "content_hash": "b51ba02a95225ffdcba352905eea1ee79c85b78e6c66dd405ed5c88197d86040"
+   "content_hash": "9c0b4a190e9bd3c5bd5ece507dab6002bbb131cbbf412e6bf31e90e085b8f257"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-wintermute-confidential-wbtc-ethereum->pacta-ctrl-ethereum-4687e45b",
@@ -40743,21 +41343,22 @@
      "surface_target"
     ],
     "surface_ids": [
-     "world-chain-bridge-control-plane"
+     "world-chain-bridge-control-plane",
+     "world-chain-bridge-proxy-admin-owner-rpc-20261202"
     ],
     "target_labels": [
      "AnchorStateRegistry"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 2059,
      "code_keccak_hex": "fa8c9db6c6cab7108dea276f4cd09d575674eb0852c0fa3187e59e98ef977998"
     }
    },
-   "content_hash": "31b433544403e1c40ac6a9979760c8a4e25095d7108c0d2053ef567518dc4a3e"
+   "content_hash": "53641410e8994f3554a23759081d0e9061550e84ff413ff3097b1cc86d81e0fd"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-world-chain-bridge->pacta-ctrl-ethereum-d7405be7",
@@ -40789,7 +41390,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26438867,
      "code_bytes": 6524,
@@ -40797,7 +41398,7 @@
      "owner_hex": "a4fb12d15eb85dc9284a7df0adbc8b696edbbf1d"
     }
    },
-   "content_hash": "31c60b2ae7e5e297b15e82369a838817dbf380b813cff3997e1f57a61c0d74e7"
+   "content_hash": "3c8580552c98c5078603d7a940ff4d8dbfd3df9e8f88d34c10976ce4203bb60c"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-wormhole-core-ntt->pacta-ctrl-base-bebdb6c8",
@@ -41400,21 +42001,23 @@
      "surface_target"
     ],
     "surface_ids": [
-     "yieldfi-control-plane"
+     "yieldfi-control-plane",
+     "yieldfi-ethereum-yusd-manager-timelock-rpc-20261202"
     ],
     "target_labels": [
+     "YieldFi Ethereum yUSD Vault Proxy",
      "YieldFi yUSD (YToken)"
     ],
     "controller_kind": null,
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 793,
      "code_keccak_hex": "cb948150f62f6105c4bab1c9fa409ee4a30c35405b1622d203d440a703ece90e"
     }
    },
-   "content_hash": "4b84d4a9d5de1c8158e14859c1992719ca780c2c0e799a2925112c0bab36f52c"
+   "content_hash": "a194853233d88873d6448010709d2a3c47bd30ff8f0f7b41409f0c059ddc78a2"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-yieldfi->pacta-ctrl-ethereum-e26e1d2a",
@@ -41446,7 +42049,7 @@
     "target_labels": [],
     "controller_kind": "contract_controller",
     "evidence_basis": "rpc_observed",
-    "badge_tier": "rpc_observed",
+    "badge_tier": "aligned_rpc_pinned",
     "observed_controller": {
      "facts_block_number": 26440048,
      "code_bytes": 881,
@@ -41454,7 +42057,7 @@
      "owner_hex": "8e31efda4453494a84fa6168d53eb1418c0b4ac4"
     }
    },
-   "content_hash": "f6fec66c0e859de264563d74bb7fe26fb3b8497becbeb294c41f4f489a03fde1"
+   "content_hash": "fc8b9c59eb59c75d11fe1900bfe083a6a1c8a7e187a1eaec649e0e1b216a0370"
   },
   {
    "edge_key": "governed_by_controller:pacta-proto-yieldnest->pacta-ctrl-ethereum-df51b784",
@@ -42166,5 +42769,5 @@
    "content_hash": "05ef371295b62fdb44d9ca5283d2bb88c8b04b97efbd3cd97341b187a3797141"
   }
  ],
- "manifest_sha256": "ee58d6554a651c1b3df3ce98d623a2cbe617caf1f5f6c4775bda69bbaae1bb85"
+ "manifest_sha256": "408115fd0085cc430ba4df21077d4744d807d261826c901281351b4b75668d0b"
 }

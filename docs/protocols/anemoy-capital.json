@@ -4,19 +4,19 @@
  "protocol": "Anemoy Capital",
  "slug": "anemoy-capital",
  "page": "https://pacta.wtf/protocols/anemoy-capital/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26466974,
- "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+ "pinnedBlock": 26545612,
+ "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:09:59Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "anemoy-capital-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "anemoy-capital-jtrsy-root-timelock-rpc-20261202",
  "finding": "Janus Henderson Treasury Fund (Tranche) · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -24,14 +24,19 @@
    "chain": "ethereum",
    "address": "0x8c213ee79581Ff4984583C6a801e5263418C4b86",
    "label": "Janus Henderson Treasury Fund (Tranche)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x7Ed48C31f2fdC40d37407cBaBf0870B2b688368f",
+   "label": "Root (Centrifuge v3 Ethereum Root)"
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +56,23 @@
    "targetContract": "0x8c213ee79581Ff4984583C6a801e5263418C4b86",
    "targetLabel": "Janus Henderson Treasury Fund (Tranche)",
    "page": "https://pacta.wtf/protocols/anemoy-capital/#anemoy-capital-control-plane"
+  },
+  {
+   "recordId": "anemoy-capital-jtrsy-root-timelock-rpc-20261202",
+   "surface": "Centrifuge Ethereum Root.delay(), ProtocolGuardian.root(), and JTRSY non-proxy Spoke ward binding",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x7Ed48C31f2fdC40d37407cBaBf0870B2b688368f",
+   "targetLabel": "Root (Centrifuge v3 Ethereum Root)",
+   "page": "https://pacta.wtf/protocols/anemoy-capital/#anemoy-capital-jtrsy-root-timelock-rpc-20261202"
   }
  ],
  "sources": {

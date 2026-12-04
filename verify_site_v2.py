@@ -51,10 +51,52 @@ RESULTS = []
 EXPECT = {
     "sprints": 37, "records": 309, "eas_attestations": 37,              # index.json sprints_completed / records_indexed; Base EAS sprint UIDs
     "protocols": 324, "eas_protocols": 189, "rpc_protocols": 135,          # /protocols/ pages = EAS-attested + RPC-pinned; badges = protocols
-    "briefs": 18, "badge_tiers": {"aligned": 125, "aligned_rpc_pinned": 1, "parameter_delta": 50, "rpc_observed": 134, "unresolved": 12, "docs_updated": 1, "recent_change": 1},
-    # 3 Dec 2026: 3F's second record compares the documentation (parameter_delta, RPC-pinned, not EAS-attested): 136 RPC-pinned records
-    # of the 135 RPC-pinned protocols; 3F's badge is Delta, so 134 stay Observed
-    "rpc_records": 136, "rpc_compared_records": ["3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"],
+    "briefs": 18, "badge_tiers": {"aligned": 125, "aligned_rpc_pinned": 29, "parameter_delta": 55, "rpc_observed": 101, "unresolved": 12, "docs_updated": 1, "recent_change": 1},
+    # 3 Dec 2026: 3F's second record compares the documentation (parameter_delta, RPC-pinned, not EAS-attested). 4 Dec 2026: the 34
+    # further compared records (tools/staged/rpc-compared-records-20261203.json) compare it for 33 more RPC-pinned protocols: 170
+    # RPC-pinned records of the 135 RPC-pinned protocols, 35 compared (6 parameter_delta, 29 aligned_baseline) for 34 protocols
+    # (6 Delta, 28 Aligned · RPC-Pinned), so 101 stay Observed
+    "rpc_records": 170,
+    "rpc_compared_records": ["3f-pm-owner-steakhouse-safe-quorum-rpc-20261202", "3f-upgrade-timelock-delay-council-rpc-20261202",
+                            "anemoy-capital-jtrsy-root-timelock-rpc-20261202",
+                            "arbitrum-canonical-bridge-core-proxy-admin-rpc-20261202",
+                            "arkis-agreementfactory-pauser-role-and-upgrademultisig-rpc-20261203",
+                            "baseline-mercury-singleton-operations-multisig-admin-rpc-20261203",
+                            "concentrator-governance-safe-owners-rpc-20261202",
+                            "derivadex-ddx-issuer-diamond-governance-rpc-20261203",
+                            "drakewell-usddw-vault-strategy-rpc-20261202",
+                            "extra-finance-base-lendingpool-registry-safe-rpc-20261202",
+                            "gauntlet-usdc-prime-base-control-roles-rpc-20261202",
+                            "hyperlane-ethereum-mailbox-owner-rpc-20261202",
+                            "juicebox-v1-jbx-ticketbooth-multisig-threshold-rpc-20261202",
+                            "k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+                            "linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+                            "metronome-synth-met-safe-3of5-governance-rpc-20261202",
+                            "monolith-market-v1-factory-operator-wiring-rpc-20261202",
+                            "morph-bridge-l1-messenger-rollup-wiring-rpc-20261202",
+                            "nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+                            "nucleus-bobaeth-boringvault-roles-safe-rpc-20261202",
+                            "quickswap-v4-base-algebrafactory-pooldeployer-safe-rpc-20261203",
+                            "reflexer-flx-authority-ungoverned-zero-owner-rpc-20261203",
+                            "ribbon-theta-vault-eth-call-owner-admin-gnosis-safes-rpc-20261203",
+                            "ring-few-factory-core-rpc-20261202", "saturn-usdat-dual-timelock-roles-rpc-20261202",
+                            "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+                            "starknet-bridge-strk-minter-role-rpc-20261202",
+                            "sui-canonical-bridge-committee-limiter-rpc-20261202",
+                            "supernova-cl-algebrafactory-pooldeployer-4of8-safe-rpc-20261203",
+                            "theo-network-thusd-timelock-owner-rpc-20261202",
+                            "unichain-canonical-bridge-proxyadmin-owner-rpc-20261202",
+                            "usdt0-ethereum-oft-adapter-owner-rpc-20261202",
+                            "wildcat-protocol-arch-controller-safe-sentinel-rpc-20261202",
+                            "world-chain-bridge-proxy-admin-owner-rpc-20261202",
+                            "yieldfi-ethereum-yusd-manager-timelock-rpc-20261202"],
+    "rpc_compared_protocols": ["3f", "anemoy-capital", "arbitrum-canonical-bridge", "arkis", "baseline-protocol", "concentrator", "derivadex",
+                              "drakewell-usddw", "extra-finance-base", "gauntlet-usdc-prime-base", "hyperlane",
+                              "juicebox-v1", "k3-capital", "linea-rollup", "metronome-synth", "monolith-market",
+                              "morph-bridge", "nftx", "nucleus", "quickswap-v4", "reflexer", "ribbon", "ring-few",
+                              "saturn", "smardex-usdn", "starknet-bridge", "sui-canonical-bridge", "supernova-cl",
+                              "theo-network-thusd", "unichain-canonical-bridge", "usdt0", "wildcat-protocol",
+                              "world-chain-bridge", "yieldfi"],
     "base_records": 38,                                                  # index.json records with chain "base"
     "rpc_by_chain": {"ethereum": 122, "base": 13},                         # rpc-pinned.json protocols per chain (sum = rpc_protocols)
     "multi_attest_txs": ["1–12", "13–16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37"],                              # attestation_coverage.eas_multi_attest_txs keys
@@ -86,7 +128,7 @@ EXPECT = {
 X = EXPECT
 # sha256 of docs/api/v1/graph-manifest.json: changes only through a deliberate re-pin (a Sprint stage / stamp rewrites it after the
 # rebuild); a merged Wave 2 claim or any site-only change must leave it as is
-GRAPH_MANIFEST_SHA256 = "b490293623c1781a1323f015e67f2c7cf187683a3186d52de2897192973efa28"   # re-pinned (3 Dec 2026): 3F's RPC-pinned record that compares the documentation with the chain (STEAKHOUSE co-signer Safe, parameter_delta): 1 controller node, 1 gap node and their 2 edges added, minted in tools/graph_minted.json; the 3F factory edge's badge_tier moves rpc_observed -> parameter_delta and the rpc-pinned.json and protocols.json source hashes move; no minted text changed. Before: f8be59ce757d47975625f7dfc3543710962473533a9d3d55367ca3b5e02f66b9 (the controller re-reads of the harvest-finance and spark-usdc-vault-base RPC-pinned records)
+GRAPH_MANIFEST_SHA256 = "f03628f169a062025cb68ff5f8624f8b437c499e77c992540c754a64bf7290de"   # re-pinned (4 Dec 2026): the 34 further RPC-pinned records that compare the documentation (5 parameter_delta, 29 aligned_baseline): 8 controller nodes (their new surface targets), 5 gap nodes (the new Deltas) and 13 edges added, minted in tools/graph_minted.json; badge tiers and the source hashes move; no node or edge removed, no minted text changed. Before: b490293623c1781a1323f015e67f2c7cf187683a3186d52de2897192973efa28 (3F's compared record of 3 Dec 2026: 1 controller node, 1 gap node and their 2 edges)
 # before: b374bb9b26002d4fc7ff1a29ed42198c920b3586d1d2e995107215540d7bc0cb, re-pinned (1 Dec 2026): Zama Aligned to Delta on an RPC-pinned record (2 nodes and 2 edges added, the token edge's badge tier moves; no minted text changed)
 R4_REREAD_HEADS = {"ethereum": (26466974, "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd"),   # wording-35 r4 re-read pins
                    "base": (60576992, "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30")}
@@ -1452,7 +1494,7 @@ def main(argv=None):
     res = app_behaviour(appjs_min, pages.get(os.path.join("request", "index.html"), ""), page, BS.curated_sample(idx)[0]["id"], beacon=beacon_js,
                         protocol_html=pages.get(os.path.join("protocols", "aave-v3-gho", "index.html"), ""), protocol_slug="aave-v3-gho",
                         notfound_html=pages.get("404.html", ""),
-                        clearance_html=pages.get(os.path.join("protocols", "extra-finance-base", "index.html"), ""), clearance_slug="extra-finance-base",
+                        clearance_html=pages.get(os.path.join("protocols", "zora-bridge", "index.html"), ""), clearance_slug="zora-bridge",
                         brief_html=pages.get(os.path.join("briefs", "kerne-kusd-base", "index.html"), ""), brief_slug="kerne-kusd-base",
                         prefill_slug="across-protocol-hubpool",
                         timelock_brief_html=ready_fixture_brief(json.loads(read("docs/api/v1/index.json"))),
@@ -1734,8 +1776,11 @@ def main(argv=None):
     for name_, v in sp_.items():
         pg = pages.get(os.path.join("protocols", v["slug"], "index.html"), "")
         # 2 Dec 2026: the current records only (a superseded record carries no status: tools/scorecard_corrections.json supersededRecords)
-        cls_ = {e["classification"] for e in __import__("scorecard_corrections").current(v["entries"])}
-        aligned = cls_ == {"aligned_baseline"} and not v["pinned"]
+        cur_ = __import__("scorecard_corrections").current(v["entries"])
+        cls_ = {e["classification"] for e in cur_}
+        # 4 Dec 2026: an RPC-pinned protocol whose records that compare the documentation all match it is Aligned (RPC-pinned)
+        aligned = ((cls_ == {"aligned_baseline"} and not v["pinned"])
+                   or (v["pinned"] and {e["classification"] for e in cur_ if e.get("documentation_comparison") == "compared"} == {"aligned_baseline"}))
         if aligned:
             n_al += 1
             ok_ = callout_ok(pg, "clearance-dossier", name_, v["slug"])
@@ -1751,9 +1796,11 @@ def main(argv=None):
         if not ok_:
             proto_bad.append(v["slug"])
     every_delta = all(not ({e["classification"] for e in __import__("scorecard_corrections").current(v["entries"])} & {"parameter_delta", "rpc_observed"})
+                      or (v["pinned"] and {e["classification"] for e in __import__("scorecard_corrections").current(v["entries"])
+                                           if e.get("documentation_comparison") == "compared"} == {"aligned_baseline"})
                       or 'id="issuer-clearance"' in pages.get(os.path.join("protocols", v["slug"], "index.html"), "") for v in sp_.values())
     check(f"{X['protocols']} protocol pages: every parameter_delta / rpc_observed page carries the 24h clearance callout (RPC-pinned pages pass their governance URL as &forum=); "
-          "only all-aligned_baseline EAS-attested pages get the quiet custom-dossier-by-arrangement callout (the result can still be Delta; no $1,500 / month tag) and never a delta-remediation pitch",
+          "only all-aligned_baseline pages (EAS-attested, or RPC-pinned with every compared record aligned) get the quiet custom-dossier-by-arrangement callout (the result can still be Delta; no $1,500 / month tag) and never a delta-remediation pitch",
           len(sp_) == X["protocols"] and not proto_bad and every_delta and n_al + n_cl == X["protocols"]
           and n_al == X["badge_tiers"]["aligned"] + X["badge_tiers"]["aligned_rpc_pinned"], f"aligned {n_al}, clearance {n_cl}; bad {proto_bad[:5]}")
 
@@ -3943,8 +3990,8 @@ def main(argv=None):
                      and p_["baseEasUids"] == [] and p_["classification"] == "rpc_observed")
                      # 3 Dec 2026 (F3): an RPC-pinned protocol whose record compares the documentation takes that record's classification
                      or (p_["documentationComparison"] == "compared" and p_["baseEasUids"] == [] and p_["sprints"] == []
-                         and p_["classification"] in {s_["classification"] for s_ in p_["surfaces"]})) for p_ in pj["protocols"])
-            and [p_["slug"] for p_ in pj["protocols"] if not p_["easAttested"] and p_["documentationComparison"] == "compared"] == ["3f"],
+                         and (p_["classification"] in {s_["classification"] for s_ in p_["surfaces"]} or p_["classification"] == "mixed"))) for p_ in pj["protocols"])
+            and [p_["slug"] for p_ in pj["protocols"] if not p_["easAttested"] and p_["documentationComparison"] == "compared"] == X["rpc_compared_protocols"],
         "vault-factories page": bool(vf) and all(x in vf for x in ("Morpho Vault V2", "Euler EVK", "Veda (BoringVault), Lagoon, Upshift, Mellow", "PactaSentinelGuard",
             "../../api/v1/protocols.json", "never blocks a decrease", "not audited")) and 'rel="canonical" href="https://pacta.wtf/integrations/vault-factories/"' in vf,
         "sentinel-guard package": bool(sg) and "if (newCap <= currentCap) return;" in sg and "0x7ff485bc1159dff3c70eefcb9dff2d65be990301760c2d53799e5a45e3badf83" in sg
@@ -3955,7 +4002,7 @@ def main(argv=None):
                                                            for f in ("docs/llms.txt", "docs/llms-full.txt", "docs/llms/index.html", "docs/sitemap.xml")),
         "robots.txt exact": read("docs/robots.txt") == "User-agent: *\nAllow: /\n\nSitemap: https://pacta.wtf/sitemap.xml\n" and len(read("docs/robots.txt").encode()) == 63,
     }
-    check(f"C5: api/v1/protocols.json ({X['protocols']}: {X['eas_protocols']} eas_attested / {X['rpc_protocols']} rpc_observed ({X['badge_tiers']['rpc_observed']} not_assessed, 3F compared), badge tiers, Sprint ids + EAS UIDs, pinned surfaces) regenerates byte-identically; /integrations/vault-factories/; packages/sentinel-guard (never blocks a decrease); linked in llms.txt, llms-full.txt, /llms/, sitemap; robots.txt 63 B",
+    check(f"C5: api/v1/protocols.json ({X['protocols']}: {X['eas_protocols']} eas_attested / {X['rpc_protocols']} rpc_observed ({X['badge_tiers']['rpc_observed']} not_assessed, {len(X['rpc_compared_protocols'])} compared), badge tiers, Sprint ids + EAS UIDs, pinned surfaces) regenerates byte-identically; /integrations/vault-factories/; packages/sentinel-guard (never blocks a decrease); linked in llms.txt, llms-full.txt, /llms/, sitemap; robots.txt 63 B",
           all(c5.values()), str([k for k, v in c5.items() if not v]))
 
     # ================= Sprint 17 (task-6ea8c50607d1): multi-chain index.json records =================
@@ -4167,7 +4214,7 @@ def main(argv=None):
                                                       ("/v1/x402/calldata-sim", "0.25"), ("/v1/x402/deep-scan", "9.00")],
         "/, /request/, 404 and the shared pricing line: 10 + 1 tools, 100/day each":
             '<p class="s" style="margin-top:12px" data-agents-mcp>Remote MCP (10 read-only + 1 request tool) · free daily tier (100/day, no key)</p>' in home
-            and all("<li>Preflight, verdict, dossier and wallet-exposure: Free, up to 100/day (keyless) each; x402 only above the allowance</li>" in x_
+            and all("<li>Preflight, verdict, dossier, wallet-exposure and the control-plane, timelock-op and proposal-diff scans: Free, up to 100/day (keyless) each, REST and MCP together; x402 only above the allowance</li>" in x_
                     for x_ in (home, req_page))
             and all("<small>Preflight: Free, up to 100/day (keyless), then $0.01 a call; the price applies only above the daily allowance</small>" in x_
                     for x_ in (home, req_page))
@@ -4786,9 +4833,10 @@ def main(argv=None):
     e3["scorecards.json: one card per published protocol; grade OBSERVED <=> rpc_observed; DELTA <=> a parameter-delta record; slice 5 (docs-vs-chain parity) "
        "hollow 'u' for every RPC-observed protocol and never 'u' for an attested one; states only g/b/a/n/u; byte-identical rebuild"] = (
         sc_.get("schema") == "pacta.scorecards.v1" and set(cards_) == set(pjp_) and len(cards_) == X["protocols"]
-        # 3 Dec 2026 (F3): Observed <=> the documentation is not compared (every RPC-pinned protocol but 3F, whose second record compares it)
+        # 3 Dec 2026 (F3): Observed <=> the documentation is not compared (every RPC-pinned protocol but those with a compared record:
+        # 3F since 3 Dec 2026, 33 more protocols since 4 Dec 2026)
         and all((c_["grade"] == "observed") == (pjp_[k_]["documentationComparison"] == "not_assessed") for k_, c_ in cards_.items())
-        and sorted(k_ for k_, p_ in pjp_.items() if not p_["easAttested"] and p_["documentationComparison"] == "compared") == ["3f"]
+        and sorted(k_ for k_, p_ in pjp_.items() if not p_["easAttested"] and p_["documentationComparison"] == "compared") == X["rpc_compared_protocols"]
         and all((c_["grade"] in ("delta", "unresolved", "recent_change", "docs_updated")) == any(sf_["classification"] == "parameter_delta" and not sf_.get("supersededBy") for sf_ in pjp_[k_]["surfaces"])
                 for k_, c_ in cards_.items())
         # UNRESOLVED <=> tools/scorecard_corrections.json marks the protocol unresolved (a documented breach not established)

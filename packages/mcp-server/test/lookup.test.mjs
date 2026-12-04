@@ -74,8 +74,11 @@ test("pacta_lookup_protocol with the gateway off (x402Url \"\"): answered from t
   assert.equal(r.gatewayFallback, undefined);
   const all = body(await call(srv, { ...CALLER }));
   assert.deepEqual([all.count, all.totalCatalog], [20, { ...PUBLISHED }]);
-  const mw = body(await call(srv, { ...CALLER, query: "extra-finance-base" })).results[0];
+  // 4 Dec 2026: extra-finance-base's new RPC-pinned record compares the documentation (aligned_baseline); zora-bridge stays Observed
+  const mw = body(await call(srv, { ...CALLER, query: "zora-bridge" })).results[0];
   assert.deepEqual([mw.evidenceBasis, mw.easAttested, mw.documentationComparison, mw.classification], ["rpc_observed", false, "not_assessed", "rpc_observed"]);
+  const xf = body(await call(srv, { ...CALLER, query: "extra-finance-base" })).results[0];
+  assert.deepEqual([xf.evidenceBasis, xf.easAttested, xf.documentationComparison, xf.classification], ["rpc_observed", false, "compared", "aligned_baseline"]);
   assert.equal(f.calls.length, 0);
 });
 
@@ -109,8 +112,13 @@ test("catalog invariants: PUBLISHED protocols + briefs, maxLimit = catalog size,
     if (x.evidenceBasis === "rpc_observed" && x.documentationComparison !== "compared") assert.deepEqual([x.classification, x.easAttested, x.documentationComparison], ["rpc_observed", false, "not_assessed"], x.slug);
     assert.ok(!(x.easAttested === false && x.documentationComparison !== "compared" && ["aligned_baseline", "parameter_delta", "protective_delta", "mixed"].includes(x.classification)), x.slug);
   }
-  assert.deepEqual(LOOKUP_CATALOG.filter((x) => x.easAttested === false && x.documentationComparison === "compared").map((x) => [x.slug, x.evidenceBasis, x.classification]),
-    [["3f", "rpc_observed", "parameter_delta"]]);
+  // 4 Dec 2026: 34 further RPC-pinned records compare it for 33 more RPC-pinned protocols: 5 Deltas, 28 aligned_baseline, and 3F's
+  // second compared record (aligned_baseline) makes 3F "mixed"
+  const compared = LOOKUP_CATALOG.filter((x) => x.easAttested === false && x.documentationComparison === "compared");
+  assert.deepEqual(compared.filter((x) => x.classification !== "aligned_baseline").map((x) => [x.slug, x.evidenceBasis, x.classification]),
+    [["3f", "rpc_observed", "mixed"], ["concentrator", "rpc_observed", "parameter_delta"], ["k3-capital", "rpc_observed", "parameter_delta"],
+      ["linea-rollup", "rpc_observed", "parameter_delta"], ["nftx", "rpc_observed", "parameter_delta"], ["smardex-usdn", "rpc_observed", "parameter_delta"]]);
+  assert.deepEqual([compared.length, compared.filter((x) => x.classification === "aligned_baseline" && x.evidenceBasis === "rpc_observed").length], [34, 28]);
 });
 
 test("catalog parity with docs/api/v1 (index.json, rpc-pinned.json, onboarding.json, radar.json, lookup.json)", { skip: !existsSync(join(DOCS, "index.json")) && "site feeds live in pacta-github-repo" }, () => {
@@ -129,7 +137,9 @@ test("catalog parity with docs/api/v1 (index.json, rpc-pinned.json, onboarding.j
       assert.ok(s, e.id);
       assert.deepEqual([s.classification, s.targetContract, s.blockNumber, x.chain, x.easAttested], [e.classification, e.target_contract, e.block_number, e.chain, false], e.id);
       if (pin.protocols.find((p) => p.slug === e.slug).record_ids[0] === e.id) assert.deepEqual([x.primaryContract, x.controllerAddress], [e.target_contract, e.controller_address], e.id);
-      if (e.documentation_comparison === "compared") assert.equal(x.classification, e.classification, e.id);
+      // 4 Dec 2026: compared records with two classifications make the item "mixed" (3F: parameter_delta + aligned_baseline)
+      const cls = new Set(pin.entries.filter((y) => y.slug === e.slug && y.documentation_comparison === "compared").map((y) => y.classification));
+      if (e.documentation_comparison === "compared") assert.equal(x.classification, cls.size === 1 ? e.classification : "mixed", e.id);
       continue;
     }
     assert.deepEqual([x.primaryContract, x.controllerAddress, x.chain, x.classification, x.easAttested], [e.target_contract, e.controller_address, e.chain, "rpc_observed", false], e.slug);

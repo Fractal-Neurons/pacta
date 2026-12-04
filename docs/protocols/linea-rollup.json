@@ -4,35 +4,49 @@
  "protocol": "Linea Rollup",
  "slug": "linea-rollup",
  "page": "https://pacta.wtf/protocols/linea-rollup/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26466974,
- "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+ "pinnedBlock": 26545612,
+ "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:09:59Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "linea-rollup-control-plane",
- "finding": "LineaRollup · EIP-1967 Proxy & Controller Chain",
- "differences": [],
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+ "finding": "TimeLock.getMinDelay() and PROPOSER_ROLE/EXECUTOR_ROLE assignment over LineaRollup ProxyAdmin versus published Linea upgrade timelock and dual-Safe documentation",
+ "differences": [
+  {
+   "parameter": "TimeLock.getMinDelay() and PROPOSER_ROLE/EXECUTOR_ROLE assignment over LineaRollup ProxyAdmin versus published Linea upgrade timelock and dual-Safe documentation",
+   "onChain": "Read on 2 December 2026 at finalized Ethereum block 26,545,612 (two independent RPC providers, identical responses): LineaRollup proxy 0xd19d4B5d358258f05D7B411E21A1460D11B0876F (2,227 bytes, implementation 0x052b73d934…",
+   "documented": "'This timelock contract will be the owner of all upgrades that gives users confidence and an ability to exit should they want to before an upgrade takes place' (docs.linea.build/reference/smart-contracts/messageservice/…",
+   "recordId": "linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
    "address": "0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
    "label": "LineaRollup"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xd6B95c960779c72B8C6752119849318E5d550574",
+   "label": "TimeLock (LineaRollup ProxyAdmin owner)"
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 2,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
@@ -51,6 +65,23 @@
    "targetContract": "0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
    "targetLabel": "LineaRollup",
    "page": "https://pacta.wtf/protocols/linea-rollup/#linea-rollup-control-plane"
+  },
+  {
+   "recordId": "linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+   "surface": "TimeLock.getMinDelay() and PROPOSER_ROLE/EXECUTOR_ROLE assignment over LineaRollup ProxyAdmin versus published Linea upgrade timelock and dual-Safe documentation",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xd6B95c960779c72B8C6752119849318E5d550574",
+   "targetLabel": "TimeLock (LineaRollup ProxyAdmin owner)",
+   "page": "https://pacta.wtf/protocols/linea-rollup/#linea-rollup-upgrade-timelock-mindelay-rpc-20261202"
   }
  ],
  "sources": {

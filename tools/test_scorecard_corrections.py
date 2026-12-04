@@ -58,9 +58,10 @@ class Grades(unittest.TestCase):
     def test_totals(self):
         from collections import Counter
         self.assertEqual(Counter(c["grade"] for c in CARDS.values()),
-                         Counter({"aligned": 126, "protective": 7, "delta": 43, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "observed": 134}))
+                         Counter({"aligned": 154, "protective": 7, "delta": 48, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "observed": 101}))
         # 2 Dec 2026: chainlink-ccip Delta -> Aligned (the chain changed at block 26,508,507; RPC-pinned re-read, not EAS-attested)
         # 3 Dec 2026 (F3): 3f Observed -> Delta (its RPC-pinned record compares the documentation with the chain; not EAS-attested)
+        # 4 Dec 2026 (DEC04): 33 Observed protocols gain a compared RPC-pinned record (not EAS-attested): 5 -> Delta, 28 -> Aligned
 
     def test_unresolved_is_neither_delta_nor_aligned(self):
         for s in UNRES:
@@ -107,11 +108,13 @@ class Breakdown(unittest.TestCase):
         # 1 Dec 2026: zama joins as a weaker protection (its 1 December 2026 RPC-pinned record); 56 -> 57 reviewed, 42 -> 43 Deltas
         # 2 Dec 2026: chainlink-ccip (a real difference) leaves on its re-read (Aligned); 57 -> 56 reviewed, 43 -> 42 Deltas
         # 3 Dec 2026 (F3): 3f joins as a real difference (its RPC-pinned record: a 3-of-9 Safe documented as 2 of 7); 56 -> 57, 42 -> 43
-        self.assertEqual(CORR.breakdown(), {"reviewed": 57, "delta": 43, "clearWeaker": 16, "realDifference": 16, "bookkeeping": 11,
+        # 4 Dec 2026 (DEC04): linea-rollup and nftx join as weaker protections, smardex-usdn as a real difference, k3-capital and concentrator
+        # as bookkeeping changes (their compared RPC-pinned records); 57 -> 62, 43 -> 48
+        self.assertEqual(CORR.breakdown(), {"reviewed": 62, "delta": 48, "clearWeaker": 18, "realDifference": 17, "bookkeeping": 13,
                                             "recentChange": 1, "docsUpdated": 1, "unresolved": 12})
         self.assertEqual(j("api", "v1", "scorecards.json")["findingBreakdown"], CORR.breakdown())
         deltas = sorted(s for s, c in CARDS.items() if c.get("deltaSubcategory"))
-        self.assertEqual(len(deltas), 43)
+        self.assertEqual(len(deltas), 48)
         self.assertTrue(all(CARDS[s]["grade"] == "delta" for s in deltas))
 
     def test_no_adverse_claim_on_home_radar_scorecards_scan_curators(self):
@@ -207,6 +210,8 @@ class V4(unittest.TestCase):
 
     def test_3_matched_lists_only_aligned_or_protective_records(self):
         idx = {e["id"]: e for e in j("api", "v1", "index.json")["entries"]}
+        # 3 Dec 2026 (F3) / 4 Dec 2026 (DEC04): an RPC-pinned protocol's own compared records may be matched (aligned_baseline) too
+        idx.update({e["id"]: e for e in j("api", "v1", "rpc-pinned.json")["entries"] if e.get("documentation_comparison") == "compared"})
         import re
         for s in CARDS:
             t = _read(os.path.join(ROOT, "docs", "protocols", s, "index.html"), encoding="utf-8")
@@ -346,7 +351,7 @@ class V6(unittest.TestCase):
 
     def test_c13_tabs_equal_row_counts(self):
         import re
-        want = {"delta": 43, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "protective": 7, "aligned": 126, "observed": 134}   # 3 Dec 2026 (F3): 3f
+        want = {"delta": 48, "recent_change": 1, "docs_updated": 1, "unresolved": 12, "protective": 7, "aligned": 154, "observed": 101}   # 3 Dec 2026 (F3): 3f; 4 Dec 2026: DEC04
         hub = _read(os.path.join(ROOT, "docs", "protocols", "index.html"), encoding="utf-8")
         rows = Counter_(re.findall(r'<tr data-ptier="([a-z_]+)"', hub))
         tabs = {k: int(n) for k, n in re.findall(r'data-pfilter-status="([a-z_]+)"[^>]*>[^<]+ <span class="num">\((\d+)\)', hub) if k != "all"}
@@ -356,7 +361,7 @@ class V6(unittest.TestCase):
             t = _read(os.path.join(ROOT, "docs", *page_), encoding="utf-8")
             got = {k: int(n) for k, n in re.findall(r'data-sc-f="([a-z_]+)"[^>]*>[^<]+ <span class="num">\((\d+)\)', t) if k != "all"}
             self.assertEqual(got, want, page_)
-        for label in ("Deltas (43)", "Changed recently (1)", "Docs updated (1)", "Unresolved (12)"):
+        for label in ("Deltas (48)", "Changed recently (1)", "Docs updated (1)", "Unresolved (12)"):
             self.assertIn(label, visible(hub).replace("  ", " "))
 
     def test_c13_neutral_pages_carry_no_delta_or_seal(self):
@@ -378,7 +383,9 @@ class V6(unittest.TestCase):
         for page_ in (("index.html",), ("radar", "index.html"), ("scorecards", "index.html"), ("scan", "index.html"),
                       ("curators", "index.html"), ("methodology", "index.html"), ("miniapp", "index.html")):
             v = visible(_read(os.path.join(ROOT, "docs", *page_), encoding="utf-8"))
-            for bad in ("17 real differences", "13 bookkeeping", "10 unresolved", "Unresolved (6)", "Deltas (49)", "49 Deltas"):
+            # 4 Dec 2026 (DEC04): "13 bookkeeping changes" is today's count again; the 3 Dec counts (43 Deltas, 11 bookkeeping) are stale
+            for bad in ("17 real differences", "11 bookkeeping", "10 unresolved", "Unresolved (6)", "Deltas (49)", "49 Deltas", "Deltas (43)",
+                        "43 Deltas", "Observed (134)"):
                 self.assertNotIn(bad, v, (page_, bad))
 
     # ---- A1–A8
@@ -525,7 +532,9 @@ class V6(unittest.TestCase):
             has = "parity is <i>uncompared</i> for Observed protocols" in _read(f, encoding="utf-8")   # merged candidate (Item 11): Observed
             self.assertEqual(has, CARDS[s]["grade"] == "observed", s)
             n_rated += CARDS[s]["grade"] != "observed"
-        self.assertEqual(n_rated, 190)                       # 3 Dec 2026 (F3): the 189 Base-EAS attested protocols and 3f (RPC-pinned, compared)
+        # 3 Dec 2026 (F3): the 189 Base-EAS attested protocols and 3f (RPC-pinned, compared); 4 Dec 2026 (DEC04): and 33 more RPC-pinned
+        # protocols with a compared record
+        self.assertEqual(n_rated, 223)
 
 
 
@@ -601,17 +610,25 @@ class V7(unittest.TestCase):
         from collections import Counter
         m = _load(os.path.join(ROOT, "data", "curator-exposure-matrix.json"), encoding="utf-8")
         rows = m["all_55_verified_adverse_gaps"]
-        self.assertEqual(len(rows), 57)                      # 3 Dec 2026 (F3): 3f joins
+        self.assertEqual(len(rows), 62)                      # 3 Dec 2026 (F3): 3f joins; 4 Dec 2026 (DEC04): five more
         self.assertEqual(sorted(r["slug"] for r in rows), sorted(RULINGS["partition"]))
-        self.assertEqual(Counter(r["grade"] for r in rows), Counter({"DELTA": 43, "UNRESOLVED": 12, "CHANGED RECENTLY": 1, "DOCS UPDATED": 1}))
+        self.assertEqual(Counter(r["grade"] for r in rows), Counter({"DELTA": 48, "UNRESOLVED": 12, "CHANGED RECENTLY": 1, "DOCS UPDATED": 1}))
         # 1 Dec 2026: zama's row cites its RPC-pinned record and says so (the listed Base EAS UIDs are the protocol's Sprint 33 attestation)
         # 2 Dec 2026: polygon-bridge's row likewise (its 4-of-12 re-read); chainlink-ccip has left (Aligned); every row and the Inverse
         # Finance priority entry cite the protocol's current evidence record, never a superseded one
         # 3 Dec 2026 (F3): 3f's row cites its RPC-pinned record (no Base EAS UID: easAttested false, baseEasUids empty)
-        self.assertEqual([r["slug"] for r in rows if r.get("recordProvenance") == "rpc_pinned"], ["3f", "polygon-bridge", "zama"])
+        # 4 Dec 2026 (DEC04): so do the rows of the five protocols rated Delta on their own compared RPC-pinned record
+        self.assertEqual([r["slug"] for r in rows if r.get("recordProvenance") == "rpc_pinned"],
+                         ["3f", "concentrator", "k3-capital", "linea-rollup", "nftx", "polygon-bridge", "smardex-usdn", "zama"])
         f3 = next(r for r in rows if r["slug"] == "3f")
         self.assertEqual((f3["grade"], f3["easAttested"], f3["baseEasUids"], f3["recordId"]),
                          ("DELTA", False, [], "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"))
+        dec04 = {e["slug"]: e["id"] for e in _load(os.path.join(ROOT, "tools", "staged", "rpc-compared-records-20261203.json"), encoding="utf-8")["entries"]
+               if e["classification"] == "parameter_delta" and e["slug"] != "3f"}
+        self.assertEqual(sorted(dec04), ["concentrator", "k3-capital", "linea-rollup", "nftx", "smardex-usdn"])
+        for s_, rid_ in dec04.items():
+            r_ = next(r for r in rows if r["slug"] == s_)
+            self.assertEqual((r_["grade"], r_["easAttested"], r_["baseEasUids"], r_["recordId"]), ("DELTA", False, [], rid_), s_)
         sup = CORR.data()["supersededRecords"]["records"]
         for r in rows + m["top_15_priority_flagged_protocols"] + m["institutional_megacap_contagion_companion"]:
             self.assertNotIn(r.get("recordId"), sup, r["slug"])
@@ -768,8 +785,9 @@ class V9(unittest.TestCase):
         strong = [(s, x) for s, c in CARDS.items() for x in c["factors"] if x["key"] == "emergency" and x["state"] == "g"]
         self.assertEqual(len(CARDS), 324)
         # Scorecard-87: hop-protocol emergency is reviewed down (M-group), 14 -> 13; 2 Dec 2026 (controller re-reads):
-        # spark-usdc-vault-base's guardian() Safe 2-of-3, 13 -> 14
-        self.assertEqual(len(strong), 14)
+        # spark-usdc-vault-base's guardian() Safe 2-of-3, 13 -> 14; 4 Dec 2026 (DEC04): gauntlet-usdc-prime-base's guardian() 3-of-7 Safe
+        # on its compared RPC-pinned record, 14 -> 15
+        self.assertEqual(len(strong), 15)
         for s, x in strong:
             t = self._rec(x["evidenceRecordId"])["onchain_observed"]
             for sent in re.split(r";|(?<=[a-z0-9)])\.\s+(?=[A-Z])", t):
@@ -1089,6 +1107,115 @@ class Scorecard87(unittest.TestCase):
     F3_RPC = "3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"
     F3_FEED = ("finding:3f:rpc-ethereum-26458556:rpc_observed", "finding:3f:rpc-ethereum-26545835:adverse_delta")
     FOOTER_NOUN_MOVE = ("324 protocols (189 Base-EAS attested + 135 Observed)", "324 protocols (189 Base-EAS attested + 135 RPC-pinned)")
+    # 4 Dec 2026 (DEC04): 34 more RPC-pinned records that compare the documentation with the chain (tools/staged/
+    # rpc-compared-records-20261203.json, written by tools/apply_rpc_records_compared_20261204.py after each protocol's earlier records;
+    # 3F's second record of the master file is F3_RPC, already in BASE + F3). 33 Observed protocols move: 5 to Delta (parameter_delta:
+    # concentrator, k3-capital, linea-rollup, nftx, smardex-usdn), 28 to Aligned (aligned_baseline; 3F's own aligned_baseline record
+    # moves none of its slices). Against BASE that adds exactly: the 67 slices below (DEC04_SLICES) of the 28 protocols published at BASE
+    # (the other five are quick-batch protocols with no BASE slice): each parity slice goes from uncompared to Aligned (g) or Delta (a),
+    # and every moved evidence cites the protocol's own master record; their 33 pages and cards; and the 28 BASE feed items, each under a
+    # new feedId (the new kind and the new record's block) at its priority (DEC04_FEED); the five quick-batch items move kind too.
+    DEC04_SLICES = {"anemoy-capital:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "anemoy-capital:parity": {"state", "value"},
+                  "arkis:upgrade": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "arkis:timelock": {"evidence", "evidenceRecordId", "evidenceCaption"},
+                  "arkis:emergency": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "arkis:parity": {"state", "value"},
+                  "baseline-protocol:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "baseline-protocol:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "baseline-protocol:parity": {"state", "value"},
+                  "concentrator:upgrade": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "concentrator:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "concentrator:parity": {"state", "value"},
+                  "derivadex:parity": {"state", "value"},
+                  "drakewell-usddw:parity": {"state", "value"},
+                  "extra-finance-base:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "extra-finance-base:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "extra-finance-base:parity": {"state", "value"},
+                  "hyperlane:upgrade": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "hyperlane:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "hyperlane:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "hyperlane:parity": {"state", "value"},
+                  "juicebox-v1:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "juicebox-v1:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "juicebox-v1:parity": {"state", "value"},
+                  "k3-capital:upgrade": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "k3-capital:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "k3-capital:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "k3-capital:parity": {"state", "value"},
+                  "metronome-synth:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "metronome-synth:parity": {"state", "value"},
+                  "monolith-market:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "monolith-market:parity": {"state", "value"},
+                  "morph-bridge:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "morph-bridge:parity": {"state", "value"},
+                  "nftx:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "nftx:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "nftx:parity": {"state", "value"},
+                  "nucleus:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "nucleus:parity": {"state", "value"},
+                  "quickswap-v4:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "quickswap-v4:parity": {"state", "value"},
+                  "reflexer:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "reflexer:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "reflexer:parity": {"state", "value"},
+                  "ribbon:upgrade": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "ribbon:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "ribbon:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "ribbon:parity": {"state", "value"},
+                  "ring-few:parity": {"state", "value"},
+                  "saturn:emergency": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "saturn:parity": {"state", "value"},
+                  "smardex-usdn:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "smardex-usdn:parity": {"state", "value"},
+                  "starknet-bridge:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "starknet-bridge:parity": {"state", "value"},
+                  "supernova-cl:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "supernova-cl:parity": {"state", "value"},
+                  "theo-network-thusd:upgrade": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "theo-network-thusd:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "theo-network-thusd:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "theo-network-thusd:parity": {"state", "value"},
+                  "usdt0:parity": {"state", "value"},
+                  "wildcat-protocol:timelock": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "wildcat-protocol:quorum": {"state", "value", "evidence", "evidenceRecordId", "evidenceCaption"},
+                  "wildcat-protocol:parity": {"state", "value"},
+                  "world-chain-bridge:parity": {"state", "value"},
+                  "yieldfi:parity": {"state", "value"}}
+    DEC04_PAGES = {"anemoy-capital", "arbitrum-canonical-bridge", "arkis", "baseline-protocol", "concentrator", "derivadex",
+                 "drakewell-usddw", "extra-finance-base", "gauntlet-usdc-prime-base", "hyperlane", "juicebox-v1", "k3-capital",
+                 "linea-rollup", "metronome-synth", "monolith-market", "morph-bridge", "nftx", "nucleus", "quickswap-v4", "reflexer",
+                 "ribbon", "ring-few", "saturn", "smardex-usdn", "starknet-bridge", "sui-canonical-bridge", "supernova-cl",
+                 "theo-network-thusd", "unichain-canonical-bridge", "usdt0", "wildcat-protocol", "world-chain-bridge", "yieldfi"}
+    DEC04_CARDS = DEC04_PAGES
+    DEC04_FEED = {"finding:anemoy-capital:rpc-ethereum-26458556:rpc_observed": "finding:anemoy-capital:rpc-ethereum-26545612:aligned_baseline",
+                "finding:arkis:rpc-ethereum-26458556:rpc_observed": "finding:arkis:rpc-ethereum-26547942:aligned_baseline",
+                "finding:baseline-protocol:rpc-ethereum-26458556:rpc_observed": "finding:baseline-protocol:rpc-ethereum-26547942:aligned_baseline",
+                "finding:concentrator:rpc-ethereum-26458556:rpc_observed": "finding:concentrator:rpc-ethereum-26545612:adverse_delta",
+                "finding:derivadex:rpc-ethereum-26458556:rpc_observed": "finding:derivadex:rpc-ethereum-26547942:aligned_baseline",
+                "finding:drakewell-usddw:rpc-ethereum-26458556:rpc_observed": "finding:drakewell-usddw:rpc-ethereum-26545612:aligned_baseline",
+                "finding:extra-finance-base:rpc-base-60070202:rpc_observed": "finding:extra-finance-base:rpc-base-65327002:aligned_baseline",
+                "finding:hyperlane:rpc-ethereum-26458556:rpc_observed": "finding:hyperlane:rpc-ethereum-26545229:aligned_baseline",
+                "finding:juicebox-v1:rpc-ethereum-26458556:rpc_observed": "finding:juicebox-v1:rpc-ethereum-26545835:aligned_baseline",
+                "finding:k3-capital:rpc-ethereum-26458556:rpc_observed": "finding:k3-capital:rpc-ethereum-26545229:adverse_delta",
+                "finding:metronome-synth:rpc-ethereum-26458556:rpc_observed": "finding:metronome-synth:rpc-ethereum-26545835:aligned_baseline",
+                "finding:monolith-market:rpc-ethereum-26458556:rpc_observed": "finding:monolith-market:rpc-ethereum-26545835:aligned_baseline",
+                "finding:morph-bridge:rpc-ethereum-26458556:rpc_observed": "finding:morph-bridge:rpc-ethereum-26545835:aligned_baseline",
+                "finding:nftx:rpc-ethereum-26458556:rpc_observed": "finding:nftx:rpc-ethereum-26547942:adverse_delta",
+                "finding:nucleus:rpc-ethereum-26458556:rpc_observed": "finding:nucleus:rpc-ethereum-26545835:aligned_baseline",
+                "finding:quickswap-v4:rpc-base-60070202:rpc_observed": "finding:quickswap-v4:rpc-base-65450093:aligned_baseline",
+                "finding:reflexer:rpc-ethereum-26458556:rpc_observed": "finding:reflexer:rpc-ethereum-26547942:aligned_baseline",
+                "finding:ribbon:rpc-ethereum-26458556:rpc_observed": "finding:ribbon:rpc-ethereum-26547942:aligned_baseline",
+                "finding:ring-few:rpc-ethereum-26458556:rpc_observed": "finding:ring-few:rpc-ethereum-26545612:aligned_baseline",
+                "finding:saturn:rpc-ethereum-26458556:rpc_observed": "finding:saturn:rpc-ethereum-26545229:aligned_baseline",
+                "finding:smardex-usdn:rpc-ethereum-26458556:rpc_observed": "finding:smardex-usdn:rpc-ethereum-26547942:adverse_delta",
+                "finding:starknet-bridge:rpc-ethereum-26458556:rpc_observed": "finding:starknet-bridge:rpc-ethereum-26545612:aligned_baseline",
+                "finding:supernova-cl:rpc-ethereum-26458556:rpc_observed": "finding:supernova-cl:rpc-ethereum-26547942:aligned_baseline",
+                "finding:theo-network-thusd:rpc-ethereum-26458556:rpc_observed": "finding:theo-network-thusd:rpc-ethereum-26545229:aligned_baseline",
+                "finding:usdt0:rpc-ethereum-26458556:rpc_observed": "finding:usdt0:rpc-ethereum-26545229:aligned_baseline",
+                "finding:wildcat-protocol:rpc-ethereum-26458556:rpc_observed": "finding:wildcat-protocol:rpc-ethereum-26545835:aligned_baseline",
+                "finding:world-chain-bridge:rpc-ethereum-26458556:rpc_observed": "finding:world-chain-bridge:rpc-ethereum-26545229:aligned_baseline",
+                "finding:yieldfi:rpc-ethereum-26458556:rpc_observed": "finding:yieldfi:rpc-ethereum-26545835:aligned_baseline"}
 
     @staticmethod
     def _unheaded(b):
@@ -1213,19 +1340,38 @@ class Scorecard87(unittest.TestCase):
 
     def test_only_the_quick_batch_protocols_are_new(self):
         self.assertEqual(set(CARDS) - self.base_slugs, QUICK_BATCH_SLUGS)
-        self.assertTrue(all(CARDS[s]["grade"] == "observed" for s in QUICK_BATCH_SLUGS))
+        # 4 Dec 2026 (DEC04): five of them gain a compared RPC-pinned record (linea-rollup Delta, four Aligned); the other three stay Observed
+        self.assertEqual({s: CARDS[s]["grade"] for s in QUICK_BATCH_SLUGS & self.DEC04_PAGES},
+                         {"arbitrum-canonical-bridge": "aligned", "gauntlet-usdc-prime-base": "aligned", "linea-rollup": "delta",
+                          "sui-canonical-bridge": "aligned", "unichain-canonical-bridge": "aligned"})
+        self.assertTrue(all(CARDS[s]["grade"] == "observed" for s in QUICK_BATCH_SLUGS - self.DEC04_PAGES))
 
     def test_exactly_the_130_slices_change(self):
         self.assertEqual(len(self.N), 1580)
         self.assertEqual(set(self.B), set(self.N))
         self.assertEqual(self.changed, set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES) | set(self.CTRL02_SLICES)
-                         | set(self.F3_SLICES))
+                         | set(self.F3_SLICES) | set(self.DEC04_SLICES))
         # 1 Dec 2026 (REQ30): 1441 -> 1439 unchanged slices, Zama's upgrade and parity
         # 2 Dec 2026 (DEC02): 1439 -> 1436, chainlink-ccip's parity, inverse-finance-firm's timelock and polygon-bridge's quorum (the other
         # two are reference slices)
         # 2 Dec 2026 (CTRL02): 1436 -> 1435, harvest-finance's quorum
         # 3 Dec 2026 (F3): 1435 -> 1432, 3F's timelock, quorum and parity
-        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1432))
+        # 4 Dec 2026 (DEC04): 1432 -> 1365, the 67 DEC04 slices of 28 protocols
+        self.assertEqual((len(self.EXP), len(self.pages), len(self.N) - len(self.changed)), (136, 87, 1365))
+        self.assertFalse(set(self.DEC04_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)
+                                                 | set(self.CTRL02_SLICES) | set(self.F3_SLICES)))
+        rid_ = {}
+        for e in _load(os.path.join(ROOT, "tools", "staged", "rpc-compared-records-20261203.json"), encoding="utf-8")["entries"]:
+            rid_.setdefault(e["slug"], set()).add(e["id"])
+        self.assertEqual({sid.rsplit(":", 1)[0] for sid in self.DEC04_SLICES}, self.DEC04_PAGES - QUICK_BATCH_SLUGS)
+        for sid, moved in self.DEC04_SLICES.items():
+            s, k = sid.rsplit(":", 1)
+            f, b = self.N[(s, k)], self.B[(s, k)]
+            self.assertEqual({x for x in set(f) | set(b) if f.get(x) != b.get(x)}, moved, sid)
+            if "evidenceRecordId" in moved:
+                self.assertIn(f["evidenceRecordId"], rid_[s], sid)
+            if k == "parity":
+                self.assertEqual((b["state"], f["state"]), ("u", "a" if CARDS[s]["grade"] == "delta" else "g"), sid)
         self.assertFalse(set(self.F3_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)
                                                 | set(self.CTRL02_SLICES)))
         for sid, moved in self.F3_SLICES.items():
@@ -1356,8 +1502,9 @@ class Scorecard87(unittest.TestCase):
                 continue                                       # published after BASE: no BASE slice (test_only_the_quick_batch_protocols_are_new)
             if f"{key[0]}:{key[1]}" in self.A40_SLICES or f"{key[0]}:{key[1]}" in self.REQ30_SLICES or \
                     f"{key[0]}:{key[1]}" in self.CTRL02_SLICES or f"{key[0]}:{key[1]}" in self.F3_SLICES or \
+                    f"{key[0]}:{key[1]}" in self.DEC04_SLICES or \
                     (f"{key[0]}:{key[1]}" in self.DEC02_SLICES and f"{key[0]}:{key[1]}" not in self.EXP):
-                self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone; REQ30, CTRL02, F3: the new record
+                self.assertEqual(f, self.N[key], key)          # A40: the Unresolved parity follows from the registry status alone; REQ30, CTRL02, F3, DEC04: the new record
             elif f"{key[0]}:{key[1]}" not in self.EXP:
                 self.assertEqual(f, self.B[key], key)
 
@@ -1370,8 +1517,11 @@ class Scorecard87(unittest.TestCase):
 
     def test_clean_pages_and_cards_byte_identical_and_every_feed_rosette_follows_its_scorecard(self):
         clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS - self.REQ30_PAGES - self.DEC02_PAGES - self.CTRL02_PAGES
-                       - self.F3_PAGES)
-        self.assertEqual(len(clean), 223)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02); 3 Dec 2026: less 3f (F3)
+                       - self.F3_PAGES - self.DEC04_PAGES)
+        self.assertEqual(len(clean), 200)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02); 3 Dec 2026: less 3f (F3); 4 Dec 2026: less the 23 DEC04 pages that were clean
+        for s in sorted(self.DEC04_PAGES - QUICK_BATCH_SLUGS):     # DEC04: the page reads the new record (Aligned or Delta); its card is redrawn
+            for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
+                self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
         for s in sorted(self.F3_PAGES):                           # F3: the page reads the new record (Delta); its card is redrawn
             for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
                 self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
@@ -1402,7 +1552,11 @@ class Scorecard87(unittest.TestCase):
         self.assertIn(self.A40_FEED[0], base_feed)
         self.assertNotIn(self.A40_FEED[0], feed)
         qb = {fid for fid, it in feed.items() if it["slug"] in QUICK_BATCH_SLUGS}
-        self.assertEqual(({feed[f]["slug"] for f in qb}, {feed[f]["kind"] for f in qb}), (QUICK_BATCH_SLUGS, {"rpc_observed"}))
+        # 4 Dec 2026 (DEC04): the five quick-batch protocols with a compared record carry its kind
+        self.assertEqual(({feed[f]["slug"] for f in qb}, {feed[f]["slug"]: feed[f]["kind"] for f in qb if feed[f]["kind"] != "rpc_observed"}),
+                         (QUICK_BATCH_SLUGS, {"arbitrum-canonical-bridge": "aligned_baseline", "gauntlet-usdc-prime-base": "aligned_baseline",
+                                              "linea-rollup": "adverse_delta", "sui-canonical-bridge": "aligned_baseline",
+                                              "unichain-canonical-bridge": "aligned_baseline"}))
         # the quick batch's items follow every BASE item (BASE priorities unchanged)
         self.assertEqual(min(feed[f]["priority"] for f in qb), len(base_feed) + 1)
         self.assertIn(self.REQ30_FEED[0], base_feed)
@@ -1411,8 +1565,13 @@ class Scorecard87(unittest.TestCase):
         self.assertNotIn(self.DEC02_FEED[0], feed)
         self.assertIn(self.F3_FEED[0], base_feed)
         self.assertNotIn(self.F3_FEED[0], feed)
-        self.assertEqual(set(base_feed) - {self.A40_FEED[0], self.REQ30_FEED[0], self.DEC02_FEED[0], self.F3_FEED[0]},
-                         set(feed) - {self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1]} - qb)
+        self.assertTrue(set(self.DEC04_FEED) <= set(base_feed) and not set(self.DEC04_FEED) & set(feed))
+        self.assertEqual(set(base_feed) - {self.A40_FEED[0], self.REQ30_FEED[0], self.DEC02_FEED[0], self.F3_FEED[0]} - set(self.DEC04_FEED),
+                         set(feed) - {self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1]} - set(self.DEC04_FEED.values()) - qb)
+        dec04_new = {n: o for o, n in self.DEC04_FEED.items()}
+        dec04_rid = {e["slug"]: e["id"] for e in _load(os.path.join(ROOT, "tools", "staged", "rpc-compared-records-20261203.json"), encoding="utf-8")["entries"]
+                   if e["slug"] != "3f"}
+        dec04_parity = set()
         # DEC02: chainlink-ccip's item keeps its priority number; the other two moved items keep feedId, kind and priority
         self.assertEqual((feed[self.DEC02_FEED[1]]["priority"], feed[self.DEC02_FEED[1]]["kind"]), (base_feed[self.DEC02_FEED[0]]["priority"], "aligned_baseline"))
         for fid in self.DEC02_MOVED_ITEMS:
@@ -1474,6 +1633,31 @@ class Scorecard87(unittest.TestCase):
                             repaired[(r["key"], k)] += 1
                             items.add(fid)
                 f3_parity = next(rb for rb in b["rosette"] if rb["key"] == "parity")["value"]
+            elif fid in dec04_new:
+                # DEC04: as F3, the item takes the new record's kind (a new feedId) and keeps its priority number; it cites the protocol's
+                # compared RPC-pinned record (no sprint, no Base EAS UID, no attestation link)
+                b = base_feed[dec04_new[fid]]
+                self.assertEqual({k for k in set(it) | set(b) if k != "rosette" and it.get(k) != b.get(k)},
+                                 {"feedId", "kind", "recordId", "pinnedBlock", "blockHash", "summaryShort", "docsSay", "chainSays", "mainPostText"}, fid)
+                self.assertEqual((it["kind"], it["recordId"], it["sprint"], it["easUid"], it["attestationUrl"], it["priority"]),
+                                 ("adverse_delta" if CARDS[it["slug"]]["grade"] == "delta" else "aligned_baseline", dec04_rid[it["slug"]], None, None, None,
+                                  b["priority"]), fid)
+                self.assertNotIn("easscan", it["replyPostText"], fid)
+                self.assertNotIn("attested on Base", it["mainPostText"], fid)
+                for k in ("docsSay", "chainSays", "mainPostText"):
+                    self.assertNotRegex(it[k], self.FORBIDDEN, fid)
+                self.assertLessEqual(len(it["mainPostText"]), 270, fid)
+                self.assertEqual(next(rb for rb in b["rosette"] if rb["key"] == "parity")["value"], "Uncompared: documentation not assessed (RPC-observed)", fid)
+                if it["slug"] not in self.pages:
+                    # its BASE parity entry was one of the repaired parity values; the new record moves it. Its other rosette entries count
+                    # with the x-feed repair below, every changed slice of the protocol aside
+                    dec04_parity.add(fid)
+                    moved_keys = {sid.rsplit(":", 1)[1] for sid in self.changed if sid.rsplit(":", 1)[0] == it["slug"]}
+                    for r, rb in zip(it["rosette"], b["rosette"]):
+                        for k in ("state", "cue", "value"):
+                            if r["key"] not in moved_keys and r[k] != rb[k]:
+                                repaired[(r["key"], k)] += 1
+                                items.add(fid)
             elif it["slug"] in QUICK_BATCH_SLUGS:
                 continue                                       # new item: its rosette is checked above
             elif it["slug"] not in self.pages:
@@ -1492,8 +1676,11 @@ class Scorecard87(unittest.TestCase):
         # F3: 3F's BASE parity entry was one of the 110 repaired parity values ("(RPC-observed)"); the new record moves it (Delta), so
         # 109 of them count here, on 110 items
         self.assertEqual(f3_parity, "Uncompared: documentation not assessed (RPC-observed)")
-        self.assertEqual(dict(repaired), {**self.REPAIRED, ("parity", "value"): self.REPAIRED[("parity", "value")] - 1})
-        self.assertEqual(len(items), 110)
+        # DEC04: 23 more of them (the DEC04 items not on a Scorecard-87 page) move the same way: 86 parity values count here, on 88 items
+        # (ring-few's item still counts for its repaired emergency value)
+        self.assertEqual(len(dec04_parity), 23)
+        self.assertEqual(dict(repaired), {**self.REPAIRED, ("parity", "value"): self.REPAIRED[("parity", "value")] - 1 - len(dec04_parity)})
+        self.assertEqual(len(items), 88)
 
     def test_cards_rerendered_only_where_a_state_changed(self):
         import struct
@@ -1505,11 +1692,12 @@ class Scorecard87(unittest.TestCase):
         feed = j("api", "v1", "x-feed.json")["items"]
         feed = [i for i in feed if i["slug"] not in QUICK_BATCH_SLUGS]   # new cards: rendered once, checked below with the rest
         texted = {i["slug"] for i in feed if i["feedId"] not in (self.A40_FEED[1], self.REQ30_FEED[1], self.DEC02_FEED[1], self.F3_FEED[1])
+                  and i["feedId"] not in set(self.DEC04_FEED.values())
                   and any(i.get(k) != base_feed[i["feedId"]].get(k) for k in ("docsSay", "chainSays"))}
         self.assertTrue(texted <= self.pages, sorted(texted - self.pages))
         # x-feed repair: a clean protocol's card is redrawn only where a drawn rosette field (cue / state word) moved: aave-v3-gho alone
         redrawn = {i["slug"] for i in feed if i["slug"] not in self.pages and i["slug"] != self.A40 and i["feedId"] != self.REQ30_FEED[1]
-                   and i["slug"] not in self.CTRL02_CARDS and i["feedId"] != self.F3_FEED[1]
+                   and i["slug"] not in self.CTRL02_CARDS and i["feedId"] != self.F3_FEED[1] and i["slug"] not in self.DEC04_CARDS
                    and any((r["state"], r["cue"]) != (rb["state"], rb["cue"]) for r, rb in zip(i["rosette"], base_feed[i["feedId"]]["rosette"]))}
         self.assertEqual(redrawn, self.REDRAWN)
         # the /seal/ social card (make_og.py, 1200 x 628) is redrawn once: its copy now offers the free re-check after a fix and keeps
@@ -1522,8 +1710,9 @@ class Scorecard87(unittest.TestCase):
             b = _read(os.path.join(ROOT, "docs", "cards", f"{s}.png"), "rb")
             self.assertEqual((b[:8], struct.unpack(">II", b[16:24])), (b"\x89PNG\r\n\x1a\n", (1200, 628)), s)
         diff -= social
-        want = moved | texted | redrawn | {self.A40} | QUICK_BATCH_SLUGS | self.REQ30_CARDS | self.DEC02_CARDS | self.CTRL02_CARDS | self.F3_CARDS
-        self.assertEqual(diff, want, sorted(diff ^ want))   # + A40 + the quick batch's 8 new cards + REQ30 (Zama) + DEC02 (three) + CTRL02 (Harvest) + F3 (3F)
+        want = (moved | texted | redrawn | {self.A40} | QUICK_BATCH_SLUGS | self.REQ30_CARDS | self.DEC02_CARDS | self.CTRL02_CARDS | self.F3_CARDS
+                | self.DEC04_CARDS)
+        self.assertEqual(diff, want, sorted(diff ^ want))   # + A40 + the quick batch's 8 new cards + REQ30 (Zama) + DEC02 (three) + CTRL02 (Harvest) + F3 (3F) + DEC04 (33)
         for s in diff:
             b = _read(os.path.join(ROOT, "docs", "cards", f"{s}.png"), "rb")
             self.assertEqual(b[:8], b"\x89PNG\r\n\x1a\n", s)
@@ -1586,6 +1775,24 @@ class Scorecard87(unittest.TestCase):
         # 3 Dec 2026 (F3): 3F's second record (47 keys: the 43 plus block_time_utc, read_at_utc, summary_short and verification; the only
         # parameter_delta / compared entry) sits right after its factory record, which stays BASE; 3F's protocol row lists both records
         ids = [e["id"] for e in n_p["entries"]]
+        # 4 Dec 2026 (DEC04): the 34 master records (47 keys each, compared, parameter_delta or aligned_baseline, RPC-pinned without a
+        # Sprint or UID) each follow their protocol's earlier records and close its row's record_ids; taken out here, BASE + F3 remains
+        master = _load(os.path.join(ROOT, "tools", "staged", "rpc-compared-records-20261203.json"), encoding="utf-8")["entries"]
+        dec04 = [e["id"] for e in master if e["id"] != self.F3_RPC]
+        self.assertEqual(len(dec04), 34)
+        rows_ = {x["slug"]: x for x in n_p["protocols"]}
+        for rid_ in dec04:
+            i = ids.index(rid_)
+            e = n_p["entries"][i]
+            self.assertEqual(e, next(x for x in master if x["id"] == rid_), rid_)
+            self.assertEqual((len(e), e["provenance"], e["base_eas_uid"], "sprint" in e, e["documentation_comparison"]),
+                             (47, "rpc_pinned", None, False, "compared"), rid_)
+            self.assertEqual(n_p["entries"][i - 1]["slug"], e["slug"], rid_)
+            self.assertIn(rid_, rows_[e["slug"]]["record_ids"][1:], rid_)
+        for x in n_p["protocols"]:
+            x["record_ids"] = [r for r in x["record_ids"] if r not in dec04]
+        n_p["entries"] = [e for e in n_p["entries"] if e["id"] not in dec04]
+        ids = [e["id"] for e in n_p["entries"]]
         f3 = n_p["entries"].pop(ids.index(self.F3_RPC))
         self.assertEqual(ids[ids.index(self.F3_RPC) - 1], "3f-control-plane")
         self.assertEqual((f3["slug"], f3["chain"], f3["classification"], f3["documentation_comparison"], f3["block_number"], len(f3)),
@@ -1616,8 +1823,9 @@ class Scorecard87(unittest.TestCase):
                          (sorted([self.REQ30_RPC] + self.DEC02_RPC), 4))
         self.assertTrue(all(e["provenance"] == "rpc_pinned" and e["base_eas_uid"] is None and "sprint" not in e for e in sec["entries"]))
         # F3: records counts every entry (136, 3F's second record included); protocols, ethereum and base count the protocol rows
+        # DEC04: 170 with the 34 master records
         self.assertEqual({k: v for k, v in n_p["summary"].items() if k != "records_in_attested_protocols"},
-                         {"protocols": len(n_p["protocols"]), "records": len(n_p["entries"]) + 1,
+                         {"protocols": len(n_p["protocols"]), "records": len(n_p["entries"]) + 1 + len(dec04),
                           "ethereum": sum(x["chain"] == "ethereum" for x in n_p["protocols"]), "base": sum(x["chain"] == "base" for x in n_p["protocols"])})
         self.assertEqual((len(n_p["protocols"]), len(n_p["entries"])), (135, 135))
         paths = ["docs/api/v1/onboarding.json", "docs/api/v1/radar.json", "audits/",

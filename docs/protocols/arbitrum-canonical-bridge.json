@@ -4,19 +4,19 @@
  "protocol": "Arbitrum Canonical Bridge",
  "slug": "arbitrum-canonical-bridge",
  "page": "https://pacta.wtf/protocols/arbitrum-canonical-bridge/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26466974,
- "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+ "pinnedBlock": 26545229,
+ "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:09:59Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "arbitrum-canonical-bridge-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "arbitrum-canonical-bridge-core-proxy-admin-rpc-20261202",
  "finding": "Bridge (Arbitrum One) · EIP-1967 Proxy & Controller Chain",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
    "targetLabel": "Bridge (Arbitrum One)",
    "page": "https://pacta.wtf/protocols/arbitrum-canonical-bridge/#arbitrum-canonical-bridge-control-plane"
+  },
+  {
+   "recordId": "arbitrum-canonical-bridge-core-proxy-admin-rpc-20261202",
+   "surface": "Bridge EIP-1967 admin CoreProxyAdmin, UpgradeExecutor EXECUTOR_ROLE, L1ArbitrumTimelock delay, and 9-of-12 Security Council Safe",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+   "targetLabel": "Bridge (Arbitrum One)",
+   "page": "https://pacta.wtf/protocols/arbitrum-canonical-bridge/#arbitrum-canonical-bridge-core-proxy-admin-rpc-20261202"
   }
  ],
  "sources": {

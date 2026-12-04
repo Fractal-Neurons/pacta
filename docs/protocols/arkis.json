@@ -4,19 +4,19 @@
  "protocol": "Arkis",
  "slug": "arkis",
  "page": "https://pacta.wtf/protocols/arkis/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26547942,
+ "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "arkis-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "arkis-agreementfactory-pauser-role-and-upgrademultisig-rpc-20261203",
  "finding": "AgreementFactory · EIP-1967 Proxy & Controller Chain",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0xEA623eebd9c5bFd56067e36C89Db0C13e6c70ba8",
    "targetLabel": "AgreementFactory",
    "page": "https://pacta.wtf/protocols/arkis/#arkis-control-plane"
+  },
+  {
+   "recordId": "arkis-agreementfactory-pauser-role-and-upgrademultisig-rpc-20261203",
+   "surface": "Arkis AgreementFactory 0xEA623eebd9c5bFd56067e36C89Db0C13e6c70ba8 hasRole() for Pauser 0x74E1d286475EdF24ddedc9948766428B47089A3e and ProxyAdmin owner()",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xEA623eebd9c5bFd56067e36C89Db0C13e6c70ba8",
+   "targetLabel": "Arkis AgreementFactory (Proxy)",
+   "page": "https://pacta.wtf/protocols/arkis/#arkis-agreementfactory-pauser-role-and-upgrademultisig-rpc-20261203"
   }
  ],
  "sources": {

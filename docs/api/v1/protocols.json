@@ -16,7 +16,7 @@
    "category": "Leveraged exposure vaults over tokenized real-world assets, built on Morpho (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "parameter_delta",
+   "classification": "mixed",
    "controllerAddress": null,
    "controllerKind": null,
    "documentationComparison": "compared",
@@ -41,7 +41,10 @@
     "0xd824031D4A115590e6Ff26e4e23fC346ab4cB2Db",
     "0x4c23E86A9D8506a43046C15Be1b7fA0B6F3427DE",
     "0x5868aaa8d66023137365ADAe9634A9D8834d488d",
-    "0x1Dc4354B39554251d4a2C4b571906e7EbAe535A3"
+    "0x1Dc4354B39554251d4a2C4b571906e7EbAe535A3",
+    "0xA9F5262c1aa97C6E519D6f8837658C8f9979bA24",
+    "0x4e013ca8fF612a58F53C822904cDD0eC538a4A4F",
+    "0xf1C632965888ABA4612EbcD00AB6d2898Cae147b"
    ],
    "slug": "3f",
    "sprints": [],
@@ -69,6 +72,18 @@
      "surface": "Gnosis Safe getThreshold() and getOwners() on 3F_PM_OWNER co-signer STEAKHOUSE 0x827e86072B06674a077f592A531dcE4590aDeCdB versus published Signers table",
      "targetContract": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
      "targetLabel": "STEAKHOUSE Co-Signer Gnosis Safe (on 3F_PM_OWNER)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "blockNumber": 26545612,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "3f-upgrade-timelock-delay-council-rpc-20261202",
+     "sprint": null,
+     "surface": "Solady Upgrade Timelock minDelay(), roleHolders(), ERC1967Factory.adminOf(Facility), and Verification Council 2-of-3 Safes",
+     "targetContract": "0xC1abf27242829D4c8a4dE2704Fa1bC3D29836fA5",
+     "targetLabel": "Upgrade Timelock (Solady Timelock)"
     }
    ],
    "targetLabel": "ERC1967Factory",
@@ -765,19 +780,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/anemoy-capital.svg",
     "svg": "https://pacta.wtf/badges/anemoy-capital.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Tokenized Fund Asset Manager (Centrifuge pools) (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Anemoy Capital",
@@ -786,7 +801,10 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x8c213ee79581Ff4984583C6a801e5263418C4b86",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xCEb7eD5d5B3bAD3088f6A1697738B60d829635c6",
+    "0xEC3582fcDc34078a4B7a8c75a5a3AE46f48525aB"
+   ],
    "slug": "anemoy-capital",
    "sprints": [],
    "surfaces": [
@@ -801,6 +819,18 @@
      "surface": "Janus Henderson Treasury Fund (Tranche) · Non-Proxy Bytecode & Controller",
      "targetContract": "0x8c213ee79581Ff4984583C6a801e5263418C4b86",
      "targetLabel": "Janus Henderson Treasury Fund (Tranche)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "blockNumber": 26545612,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "anemoy-capital-jtrsy-root-timelock-rpc-20261202",
+     "sprint": null,
+     "surface": "Centrifuge Ethereum Root.delay(), ProtocolGuardian.root(), and JTRSY non-proxy Spoke ward binding",
+     "targetContract": "0x7Ed48C31f2fdC40d37407cBaBf0870B2b688368f",
+     "targetLabel": "Root (Centrifuge v3 Ethereum Root)"
     }
    ],
    "targetLabel": "Janus Henderson Treasury Fund (Tranche)",
@@ -1164,19 +1194,19 @@
     "0x3ffFbAdAF827559da092217e474760E2b2c3CeDd"
    ],
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/arbitrum-canonical-bridge.svg",
     "svg": "https://pacta.wtf/badges/arbitrum-canonical-bridge.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Canonical rollup bridge (delayed inbox Bridge) into Arbitrum One (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x554723262467F125Ac9e1cDFa9Ce15cc53822dbD",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Arbitrum Canonical Bridge",
@@ -1189,7 +1219,10 @@
     "0xfE4749061Fb052c354aaC65b9Fb0cCD7e20D2418",
     "0x3ffFbAdAF827559da092217e474760E2b2c3CeDd",
     "0x3d745b8815F9be5BF053858165f8aB1F58c77932",
-    "0x5613AF0474EB9c528A34701A5b1662E3C8FA0678"
+    "0x5613AF0474EB9c528A34701A5b1662E3C8FA0678",
+    "0xE6841D92B0C345144506576eC13ECf5103aC7f49",
+    "0xF06E95eF589D9c38af242a8AAee8375f14023F85",
+    "0x30668ee252A28986EE6dc21b26E4018Ac0e339b9"
    ],
    "slug": "arbitrum-canonical-bridge",
    "sprints": [],
@@ -1205,6 +1238,18 @@
      "surface": "Bridge (Arbitrum One) · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
      "targetLabel": "Bridge (Arbitrum One)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "blockNumber": 26545229,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "arbitrum-canonical-bridge-core-proxy-admin-rpc-20261202",
+     "sprint": null,
+     "surface": "Bridge EIP-1967 admin CoreProxyAdmin, UpgradeExecutor EXECUTOR_ROLE, L1ArbitrumTimelock delay, and 9-of-12 Security Council Safe",
+     "targetContract": "0x8315177aB297bA92A06054cE80a67Ed4DBd7ed3a",
+     "targetLabel": "Bridge (Arbitrum One)"
     }
    ],
    "targetLabel": "Bridge (Arbitrum One)",
@@ -1218,19 +1263,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/arkis.svg",
     "svg": "https://pacta.wtf/badges/arkis.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Prime brokerage credit for institutional asset managers (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x324adD185708E4Cc85546085849a27b9Ba75f0Bb",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Arkis",
@@ -1241,7 +1286,10 @@
    "primaryContract": "0xEA623eebd9c5bFd56067e36C89Db0C13e6c70ba8",
    "relatedContracts": [
     "0x9Cd84E2587A78b424eC913Ac3fA23cA810e91776",
-    "0xC0096A2032Cd8ad726181D1399C5F20768037fc1"
+    "0xC0096A2032Cd8ad726181D1399C5F20768037fc1",
+    "0x74E1d286475EdF24ddedc9948766428B47089A3e",
+    "0x395D6864eA03D660C3866aeff96726B91351b0Dd",
+    "0xe70d11D23F36826C58f30C61B4DeAf0A89a6D837"
    ],
    "slug": "arkis",
    "sprints": [],
@@ -1257,6 +1305,18 @@
      "surface": "AgreementFactory · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0xEA623eebd9c5bFd56067e36C89Db0C13e6c70ba8",
      "targetLabel": "AgreementFactory"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "blockNumber": 26547942,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "arkis-agreementfactory-pauser-role-and-upgrademultisig-rpc-20261203",
+     "sprint": null,
+     "surface": "Arkis AgreementFactory 0xEA623eebd9c5bFd56067e36C89Db0C13e6c70ba8 hasRole() for Pauser 0x74E1d286475EdF24ddedc9948766428B47089A3e and ProxyAdmin owner()",
+     "targetContract": "0xEA623eebd9c5bFd56067e36C89Db0C13e6c70ba8",
+     "targetLabel": "Arkis AgreementFactory (Proxy)"
     }
    ],
    "targetLabel": "AgreementFactory",
@@ -1991,19 +2051,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/baseline-protocol.svg",
     "svg": "https://pacta.wtf/badges/baseline-protocol.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Token-owned liquidity AMM with guaranteed floor prices (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Baseline Protocol",
@@ -2012,7 +2072,16 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x9fDbDE76236998Dc2836FE67A9954eDE456A1D63",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xFf0034bbf2A92d0E27717387F3F829f37241ee5a",
+    "0x8044f710c58B6eA6a178CC540f9F1Cd758F7d1B2",
+    "0xBcd7e3f4160a5bdA89AcD38A8B3219D73cB274c2",
+    "0x2631dF86da733A440dE2500F63EB4e5cDa2023D1",
+    "0xdA9Bea3719cf644a92729001D36EbcCD594EafA7",
+    "0xd12BD9f358396d18Cce7C4519cBC7F5023A44047",
+    "0xDc6057020dEDE5A7A62471e798a4413F504E67d5",
+    "0xb7eb90494B0312407Afb40f2B5F203A038e9D1e8"
+   ],
    "slug": "baseline-protocol",
    "sprints": [],
    "surfaces": [
@@ -2027,6 +2096,18 @@
      "surface": "Baseline (BToken) · Non-Proxy Bytecode & Controller",
      "targetContract": "0x9fDbDE76236998Dc2836FE67A9954eDE456A1D63",
      "targetLabel": "Baseline (BToken)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "blockNumber": 26547942,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "baseline-mercury-singleton-operations-multisig-admin-rpc-20261203",
+     "sprint": null,
+     "surface": "Baseline Mercury singleton 0xc81Fd894C0acE037d133aF4886550aC8133568E8 admin() and Protocol Treasury Safe ownership versus contracts documentation",
+     "targetContract": "0xc81Fd894C0acE037d133aF4886550aC8133568E8",
+     "targetLabel": "Baseline Mercury Singleton"
     }
    ],
    "targetLabel": "Baseline (BToken)",
@@ -3483,19 +3564,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Delta",
     "live": "https://api.pacta.wtf/v1/badges/concentrator.svg",
     "svg": "https://pacta.wtf/badges/concentrator.svg",
-    "tier": "rpc_observed"
+    "tier": "parameter_delta"
    },
    "baseEasUids": [],
    "category": "Curve & Convex Reward Compounder (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "parameter_delta",
    "controllerAddress": "0xA0FB1b11ccA5871fb0225B64308e249B97804E99",
    "controllerKind": "multisig_safe",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Concentrator",
@@ -3504,7 +3585,23 @@
     "chain": "ethereum"
    },
    "primaryContract": "0xb3Ad645dB386D7F6D753B2b9C3F4B853DA6890B8",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0x12b1326459d72F2Ab081116bf27ca46cD97762A0",
+    "0x38a93e70b0D8343657f802C1c3Fdb06aC8F8fe99",
+    "0x8EcAB7B8ed8215cA52500cbf1548B9239173ef82",
+    "0xeF0Ca09fbf9a5f61E657Fb208b46b8685c1d4766",
+    "0xe3522d85d37F55735e9327CD7a5cDe3abaf28E03",
+    "0x85DB62FdFA9Ee6050f8b422F74D75D2069dA102B",
+    "0xcdF067F306E7a511Ef701588AFCdcff292B19282",
+    "0xC8Be49a9b1ca1A1cc654491a7cBbD27aBfA06A81",
+    "0x18411aB626c9b3B3Dd5b7356574D8ff396436744",
+    "0x74390470F4001Ca85D93bD546A4Ab1724359654B",
+    "0xc40549aa1D05C30af23a1C4a5af6bA11FCAFe23F",
+    "0x423b5Fa2dC16E06b36666a4BBB00c95Fa5f28FEF",
+    "0x7904Ad7c992CDAb500dAa0f3366301b1f5365B62",
+    "0x4088421cBDBa1501d8Fd09fD241717097Afb42Cb",
+    "0xF483De0f306952FA56ef56c1dbBDd2A70737bDd5"
+   ],
    "slug": "concentrator",
    "sprints": [],
    "surfaces": [
@@ -3519,6 +3616,18 @@
      "surface": "Concentrator Token (Vyper_contract) · Non-Proxy Bytecode & Controller",
      "targetContract": "0xb3Ad645dB386D7F6D753B2b9C3F4B853DA6890B8",
      "targetLabel": "Concentrator Token (Vyper_contract)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "blockNumber": 26545612,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "id": "concentrator-governance-safe-owners-rpc-20261202",
+     "sprint": null,
+     "surface": "Gnosis Safe getOwners() signer set on Concentrator Governance Multisig 0xA0FB1b11ccA5871fb0225B64308e249B97804E99 versus published docs.aladdin.club signer table",
+     "targetContract": "0xA0FB1b11ccA5871fb0225B64308e249B97804E99",
+     "targetLabel": "Concentrator Governance Multisig (Gnosis Safe)"
     }
    ],
    "targetLabel": "Concentrator Token (Vyper_contract)",
@@ -4312,19 +4421,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/derivadex.svg",
     "svg": "https://pacta.wtf/badges/derivadex.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Perpetual swaps trading venue (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "DerivaDEX",
@@ -4350,6 +4459,18 @@
      "surface": "DerivaDAO (DDX) · Non-Proxy Bytecode & Controller",
      "targetContract": "0x3A880652F47bFaa771908C07Dd8673A787dAEd3A",
      "targetLabel": "DerivaDAO (DDX)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "blockNumber": 26547942,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "derivadex-ddx-issuer-diamond-governance-rpc-20261203",
+     "sprint": null,
+     "surface": "DerivaDAO DDX 0x3A880652F47bFaa771908C07Dd8673A787dAEd3A issuer() and ownershipTransferred() versus contract-addresses table",
+     "targetContract": "0x3A880652F47bFaa771908C07Dd8673A787dAEd3A",
+     "targetLabel": "DerivaDAO Token (DDX)"
     }
    ],
    "targetLabel": "DerivaDAO (DDX)",
@@ -4600,19 +4721,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/drakewell-usddw.svg",
     "svg": "https://pacta.wtf/badges/drakewell-usddw.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Structured credit vault from a high-frequency trading firm (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Drakewell USDdw",
@@ -4638,6 +4759,18 @@
      "surface": "JUSD Credit Vault (AccountableAsyncRedeemVault) · Non-Proxy Bytecode & Controller",
      "targetContract": "0x2B5895b716311A1eaC8f93fB88C56aF9eC8C1A69",
      "targetLabel": "JUSD Credit Vault (AccountableAsyncRedeemVault)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "blockNumber": 26545612,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "drakewell-usddw-vault-strategy-rpc-20261202",
+     "sprint": null,
+     "surface": "AccountableAsyncRedeemVault (USDdw) strategy() binding to published AccountableOpenTerm vault contract",
+     "targetContract": "0x2B5895b716311A1eaC8f93fB88C56aF9eC8C1A69",
+     "targetLabel": "USDdw Token (AccountableAsyncRedeemVault)"
     }
    ],
    "targetLabel": "JUSD Credit Vault (AccountableAsyncRedeemVault)",
@@ -5656,19 +5789,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/extra-finance-base.svg",
     "svg": "https://pacta.wtf/badges/extra-finance-base.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Leveraged Yield & Lending (Base)",
    "chain": "base",
    "chainId": 8453,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x5a70429e0e5c7BE9E5F83B497C18F5AC82345113",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Extra Finance (Base)",
@@ -5677,7 +5810,12 @@
     "chain": "base"
    },
    "primaryContract": "0xBB505c54D71E9e599cB8435b4F0cEEc05fC71cbD",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0x85603119C938750Dfb5904f8a501b64F3F3A01D2",
+    "0x89F0885DA2553232aeEf201692F8C97E24715c83",
+    "0x326bf61b176eb9352EBF483cB37B8F90Bdb42F2D",
+    "0x750f7153e6c92a24089a34eC6AFe65740C9bd40A"
+   ],
    "slug": "extra-finance-base",
    "sprints": [],
    "surfaces": [
@@ -5692,6 +5830,18 @@
      "surface": "ExtraLendingPool_Base · Non-Proxy Bytecode & Role Architecture",
      "targetContract": "0xBB505c54D71E9e599cB8435b4F0cEEc05fC71cbD",
      "targetLabel": "ExtraLendingPool_Base"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0xd67ba3fc01fabb6166eacb7d377c6283994f49c963cc3d18fd00ab4f6e70307b",
+     "blockNumber": 65327002,
+     "chain": "base",
+     "classification": "aligned_baseline",
+     "id": "extra-finance-base-lendingpool-registry-safe-rpc-20261202",
+     "sprint": null,
+     "surface": "Extra Finance Base LendingPool.addressRegistry() -> AddressRegistry.owner() (3-of-6 Gnosis Safe) versus published Base contract and Access Control documentation",
+     "targetContract": "0xBB505c54D71E9e599cB8435b4F0cEEc05fC71cbD",
+     "targetLabel": "Extra Finance LendingPool (Base)"
     }
    ],
    "targetLabel": "ExtraLendingPool_Base",
@@ -6478,19 +6628,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/gauntlet-usdc-prime-base.svg",
     "svg": "https://pacta.wtf/badges/gauntlet-usdc-prime-base.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Risk-curated stablecoin allocator (MetaMorpho) on Morpho Blue (Base)",
    "chain": "base",
    "chainId": 8453,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x5a4E19842e09000a582c20A4f524C26Fb48Dd4D0",
    "controllerKind": "multisig_safe",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Gauntlet USDC Prime (Base)",
@@ -6501,7 +6651,8 @@
    "primaryContract": "0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61",
    "relatedContracts": [
     "0x9E33faAE38ff641094fa68c65c2cE600b3410585",
-    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "0x7084bF4dB6c21e1834dD6482f6056a39A33584cD"
    ],
    "slug": "gauntlet-usdc-prime-base",
    "sprints": [],
@@ -6517,6 +6668,18 @@
      "surface": "Gauntlet MetaMorpho vault · Non-Proxy Bytecode & Controller",
      "targetContract": "0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61",
      "targetLabel": "Gauntlet MetaMorpho vault"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x26fdb15c935a9c24e4cf3407a16ace75a380418b34f1968708796473a58bad26",
+     "blockNumber": 65283074,
+     "chain": "base",
+     "classification": "aligned_baseline",
+     "id": "gauntlet-usdc-prime-base-control-roles-rpc-20261202",
+     "sprint": null,
+     "surface": "MetaMorpho owner(), curator(), guardian() Gnosis Safes and timelock() duration on Base Mainnet",
+     "targetContract": "0xeE8F4eC5672F09119b96Ab6fB59C27E1b7e44b61",
+     "targetLabel": "Gauntlet USDC Prime MetaMorpho"
     }
    ],
    "targetLabel": "Gauntlet MetaMorpho vault",
@@ -7254,19 +7417,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/hyperlane.svg",
     "svg": "https://pacta.wtf/badges/hyperlane.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Permissionless Interchain Messaging (token lockbox) (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Hyperlane",
@@ -7275,7 +7438,12 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x6D265C7dD8d76F25155F1a7687C693FDC1220D12",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0x75EE15Ee1B4A75Fa3e2fDF5DF3253c25599cc659",
+    "0x7b4D881c122a5e61adCFfb56A2e3CE9927D53455",
+    "0x9890dE74337228ffBEf0a4D512eA1e77d8E97d61",
+    "0x562Dfaac27A84be6C96273F5c9594DA1681C0DA7"
+   ],
    "slug": "hyperlane",
    "sprints": [],
    "surfaces": [
@@ -7290,6 +7458,18 @@
      "surface": "XERC20Lockbox · Non-Proxy Bytecode & Controller",
      "targetContract": "0x6D265C7dD8d76F25155F1a7687C693FDC1220D12",
      "targetLabel": "XERC20Lockbox"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "blockNumber": 26545229,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "hyperlane-ethereum-mailbox-owner-rpc-20261202",
+     "sprint": null,
+     "surface": "Hyperlane Ethereum Mailbox EIP-1967 ProxyAdmin, defaultIsm(), owner() 6-of-10 Safe, and non-timelocked config",
+     "targetContract": "0xc005dc82818d67AF737725bD4bf75435d065D239",
+     "targetLabel": "Mailbox (Ethereum)"
     }
    ],
    "targetLabel": "XERC20Lockbox",
@@ -7998,19 +8178,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/juicebox-v1.svg",
     "svg": "https://pacta.wtf/badges/juicebox-v1.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Programmable crowdfunding treasuries for communities (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xee2eBCcB7CDb34a8A822b589F9E8427C24351bfc",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Juicebox V1",
@@ -8019,7 +8199,12 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x3abF2A4f8452cCC2CF7b4C1e4663147600646f66",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xAF28bcB48C40dBC86f52D459A6562F658fc94B1e",
+    "0x9b5a4053FfBB11cA9cd858AAEE43cc95ab435418",
+    "0xAc43e14c018490D045a774008648c701cda8C6b3",
+    "0x981c8ECD009E3E84eE1fF99266BF1461a12e5c68"
+   ],
    "slug": "juicebox-v1",
    "sprints": [],
    "surfaces": [
@@ -8034,6 +8219,18 @@
      "surface": "Juicebox (Tickets) · Non-Proxy Bytecode & Controller",
      "targetContract": "0x3abF2A4f8452cCC2CF7b4C1e4663147600646f66",
      "targetLabel": "Juicebox (Tickets)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "blockNumber": 26545835,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "juicebox-v1-jbx-ticketbooth-multisig-threshold-rpc-20261202",
+     "sprint": null,
+     "surface": "Juicebox V1 Tickets.owner() -> TicketBooth -> Projects.ownerOf(1) and JBX Multisig 0xAF28bcB48C40dBC86f52D459A6562F658fc94B1e quorum versus published >=60% rule",
+     "targetContract": "0x3abF2A4f8452cCC2CF7b4C1e4663147600646f66",
+     "targetLabel": "Juicebox V1 Tickets (JBX ERC-20)"
     }
    ],
    "targetLabel": "Juicebox (Tickets)",
@@ -8044,19 +8241,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Delta",
     "live": "https://api.pacta.wtf/v1/badges/k3-capital.svg",
     "svg": "https://pacta.wtf/badges/k3-capital.svg",
-    "tier": "rpc_observed"
+    "tier": "parameter_delta"
    },
    "baseEasUids": [],
    "category": "Institutional risk manager curating a restaking vault for liquid staking collateral (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "parameter_delta",
    "controllerAddress": "0xAEb6bdd95c502390db8f52c8909F703E9Af6a346",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "K3 Capital",
@@ -8067,7 +8264,12 @@
    "primaryContract": "0xdC47953c816531a8CA9E1D461AB53687d48EEA26",
    "relatedContracts": [
     "0xDd649AdaB2e67cAdC2EC29d75ABe73f3Df08065c",
-    "0x5721ce64Ee0D772Ce613b62D411350091C544cD0"
+    "0x5721ce64Ee0D772Ce613b62D411350091C544cD0",
+    "0x009c02a73706a68e0aE0209235408206E4F53709",
+    "0x349bB895dB64f74AB9788693a16Ee03776195504",
+    "0xa1E654a7d819A71F97cA1B3E717b0BE5344cB4d4",
+    "0xC768529098e20e089Efd28A32c6Afa1D569b831a",
+    "0x034d1E094Efd47d4e738033d0157f31718820470"
    ],
    "slug": "k3-capital",
    "sprints": [],
@@ -8083,6 +8285,18 @@
      "surface": "MigratableEntityProxy · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0xdC47953c816531a8CA9E1D461AB53687d48EEA26",
      "targetLabel": "MigratableEntityProxy"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "blockNumber": 26545229,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "id": "k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+     "sprint": null,
+     "surface": "UpgradeableBeacon.implementation() and BeaconProxy.smartAccount() code state on K3 cbBTC Vault versus published K3 Vault Infrastructure addresses and trust-assumptions pages",
+     "targetContract": "0x7b80bdb8F0777F52A6054A0E48AFc15200b780B8",
+     "targetLabel": "UpgradeableBeacon (K3 cbBTC Vault)"
     }
    ],
    "targetLabel": "MigratableEntityProxy",
@@ -9011,19 +9225,19 @@
     "0xd6B95c960779c72B8C6752119849318E5d550574"
    ],
    "badge": {
-    "label": "Observed",
+    "label": "Delta",
     "live": "https://api.pacta.wtf/v1/badges/linea-rollup.svg",
     "svg": "https://pacta.wtf/badges/linea-rollup.svg",
-    "tier": "rpc_observed"
+    "tier": "parameter_delta"
    },
    "baseEasUids": [],
    "category": "Canonical rollup bridge and L1 message service into Linea (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "parameter_delta",
    "controllerAddress": "0xF5058616517C068C7b8c7EbC69FF636Ade9066d6",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Linea Rollup",
@@ -9034,7 +9248,8 @@
    "primaryContract": "0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
    "relatedContracts": [
     "0x052b73d934E9412045Bf731574463Fd026D74645",
-    "0xd6B95c960779c72B8C6752119849318E5d550574"
+    "0x892bb7EeD71efB060ab90140e7825d8127991DD3",
+    "0xB8F5524D73f549Cf14A0587a3C7810723f9c0051"
    ],
    "slug": "linea-rollup",
    "sprints": [],
@@ -9050,6 +9265,18 @@
      "surface": "LineaRollup · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
      "targetLabel": "LineaRollup"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "blockNumber": 26545612,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "id": "linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+     "sprint": null,
+     "surface": "TimeLock.getMinDelay() and PROPOSER_ROLE/EXECUTOR_ROLE assignment over LineaRollup ProxyAdmin versus published Linea upgrade timelock and dual-Safe documentation",
+     "targetContract": "0xd6B95c960779c72B8C6752119849318E5d550574",
+     "targetLabel": "TimeLock (LineaRollup ProxyAdmin owner)"
     }
    ],
    "targetLabel": "LineaRollup",
@@ -10000,19 +10227,19 @@
     "0x6859B34a9379122d25A9FA46f0882d434fee36c3"
    ],
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/metronome-synth.svg",
     "svg": "https://pacta.wtf/badges/metronome-synth.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Multi-collateral synthetic asset minting (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xd1DE3F9CD4AE2F23DA941a67cA4C739f8dD9Af33",
    "controllerKind": "multisig_safe",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Metronome Synth",
@@ -10022,6 +10249,9 @@
    },
    "primaryContract": "0x2Ebd53d035150f328bd754D6DC66B99B0eDB89aa",
    "relatedContracts": [
+    "0x11eaD85C679eAF528c9C1FE094bF538Db880048A",
+    "0x3691EF68Ba22a854c36bC92f6b5F30473eF5fb0A",
+    "0xE0e7Ac2b0884BA8A05190fb6CEAFFaDc7c3AEDf1",
     "0x6859B34a9379122d25A9FA46f0882d434fee36c3"
    ],
    "slug": "metronome-synth",
@@ -10038,6 +10268,18 @@
      "surface": "Metronome2 · Non-Proxy Bytecode & Controller",
      "targetContract": "0x2Ebd53d035150f328bd754D6DC66B99B0eDB89aa",
      "targetLabel": "Metronome2"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "blockNumber": 26545835,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "metronome-synth-met-safe-3of5-governance-rpc-20261202",
+     "sprint": null,
+     "surface": "Metronome2.owner() and PoolRegistry/Treasury/SmartFarmingManager governor() on 3-of-5 Gnosis Safe 0xd1DE3F9CD4AE2F23DA941a67cA4C739f8dD9Af33 versus published Governance Plan",
+     "targetContract": "0x2Ebd53d035150f328bd754D6DC66B99B0eDB89aa",
+     "targetLabel": "Metronome2 ($MET Token)"
     }
    ],
    "targetLabel": "Metronome2",
@@ -10107,19 +10349,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/monolith-market.svg",
     "svg": "https://pacta.wtf/badges/monolith-market.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Permissionless deployer of crypto-backed stablecoins, each with its own lender, PSM and price feed (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Monolith Market",
@@ -10129,7 +10371,12 @@
    },
    "primaryContract": "0x6D961c9DCF1AD73566822BA4B087892e3839B849",
    "relatedContracts": [
-    "0x926dF14a23BE491164dCF93f4c468A50ef659D5B"
+    "0x926dF14a23BE491164dCF93f4c468A50ef659D5B",
+    "0xc68F3e777f28c52FF9DB0276a14F59D96Aa2f931",
+    "0xBeCCB6bb0aa4ab551966A7E4B97cec74bb359Bf6",
+    "0x5B679dDD0edDce323f74AEc38E3849d70d57C113",
+    "0x77Fb136ed844dF83Bac1Bd6B87B0930764d5Ad6D",
+    "0x02A5F862e7aAD164Aa570Da15384d2563F3B9f4A"
    ],
    "slug": "monolith-market",
    "sprints": [],
@@ -10145,6 +10392,18 @@
      "surface": "Factory · Non-Proxy Bytecode & Controller",
      "targetContract": "0x6D961c9DCF1AD73566822BA4B087892e3839B849",
      "targetLabel": "Factory"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "blockNumber": 26545835,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "monolith-market-v1-factory-operator-wiring-rpc-20261202",
+     "sprint": null,
+     "surface": "Monolith Factory V1/V2 operator() and interestModel() plus CoinDAOFactory wiring versus published Contract Addresses specification",
+     "targetContract": "0x6D961c9DCF1AD73566822BA4B087892e3839B849",
+     "targetLabel": "Monolith Factory (V1)"
     }
    ],
    "targetLabel": "Factory",
@@ -10223,19 +10482,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/morph-bridge.svg",
     "svg": "https://pacta.wtf/badges/morph-bridge.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Canonical message bridge between Ethereum and an optimistic zk rollup (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x31110622D6CA24c9FF307d6ae1715F16E47F16A0",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Morph Bridge",
@@ -10246,7 +10505,13 @@
    "primaryContract": "0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
    "relatedContracts": [
     "0x0cC37d5239F9027A1269f53D83c73084D538f3a9",
-    "0x542675E90E269F20ecbb9e0095d4751ac155B530"
+    "0x542675E90E269F20ecbb9e0095d4751ac155B530",
+    "0x759894Ced0e6af42c26668076Ffa84d02E3CeF60",
+    "0xF101f7f59A348c1F971A2BC64fdBdA58c7bBD887",
+    "0xEF79553fcB2bCDDD1B16C44cB3EE163d06479F1B",
+    "0x3931Ade842F5BB8763164bDd81E5361DcE6cC1EF",
+    "0x5300000000000000000000000000000000000007",
+    "0x8654061457582c867B77A3a9f4ca714dFc84Ec17"
    ],
    "slug": "morph-bridge",
    "sprints": [],
@@ -10262,6 +10527,18 @@
      "surface": "L1CrossDomainMessenger · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
      "targetLabel": "L1CrossDomainMessenger"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "blockNumber": 26545835,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "morph-bridge-l1-messenger-rollup-wiring-rpc-20261202",
+     "sprint": null,
+     "surface": "Morph L1CrossDomainMessenger rollup(), messageQueue(), counterpart(), and 4-of-6 Gnosis Safe / ProxyAdmin control path versus published Morph contract table",
+     "targetContract": "0xDc71366EFFA760804DCFC3EDF87fa2A6f1623304",
+     "targetLabel": "Morph L1CrossDomainMessenger (TransparentUpgradeableProxy)"
     }
    ],
    "targetLabel": "L1CrossDomainMessenger",
@@ -10628,19 +10905,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Delta",
     "live": "https://api.pacta.wtf/v1/badges/nftx.svg",
     "svg": "https://pacta.wtf/badges/nftx.svg",
-    "tier": "rpc_observed"
+    "tier": "parameter_delta"
    },
    "baseEasUids": [],
    "category": "ERC-20 vault tokens redeemable for NFT collectibles (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "parameter_delta",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "NFTX",
@@ -10649,7 +10926,18 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x87d73E916D7057945c9BcD8cdd94e42A6F47f776",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xD8F7C0Bd089A8F42728a7CfC95B18B3636f37d75",
+    "0x0646441c3eC556c1994420C3F9B0f31279BEfb6e",
+    "0xaa49ADaDD33c5E953b645567AFb10CBbba63afC4",
+    "0xDB25A2324D2243B9624b620a33C80EfF12EC7A89",
+    "0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
+    "0xE1aBc3d7cC0bf0F2Ac4c2F5283f0f2292f491C14",
+    "0x722cfd9Fb163f172c011106970516eBD16E4641E",
+    "0xB852547771B6370B6e6CB142aCeDB45962352660",
+    "0x36421d50591c4dDA87550707cdff1fD8F3bcb88B",
+    "0x3CBbB5E87F1eC44BF0E465aFed6012F751F592Cc"
+   ],
    "slug": "nftx",
    "sprints": [],
    "surfaces": [
@@ -10664,6 +10952,18 @@
      "surface": "NFTX (MiniMeToken) · Non-Proxy Bytecode & Controller",
      "targetContract": "0x87d73E916D7057945c9BcD8cdd94e42A6F47f776",
      "targetLabel": "NFTX (MiniMeToken)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "blockNumber": 26547942,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "id": "nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+     "sprint": null,
+     "surface": "NFTX v4 Locker launchGate() on 0xb4C5b5235b98114E9DC227b54e088C11680b2385 versus published Mainnet WhiteGlove gating statement",
+     "targetContract": "0xb4C5b5235b98114E9DC227b54e088C11680b2385",
+     "targetLabel": "NFTX v4 Locker"
     }
    ],
    "targetLabel": "NFTX (MiniMeToken)",
@@ -10777,19 +11077,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/nucleus.svg",
     "svg": "https://pacta.wtf/badges/nucleus.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Embedded native-yield vaults for new networks (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x0000000000417626Ef34D62C4DC189b021603f2F",
    "controllerKind": "multisig_safe",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Nucleus",
@@ -10798,7 +11098,11 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x52E4d8989fa8b3E1C06696e7b16DEf5d7707A0d1",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xCd721cd24811013c35fFd4BaeF63F07A600EA8bA",
+    "0xC94908650DCa066657a582D6B88E9Dc51fB0BFFB",
+    "0x78cba912751dB70CBd77C1111A4d1aDD077AD99A"
+   ],
    "slug": "nucleus",
    "sprints": [],
    "surfaces": [
@@ -10813,6 +11117,18 @@
      "surface": "Boba Native Yield Nucleus Token (BoringVault) · Non-Proxy Bytecode & Controller",
      "targetContract": "0x52E4d8989fa8b3E1C06696e7b16DEf5d7707A0d1",
      "targetLabel": "Boba Native Yield Nucleus Token (BoringVault)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "blockNumber": 26545835,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "nucleus-bobaeth-boringvault-roles-safe-rpc-20261202",
+     "sprint": null,
+     "surface": "Nucleus bobaETH BoringVault.owner()/authority() and paired Teller.vault()/accountant()/owner() versus published Vault Framework documentation",
+     "targetContract": "0x52E4d8989fa8b3E1C06696e7b16DEf5d7707A0d1",
+     "targetLabel": "Nucleus bobaETH BoringVault (Ethereum)"
     }
    ],
    "targetLabel": "Boba Native Yield Nucleus Token (BoringVault)",
@@ -12258,19 +12574,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/quickswap-v4.svg",
     "svg": "https://pacta.wtf/badges/quickswap-v4.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Algebra-powered pools with dynamic fees and customizable plugins (Base)",
    "chain": "base",
    "chainId": 8453,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xDA1077c4b0dd6da1BDF166F30aa4BDbF517d637b",
    "controllerKind": "multisig_safe",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Quickswap V4",
@@ -12279,7 +12595,14 @@
     "chain": "base"
    },
    "primaryContract": "0xC5396866754799B9720125B104AE01d935Ab9C7b",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xE08026Fd8537d67C501199610c42D08bB34eAa75",
+    "0xb771380f912E4b5F6beDdf81314C383c13F16ab5",
+    "0xf16bd0EEd5b7CB01C4c6C48cB92b72C6f45f976c",
+    "0xa08DAc76e6B8f940895D71E0DDef56964BBfE153",
+    "0x1F8D2668BAaB2B324f61fCf34730BE8e79e8eCCF",
+    "0xe3af0aADFb19E3BDB889465D492451a17167D081"
+   ],
    "slug": "quickswap-v4",
    "sprints": [],
    "surfaces": [
@@ -12294,6 +12617,18 @@
      "surface": "AlgebraFactory · Non-Proxy Bytecode & Controller",
      "targetContract": "0xC5396866754799B9720125B104AE01d935Ab9C7b",
      "targetLabel": "AlgebraFactory"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x51b2f0691c39c50bf4ae86272bb1c80f44cc773dee08e9bf4dd12a261da25e7f",
+     "blockNumber": 65450093,
+     "chain": "base",
+     "classification": "aligned_baseline",
+     "id": "quickswap-v4-base-algebrafactory-pooldeployer-safe-rpc-20261203",
+     "sprint": null,
+     "surface": "QuickSwap V4 Base AlgebraFactory 0xC5396866754799B9720125B104AE01d935Ab9C7b poolDeployer() and owner() versus BASE V4 Algebra contract table",
+     "targetContract": "0xC5396866754799B9720125B104AE01d935Ab9C7b",
+     "targetLabel": "QuickSwap V4 Base AlgebraFactory"
     }
    ],
    "targetLabel": "AlgebraFactory",
@@ -12472,19 +12807,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/reflexer.svg",
     "svg": "https://pacta.wtf/badges/reflexer.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Non-pegged stable asset (RAI) issued against ETH collateral (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xcb8479840A5576B1cafBb3FA7276e04Df122FDc7",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Reflexer",
@@ -12493,7 +12828,16 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x6243d8CEA23066d098a15582d81a598b4e8391F4",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0x427A277eA53e25143B3b509C684aA4D0EB8bA01b",
+    "0x0000000000000000000000000000000000000000",
+    "0x0000000000000000000000000000000000000002",
+    "0x18B6D7378fA8bc42E2F6D51E5b3eF220D130c1A3",
+    "0xe965484BA4250c446779D4703f1598DC2EA00d12",
+    "0xBd3f90047B14e4f392d6877276d52D0aC59F4CF8",
+    "0x3E0139cE3533a42A7D342841aEE69aB2BfEE1d51",
+    "0xfA5e4955a11902f849ECaddEf355Db69C2036de6"
+   ],
    "slug": "reflexer",
    "sprints": [],
    "surfaces": [
@@ -12508,6 +12852,18 @@
      "surface": "Flex Ungovernance Token (DSDelegateToken) · Non-Proxy Bytecode & Controller",
      "targetContract": "0x6243d8CEA23066d098a15582d81a598b4e8391F4",
      "targetLabel": "Flex Ungovernance Token (DSDelegateToken)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "blockNumber": 26547942,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "reflexer-flx-authority-ungoverned-zero-owner-rpc-20261203",
+     "sprint": null,
+     "surface": "FLX 0x6243d8CEA23066d098a15582d81a598b4e8391F4 authority() and ProtocolTokenAuthority 0xcb8479840A5576B1cafBb3FA7276e04Df122FDc7 owner()/root() versus ungovernance guide",
+     "targetContract": "0x6243d8CEA23066d098a15582d81a598b4e8391F4",
+     "targetLabel": "Flex Ungovernance Token (FLX)"
     }
    ],
    "targetLabel": "Flex Ungovernance Token (DSDelegateToken)",
@@ -12826,19 +13182,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/ribbon.svg",
     "svg": "https://pacta.wtf/badges/ribbon.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Options vault structured products (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Ribbon",
@@ -12847,7 +13203,17 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x6123B0049F904d730dB3C36a31167D9d4121fA6B",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0x43a43D3404eaC5fA1ec4F4BB0879495D500e390b",
+    "0xEaf743E9FE7449Ae3Ce02Bc01712666530D2666e",
+    "0xAADC76C6E4AbeEb52D764443357F6e75db28f0e1",
+    "0xd54f7AB07175d9eFFC4b72581517800B47ee7094",
+    "0xe1f6B0765f27b7DB17385A269069eCe39F41631d",
+    "0x223d59FA315D7693dF4238d1a5748c964E615923",
+    "0xc1b42c1e79518eB05E566C3C41fAcd6bbFeBE544",
+    "0xBAdD9e32A93221183a7F72d1b001E2D23ee7E905",
+    "0xDAEada3d210D2f45874724BeEa03C7d4BBD41674"
+   ],
    "slug": "ribbon",
    "sprints": [],
    "surfaces": [
@@ -12862,6 +13228,18 @@
      "surface": "Ribbon · Non-Proxy Bytecode & Controller",
      "targetContract": "0x6123B0049F904d730dB3C36a31167D9d4121fA6B",
      "targetLabel": "Ribbon"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "blockNumber": 26547942,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "ribbon-theta-vault-eth-call-owner-admin-gnosis-safes-rpc-20261203",
+     "sprint": null,
+     "surface": "RibbonThetaVault ETH Call 0x25751853Eab4D0eB3652B5eB6ecB102A2789644B owner() and EIP-1967 admin Gnosis Safe roles versus security documentation",
+     "targetContract": "0x25751853Eab4D0eB3652B5eB6ecB102A2789644B",
+     "targetLabel": "RibbonThetaVault ETH Call (Proxy)"
     }
    ],
    "targetLabel": "Ribbon",
@@ -12872,19 +13250,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/ring-few.svg",
     "svg": "https://pacta.wtf/badges/ring-few.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "FewToken wrapping layer that feeds a native swap AMM (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Ring Few",
@@ -12893,7 +13271,9 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x7D86394139bf1122E82FDF45Bb4e3b038A4464DD",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xB2799ed78490EA642d2ECb23cB2cE9b8ACC087D4"
+   ],
    "slug": "ring-few",
    "sprints": [],
    "surfaces": [
@@ -12908,6 +13288,18 @@
      "surface": "FewFactory · Non-Proxy Bytecode & Controller",
      "targetContract": "0x7D86394139bf1122E82FDF45Bb4e3b038A4464DD",
      "targetLabel": "FewFactory"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "blockNumber": 26545612,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "ring-few-factory-core-rpc-20261202",
+     "sprint": null,
+     "surface": "FewFactory.core() reference to Ring Core access-control contract on Ethereum Mainnet",
+     "targetContract": "0x7D86394139bf1122E82FDF45Bb4e3b038A4464DD",
+     "targetLabel": "FewFactory (Ring Few Wrapped Token Factory)"
     }
    ],
    "targetLabel": "FewFactory",
@@ -13274,19 +13666,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/saturn.svg",
     "svg": "https://pacta.wtf/badges/saturn.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Bitcoin-Backed Credit Stablecoin (dual token) (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xcf1072DA5f0D127AEf99136489BAd08bFa3D1A7D",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Saturn",
@@ -13297,7 +13689,12 @@
    "primaryContract": "0x23238f20b894f29041f48D88eE91131C395Aaa71",
    "relatedContracts": [
     "0x496a4A33b6181F4536203488d9a05AC1429E702c",
-    "0xfD5782E3BFF366601da3973aE30C583dE4F08A67"
+    "0xfD5782E3BFF366601da3973aE30C583dE4F08A67",
+    "0x610182581C93687Ca03F4a8E7f124f8cEC616820",
+    "0x7D343D17896D2cd87A49b4fB8872298A883f78f7",
+    "0xA18f34a03788CfC566Ce5CCB21b2715f072dA3Ad",
+    "0x10D59F776db12b4B271b2609CB8b7Ddd0A82703B",
+    "0x09D6E34cE24D54890fF0BC6a090b5f880F8C729f"
    ],
    "slug": "saturn",
    "sprints": [],
@@ -13311,6 +13708,18 @@
      "id": "saturn-control-plane",
      "sprint": null,
      "surface": "USDat · EIP-1967 Proxy & Controller Chain",
+     "targetContract": "0x23238f20b894f29041f48D88eE91131C395Aaa71",
+     "targetLabel": "USDat"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "blockNumber": 26545229,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "saturn-usdat-dual-timelock-roles-rpc-20261202",
+     "sprint": null,
+     "surface": "USDat ProxyAdmin, dual 5-day SaturnTimelock contracts, and AccessControl operational roles on Ethereum Mainnet",
      "targetContract": "0x23238f20b894f29041f48D88eE91131C395Aaa71",
      "targetLabel": "USDat"
     }
@@ -13472,19 +13881,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Delta",
     "live": "https://api.pacta.wtf/v1/badges/smardex-usdn.svg",
     "svg": "https://pacta.wtf/badges/smardex-usdn.svg",
-    "tier": "rpc_observed"
+    "tier": "parameter_delta"
    },
    "baseEasUids": [],
    "category": "Synthetic dollar backed by a delta-neutral structured product (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "parameter_delta",
    "controllerAddress": "0x1E3e1128F6bC2264a19D7a065982696d356879c5",
    "controllerKind": "multisig_safe",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "SMARDEX USDN",
@@ -13494,7 +13903,12 @@
    },
    "primaryContract": "0x656cB8C6d154Aad29d8771384089be5B5141f01a",
    "relatedContracts": [
-    "0x271df5517a4DaacB7caB988Aa64D23dEbda4c498"
+    "0x271df5517a4DaacB7caB988Aa64D23dEbda4c498",
+    "0xde17a000BA631c5d7c2Bd9FB692EFeA52D90DEE2",
+    "0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
+    "0x02162eA0848fC4B88645797d133f3Df0F0230b74",
+    "0x0112F99eAA68444592C442F21852f5f921214692",
+    "0x356BBF41c0C38280d49c3b495FBfe8939240bE1c"
    ],
    "slug": "smardex-usdn",
    "sprints": [],
@@ -13510,6 +13924,18 @@
      "surface": "UsdnProtocolImpl · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0x656cB8C6d154Aad29d8771384089be5B5141f01a",
      "targetLabel": "UsdnProtocolImpl"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "blockNumber": 26547942,
+     "chain": "ethereum",
+     "classification": "parameter_delta",
+     "id": "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+     "sprint": null,
+     "surface": "USDN Protocol getProtocolFeeBps() on 0x656cB8C6d154Aad29d8771384089be5B5141f01a versus published 8% _protocolFeeBps documentation",
+     "targetContract": "0x656cB8C6d154Aad29d8771384089be5B5141f01a",
+     "targetLabel": "USDN Protocol (UsdnProtocol Proxy)"
     }
    ],
    "targetLabel": "UsdnProtocolImpl",
@@ -14604,19 +15030,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/starknet-bridge.svg",
     "svg": "https://pacta.wtf/badges/starknet-bridge.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "ZK Rollup Canonical Bridge (STRK token) (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": null,
    "controllerKind": null,
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Starknet Bridge",
@@ -14625,7 +15051,10 @@
     "chain": "ethereum"
    },
    "primaryContract": "0xCa14007Eff0dB1f8135f4C25B34De49AB0d42766",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0xCa14076A3cec95448BaD179cc19B351A4204B88B",
+    "0xB18BB767638Bca324d158B7C7189e1a28aeB9EB4"
+   ],
    "slug": "starknet-bridge",
    "sprints": [],
    "surfaces": [
@@ -14640,6 +15069,18 @@
      "surface": "StarkNet Token · Non-Proxy Bytecode & Controller",
      "targetContract": "0xCa14007Eff0dB1f8135f4C25B34De49AB0d42766",
      "targetLabel": "StarkNet Token"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "blockNumber": 26545612,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "starknet-bridge-strk-minter-role-rpc-20261202",
+     "sprint": null,
+     "surface": "StarkNetToken MINTER_ROLE and DEFAULT_ADMIN_ROLE wiring to MintManager 0xCa14076A3cec95448BaD179cc19B351A4204B88B",
+     "targetContract": "0xCa14007Eff0dB1f8135f4C25B34De49AB0d42766",
+     "targetLabel": "StarkNetToken (STRK)"
     }
    ],
    "targetLabel": "StarkNet Token",
@@ -14967,19 +15408,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/sui-canonical-bridge.svg",
     "svg": "https://pacta.wtf/badges/sui-canonical-bridge.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Committee-signed lock-and-mint gateway to a non-EVM layer 1 (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xee2d52477a7c1A7Be0B0347dBe7e3b15185B416F",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Sui Canonical Bridge",
@@ -14990,7 +15431,9 @@
    "primaryContract": "0xda3bD1fE1973470312db04551B65f401Bc8a92fD",
    "relatedContracts": [
     "0xA60f29201Aeae592d9aB95747Ae1cF425dBb036C",
-    "0xA470CA92126bd6b6f6E98f3010C7e384f223b63B"
+    "0xA470CA92126bd6b6f6E98f3010C7e384f223b63B",
+    "0x12183B0796BBc4678999100e8c6C5715D5736767",
+    "0x312e67b47A2A29AE200184949093D92369F80B53"
    ],
    "slug": "sui-canonical-bridge",
    "sprints": [],
@@ -15006,6 +15449,18 @@
      "surface": "Bridge proxy · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0xda3bD1fE1973470312db04551B65f401Bc8a92fD",
      "targetLabel": "Bridge proxy"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "blockNumber": 26545612,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "sui-canonical-bridge-committee-limiter-rpc-20261202",
+     "sprint": null,
+     "surface": "SuiBridge committee() and limiter() governance and outflow-cap wiring on Ethereum Mainnet",
+     "targetContract": "0xda3bD1fE1973470312db04551B65f401Bc8a92fD",
+     "targetLabel": "SuiBridge (Ethereum Mainnet)"
     }
    ],
    "targetLabel": "Bridge proxy",
@@ -15072,19 +15527,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/supernova-cl.svg",
     "svg": "https://pacta.wtf/badges/supernova-cl.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Concentrated-liquidity automated market maker built on Algebra protocol contracts (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xB73494c3FB46Bf5cFC08f32A704fa180110d9226",
    "controllerKind": "multisig_safe",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Supernova CL",
@@ -15093,7 +15548,20 @@
     "chain": "ethereum"
    },
    "primaryContract": "0x44B7fBd4D87149eFa5347c451E74B9FD18E89c55",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0x45bC0f9855A626743d57D37D989F3B9462dEbA45",
+    "0xafc0497f052A3b5274659308D0b875271C03038d",
+    "0xb86a85acF0E658E4D3aC02c9FAc3E122e5831288",
+    "0x459E6227C9fA6a07FAe44A0e186e305359E21e70",
+    "0xFe86ED61e4F1D8E56f2A1f5Cd33AA2ea73fb2de6",
+    "0x06C1B3527f882CBAcc78b41EFC392374bbfD1Cc0",
+    "0x3D94BDf413b5d2EDD9fa21960851Fa738D22013D",
+    "0x62244b2e0E8157df62965F846A2c23B6Ab91Fb49",
+    "0x549D84b3C775e71f44be58e61cD9CB798Fd1c558",
+    "0xE0600B02299980fd5901ab0E7B26C2431936B7a5",
+    "0x5c6d018fF99EC4000c7384A9DC5F2425e4eeacac",
+    "0x19a410046Afc4203AEcE5fbFc7A6Ac1a4F517AE2"
+   ],
    "slug": "supernova-cl",
    "sprints": [],
    "surfaces": [
@@ -15108,6 +15576,18 @@
      "surface": "AlgebraFactory · Non-Proxy Bytecode & Controller",
      "targetContract": "0x44B7fBd4D87149eFa5347c451E74B9FD18E89c55",
      "targetLabel": "AlgebraFactory"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "blockNumber": 26547942,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "supernova-cl-algebrafactory-pooldeployer-4of8-safe-rpc-20261203",
+     "sprint": null,
+     "surface": "Supernova CL AlgebraFactory 0x44B7fBd4D87149eFa5347c451E74B9FD18E89c55 poolDeployer(), vaultFactory(), and owner() versus Algebra Contracts table",
+     "targetContract": "0x44B7fBd4D87149eFa5347c451E74B9FD18E89c55",
+     "targetLabel": "Supernova CL AlgebraFactory"
     }
    ],
    "targetLabel": "AlgebraFactory",
@@ -15900,19 +16380,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/theo-network-thusd.svg",
     "svg": "https://pacta.wtf/badges/theo-network-thusd.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Treasury-Backed Yield Stablecoin (thBILL collateral) (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x2bB4b7E6E83FA6b77d0143dad631843cB73DCA02",
    "controllerKind": "timelock",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Theo Network thUSD",
@@ -15922,7 +16402,12 @@
    },
    "primaryContract": "0xa3fE5c7596024E6811E14F029937D5bd8Ae485b3",
    "relatedContracts": [
-    "0xCD04F57464d25F257089A286AAb47DF096d300Ad"
+    "0xCD04F57464d25F257089A286AAb47DF096d300Ad",
+    "0x94877640dD9E6F1e3Cb56Bf7b5665b7152601295",
+    "0x7afb1D3308d22639f1CE698a2985cbf22F96D94a",
+    "0x2D99aC801DC0edadD53f5688FeF2317932E8696e",
+    "0xF936Df06D35a2f82f26083f32ff2Ab72F3EBDD8F",
+    "0x09EC7c2D4955525237b843F5338Dd7982B5553B6"
    ],
    "slug": "theo-network-thusd",
    "sprints": [],
@@ -15936,6 +16421,18 @@
      "id": "theo-network-thusd-control-plane",
      "sprint": null,
      "surface": "thUSD · EIP-1967 Proxy & Controller Chain",
+     "targetContract": "0xa3fE5c7596024E6811E14F029937D5bd8Ae485b3",
+     "targetLabel": "thUSD"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "blockNumber": 26545229,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "theo-network-thusd-timelock-owner-rpc-20261202",
+     "sprint": null,
+     "surface": "thUSD.owner(), TimelockController 2d delay and proposer/executor/canceller roles, and Operator 4-of-6 Safe",
      "targetContract": "0xa3fE5c7596024E6811E14F029937D5bd8Ae485b3",
      "targetLabel": "thUSD"
     }
@@ -16458,19 +16955,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/unichain-canonical-bridge.svg",
     "svg": "https://pacta.wtf/badges/unichain-canonical-bridge.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Canonical rollup bridge (OptimismPortal) into Unichain (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x3B73Fa8d82f511A3caE17B5a26E4E1a2d5E2f2A4",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Unichain Canonical Bridge",
@@ -16481,7 +16978,9 @@
    "primaryContract": "0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2",
    "relatedContracts": [
     "0xb20B23af6071405C37dDDA0C0640e8eBb7899645",
-    "0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A"
+    "0x5a0Aae59D09fccBdDb6C6CcEB07B7279367C3d2A",
+    "0x847B5c174615B1B7fDF770882256e2D3E95b9D92",
+    "0xc2819DC788505Aac350142A7A707BF9D03E3Bd03"
    ],
    "slug": "unichain-canonical-bridge",
    "sprints": [],
@@ -16497,6 +16996,18 @@
      "surface": "OptimismPortalProxy (Unichain) · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2",
      "targetLabel": "OptimismPortalProxy (Unichain)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "blockNumber": 26545612,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "unichain-canonical-bridge-proxyadmin-owner-rpc-20261202",
+     "sprint": null,
+     "surface": "OptimismPortalProxy admin() and ProxyAdmin.owner() resolution to Superchain ProxyAdminOwner 2-of-2 Gnosis Safe",
+     "targetContract": "0x0bd48f6B86a26D3a217d0Fa6FfE2B491B956A7a2",
+     "targetLabel": "OptimismPortalProxy (Unichain L1 Bridge)"
     }
    ],
    "targetLabel": "OptimismPortalProxy (Unichain)",
@@ -16839,19 +17350,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/usdt0.svg",
     "svg": "https://pacta.wtf/badges/usdt0.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Omnichain Stablecoin Bridge (Tether OFT adapter) (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0x4de7096B2131E84Fd6b2042AD8cd9B4E43F728Fc",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "USDT0",
@@ -16862,7 +17373,8 @@
    "primaryContract": "0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee",
    "relatedContracts": [
     "0xCD979B10A55FCdAC23ec785CE3066c6ef8a479A4",
-    "0x4DFF9b5b0143E642a3F63a5bcf2d1C328e600bf8"
+    "0x4DFF9b5b0143E642a3F63a5bcf2d1C328e600bf8",
+    "0xAEf027F94008430BF4Fc27FFABB49ea6F1dd3414"
    ],
    "slug": "usdt0",
    "sprints": [],
@@ -16878,6 +17390,18 @@
      "surface": "OAdapterUpgradeable · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee",
      "targetLabel": "OAdapterUpgradeable"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "blockNumber": 26545229,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "usdt0-ethereum-oft-adapter-owner-rpc-20261202",
+     "sprint": null,
+     "surface": "OAdapterUpgradeable.owner() and EIP-1967 ProxyAdmin.owner() on Ethereum Mainnet versus USDT0 Deployments table",
+     "targetContract": "0x6C96dE32CEa08842dcc4058c14d3aaAD7Fa41dee",
+     "targetLabel": "OAdapterUpgradeable (USDT0 Ethereum)"
     }
    ],
    "targetLabel": "OAdapterUpgradeable",
@@ -17195,19 +17719,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/wildcat-protocol.svg",
     "svg": "https://pacta.wtf/badges/wildcat-protocol.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Undercollateralized credit lines for named borrowers (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xC15bE5214978d1fc509ECdd4f9D5BC067C94D9Ae",
    "controllerKind": "multisig_safe",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "Wildcat Protocol",
@@ -17216,7 +17740,11 @@
     "chain": "ethereum"
    },
    "primaryContract": "0xfEB516d9D946dD487A9346F6fee11f40C6945eE4",
-   "relatedContracts": [],
+   "relatedContracts": [
+    "0x437e0551892C2C9b06d3fFd248fe60572e08CD1A",
+    "0x40C57923924B5c5c5455c48D93317139ADDaC8fb",
+    "0xbc87f97856B72fdC306dd82093C18066E59658cd"
+   ],
    "slug": "wildcat-protocol",
    "sprints": [],
    "surfaces": [
@@ -17231,6 +17759,18 @@
      "surface": "WildcatArchController · Non-Proxy Bytecode & Controller",
      "targetContract": "0xfEB516d9D946dD487A9346F6fee11f40C6945eE4",
      "targetLabel": "WildcatArchController"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "blockNumber": 26545835,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "wildcat-protocol-arch-controller-safe-sentinel-rpc-20261202",
+     "sprint": null,
+     "surface": "WildcatArchController.owner() (3-of-5 Gnosis Safe) and WildcatSanctionsSentinel.archController() / chainalysisSanctionsList() versus published V2 deployments",
+     "targetContract": "0xfEB516d9D946dD487A9346F6fee11f40C6945eE4",
+     "targetLabel": "WildcatArchController (Ethereum Mainnet V2)"
     }
    ],
    "targetLabel": "WildcatArchController",
@@ -17339,19 +17879,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/world-chain-bridge.svg",
     "svg": "https://pacta.wtf/badges/world-chain-bridge.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "OP Stack L2 Canonical Bridge (dispute-game anchor state) (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xd7405BE7f3e63b094Af6C7C23D5eE33Fd82F872D",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "World Chain Bridge",
@@ -17376,6 +17916,18 @@
      "id": "world-chain-bridge-control-plane",
      "sprint": null,
      "surface": "AnchorStateRegistry · EIP-1967 Proxy & Controller Chain",
+     "targetContract": "0x90BB48fe3310499Db36437dCAE642F721e32d094",
+     "targetLabel": "AnchorStateRegistry"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "blockNumber": 26545229,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "world-chain-bridge-proxy-admin-owner-rpc-20261202",
+     "sprint": null,
+     "surface": "AnchorStateRegistry EIP-1967 ProxyAdmin and ProxyAdminOwner Gnosis Safe on Ethereum Mainnet",
      "targetContract": "0x90BB48fe3310499Db36437dCAE642F721e32d094",
      "targetLabel": "AnchorStateRegistry"
     }
@@ -17799,19 +18351,19 @@
   },
   {
    "badge": {
-    "label": "Observed",
+    "label": "Aligned · RPC-Pinned",
     "live": "https://api.pacta.wtf/v1/badges/yieldfi.svg",
     "svg": "https://pacta.wtf/badges/yieldfi.svg",
-    "tier": "rpc_observed"
+    "tier": "aligned_rpc_pinned"
    },
    "baseEasUids": [],
    "category": "Tokenized asset-management products for stablecoin yield (Ethereum)",
    "chain": "ethereum",
    "chainId": 1,
-   "classification": "rpc_observed",
+   "classification": "aligned_baseline",
    "controllerAddress": "0xE26E1D2ae51dcB89E382CA7400b080e6632117B9",
    "controllerKind": "contract_controller",
-   "documentationComparison": "not_assessed",
+   "documentationComparison": "compared",
    "easAttested": false,
    "evidenceBasis": "rpc_observed",
    "name": "YieldFi",
@@ -17822,7 +18374,11 @@
    "primaryContract": "0x19Ebd191f7A24ECE672ba13A302212b5eF7F35cb",
    "relatedContracts": [
     "0x5bf44d32260AeE6b807c490e92eF0481D15Ab493",
-    "0x8E31eFdA4453494a84Fa6168D53Eb1418c0b4aC4"
+    "0x8E31eFdA4453494a84Fa6168D53Eb1418c0b4aC4",
+    "0x03ACc35286bAAE6D73d99a9f14Ef13752208C8dC",
+    "0x2e3C5e514EEf46727DE1FE44618027A9b70D92FC",
+    "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "0x25249946D42a5fba2b6b1d191127BCaEc70bD103"
    ],
    "slug": "yieldfi",
    "sprints": [],
@@ -17838,6 +18394,18 @@
      "surface": "YieldFi yUSD (YToken) · EIP-1967 Proxy & Controller Chain",
      "targetContract": "0x19Ebd191f7A24ECE672ba13A302212b5eF7F35cb",
      "targetLabel": "YieldFi yUSD (YToken)"
+    },
+    {
+     "baseEasUid": null,
+     "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "blockNumber": 26545835,
+     "chain": "ethereum",
+     "classification": "aligned_baseline",
+     "id": "yieldfi-ethereum-yusd-manager-timelock-rpc-20261202",
+     "sprint": null,
+     "surface": "YieldFi Ethereum yUSD manager() pointer and shared ProxyAdmin -> 86,400s TimelockController control path versus published V2 Smart Contract Addresses table",
+     "targetContract": "0x19Ebd191f7A24ECE672ba13A302212b5eF7F35cb",
+     "targetLabel": "YieldFi Ethereum yUSD Vault Proxy"
     }
    ],
    "targetLabel": "YieldFi yUSD (YToken)",
@@ -18314,16 +18882,16 @@
  "totals": {
   "badgeTiers": {
    "aligned": 125,
-   "aligned_rpc_pinned": 1,
+   "aligned_rpc_pinned": 29,
    "docs_updated": 1,
-   "parameter_delta": 50,
+   "parameter_delta": 55,
    "recent_change": 1,
-   "rpc_observed": 134,
+   "rpc_observed": 101,
    "unresolved": 12
   },
   "easAttested": 189,
   "protocols": 324,
   "rpcObserved": 135,
-  "surfaces": 449
+  "surfaces": 483
  }
 }

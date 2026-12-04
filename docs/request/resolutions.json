@@ -2,10 +2,10 @@
  "schema": "pacta.resolutions.v1",
  "description": "Resolved reports and record closures, as on /request/. kind report_from_outside: a report that came in through the public request queue (POST /v1/requests) and what Pacta checked (source: /api/v1/request-resolutions.json). kind record_closed_on_chain: a record whose chain state changed to match the documentation, found in Pacta's own re-read with no request; notifiedByPacta false means Pacta had not sent the protocol the record. deltaCountKey: Delta protocols against their open Delta records (superseded records are not open).",
  "deltaCountKey": {
-  "deltaProtocols": 43,
-  "openDeltaRecords": 47,
+  "deltaProtocols": 48,
+  "openDeltaRecords": 52,
   "byOpenRecords": {
-   "1": 39,
+   "1": 44,
    "2": 4
   },
   "withMoreThanOne": [
@@ -14,7 +14,7 @@
    "Polygon Bridge",
    "Stake DAO"
   ],
-  "sentence": "Count key: 43 of the 324 protocols show Delta and carry 47 open Delta records; 39 carry one each and 4 carry two each (Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
+  "sentence": "Count key: 48 of the 324 protocols show Delta and carry 52 open Delta records; 44 carry one each and 4 carry two each (Ethena (USDe / sUSDe), f(x) Protocol v2, Polygon Bridge, Stake DAO). Superseded records are not counted."
  },
  "items": [
   {

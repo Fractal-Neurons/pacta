@@ -348,6 +348,9 @@ class Lists(unittest.TestCase):
         self.assertNotIn("parameter delta", t.split('<article class="memo" data-page=', 1)[1])
         # the cutter: whole parts only, never inside a quotation; an apostrophe is not a quotation mark
         self.assertEqual(FP.doc_words("'a; b' (x.org/1) / 'c' (y.org)", 20), ("'a; b' (x.org/1)", True))
+        # 4 Dec 2026: quoted sources joined only by " and " / ", " are cut right after a whole source, never inside a quote
+        self.assertEqual(FP.doc_words("'a b c' (x.org/1) and 'd e f g h' (y.org/2)", 24), ("'a b c' (x.org/1)", True))
+        self.assertEqual(FP.doc_words("'a b c' (x.org/1), 'd e f' (L2), and 'g h i j' (L3)", 32), ("'a b c' (x.org/1), 'd e f' (L2)", True))
         self.assertTrue(FP.quotes_closed("'Puffer's multisig' (docs.puffer.fi)"))
         self.assertFalse(FP.quotes_closed("'Before any minting action occurs."))
         self.assertTrue(FP.quotes_closed("'l1Bridge: '0xb8901acB165ed027E32754E0FFe830802919727f'' (raw.githubusercontent.com/x)"))

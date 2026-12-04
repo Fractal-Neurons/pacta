@@ -4,19 +4,19 @@
  "protocol": "Monolith Market",
  "slug": "monolith-market",
  "page": "https://pacta.wtf/protocols/monolith-market/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26466974,
- "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+ "pinnedBlock": 26545835,
+ "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:09:59Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "monolith-market-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "monolith-market-v1-factory-operator-wiring-rpc-20261202",
  "finding": "Factory · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0x6D961c9DCF1AD73566822BA4B087892e3839B849",
    "targetLabel": "Factory",
    "page": "https://pacta.wtf/protocols/monolith-market/#monolith-market-control-plane"
+  },
+  {
+   "recordId": "monolith-market-v1-factory-operator-wiring-rpc-20261202",
+   "surface": "Monolith Factory V1/V2 operator() and interestModel() plus CoinDAOFactory wiring versus published Contract Addresses specification",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x6D961c9DCF1AD73566822BA4B087892e3839B849",
+   "targetLabel": "Monolith Factory (V1)",
+   "page": "https://pacta.wtf/protocols/monolith-market/#monolith-market-v1-factory-operator-wiring-rpc-20261202"
   }
  ],
  "sources": {

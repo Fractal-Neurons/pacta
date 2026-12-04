@@ -14,14 +14,14 @@
   "radarBlockBase": 59999187
  },
  "counts": {
-  "adverse_delta": 43,
+  "adverse_delta": 48,
   "recent_change": 1,
   "docs_updated": 1,
   "unresolved_scope": 12,
   "protective_delta": 7,
   "radar_timelock": 3,
-  "aligned_baseline": 126,
-  "rpc_observed": 134
+  "aligned_baseline": 154,
+  "rpc_observed": 101
  },
  "items": [
   {
@@ -11743,19 +11743,19 @@
    "priority": 195
   },
   {
-   "feedId": "finding:anemoy-capital:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:anemoy-capital:rpc-ethereum-26545612:aligned_baseline",
    "slug": "anemoy-capital",
    "protocolName": "Anemoy Capital",
    "xHandle": "@anemoycapital",
    "xUrl": "https://x.com/anemoycapital",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
    "easUid": null,
    "sprint": null,
-   "recordId": "anemoy-capital-control-plane",
-   "summaryShort": "Non-proxy contract, wards-gated (holders not enumerable); docs not assessed",
+   "recordId": "anemoy-capital-jtrsy-root-timelock-rpc-20261202",
+   "summaryShort": "Anemoy JTRSY sits under Centrifuge Root with the documented 48-hour timelock",
    "rosette": [
     {
      "key": "upgrade",
@@ -11767,9 +11767,9 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "2d minimum enforced delay on sampled timelocked surfaces"
     },
     {
      "key": "quorum",
@@ -11788,14 +11788,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract, wards-gated (holders not enumerable)",
-   "mainPostText": "Anemoy Capital @anemoycapital. On-chain at Ethereum block #26,466,974: Non-proxy contract, wards-gated (holders not enumerable). Not yet compared with the docs. Receipt below.",
+   "docsSay": "Anemoy JTRSY sits under Centrifuge Root with the documented 48-hour timelock",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Anemoy Capital @anemoycapital: docs and chain match. Anemoy JTRSY sits under Centrifuge Root with the documented 48-hour timelock. Checked on-chain at Ethereum block #26,545,612. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/anemoy-capital/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "anemoy-capital.png",
    "receiptUrl": "https://pacta.wtf/protocols/anemoy-capital/",
@@ -12043,26 +12043,26 @@
    "priority": 200
   },
   {
-   "feedId": "finding:arkis:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:arkis:rpc-ethereum-26547942:aligned_baseline",
    "slug": "arkis",
    "protocolName": "Arkis",
    "xHandle": "@ArkisXYZ",
    "xUrl": "https://x.com/ArkisXYZ",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
    "easUid": null,
    "sprint": null,
-   "recordId": "arkis-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a contract; docs not assessed",
+   "recordId": "arkis-agreementfactory-pauser-role-and-upgrademultisig-rpc-20261203",
+   "summaryShort": "AgreementFactory grants pause role to published Pauser proxy under UpgradeMultisig",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
      "state": "a",
      "cue": "W",
-     "value": "Upgradeable with no enforced delay: no timelock in front of upgrades"
+     "value": "Upgradeable with no enforced delay: the ProxyAdmin's owner delay"
     },
     {
      "key": "timelock",
@@ -12083,19 +12083,19 @@
      "label": "Emergency / freeze scope",
      "state": "n",
      "cue": "—",
-     "value": "No pause / freeze authority in the published records"
+     "value": "Pause / freeze authority present; its holder is not determined"
     },
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a contract",
-   "mainPostText": "Arkis @ArkisXYZ. On-chain at Ethereum block #26,458,556: Upgradeable proxy controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "AgreementFactory grants pause role to published Pauser proxy under UpgradeMultisig",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Arkis @ArkisXYZ: docs and chain match. AgreementFactory grants pause role to published Pauser proxy under UpgradeMultisig. Checked on-chain at Ethereum block #26,547,942. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/arkis/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "arkis.png",
    "receiptUrl": "https://pacta.wtf/protocols/arkis/",
@@ -12463,19 +12463,19 @@
    "priority": 207
   },
   {
-   "feedId": "finding:baseline-protocol:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:baseline-protocol:rpc-ethereum-26547942:aligned_baseline",
    "slug": "baseline-protocol",
    "protocolName": "Baseline Protocol",
    "xHandle": "@BaselineMarkets",
    "xUrl": "https://x.com/BaselineMarkets",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
    "easUid": null,
    "sprint": null,
-   "recordId": "baseline-protocol-control-plane",
-   "summaryShort": "Non-proxy contract no readable owner or admin; docs not assessed",
+   "recordId": "baseline-mercury-singleton-operations-multisig-admin-rpc-20261203",
+   "summaryShort": "Baseline Mercury admin() resolves to published 3-of-6 Operations Multisig Gnosis Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -12487,16 +12487,16 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "Lowest controlling quorum: 1-of-1"
     },
     {
      "key": "emergency",
@@ -12508,14 +12508,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract no readable owner or admin",
-   "mainPostText": "Baseline Protocol @BaselineMarkets. On-chain at Ethereum block #26,458,556: Non-proxy contract no readable owner or admin. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Baseline Mercury admin() resolves to published 3-of-6 Operations Multisig Gnosis Safe",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Baseline Protocol @BaselineMarkets: docs and chain match. Baseline Mercury admin() resolves to published 3-of-6 Operations Multisig Gnosis Safe. Checked on-chain at Ethereum block #26,547,942. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/baseline-protocol/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "baseline-protocol.png",
    "receiptUrl": "https://pacta.wtf/protocols/baseline-protocol/",
@@ -12883,33 +12883,33 @@
    "priority": 214
   },
   {
-   "feedId": "finding:concentrator:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:concentrator:rpc-ethereum-26545612:adverse_delta",
    "slug": "concentrator",
    "protocolName": "Concentrator",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
    "easUid": null,
    "sprint": null,
-   "recordId": "concentrator-control-plane",
-   "summaryShort": "Non-proxy contract controlled by a 6-of-9 Safe; docs not assessed",
+   "recordId": "concentrator-governance-safe-owners-rpc-20261202",
+   "summaryShort": "Docs list an older 9-signer set; 4 of 9 Concentrator 6-of-9 Safe signers rotated",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
      "state": "n",
      "cue": "—",
-     "value": "Upgrade path not in the published records"
+     "value": "Upgradeable; the delay gating the upgrade path is not in the published records"
     },
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
@@ -12928,14 +12928,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract controlled by a 6-of-9 Safe",
-   "mainPostText": "Concentrator. On-chain at Ethereum block #26,458,556: Non-proxy contract controlled by a 6-of-9 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "a published table of 9 signers",
+   "chainSays": "4 of those 9 signers are rotated out of the 6-of-9 governance Safe",
+   "mainPostText": "Concentrator. Docs say: A published table of 9 signers. On-chain at Ethereum block #26,545,612: 4 of those 9 signers are rotated out of the 6-of-9 governance Safe. Docs and chain differ. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/concentrator/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "concentrator.png",
    "receiptUrl": "https://pacta.wtf/protocols/concentrator/",
@@ -13303,19 +13303,19 @@
    "priority": 221
   },
   {
-   "feedId": "finding:derivadex:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:derivadex:rpc-ethereum-26547942:aligned_baseline",
    "slug": "derivadex",
    "protocolName": "DerivaDEX",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
    "easUid": null,
    "sprint": null,
-   "recordId": "derivadex-control-plane",
-   "summaryShort": "Non-proxy contract, issuer() is a contract; docs not assessed",
+   "recordId": "derivadex-ddx-issuer-diamond-governance-rpc-20261203",
+   "summaryShort": "DDX token issuer() resolves to published DerivaDEX Diamond with ownershipTransferred=1",
    "rosette": [
     {
      "key": "upgrade",
@@ -13348,14 +13348,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract, issuer() is a contract",
-   "mainPostText": "DerivaDEX. On-chain at Ethereum block #26,466,974: Non-proxy contract, issuer() is a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "DDX token issuer() resolves to published DerivaDEX Diamond with ownershipTransferred=1",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "DerivaDEX: docs and chain match. DDX token issuer() resolves to published DerivaDEX Diamond with ownershipTransferred=1. Checked on-chain at Ethereum block #26,547,942. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/derivadex/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "derivadex.png",
    "receiptUrl": "https://pacta.wtf/protocols/derivadex/",
@@ -13543,19 +13543,19 @@
    "priority": 225
   },
   {
-   "feedId": "finding:drakewell-usddw:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:drakewell-usddw:rpc-ethereum-26545612:aligned_baseline",
    "slug": "drakewell-usddw",
    "protocolName": "Drakewell USDdw",
    "xHandle": "@drakewell_fi",
    "xUrl": "https://x.com/drakewell_fi",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
    "easUid": null,
    "sprint": null,
-   "recordId": "drakewell-usddw-control-plane",
-   "summaryShort": "Non-proxy contract, strategy() is a contract; docs not assessed",
+   "recordId": "drakewell-usddw-vault-strategy-rpc-20261202",
+   "summaryShort": "USDdw async redeem vault binds to the documented AccountableOpenTerm contract",
    "rosette": [
     {
      "key": "upgrade",
@@ -13588,14 +13588,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract, strategy() is a contract",
-   "mainPostText": "Drakewell USDdw @drakewell_fi. On-chain at Ethereum block #26,466,974: Non-proxy contract, strategy() is a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "USDdw async redeem vault binds to the documented AccountableOpenTerm contract",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Drakewell USDdw @drakewell_fi: docs and chain match. USDdw async redeem vault binds to the documented AccountableOpenTerm contract. Checked on-chain at Ethereum block #26,545,612. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/drakewell-usddw/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "drakewell-usddw.png",
    "receiptUrl": "https://pacta.wtf/protocols/drakewell-usddw/",
@@ -13903,19 +13903,19 @@
    "priority": 231
   },
   {
-   "feedId": "finding:extra-finance-base:rpc-base-60070202:rpc_observed",
+   "feedId": "finding:extra-finance-base:rpc-base-65327002:aligned_baseline",
    "slug": "extra-finance-base",
    "protocolName": "Extra Finance (Base)",
    "xHandle": "@ExtraFi_io",
    "xUrl": "https://x.com/ExtraFi_io",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "base",
-   "pinnedBlock": 60070202,
-   "blockHash": "0x01b3f5dcecb67c63ba33350ec6942563f6b8a0d8ca9b4f69a752844a5bab4a20",
+   "pinnedBlock": 65327002,
+   "blockHash": "0xd67ba3fc01fabb6166eacb7d377c6283994f49c963cc3d18fd00ab4f6e70307b",
    "easUid": null,
    "sprint": null,
-   "recordId": "extra-finance-base-control-plane",
-   "summaryShort": "Non-proxy lending pool with role-based admin; docs not assessed",
+   "recordId": "extra-finance-base-lendingpool-registry-safe-rpc-20261202",
+   "summaryShort": "Extra Finance Base LendingPool registry resolves to published 3-of-6 Gnosis Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -13927,16 +13927,16 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "b",
+     "cue": "M",
+     "value": "Lowest controlling quorum: 2-of-3"
     },
     {
      "key": "emergency",
@@ -13948,14 +13948,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy lending pool with role-based admin",
-   "mainPostText": "Extra Finance (Base) @ExtraFi_io. On-chain at Base block #60,070,202: Non-proxy lending pool with role-based admin. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Extra Finance Base LendingPool registry resolves to published 3-of-6 Gnosis Safe",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Extra Finance (Base) @ExtraFi_io: docs and chain match. Extra Finance Base LendingPool registry resolves to published 3-of-6 Gnosis Safe. Checked on-chain at Base block #65,327,002. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/extra-finance-base/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "extra-finance-base.png",
    "receiptUrl": "https://pacta.wtf/protocols/extra-finance-base/",
@@ -14743,40 +14743,40 @@
    "priority": 245
   },
   {
-   "feedId": "finding:hyperlane:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:hyperlane:rpc-ethereum-26545229:aligned_baseline",
    "slug": "hyperlane",
    "protocolName": "Hyperlane",
    "xHandle": "@hyperlane",
    "xUrl": "https://x.com/hyperlane",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
    "easUid": null,
    "sprint": null,
-   "recordId": "hyperlane-control-plane",
-   "summaryShort": "Non-proxy contract no readable owner or admin; docs not assessed",
+   "recordId": "hyperlane-ethereum-mailbox-owner-rpc-20261202",
+   "summaryShort": "Hyperlane registry: Ethereum Mailbox and ProxyAdmin owned by 6-of-10 Safe, no timelock",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
-     "state": "n",
-     "cue": "—",
-     "value": "Upgrade path not in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "Upgradeable with no enforced delay: no timelock in front of upgrades"
     },
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Lowest controlling quorum: 6-of-10"
     },
     {
      "key": "emergency",
@@ -14788,14 +14788,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract no readable owner or admin",
-   "mainPostText": "Hyperlane @hyperlane. On-chain at Ethereum block #26,458,556: Non-proxy contract no readable owner or admin. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Hyperlane registry: Ethereum Mailbox and ProxyAdmin owned by 6-of-10 Safe, no timelock",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Hyperlane @hyperlane: docs and chain match. Hyperlane registry: Ethereum Mailbox and ProxyAdmin owned by 6-of-10 Safe, no timelock. Checked on-chain at Ethereum block #26,545,229. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/hyperlane/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "hyperlane.png",
    "receiptUrl": "https://pacta.wtf/protocols/hyperlane/",
@@ -15043,19 +15043,19 @@
    "priority": 250
   },
   {
-   "feedId": "finding:juicebox-v1:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:juicebox-v1:rpc-ethereum-26545835:aligned_baseline",
    "slug": "juicebox-v1",
    "protocolName": "Juicebox V1",
    "xHandle": "@juiceboxETH",
    "xUrl": "https://x.com/juiceboxETH",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
    "easUid": null,
    "sprint": null,
-   "recordId": "juicebox-v1-control-plane",
-   "summaryShort": "Non-proxy contract controlled by a contract; docs not assessed",
+   "recordId": "juicebox-v1-jbx-ticketbooth-multisig-threshold-rpc-20261202",
+   "summaryShort": "JBX TicketBooth and Project #1 resolve to JBX Safe (6-of-9, meeting >=60% rule)",
    "rosette": [
     {
      "key": "upgrade",
@@ -15067,16 +15067,16 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Lowest controlling quorum: 6-of-9"
     },
     {
      "key": "emergency",
@@ -15088,14 +15088,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract controlled by a contract",
-   "mainPostText": "Juicebox V1 @juiceboxETH. On-chain at Ethereum block #26,458,556: Non-proxy contract controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "JBX TicketBooth and Project #1 resolve to JBX Safe (6-of-9, meeting >=60% rule)",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Juicebox V1 @juiceboxETH: docs and chain match. JBX TicketBooth and Project #1 resolve to JBX Safe (6-of-9, meeting >=60% rule). Checked on-chain at Ethereum block #26,545,835. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/juicebox-v1/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "juicebox-v1.png",
    "receiptUrl": "https://pacta.wtf/protocols/juicebox-v1/",
@@ -15103,40 +15103,40 @@
    "priority": 251
   },
   {
-   "feedId": "finding:k3-capital:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:k3-capital:rpc-ethereum-26545229:adverse_delta",
    "slug": "k3-capital",
    "protocolName": "K3 Capital",
    "xHandle": "@k3_capital",
    "xUrl": "https://x.com/k3_capital",
-   "kind": "rpc_observed",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
    "easUid": null,
    "sprint": null,
-   "recordId": "k3-capital-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a 2-of-3 Safe; docs not assessed",
+   "recordId": "k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+   "summaryShort": "Addresses page: beacon implementation SmartAccountWrapper v1; chain: upgraded contract",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
-     "state": "n",
-     "cue": "—",
-     "value": "Upgradeable; the delay gating the upgrade path is not in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "Upgradeable with no enforced delay: no timelock in front of upgrades"
     },
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "b",
-     "cue": "M",
-     "value": "Lowest controlling quorum: 2-of-3"
+     "state": "a",
+     "cue": "W",
+     "value": "Lowest controlling quorum: a single key"
     },
     {
      "key": "emergency",
@@ -15148,14 +15148,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a 2-of-3 Safe",
-   "mainPostText": "K3 Capital @k3_capital. On-chain at Ethereum block #26,458,556: Upgradeable proxy controlled by a 2-of-3 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "the vault's beacon runs the SmartAccountWrapper implementation",
+   "chainSays": "the beacon points to a different implementation",
+   "mainPostText": "K3 Capital @k3_capital. Docs say: The vault's beacon runs the SmartAccountWrapper implementation. On-chain at Ethereum block #26,545,229: The beacon points to a different implementation. Docs and chain differ. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/k3-capital/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "k3-capital.png",
    "receiptUrl": "https://pacta.wtf/protocols/k3-capital/",
@@ -15703,19 +15703,19 @@
    "priority": 261
   },
   {
-   "feedId": "finding:metronome-synth:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:metronome-synth:rpc-ethereum-26545835:aligned_baseline",
    "slug": "metronome-synth",
    "protocolName": "Metronome Synth",
    "xHandle": "@metronomedao",
    "xUrl": "https://x.com/metronomedao",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
    "easUid": null,
    "sprint": null,
-   "recordId": "metronome-synth-control-plane",
-   "summaryShort": "Non-proxy contract controlled by a 3-of-5 Safe; docs not assessed",
+   "recordId": "metronome-synth-met-safe-3of5-governance-rpc-20261202",
+   "summaryShort": "Metronome MET owner and core governors match published 3-of-5 Gnosis Safe plan",
    "rosette": [
     {
      "key": "upgrade",
@@ -15727,9 +15727,9 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
@@ -15748,14 +15748,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract controlled by a 3-of-5 Safe",
-   "mainPostText": "Metronome Synth @metronomedao. On-chain at Ethereum block #26,458,556: Non-proxy contract controlled by a 3-of-5 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Metronome MET owner and core governors match published 3-of-5 Gnosis Safe plan",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Metronome Synth @metronomedao: docs and chain match. Metronome MET owner and core governors match published 3-of-5 Gnosis Safe plan. Checked on-chain at Ethereum block #26,545,835. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/metronome-synth/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "metronome-synth.png",
    "receiptUrl": "https://pacta.wtf/protocols/metronome-synth/",
@@ -15763,19 +15763,19 @@
    "priority": 262
   },
   {
-   "feedId": "finding:monolith-market:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:monolith-market:rpc-ethereum-26545835:aligned_baseline",
    "slug": "monolith-market",
    "protocolName": "Monolith Market",
    "xHandle": "@monolithmarket",
    "xUrl": "https://x.com/monolithmarket",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
    "easUid": null,
    "sprint": null,
-   "recordId": "monolith-market-control-plane",
-   "summaryShort": "Non-proxy contract, operator() is a timelock; docs not assessed",
+   "recordId": "monolith-market-v1-factory-operator-wiring-rpc-20261202",
+   "summaryShort": "Monolith V1/V2 Factory operator and DAO Factory wiring match published addresses",
    "rosette": [
     {
      "key": "upgrade",
@@ -15783,66 +15783,6 @@
      "state": "n",
      "cue": "—",
      "value": "Upgrade path not in the published records"
-    },
-    {
-     "key": "timelock",
-     "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
-    },
-    {
-     "key": "quorum",
-     "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
-    },
-    {
-     "key": "emergency",
-     "label": "Emergency / freeze scope",
-     "state": "n",
-     "cue": "—",
-     "value": "No pause / freeze authority in the published records"
-    },
-    {
-     "key": "parity",
-     "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
-    }
-   ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract, operator() is a timelock",
-   "mainPostText": "Monolith Market @monolithmarket. On-chain at Ethereum block #26,466,974: Non-proxy contract, operator() is a timelock. Not yet compared with the docs. Receipt below.",
-   "replyPostText": "Receipt: https://pacta.wtf/protocols/monolith-market/ · Pinned RPC observation (not attested on Base yet)",
-   "cardFilename": "monolith-market.png",
-   "receiptUrl": "https://pacta.wtf/protocols/monolith-market/",
-   "attestationUrl": null,
-   "priority": 263
-  },
-  {
-   "feedId": "finding:morph-bridge:rpc-ethereum-26458556:rpc_observed",
-   "slug": "morph-bridge",
-   "protocolName": "Morph Bridge",
-   "xHandle": null,
-   "xUrl": null,
-   "kind": "rpc_observed",
-   "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
-   "easUid": null,
-   "sprint": null,
-   "recordId": "morph-bridge-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a contract; docs not assessed",
-   "rosette": [
-    {
-     "key": "upgrade",
-     "label": "Upgradeability",
-     "state": "a",
-     "cue": "W",
-     "value": "Upgradeable with no enforced delay: ProxyAdmin controlled by a 0s timelock"
     },
     {
      "key": "timelock",
@@ -15868,14 +15808,74 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a contract",
-   "mainPostText": "Morph Bridge. On-chain at Ethereum block #26,458,556: Upgradeable proxy controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Monolith V1/V2 Factory operator and DAO Factory wiring match published addresses",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Monolith Market @monolithmarket: docs and chain match. Monolith V1/V2 Factory operator and DAO Factory wiring match published addresses. Checked on-chain at Ethereum block #26,545,835. Receipt below.",
+   "replyPostText": "Receipt: https://pacta.wtf/protocols/monolith-market/ · Pinned RPC observation (not attested on Base yet)",
+   "cardFilename": "monolith-market.png",
+   "receiptUrl": "https://pacta.wtf/protocols/monolith-market/",
+   "attestationUrl": null,
+   "priority": 263
+  },
+  {
+   "feedId": "finding:morph-bridge:rpc-ethereum-26545835:aligned_baseline",
+   "slug": "morph-bridge",
+   "protocolName": "Morph Bridge",
+   "xHandle": null,
+   "xUrl": null,
+   "kind": "aligned_baseline",
+   "chain": "ethereum",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+   "easUid": null,
+   "sprint": null,
+   "recordId": "morph-bridge-l1-messenger-rollup-wiring-rpc-20261202",
+   "summaryShort": "Morph L1 messenger rollup and queue pointers match published L1 contract table",
+   "rosette": [
+    {
+     "key": "upgrade",
+     "label": "Upgradeability",
+     "state": "a",
+     "cue": "W",
+     "value": "Upgradeable with no enforced delay: ProxyAdmin controlled by a 0s timelock"
+    },
+    {
+     "key": "timelock",
+     "label": "Timelock floor",
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
+    },
+    {
+     "key": "quorum",
+     "label": "Signer quorum",
+     "state": "g",
+     "cue": "S",
+     "value": "Lowest controlling quorum: 4-of-6"
+    },
+    {
+     "key": "emergency",
+     "label": "Emergency / freeze scope",
+     "state": "n",
+     "cue": "—",
+     "value": "No pause / freeze authority in the published records"
+    },
+    {
+     "key": "parity",
+     "label": "Docs-vs-chain parity",
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
+    }
+   ],
+   "docsSay": "Morph L1 messenger rollup and queue pointers match published L1 contract table",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Morph Bridge: docs and chain match. Morph L1 messenger rollup and queue pointers match published L1 contract table. Checked on-chain at Ethereum block #26,545,835. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/morph-bridge/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "morph-bridge.png",
    "receiptUrl": "https://pacta.wtf/protocols/morph-bridge/",
@@ -16123,19 +16123,19 @@
    "priority": 268
   },
   {
-   "feedId": "finding:nftx:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:nftx:rpc-ethereum-26547942:adverse_delta",
    "slug": "nftx",
    "protocolName": "NFTX",
    "xHandle": "@NFTX_",
    "xUrl": "https://x.com/NFTX_",
-   "kind": "rpc_observed",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
    "easUid": null,
    "sprint": null,
-   "recordId": "nftx-control-plane",
-   "summaryShort": "Non-proxy contract no readable owner or admin; docs not assessed",
+   "recordId": "nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+   "summaryShort": "Docs state Mainnet Locker is gated by WhiteGlove; launchGate() points to Public gate",
    "rosette": [
     {
      "key": "upgrade",
@@ -16147,16 +16147,16 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Lowest controlling quorum: 3-of-5"
     },
     {
      "key": "emergency",
@@ -16168,14 +16168,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract no readable owner or admin",
-   "mainPostText": "NFTX @NFTX_. On-chain at Ethereum block #26,458,556: Non-proxy contract no readable owner or admin. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Mainnet launches are gated by WhiteGlove, which only its owner may launch through",
+   "chainSays": "the Locker's launch gate is a different contract, not the published WhiteGlove gate",
+   "mainPostText": "NFTX @NFTX_. Docs say: Mainnet launches are gated by WhiteGlove, which only its owner may launch through. On-chain at Ethereum block #26,547,942: The Locker's launch gate is a different contract, not the published WhiteGlove gate. Docs and chain differ. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/nftx/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "nftx.png",
    "receiptUrl": "https://pacta.wtf/protocols/nftx/",
@@ -16243,19 +16243,19 @@
    "priority": 270
   },
   {
-   "feedId": "finding:nucleus:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:nucleus:rpc-ethereum-26545835:aligned_baseline",
    "slug": "nucleus",
    "protocolName": "Nucleus",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
    "easUid": null,
    "sprint": null,
-   "recordId": "nucleus-control-plane",
-   "summaryShort": "Non-proxy contract controlled by a 3-of-5 Safe; docs not assessed",
+   "recordId": "nucleus-bobaeth-boringvault-roles-safe-rpc-20261202",
+   "summaryShort": "Nucleus bobaETH BoringVault, Teller, and RolesAuthority share 3-of-5 Safe owner",
    "rosette": [
     {
      "key": "upgrade",
@@ -16267,9 +16267,9 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
@@ -16288,14 +16288,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract controlled by a 3-of-5 Safe",
-   "mainPostText": "Nucleus. On-chain at Ethereum block #26,458,556: Non-proxy contract controlled by a 3-of-5 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Nucleus bobaETH BoringVault, Teller, and RolesAuthority share 3-of-5 Safe owner",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Nucleus: docs and chain match. Nucleus bobaETH BoringVault, Teller, and RolesAuthority share 3-of-5 Safe owner. Checked on-chain at Ethereum block #26,545,835. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/nucleus/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "nucleus.png",
    "receiptUrl": "https://pacta.wtf/protocols/nucleus/",
@@ -16783,19 +16783,19 @@
    "priority": 279
   },
   {
-   "feedId": "finding:quickswap-v4:rpc-base-60070202:rpc_observed",
+   "feedId": "finding:quickswap-v4:rpc-base-65450093:aligned_baseline",
    "slug": "quickswap-v4",
    "protocolName": "Quickswap V4",
    "xHandle": "@QuickswapDEX",
    "xUrl": "https://x.com/QuickswapDEX",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "base",
-   "pinnedBlock": 60070202,
-   "blockHash": "0x01b3f5dcecb67c63ba33350ec6942563f6b8a0d8ca9b4f69a752844a5bab4a20",
+   "pinnedBlock": 65450093,
+   "blockHash": "0x51b2f0691c39c50bf4ae86272bb1c80f44cc773dee08e9bf4dd12a261da25e7f",
    "easUid": null,
    "sprint": null,
-   "recordId": "quickswap-v4-control-plane",
-   "summaryShort": "Non-proxy contract controlled by a 3-of-5 Safe; docs not assessed",
+   "recordId": "quickswap-v4-base-algebrafactory-pooldeployer-safe-rpc-20261203",
+   "summaryShort": "Base AlgebraFactory poolDeployer() matches QuickSwap V4 table under 3-of-5 Gnosis Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -16807,9 +16807,9 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
@@ -16828,14 +16828,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract controlled by a 3-of-5 Safe",
-   "mainPostText": "Quickswap V4 @QuickswapDEX. On-chain at Base block #60,070,202: Non-proxy contract controlled by a 3-of-5 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Base AlgebraFactory poolDeployer() matches QuickSwap V4 table under 3-of-5 Gnosis Safe",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Quickswap V4 @QuickswapDEX: docs and chain match. Base AlgebraFactory poolDeployer() matches QuickSwap V4 table under 3-of-5 Gnosis Safe. Checked on-chain at Base block #65,450,093. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/quickswap-v4/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "quickswap-v4.png",
    "receiptUrl": "https://pacta.wtf/protocols/quickswap-v4/",
@@ -16843,19 +16843,19 @@
    "priority": 280
   },
   {
-   "feedId": "finding:reflexer:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:reflexer:rpc-ethereum-26547942:aligned_baseline",
    "slug": "reflexer",
    "protocolName": "Reflexer",
    "xHandle": "@reflexerfinance",
    "xUrl": "https://x.com/reflexerfinance",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
    "easUid": null,
    "sprint": null,
-   "recordId": "reflexer-control-plane",
-   "summaryShort": "Non-proxy contract controlled by a contract; docs not assessed",
+   "recordId": "reflexer-flx-authority-ungoverned-zero-owner-rpc-20261203",
+   "summaryShort": "FLX authority() resolves to ProtocolTokenAuthority whose owner() is the zero address",
    "rosette": [
     {
      "key": "upgrade",
@@ -16867,16 +16867,16 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Lowest controlling quorum: 6-of-6"
     },
     {
      "key": "emergency",
@@ -16888,14 +16888,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract controlled by a contract",
-   "mainPostText": "Reflexer @reflexerfinance. On-chain at Ethereum block #26,458,556: Non-proxy contract controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "FLX authority() resolves to ProtocolTokenAuthority whose owner() is the zero address",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Reflexer @reflexerfinance: docs and chain match. FLX authority() resolves to ProtocolTokenAuthority whose owner() is the zero address. Checked on-chain at Ethereum block #26,547,942. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/reflexer/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "reflexer.png",
    "receiptUrl": "https://pacta.wtf/protocols/reflexer/",
@@ -16903,40 +16903,40 @@
    "priority": 281
   },
   {
-   "feedId": "finding:ribbon:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:ribbon:rpc-ethereum-26547942:aligned_baseline",
    "slug": "ribbon",
    "protocolName": "Ribbon",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
    "easUid": null,
    "sprint": null,
-   "recordId": "ribbon-control-plane",
-   "summaryShort": "Non-proxy contract, AccessControl-gated (holders not enumerable); docs not assessed",
+   "recordId": "ribbon-theta-vault-eth-call-owner-admin-gnosis-safes-rpc-20261203",
+   "summaryShort": "RibbonThetaVault ETH Call owner() and proxy admin resolve to Gnosis Safe multisigs",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
      "state": "n",
      "cue": "—",
-     "value": "Upgrade path not in the published records"
+     "value": "Upgradeable; the delay gating the upgrade path is not in the published records"
     },
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "b",
+     "cue": "M",
+     "value": "Lowest controlling quorum: 2-of-3"
     },
     {
      "key": "emergency",
@@ -16948,14 +16948,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract, AccessControl-gated (holders not enumerable)",
-   "mainPostText": "Ribbon. On-chain at Ethereum block #26,466,974: Non-proxy contract, AccessControl-gated (holders not enumerable). Not yet compared with the docs. Receipt below.",
+   "docsSay": "RibbonThetaVault ETH Call owner() and proxy admin resolve to Gnosis Safe multisigs",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Ribbon: docs and chain match. RibbonThetaVault ETH Call owner() and proxy admin resolve to Gnosis Safe multisigs. Checked on-chain at Ethereum block #26,547,942. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/ribbon/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "ribbon.png",
    "receiptUrl": "https://pacta.wtf/protocols/ribbon/",
@@ -16963,19 +16963,19 @@
    "priority": 282
   },
   {
-   "feedId": "finding:ring-few:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:ring-few:rpc-ethereum-26545612:aligned_baseline",
    "slug": "ring-few",
    "protocolName": "Ring Few",
    "xHandle": "@ProtocolRing",
    "xUrl": "https://x.com/ProtocolRing",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
    "easUid": null,
    "sprint": null,
-   "recordId": "ring-few-control-plane",
-   "summaryShort": "Non-proxy contract, isGuardian-gated (holder not readable), onlyGovernor-gated (holder not readable), onlyGuardianOrGovernor-gated (holder not readable); docs not assessed",
+   "recordId": "ring-few-factory-core-rpc-20261202",
+   "summaryShort": "Ring FewFactory points core() to the documented Ethereum Core contract",
    "rosette": [
     {
      "key": "upgrade",
@@ -17008,14 +17008,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract, isGuardian-gated (holder not readable), onlyGovernor-gated (holder not readable), onlyGuardianOrGovernor-gated (holder not readable)",
-   "mainPostText": "Ring Few @ProtocolRing. On-chain at Ethereum block #26,466,974: Non-proxy contract, isGuardian-gated (holder not readable), onlyGovernor-gated (holder not readable), onlyGuardianOrGovernor-gated (holder not readable). Not yet compared with the docs. Receipt below.",
+   "docsSay": "Ring FewFactory points core() to the documented Ethereum Core contract",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Ring Few @ProtocolRing: docs and chain match. Ring FewFactory points core() to the documented Ethereum Core contract. Checked on-chain at Ethereum block #26,545,612. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/ring-few/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "ring-few.png",
    "receiptUrl": "https://pacta.wtf/protocols/ring-few/",
@@ -17263,19 +17263,19 @@
    "priority": 287
   },
   {
-   "feedId": "finding:saturn:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:saturn:rpc-ethereum-26545229:aligned_baseline",
    "slug": "saturn",
    "protocolName": "Saturn",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
    "easUid": null,
    "sprint": null,
-   "recordId": "saturn-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a contract; docs not assessed",
+   "recordId": "saturn-usdat-dual-timelock-roles-rpc-20261202",
+   "summaryShort": "Saturn docs: USDat ProxyAdmin and roles gated by two separate 5d TimelockControllers",
    "rosette": [
     {
      "key": "upgrade",
@@ -17303,19 +17303,19 @@
      "label": "Emergency / freeze scope",
      "state": "n",
      "cue": "—",
-     "value": "No pause / freeze authority in the published records"
+     "value": "Pause / freeze authority present; its holder is not determined"
     },
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a contract",
-   "mainPostText": "Saturn. On-chain at Ethereum block #26,458,556: Upgradeable proxy controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Saturn docs: USDat ProxyAdmin and roles gated by two separate 5d TimelockControllers",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Saturn: docs and chain match. Saturn docs: USDat ProxyAdmin and roles gated by two separate 5d TimelockControllers. Checked on-chain at Ethereum block #26,545,229. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/saturn/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "saturn.png",
    "receiptUrl": "https://pacta.wtf/protocols/saturn/",
@@ -17383,19 +17383,19 @@
    "priority": 289
   },
   {
-   "feedId": "finding:smardex-usdn:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:smardex-usdn:rpc-ethereum-26547942:adverse_delta",
    "slug": "smardex-usdn",
    "protocolName": "SMARDEX USDN",
    "xHandle": "@SmarDex",
    "xUrl": "https://x.com/SmarDex",
-   "kind": "rpc_observed",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
    "easUid": null,
    "sprint": null,
-   "recordId": "smardex-usdn-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a 2-of-3 Safe; docs not assessed",
+   "recordId": "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+   "summaryShort": "Docs state USDN protocol fee (_protocolFeeBps) is 8%; on-chain getter is 3000 bps",
    "rosette": [
     {
      "key": "upgrade",
@@ -17407,9 +17407,9 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
@@ -17428,14 +17428,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a 2-of-3 Safe",
-   "mainPostText": "SMARDEX USDN @SmarDex. On-chain at Ethereum block #26,458,556: Upgradeable proxy controlled by a 2-of-3 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "an 8% protocol fee on funding",
+   "chainSays": "the protocol fee is set to 3000 basis points (30%)",
+   "mainPostText": "SMARDEX USDN @SmarDex. Docs say: An 8% protocol fee on funding. On-chain at Ethereum block #26,547,942: The protocol fee is set to 3000 basis points (30%). Docs and chain differ. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/smardex-usdn/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "smardex-usdn.png",
    "receiptUrl": "https://pacta.wtf/protocols/smardex-usdn/",
@@ -17623,19 +17623,19 @@
    "priority": 293
   },
   {
-   "feedId": "finding:starknet-bridge:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:starknet-bridge:rpc-ethereum-26545612:aligned_baseline",
    "slug": "starknet-bridge",
    "protocolName": "Starknet Bridge",
    "xHandle": "@Starknet",
    "xUrl": "https://x.com/Starknet",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
    "easUid": null,
    "sprint": null,
-   "recordId": "starknet-bridge-control-plane",
-   "summaryShort": "Non-proxy contract, AccessControl-gated (holders not enumerable); docs not assessed",
+   "recordId": "starknet-bridge-strk-minter-role-rpc-20261202",
+   "summaryShort": "STRK MINTER_ROLE is held by the documented MintManager (3-of-6 Safe admin)",
    "rosette": [
     {
      "key": "upgrade",
@@ -17654,9 +17654,9 @@
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Lowest controlling quorum: 3-of-6"
     },
     {
      "key": "emergency",
@@ -17668,14 +17668,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract, AccessControl-gated (holders not enumerable)",
-   "mainPostText": "Starknet Bridge @Starknet. On-chain at Ethereum block #26,466,974: Non-proxy contract, AccessControl-gated (holders not enumerable). Not yet compared with the docs. Receipt below.",
+   "docsSay": "STRK MINTER_ROLE is held by the documented MintManager (3-of-6 Safe admin)",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Starknet Bridge @Starknet: docs and chain match. STRK MINTER_ROLE is held by the documented MintManager (3-of-6 Safe admin). Checked on-chain at Ethereum block #26,545,612. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/starknet-bridge/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "starknet-bridge.png",
    "receiptUrl": "https://pacta.wtf/protocols/starknet-bridge/",
@@ -17743,19 +17743,19 @@
    "priority": 295
   },
   {
-   "feedId": "finding:supernova-cl:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:supernova-cl:rpc-ethereum-26547942:aligned_baseline",
    "slug": "supernova-cl",
    "protocolName": "Supernova CL",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
    "easUid": null,
    "sprint": null,
-   "recordId": "supernova-cl-control-plane",
-   "summaryShort": "Non-proxy contract controlled by a 4-of-8 Safe; docs not assessed",
+   "recordId": "supernova-cl-algebrafactory-pooldeployer-4of8-safe-rpc-20261203",
+   "summaryShort": "Supernova AlgebraFactory poolDeployer() matches published address under 4-of-8 Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -17767,9 +17767,9 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
@@ -17788,14 +17788,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract controlled by a 4-of-8 Safe",
-   "mainPostText": "Supernova CL. On-chain at Ethereum block #26,458,556: Non-proxy contract controlled by a 4-of-8 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Supernova AlgebraFactory poolDeployer() matches published address under 4-of-8 Safe",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Supernova CL: docs and chain match. Supernova AlgebraFactory poolDeployer() matches published address under 4-of-8 Safe. Checked on-chain at Ethereum block #26,547,942. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/supernova-cl/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "supernova-cl.png",
    "receiptUrl": "https://pacta.wtf/protocols/supernova-cl/",
@@ -18043,40 +18043,40 @@
    "priority": 300
   },
   {
-   "feedId": "finding:theo-network-thusd:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:theo-network-thusd:rpc-ethereum-26545229:aligned_baseline",
    "slug": "theo-network-thusd",
    "protocolName": "Theo Network thUSD",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
    "easUid": null,
    "sprint": null,
-   "recordId": "theo-network-thusd-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a timelock; docs not assessed",
+   "recordId": "theo-network-thusd-timelock-owner-rpc-20261202",
+   "summaryShort": "Theo docs: thUSD owned by 2d TimelockController under 4-of-6 Operator Gnosis Safe",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
-     "state": "n",
-     "cue": "—",
-     "value": "Upgradeable; the delay gating the upgrade path is not in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "Upgradeable with no enforced delay: no timelock in front of upgrades"
     },
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "g",
-     "cue": "S",
-     "value": "2d minimum enforced delay on sampled timelocked surfaces"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "Lowest controlling quorum: a single key"
     },
     {
      "key": "emergency",
@@ -18088,14 +18088,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a timelock",
-   "mainPostText": "Theo Network thUSD. On-chain at Ethereum block #26,458,556: Upgradeable proxy controlled by a timelock. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Theo docs: thUSD owned by 2d TimelockController under 4-of-6 Operator Gnosis Safe",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Theo Network thUSD: docs and chain match. Theo docs: thUSD owned by 2d TimelockController under 4-of-6 Operator Gnosis Safe. Checked on-chain at Ethereum block #26,545,229. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/theo-network-thusd/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "theo-network-thusd.png",
    "receiptUrl": "https://pacta.wtf/protocols/theo-network-thusd/",
@@ -18463,19 +18463,19 @@
    "priority": 307
   },
   {
-   "feedId": "finding:usdt0:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:usdt0:rpc-ethereum-26545229:aligned_baseline",
    "slug": "usdt0",
    "protocolName": "USDT0",
    "xHandle": "@USDT0_to",
    "xUrl": "https://x.com/USDT0_to",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
    "easUid": null,
    "sprint": null,
-   "recordId": "usdt0-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a 3-of-5 Safe; docs not assessed",
+   "recordId": "usdt0-ethereum-oft-adapter-owner-rpc-20261202",
+   "summaryShort": "Deployments page: Ethereum OFT Adapter governed by published Gnosis Safe (3-of-5)",
    "rosette": [
     {
      "key": "upgrade",
@@ -18508,14 +18508,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a 3-of-5 Safe",
-   "mainPostText": "USDT0 @USDT0_to. On-chain at Ethereum block #26,458,556: Upgradeable proxy controlled by a 3-of-5 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Deployments page: Ethereum OFT Adapter governed by published Gnosis Safe (3-of-5)",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "USDT0 @USDT0_to: docs and chain match. Deployments page: Ethereum OFT Adapter governed by published Gnosis Safe (3-of-5). Checked on-chain at Ethereum block #26,545,229. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/usdt0/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "usdt0.png",
    "receiptUrl": "https://pacta.wtf/protocols/usdt0/",
@@ -18643,19 +18643,19 @@
    "priority": 310
   },
   {
-   "feedId": "finding:wildcat-protocol:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:wildcat-protocol:rpc-ethereum-26545835:aligned_baseline",
    "slug": "wildcat-protocol",
    "protocolName": "Wildcat Protocol",
    "xHandle": "@wildcatfi",
    "xUrl": "https://x.com/wildcatfi",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
    "easUid": null,
    "sprint": null,
-   "recordId": "wildcat-protocol-control-plane",
-   "summaryShort": "Non-proxy contract controlled by a 3-of-5 Safe; docs not assessed",
+   "recordId": "wildcat-protocol-arch-controller-safe-sentinel-rpc-20261202",
+   "summaryShort": "WildcatArchController and SanctionsSentinel match V2 docs; observed owner is 3-of-5 Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -18667,16 +18667,16 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "No enforced delay on at least one sampled control surface (0s)"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "g",
-     "cue": "S",
-     "value": "Lowest controlling quorum: 3-of-5"
+     "state": "b",
+     "cue": "M",
+     "value": "Lowest controlling quorum: 2-of-3"
     },
     {
      "key": "emergency",
@@ -18688,14 +18688,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract controlled by a 3-of-5 Safe",
-   "mainPostText": "Wildcat Protocol @wildcatfi. On-chain at Ethereum block #26,458,556: Non-proxy contract controlled by a 3-of-5 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "WildcatArchController and SanctionsSentinel match V2 docs; observed owner is 3-of-5 Safe",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Wildcat Protocol @wildcatfi: docs and chain match. WildcatArchController and SanctionsSentinel match V2 docs; observed owner is 3-of-5 Safe. Checked on-chain at Ethereum block #26,545,835. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/wildcat-protocol/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "wildcat-protocol.png",
    "receiptUrl": "https://pacta.wtf/protocols/wildcat-protocol/",
@@ -18763,19 +18763,19 @@
    "priority": 312
   },
   {
-   "feedId": "finding:world-chain-bridge:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:world-chain-bridge:rpc-ethereum-26545229:aligned_baseline",
    "slug": "world-chain-bridge",
    "protocolName": "World Chain Bridge",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
    "easUid": null,
    "sprint": null,
-   "recordId": "world-chain-bridge-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a 3-of-6 Safe; docs not assessed",
+   "recordId": "world-chain-bridge-proxy-admin-owner-rpc-20261202",
+   "summaryShort": "World Chain docs and registry: ProxyAdmin owned by published 3-of-6 Gnosis Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -18808,14 +18808,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a 3-of-6 Safe",
-   "mainPostText": "World Chain Bridge. On-chain at Ethereum block #26,458,556: Upgradeable proxy controlled by a 3-of-6 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "World Chain docs and registry: ProxyAdmin owned by published 3-of-6 Gnosis Safe",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "World Chain Bridge: docs and chain match. World Chain docs and registry: ProxyAdmin owned by published 3-of-6 Gnosis Safe. Checked on-chain at Ethereum block #26,545,229. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/world-chain-bridge/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "world-chain-bridge.png",
    "receiptUrl": "https://pacta.wtf/protocols/world-chain-bridge/",
@@ -18883,19 +18883,19 @@
    "priority": 314
   },
   {
-   "feedId": "finding:yieldfi:rpc-ethereum-26458556:rpc_observed",
+   "feedId": "finding:yieldfi:rpc-ethereum-26545835:aligned_baseline",
    "slug": "yieldfi",
    "protocolName": "YieldFi",
    "xHandle": "@getyieldfi",
    "xUrl": "https://x.com/getyieldfi",
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26458556,
-   "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
    "easUid": null,
    "sprint": null,
-   "recordId": "yieldfi-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a contract; docs not assessed",
+   "recordId": "yieldfi-ethereum-yusd-manager-timelock-rpc-20261202",
+   "summaryShort": "YieldFi yUSD manager() matches published Ethereum V2 Manager behind 24h Timelock",
    "rosette": [
     {
      "key": "upgrade",
@@ -18928,14 +18928,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a contract",
-   "mainPostText": "YieldFi @getyieldfi. On-chain at Ethereum block #26,458,556: Upgradeable proxy controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "YieldFi yUSD manager() matches published Ethereum V2 Manager behind 24h Timelock",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "YieldFi @getyieldfi: docs and chain match. YieldFi yUSD manager() matches published Ethereum V2 Manager behind 24h Timelock. Checked on-chain at Ethereum block #26,545,835. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/yieldfi/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "yieldfi.png",
    "receiptUrl": "https://pacta.wtf/protocols/yieldfi/",
@@ -19183,19 +19183,19 @@
    "priority": 319
   },
   {
-   "feedId": "finding:arbitrum-canonical-bridge:rpc-ethereum-26466974:rpc_observed",
+   "feedId": "finding:arbitrum-canonical-bridge:rpc-ethereum-26545229:aligned_baseline",
    "slug": "arbitrum-canonical-bridge",
    "protocolName": "Arbitrum Canonical Bridge",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
    "easUid": null,
    "sprint": null,
-   "recordId": "arbitrum-canonical-bridge-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a contract; docs not assessed",
+   "recordId": "arbitrum-canonical-bridge-core-proxy-admin-rpc-20261202",
+   "summaryShort": "Docs and Constitution: Bridge ProxyAdmin under 3d DAO timelock and 9-of-12 Council Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -19207,9 +19207,9 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "3d minimum enforced delay on sampled timelocked surfaces"
     },
     {
      "key": "quorum",
@@ -19223,19 +19223,19 @@
      "label": "Emergency / freeze scope",
      "state": "n",
      "cue": "—",
-     "value": "No pause / freeze authority in the published records"
+     "value": "Pause / freeze authority present; its holder is not determined"
     },
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a contract",
-   "mainPostText": "Arbitrum Canonical Bridge. On-chain at Ethereum block #26,466,974: Upgradeable proxy controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Docs and Constitution: Bridge ProxyAdmin under 3d DAO timelock and 9-of-12 Council Safe",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Arbitrum Canonical Bridge: docs and chain match. Docs and Constitution: Bridge ProxyAdmin under 3d DAO timelock and 9-of-12 Council Safe. Checked on-chain at Ethereum block #26,545,229. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/arbitrum-canonical-bridge/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "arbitrum-canonical-bridge.png",
    "receiptUrl": "https://pacta.wtf/protocols/arbitrum-canonical-bridge/",
@@ -19243,19 +19243,19 @@
    "priority": 320
   },
   {
-   "feedId": "finding:gauntlet-usdc-prime-base:rpc-base-60576992:rpc_observed",
+   "feedId": "finding:gauntlet-usdc-prime-base:rpc-base-65283074:aligned_baseline",
    "slug": "gauntlet-usdc-prime-base",
    "protocolName": "Gauntlet USDC Prime (Base)",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "base",
-   "pinnedBlock": 60576992,
-   "blockHash": "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30",
+   "pinnedBlock": 65283074,
+   "blockHash": "0x26fdb15c935a9c24e4cf3407a16ace75a380418b34f1968708796473a58bad26",
    "easUid": null,
    "sprint": null,
-   "recordId": "gauntlet-usdc-prime-base-control-plane",
-   "summaryShort": "Non-proxy contract controlled by a 4-of-7 Safe; docs not assessed",
+   "recordId": "gauntlet-usdc-prime-base-control-roles-rpc-20261202",
+   "summaryShort": "Vault page: owner 4-of-7 Safe, curator and guardian 3-of-7 Safes, 7d MetaMorpho timelock",
    "rosette": [
     {
      "key": "upgrade",
@@ -19267,35 +19267,35 @@
     {
      "key": "timelock",
      "label": "Timelock floor",
-     "state": "n",
-     "cue": "—",
-     "value": "No enforced admin delay in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "7d minimum enforced delay on sampled timelocked surfaces"
     },
     {
      "key": "quorum",
      "label": "Signer quorum",
      "state": "g",
      "cue": "S",
-     "value": "Lowest controlling quorum: 4-of-7"
+     "value": "Lowest controlling quorum: 3-of-7"
     },
     {
      "key": "emergency",
      "label": "Emergency / freeze scope",
-     "state": "n",
-     "cue": "—",
-     "value": "No pause / freeze authority in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Pause / freeze authority scoped behind a multi-signer controller (3-of-7)"
     },
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Non-proxy contract controlled by a 4-of-7 Safe",
-   "mainPostText": "Gauntlet USDC Prime (Base). On-chain at Base block #60,576,992: Non-proxy contract controlled by a 4-of-7 Safe. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Vault page: owner 4-of-7 Safe, curator and guardian 3-of-7 Safes, 7d MetaMorpho timelock",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Gauntlet USDC Prime (Base): docs and chain match. Vault page: owner 4-of-7 Safe, curator and guardian 3-of-7 Safes, 7d MetaMorpho timelock. Checked on-chain at Base block #65,283,074. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/gauntlet-usdc-prime-base/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "gauntlet-usdc-prime-base.png",
    "receiptUrl": "https://pacta.wtf/protocols/gauntlet-usdc-prime-base/",
@@ -19303,26 +19303,26 @@
    "priority": 321
   },
   {
-   "feedId": "finding:linea-rollup:rpc-ethereum-26466974:rpc_observed",
+   "feedId": "finding:linea-rollup:rpc-ethereum-26545612:adverse_delta",
    "slug": "linea-rollup",
    "protocolName": "Linea Rollup",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "adverse_delta",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
    "easUid": null,
    "sprint": null,
-   "recordId": "linea-rollup-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a contract; docs not assessed",
+   "recordId": "linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+   "summaryShort": "Docs describe user exit window and dual-Safe upgrades; TimeLock delay is 0s (1 Safe)",
    "rosette": [
     {
      "key": "upgrade",
      "label": "Upgradeability",
-     "state": "n",
-     "cue": "—",
-     "value": "Upgradeable; the delay gating the upgrade path is not in the published records"
+     "state": "a",
+     "cue": "W",
+     "value": "Upgradeable with no enforced delay: timelock delay on the upgrade path"
     },
     {
      "key": "timelock",
@@ -19334,9 +19334,9 @@
     {
      "key": "quorum",
      "label": "Signer quorum",
-     "state": "n",
-     "cue": "—",
-     "value": "No signer quorum in the published records"
+     "state": "g",
+     "cue": "S",
+     "value": "Lowest controlling quorum: 3-of-5"
     },
     {
      "key": "emergency",
@@ -19348,14 +19348,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "a",
+     "cue": "W",
+     "value": "Documentation differs from the chain (parameter delta)"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a contract",
-   "mainPostText": "Linea Rollup. On-chain at Ethereum block #26,466,974: Upgradeable proxy controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "users can exit before an upgrade, which needs both Linea Safes",
+   "chainSays": "the upgrade timelock's delay is 0 seconds; one 5-of-9 Safe can schedule and execute alone",
+   "mainPostText": "Linea Rollup. Docs say: Users can exit before an upgrade, which needs both Linea Safes. On-chain at Ethereum block #26,545,612: The upgrade timelock's delay is 0 seconds; one 5-of-9 Safe can schedule and execute alone. Docs and chain differ. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/linea-rollup/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "linea-rollup.png",
    "receiptUrl": "https://pacta.wtf/protocols/linea-rollup/",
@@ -19423,19 +19423,19 @@
    "priority": 323
   },
   {
-   "feedId": "finding:sui-canonical-bridge:rpc-ethereum-26466974:rpc_observed",
+   "feedId": "finding:sui-canonical-bridge:rpc-ethereum-26545612:aligned_baseline",
    "slug": "sui-canonical-bridge",
    "protocolName": "Sui Canonical Bridge",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
    "easUid": null,
    "sprint": null,
-   "recordId": "sui-canonical-bridge-control-plane",
-   "summaryShort": "Upgradeable proxy, committee() is a contract; docs not assessed",
+   "recordId": "sui-canonical-bridge-committee-limiter-rpc-20261202",
+   "summaryShort": "SuiBridge on Ethereum is governed by its BridgeCommittee and BridgeLimiter",
    "rosette": [
     {
      "key": "upgrade",
@@ -19468,14 +19468,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy, committee() is a contract",
-   "mainPostText": "Sui Canonical Bridge. On-chain at Ethereum block #26,466,974: Upgradeable proxy, committee() is a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "SuiBridge on Ethereum is governed by its BridgeCommittee and BridgeLimiter",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Sui Canonical Bridge: docs and chain match. SuiBridge on Ethereum is governed by its BridgeCommittee and BridgeLimiter. Checked on-chain at Ethereum block #26,545,612. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/sui-canonical-bridge/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "sui-canonical-bridge.png",
    "receiptUrl": "https://pacta.wtf/protocols/sui-canonical-bridge/",
@@ -19483,19 +19483,19 @@
    "priority": 324
   },
   {
-   "feedId": "finding:unichain-canonical-bridge:rpc-ethereum-26466974:rpc_observed",
+   "feedId": "finding:unichain-canonical-bridge:rpc-ethereum-26545612:aligned_baseline",
    "slug": "unichain-canonical-bridge",
    "protocolName": "Unichain Canonical Bridge",
    "xHandle": null,
    "xUrl": null,
-   "kind": "rpc_observed",
+   "kind": "aligned_baseline",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
-   "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
    "easUid": null,
    "sprint": null,
-   "recordId": "unichain-canonical-bridge-control-plane",
-   "summaryShort": "Upgradeable proxy controlled by a contract; docs not assessed",
+   "recordId": "unichain-canonical-bridge-proxyadmin-owner-rpc-20261202",
+   "summaryShort": "Unichain L1 ProxyAdmin owner is the documented 2-of-2 Superchain Safe",
    "rosette": [
     {
      "key": "upgrade",
@@ -19528,14 +19528,14 @@
     {
      "key": "parity",
      "label": "Docs-vs-chain parity",
-     "state": "u",
-     "cue": "—",
-     "value": "Uncompared: documentation not assessed (Observed)"
+     "state": "g",
+     "cue": "S",
+     "value": "Chain matches or is stronger than the documentation"
     }
    ],
-   "docsSay": "not compared yet",
-   "chainSays": "Upgradeable proxy controlled by a contract",
-   "mainPostText": "Unichain Canonical Bridge. On-chain at Ethereum block #26,466,974: Upgradeable proxy controlled by a contract. Not yet compared with the docs. Receipt below.",
+   "docsSay": "Unichain L1 ProxyAdmin owner is the documented 2-of-2 Superchain Safe",
+   "chainSays": "the same, so docs and chain match",
+   "mainPostText": "Unichain Canonical Bridge: docs and chain match. Unichain L1 ProxyAdmin owner is the documented 2-of-2 Superchain Safe. Checked on-chain at Ethereum block #26,545,612. Receipt below.",
    "replyPostText": "Receipt: https://pacta.wtf/protocols/unichain-canonical-bridge/ · Pinned RPC observation (not attested on Base yet)",
    "cardFilename": "unichain-canonical-bridge.png",
    "receiptUrl": "https://pacta.wtf/protocols/unichain-canonical-bridge/",

@@ -4,19 +4,19 @@
  "protocol": "Theo Network thUSD",
  "slug": "theo-network-thusd",
  "page": "https://pacta.wtf/protocols/theo-network-thusd/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26545229,
+ "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "theo-network-thusd-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "theo-network-thusd-timelock-owner-rpc-20261202",
  "finding": "thUSD · EIP-1967 Proxy & Controller Chain",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0xa3fE5c7596024E6811E14F029937D5bd8Ae485b3",
    "targetLabel": "thUSD",
    "page": "https://pacta.wtf/protocols/theo-network-thusd/#theo-network-thusd-control-plane"
+  },
+  {
+   "recordId": "theo-network-thusd-timelock-owner-rpc-20261202",
+   "surface": "thUSD.owner(), TimelockController 2d delay and proposer/executor/canceller roles, and Operator 4-of-6 Safe",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xa3fE5c7596024E6811E14F029937D5bd8Ae485b3",
+   "targetLabel": "thUSD",
+   "page": "https://pacta.wtf/protocols/theo-network-thusd/#theo-network-thusd-timelock-owner-rpc-20261202"
   }
  ],
  "sources": {

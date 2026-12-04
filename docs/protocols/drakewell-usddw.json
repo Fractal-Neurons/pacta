@@ -4,19 +4,19 @@
  "protocol": "Drakewell USDdw",
  "slug": "drakewell-usddw",
  "page": "https://pacta.wtf/protocols/drakewell-usddw/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26466974,
- "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+ "pinnedBlock": 26545612,
+ "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:09:59Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "drakewell-usddw-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "drakewell-usddw-vault-strategy-rpc-20261202",
  "finding": "JUSD Credit Vault (AccountableAsyncRedeemVault) · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0x2B5895b716311A1eaC8f93fB88C56aF9eC8C1A69",
    "targetLabel": "JUSD Credit Vault (AccountableAsyncRedeemVault)",
    "page": "https://pacta.wtf/protocols/drakewell-usddw/#drakewell-usddw-control-plane"
+  },
+  {
+   "recordId": "drakewell-usddw-vault-strategy-rpc-20261202",
+   "surface": "AccountableAsyncRedeemVault (USDdw) strategy() binding to published AccountableOpenTerm vault contract",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x2B5895b716311A1eaC8f93fB88C56aF9eC8C1A69",
+   "targetLabel": "USDdw Token (AccountableAsyncRedeemVault)",
+   "page": "https://pacta.wtf/protocols/drakewell-usddw/#drakewell-usddw-vault-strategy-rpc-20261202"
   }
  ],
  "sources": {

@@ -38,14 +38,19 @@
    "chain": "ethereum",
    "address": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "label": "STEAKHOUSE Co-Signer Gnosis Safe (on 3F_PM_OWNER)"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xC1abf27242829D4c8a4dE2704Fa1bC3D29836fA5",
+   "label": "Upgrade Timelock (Solady Timelock)"
   }
  ],
  "counts": {
-  "records": 2,
-  "currentRecords": 2,
+  "records": 3,
+  "currentRecords": 3,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 2,
+  "rpcPinnedRecords": 3,
   "openDeltaRecords": 1
  },
  "findings": [
@@ -82,6 +87,23 @@
    "targetContract": "0x827e86072B06674a077f592A531dcE4590aDeCdB",
    "targetLabel": "STEAKHOUSE Co-Signer Gnosis Safe (on 3F_PM_OWNER)",
    "page": "https://pacta.wtf/protocols/3f/#3f-pm-owner-steakhouse-safe-quorum-rpc-20261202"
+  },
+  {
+   "recordId": "3f-upgrade-timelock-delay-council-rpc-20261202",
+   "surface": "Solady Upgrade Timelock minDelay(), roleHolders(), ERC1967Factory.adminOf(Facility), and Verification Council 2-of-3 Safes",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xC1abf27242829D4c8a4dE2704Fa1bC3D29836fA5",
+   "targetLabel": "Upgrade Timelock (Solady Timelock)",
+   "page": "https://pacta.wtf/protocols/3f/#3f-upgrade-timelock-delay-council-rpc-20261202"
   }
  ],
  "sources": {

@@ -53,10 +53,13 @@ HOME_AGENTS_TAB = ("Remote MCP over Streamable HTTP and a REST API: 60 requests 
                    "11 tools: 10 read-only inspection tools (among them pacta_inspect_controls and pacta_trace_dependencies, Free, up to "
                    "100/day (keyless) each) + 1 opt-in request tool (pacta_submit_request).")
 HOME_AGENTS_CARD = "Remote MCP (10 read-only + 1 request tool) · free daily tier (100/day, no key)"
-PRICING_BULLET = "Preflight, verdict, dossier and wallet-exposure: Free, up to 100/day (keyless) each; x402 only above the allowance"
-FREE_FIRST = ("agent checks are free first: pre-flight (/v1/check/preflight), verdict, dossier and wallet-exposure, Free, up to 100/day "
-              "(keyless) each; x402 USDC on Base applies only above the daily allowance ($0.01 to $0.05 a call), and only calldata "
-              "simulation ($0.25) and the deep scan ($9.00) charge from the first call")
+PRICING_BULLET = ("Preflight, verdict, dossier, wallet-exposure and the control-plane, timelock-op and proposal-diff scans: "
+                  "Free, up to 100/day (keyless) each, REST and MCP together; x402 only above the allowance")
+# 4 Dec 2026: the three live scans are metered too (100/day per caller, REST and MCP together, then $0.01 via x402)
+FREE_FIRST = ("agent checks and scans are free first: pre-flight (/v1/check/preflight), verdict, dossier and wallet-exposure, Free, up to 100/day "
+              "(keyless) each, and the three scans (/v1/scan/control-plane, timelock-op and proposal-diff), Free, up to 100/day (keyless) "
+              "each, REST and MCP together; x402 USDC on Base applies only above the daily allowance ($0.01 to $0.05 a call, $0.01 for a "
+              "scan), and only calldata simulation ($0.25) and the deep scan ($9.00) charge from the first call")
 X402_ROWS = [("/v1/x402/verdict", "0.02"), ("/v1/x402/dossier", "0.05"), ("/v1/x402/wallet-exposure", "0.05"), ("/v1/x402/calldata-sim", "0.25"),
              ("/v1/x402/deep-scan", "9.00")]
 # what the cleanup removed from the discovery surfaces (the /privacy/ notice is not one of them)
@@ -248,9 +251,9 @@ class DiscoveryCopy(unittest.TestCase):
 
     def test_about_methodology_terms_free_tiers(self):
         for f in (("docs", "about", "index.html"), ("docs", "methodology", "index.html")):
-            self.assertEqual(read(*f).count("every scorecard, public JSON feed and remote MCP read tool stays free; " + FREE_FIRST), 1, f)
+            self.assertEqual(read(*f).count("every scorecard, public JSON feed, protocol lookup and live-timelock read stays free; " + FREE_FIRST), 1, f)
         terms = read("docs", "terms", "index.html")
-        self.assertEqual(terms.count("public documentation. Every scorecard, public JSON feed and remote MCP read tool stays free; "
+        self.assertEqual(terms.count("public documentation. Every scorecard, public JSON feed, protocol lookup and live-timelock read stays free; "
                                      + FREE_FIRST), 1)
 
     def test_nothing_dropped_left(self):

@@ -4,21 +4,30 @@
  "protocol": "SMARDEX USDN",
  "slug": "smardex-usdn",
  "page": "https://pacta.wtf/protocols/smardex-usdn/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26547942,
+ "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "smardex-usdn-control-plane",
- "finding": "UsdnProtocolImpl · EIP-1967 Proxy & Controller Chain",
- "differences": [],
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+ "finding": "USDN Protocol getProtocolFeeBps() on 0x656cB8C6d154Aad29d8771384089be5B5141f01a versus published 8% _protocolFeeBps documentation",
+ "differences": [
+  {
+   "parameter": "USDN Protocol getProtocolFeeBps() on 0x656cB8C6d154Aad29d8771384089be5B5141f01a versus published 8% _protocolFeeBps documentation",
+   "onChain": "Read on 3 December 2026 at finalized Ethereum block 26,547,942 (two independent RPC providers, identical responses): USDN Protocol proxy 0x656cB8C6d154Aad29d8771384089be5B5141f01a (176 bytes, EIP-1967 implementation 0x2…",
+   "documented": "'Whenever funding is applied on one side or the other, a fee (`_protocolFeeBps`) of 8% is applied to the transferred amount.' (docs.smardex.io/llms-full.txt L1498), '* **Protocol Fee:** `8%`' (L1540), '1. 8% of each fun…'",
+   "recordId": "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
@@ -27,12 +36,12 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 2,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
@@ -51,6 +60,23 @@
    "targetContract": "0x656cB8C6d154Aad29d8771384089be5B5141f01a",
    "targetLabel": "UsdnProtocolImpl",
    "page": "https://pacta.wtf/protocols/smardex-usdn/#smardex-usdn-control-plane"
+  },
+  {
+   "recordId": "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+   "surface": "USDN Protocol getProtocolFeeBps() on 0x656cB8C6d154Aad29d8771384089be5B5141f01a versus published 8% _protocolFeeBps documentation",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x656cB8C6d154Aad29d8771384089be5B5141f01a",
+   "targetLabel": "USDN Protocol (UsdnProtocol Proxy)",
+   "page": "https://pacta.wtf/protocols/smardex-usdn/#smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203"
   }
  ],
  "sources": {

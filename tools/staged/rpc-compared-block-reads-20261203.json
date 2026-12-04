@@ -1,0 +1,137 @@
+{
+ "schema": "pacta.staged.block_reads.v1",
+ "description": "eth_getBlockByNumber(<block>, false) as two independent RPC providers answered it, for every block a record of tools/staged/rpc-compared-records-20261203.json pins: cut from two-provider RPC captures (one per chain, generated_at_utc 2026-12-03T23:08:00Z); each block's hash and timestamp are identical on both providers.",
+ "inputs_sha256": {
+  "rpc_captures_ethereum": "279eaa757805a94d1339844237a4abbebf0bd2c4e4b04707daa4a92c3b8eab22",
+  "rpc_captures_base": "cebf648a89bf7a2d0c4fd0ba2bdb0719b0dff0ad0afa4905b764d608489bbeef",
+  "reviewed_source": "770284dd8b3b3131bc617d997e48f06f8049c067d93342d91ceaa12f10fae8c1"
+ },
+ "blocks": [
+  {
+   "chain": "ethereum",
+   "block_number": 26545229,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "number": "0x1950c4d",
+     "hash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "timestamp": "0x6b109257"
+    },
+    {
+     "url": "https://eth-pokt.nodies.app",
+     "number": "0x1950c4d",
+     "hash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "timestamp": "0x6b109257"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "block_number": 26545612,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "number": "0x1950dcc",
+     "hash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "timestamp": "0x6b10a457"
+    },
+    {
+     "url": "https://eth-pokt.nodies.app",
+     "number": "0x1950dcc",
+     "hash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+     "timestamp": "0x6b10a457"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "block_number": 26545835,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "number": "0x1950eab",
+     "hash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "timestamp": "0x6b10aed7"
+    },
+    {
+     "url": "https://eth-pokt.nodies.app",
+     "number": "0x1950eab",
+     "hash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+     "timestamp": "0x6b10aed7"
+    }
+   ]
+  },
+  {
+   "chain": "ethereum",
+   "block_number": 26547942,
+   "providers": [
+    {
+     "url": "https://rpc.mevblocker.io",
+     "number": "0x19516e6",
+     "hash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "timestamp": "0x6b1111d7"
+    },
+    {
+     "url": "https://eth-pokt.nodies.app",
+     "number": "0x19516e6",
+     "hash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+     "timestamp": "0x6b1111d7"
+    }
+   ]
+  },
+  {
+   "chain": "base",
+   "block_number": 65283074,
+   "providers": [
+    {
+     "url": "https://base-rpc.publicnode.com",
+     "number": "0x3e42402",
+     "hash": "0x26fdb15c935a9c24e4cf3407a16ace75a380418b34f1968708796473a58bad26",
+     "timestamp": "0x6b108dce"
+    },
+    {
+     "url": "https://mainnet.base.org",
+     "number": "0x3e42402",
+     "hash": "0x26fdb15c935a9c24e4cf3407a16ace75a380418b34f1968708796473a58bad26",
+     "timestamp": "0x6b108dce"
+    }
+   ]
+  },
+  {
+   "chain": "base",
+   "block_number": 65327002,
+   "providers": [
+    {
+     "url": "https://base-rpc.publicnode.com",
+     "number": "0x3e4cf9a",
+     "hash": "0xd67ba3fc01fabb6166eacb7d377c6283994f49c963cc3d18fd00ab4f6e70307b",
+     "timestamp": "0x6b10b020"
+    },
+    {
+     "url": "https://mainnet.base.org",
+     "number": "0x3e4cf9a",
+     "hash": "0xd67ba3fc01fabb6166eacb7d377c6283994f49c963cc3d18fd00ab4f6e70307b",
+     "timestamp": "0x6b10b020"
+    }
+   ]
+  },
+  {
+   "chain": "base",
+   "block_number": 65450093,
+   "providers": [
+    {
+     "url": "https://base-rpc.publicnode.com",
+     "number": "0x3e6b06d",
+     "hash": "0x51b2f0691c39c50bf4ae86272bb1c80f44cc773dee08e9bf4dd12a261da25e7f",
+     "timestamp": "0x6b11104a"
+    },
+    {
+     "url": "https://mainnet.base.org",
+     "number": "0x3e6b06d",
+     "hash": "0x51b2f0691c39c50bf4ae86272bb1c80f44cc773dee08e9bf4dd12a261da25e7f",
+     "timestamp": "0x6b11104a"
+    }
+   ]
+  }
+ ]
+}

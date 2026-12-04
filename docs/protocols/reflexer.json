@@ -4,19 +4,19 @@
  "protocol": "Reflexer",
  "slug": "reflexer",
  "page": "https://pacta.wtf/protocols/reflexer/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26547942,
+ "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "reflexer-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "reflexer-flx-authority-ungoverned-zero-owner-rpc-20261203",
  "finding": "Flex Ungovernance Token (DSDelegateToken) · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0x6243d8CEA23066d098a15582d81a598b4e8391F4",
    "targetLabel": "Flex Ungovernance Token (DSDelegateToken)",
    "page": "https://pacta.wtf/protocols/reflexer/#reflexer-control-plane"
+  },
+  {
+   "recordId": "reflexer-flx-authority-ungoverned-zero-owner-rpc-20261203",
+   "surface": "FLX 0x6243d8CEA23066d098a15582d81a598b4e8391F4 authority() and ProtocolTokenAuthority 0xcb8479840A5576B1cafBb3FA7276e04Df122FDc7 owner()/root() versus ungovernance guide",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x6243d8CEA23066d098a15582d81a598b4e8391F4",
+   "targetLabel": "Flex Ungovernance Token (FLX)",
+   "page": "https://pacta.wtf/protocols/reflexer/#reflexer-flx-authority-ungoverned-zero-owner-rpc-20261203"
   }
  ],
  "sources": {

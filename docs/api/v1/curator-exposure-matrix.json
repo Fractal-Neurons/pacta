@@ -7,24 +7,24 @@
     "timelock_and_onboarding_briefs": 17,
     "base_eas_attested_protocols": 189,
     "grades_breakdown": {
-      "ALIGNED": 126,
-      "DELTA_adverse_gaps": 43,
+      "ALIGNED": 154,
+      "DELTA_adverse_gaps": 48,
       "CHANGED_RECENTLY": 1,
       "DOCS_UPDATED": 1,
       "UNRESOLVED": 12,
       "PROTECTIVE": 7,
-      "OBSERVED_rpc_pinned": 134
+      "OBSERVED_rpc_pinned": 101
     },
-    "graph_nodes": 1023,
-    "graph_edges": 887,
+    "graph_nodes": 1036,
+    "graph_edges": 900,
     "collateral_contagion_upstream_edges": 7,
     "flagged_comparisons_breakdown": {
       "historically_flagged": 56,
-      "reviewed": 57,
-      "delta": 43,
-      "clearWeaker": 16,
-      "realDifference": 16,
-      "bookkeeping": 11,
+      "reviewed": 62,
+      "delta": 48,
+      "clearWeaker": 18,
+      "realDifference": 17,
+      "bookkeeping": 13,
       "recentChange": 1,
       "docsUpdated": 1,
       "unresolved": 12
@@ -5646,6 +5646,28 @@
       "recordId": "circle-gateway-wallet-eoa-owner-and-pauser-s32"
     },
     {
+      "slug": "concentrator",
+      "name": "Concentrator",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26545612,
+      "primaryContract": "0xb3Ad645dB386D7F6D753B2b9C3F4B853DA6890B8",
+      "targetLabel": "Concentrator Token (Vyper_contract)",
+      "tokens": [
+        "CTR"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs list an older 9-signer set; 4 of 9 Concentrator 6-of-9 Safe signers rotated",
+      "url": "https://pacta.wtf/protocols/concentrator/",
+      "category": "Curve & Convex Reward Compounder (Ethereum)",
+      "surface": "Gnosis Safe getOwners() signer set on Concentrator Governance Multisig 0xA0FB1b11ccA5871fb0225B64308e249B97804E99 versus published docs.aladdin.club signer table",
+      "recordId": "concentrator-governance-safe-owners-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
+    },
+    {
       "slug": "concrete",
       "name": "Concrete",
       "grade": "UNRESOLVED",
@@ -5938,6 +5960,28 @@
       "recordId": "inverse-firm-policy-safe-3of6-s30"
     },
     {
+      "slug": "k3-capital",
+      "name": "K3 Capital",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26545229,
+      "primaryContract": "0xdC47953c816531a8CA9E1D461AB53687d48EEA26",
+      "targetLabel": "MigratableEntityProxy",
+      "tokens": [
+        "K3"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Addresses page: beacon implementation SmartAccountWrapper v1; chain: upgraded contract",
+      "url": "https://pacta.wtf/protocols/k3-capital/",
+      "category": "Institutional risk manager curating a restaking vault for liquid staking collateral (Ethereum)",
+      "surface": "UpgradeableBeacon.implementation() and BeaconProxy.smartAccount() code state on K3 cbBTC Vault versus published K3 Vault Infrastructure addresses and trust-assumptions pages",
+      "recordId": "k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
+    },
+    {
       "slug": "lagoon",
       "name": "Lagoon",
       "grade": "UNRESOLVED",
@@ -5959,6 +6003,30 @@
       "category": "Curated vault infrastructure: ERC-7540 vaults behind upgradeable proxies",
       "surface": "Legacy cbBTC vault beacon upgrades: no enforced delay under a 3-of-6 Safe; coverage by the 24 h Opt-in delay docs is unverified",
       "recordId": "lagoon-vault-beacon-upgrade-delay-s29"
+    },
+    {
+      "slug": "linea-rollup",
+      "name": "Linea Rollup",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26545612,
+      "primaryContract": "0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
+      "targetLabel": "LineaRollup",
+      "tokens": [
+        "Linea",
+        "linea-bridge",
+        "L1MessageService"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs describe user exit window and dual-Safe upgrades; TimeLock delay is 0s (1 Safe)",
+      "url": "https://pacta.wtf/protocols/linea-rollup/",
+      "category": "Canonical rollup bridge and L1 message service into Linea (Ethereum)",
+      "surface": "TimeLock.getMinDelay() and PROPOSER_ROLE/EXECUTOR_ROLE assignment over LineaRollup ProxyAdmin versus published Linea upgrade timelock and dual-Safe documentation",
+      "recordId": "linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "maple-finance-v2-syrup",
@@ -6056,6 +6124,28 @@
       "category": "Base Lending & Borrowing",
       "surface": "Comptroller pauseGuardian = 2-of-4 Safe (Constitution: pause = Security Council 3-of-5)",
       "recordId": "moonwell-pause-guardian-2of4-safe-s18"
+    },
+    {
+      "slug": "nftx",
+      "name": "NFTX",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26547942,
+      "primaryContract": "0x87d73E916D7057945c9BcD8cdd94e42A6F47f776",
+      "targetLabel": "NFTX (MiniMeToken)",
+      "tokens": [
+        "NFTX"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs state Mainnet Locker is gated by WhiteGlove; launchGate() points to Public gate",
+      "url": "https://pacta.wtf/protocols/nftx/",
+      "category": "ERC-20 vault tokens redeemable for NFT collectibles (Ethereum)",
+      "surface": "NFTX v4 Locker launchGate() on 0xb4C5b5235b98114E9DC227b54e088C11680b2385 versus published Mainnet WhiteGlove gating statement",
+      "recordId": "nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "obol-network",
@@ -6297,6 +6387,28 @@
       "category": "Base Lending & Integrated Liquidity",
       "surface": "Community Guardian Safe: docs state a 3/6 multi-sig; the Safe is 2-of-3",
       "recordId": "seamless-community-guardian-safe-2-of-3-s35"
+    },
+    {
+      "slug": "smardex-usdn",
+      "name": "SMARDEX USDN",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26547942,
+      "primaryContract": "0x656cB8C6d154Aad29d8771384089be5B5141f01a",
+      "targetLabel": "UsdnProtocolImpl",
+      "tokens": [
+        "SMARDEX"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs state USDN protocol fee (_protocolFeeBps) is 8%; on-chain getter is 3000 bps",
+      "url": "https://pacta.wtf/protocols/smardex-usdn/",
+      "category": "Synthetic dollar backed by a delta-neutral structured product (Ethereum)",
+      "surface": "USDN Protocol getProtocolFeeBps() on 0x656cB8C6d154Aad29d8771384089be5B5141f01a versus published 8% _protocolFeeBps documentation",
+      "recordId": "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "sonic-gateway",
@@ -7006,6 +7118,28 @@
       "recordId": "circle-gateway-wallet-eoa-owner-and-pauser-s32"
     },
     {
+      "slug": "concentrator",
+      "name": "Concentrator",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26545612,
+      "primaryContract": "0xb3Ad645dB386D7F6D753B2b9C3F4B853DA6890B8",
+      "targetLabel": "Concentrator Token (Vyper_contract)",
+      "tokens": [
+        "CTR"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs list an older 9-signer set; 4 of 9 Concentrator 6-of-9 Safe signers rotated",
+      "url": "https://pacta.wtf/protocols/concentrator/",
+      "category": "Curve & Convex Reward Compounder (Ethereum)",
+      "surface": "Gnosis Safe getOwners() signer set on Concentrator Governance Multisig 0xA0FB1b11ccA5871fb0225B64308e249B97804E99 versus published docs.aladdin.club signer table",
+      "recordId": "concentrator-governance-safe-owners-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
+    },
+    {
       "slug": "concrete",
       "name": "Concrete",
       "grade": "UNRESOLVED",
@@ -7298,6 +7432,28 @@
       "recordId": "inverse-firm-policy-safe-3of6-s30"
     },
     {
+      "slug": "k3-capital",
+      "name": "K3 Capital",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26545229,
+      "primaryContract": "0xdC47953c816531a8CA9E1D461AB53687d48EEA26",
+      "targetLabel": "MigratableEntityProxy",
+      "tokens": [
+        "K3"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Addresses page: beacon implementation SmartAccountWrapper v1; chain: upgraded contract",
+      "url": "https://pacta.wtf/protocols/k3-capital/",
+      "category": "Institutional risk manager curating a restaking vault for liquid staking collateral (Ethereum)",
+      "surface": "UpgradeableBeacon.implementation() and BeaconProxy.smartAccount() code state on K3 cbBTC Vault versus published K3 Vault Infrastructure addresses and trust-assumptions pages",
+      "recordId": "k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
+    },
+    {
       "slug": "lagoon",
       "name": "Lagoon",
       "grade": "UNRESOLVED",
@@ -7319,6 +7475,30 @@
       "category": "Curated vault infrastructure: ERC-7540 vaults behind upgradeable proxies",
       "surface": "Legacy cbBTC vault beacon upgrades: no enforced delay under a 3-of-6 Safe; coverage by the 24 h Opt-in delay docs is unverified",
       "recordId": "lagoon-vault-beacon-upgrade-delay-s29"
+    },
+    {
+      "slug": "linea-rollup",
+      "name": "Linea Rollup",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26545612,
+      "primaryContract": "0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
+      "targetLabel": "LineaRollup",
+      "tokens": [
+        "Linea",
+        "linea-bridge",
+        "L1MessageService"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs describe user exit window and dual-Safe upgrades; TimeLock delay is 0s (1 Safe)",
+      "url": "https://pacta.wtf/protocols/linea-rollup/",
+      "category": "Canonical rollup bridge and L1 message service into Linea (Ethereum)",
+      "surface": "TimeLock.getMinDelay() and PROPOSER_ROLE/EXECUTOR_ROLE assignment over LineaRollup ProxyAdmin versus published Linea upgrade timelock and dual-Safe documentation",
+      "recordId": "linea-rollup-upgrade-timelock-mindelay-rpc-20261202",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "maple-finance-v2-syrup",
@@ -7416,6 +7596,28 @@
       "category": "Base Lending & Borrowing",
       "surface": "Comptroller pauseGuardian = 2-of-4 Safe (Constitution: pause = Security Council 3-of-5)",
       "recordId": "moonwell-pause-guardian-2of4-safe-s18"
+    },
+    {
+      "slug": "nftx",
+      "name": "NFTX",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26547942,
+      "primaryContract": "0x87d73E916D7057945c9BcD8cdd94e42A6F47f776",
+      "targetLabel": "NFTX (MiniMeToken)",
+      "tokens": [
+        "NFTX"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs state Mainnet Locker is gated by WhiteGlove; launchGate() points to Public gate",
+      "url": "https://pacta.wtf/protocols/nftx/",
+      "category": "ERC-20 vault tokens redeemable for NFT collectibles (Ethereum)",
+      "surface": "NFTX v4 Locker launchGate() on 0xb4C5b5235b98114E9DC227b54e088C11680b2385 versus published Mainnet WhiteGlove gating statement",
+      "recordId": "nftx-v4-locker-launchgate-public-vs-whiteglove-doc-rpc-20261203",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "obol-network",
@@ -7657,6 +7859,28 @@
       "category": "Base Lending & Integrated Liquidity",
       "surface": "Community Guardian Safe: docs state a 3/6 multi-sig; the Safe is 2-of-3",
       "recordId": "seamless-community-guardian-safe-2-of-3-s35"
+    },
+    {
+      "slug": "smardex-usdn",
+      "name": "SMARDEX USDN",
+      "grade": "DELTA",
+      "easAttested": false,
+      "chains": [
+        "ethereum"
+      ],
+      "pinnedBlock": 26547942,
+      "primaryContract": "0x656cB8C6d154Aad29d8771384089be5B5141f01a",
+      "targetLabel": "UsdnProtocolImpl",
+      "tokens": [
+        "SMARDEX"
+      ],
+      "baseEasUids": [],
+      "summary_short": "Docs state USDN protocol fee (_protocolFeeBps) is 8%; on-chain getter is 3000 bps",
+      "url": "https://pacta.wtf/protocols/smardex-usdn/",
+      "category": "Synthetic dollar backed by a delta-neutral structured product (Ethereum)",
+      "surface": "USDN Protocol getProtocolFeeBps() on 0x656cB8C6d154Aad29d8771384089be5B5141f01a versus published 8% _protocolFeeBps documentation",
+      "recordId": "smardex-usdn-protocol-fee-bps-3000-vs-800-doc-rpc-20261203",
+      "recordProvenance": "rpc_pinned"
     },
     {
       "slug": "sonic-gateway",

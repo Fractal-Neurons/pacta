@@ -4,35 +4,49 @@
  "protocol": "K3 Capital",
  "slug": "k3-capital",
  "page": "https://pacta.wtf/protocols/k3-capital/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Delta",
+ "statusKey": "delta",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26545229,
+ "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "k3-capital-control-plane",
- "finding": "MigratableEntityProxy · EIP-1967 Proxy & Controller Chain",
- "differences": [],
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+ "finding": "UpgradeableBeacon.implementation() and BeaconProxy.smartAccount() code state on K3 cbBTC Vault versus published K3 Vault Infrastructure addresses and trust-assumptions pages",
+ "differences": [
+  {
+   "parameter": "UpgradeableBeacon.implementation() and BeaconProxy.smartAccount() code state on K3 cbBTC Vault versus published K3 Vault Infrastructure addresses and trust-assumptions pages",
+   "onChain": "Read on 2 December 2026 at finalized Ethereum block 26,545,229 (two independent archive RPC providers, identical responses): K3 cbBTC Vault BeaconProxy 0x009c02a73706a68e0aE0209235408206E4F53709 (283 bytes) stores EIP-1…",
+   "documented": "Deployment-table transcription (docs.k3.capital/vault-infra/reference/addresses.html): Vault proxy (integrator entrypoint) 0x009c02a73706a68e0aE0209235408206E4F53709, Beacon (UpgradeableBeacon) 0x7b80bdb8F0777F52A6054A0…",
+   "recordId": "k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+   "classification": "parameter_delta",
+   "structured": false
+  }
+ ],
  "contracts": [
   {
    "chain": "ethereum",
    "address": "0xdC47953c816531a8CA9E1D461AB53687d48EEA26",
    "label": "MigratableEntityProxy"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0x7b80bdb8F0777F52A6054A0E48AFc15200b780B8",
+   "label": "UpgradeableBeacon (K3 cbBTC Vault)"
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
-  "openDeltaRecords": 0
+  "rpcPinnedRecords": 2,
+  "openDeltaRecords": 1
  },
  "findings": [
   {
@@ -51,6 +65,23 @@
    "targetContract": "0xdC47953c816531a8CA9E1D461AB53687d48EEA26",
    "targetLabel": "MigratableEntityProxy",
    "page": "https://pacta.wtf/protocols/k3-capital/#k3-capital-control-plane"
+  },
+  {
+   "recordId": "k3-capital-cbbtc-beacon-implementation-rpc-20261202",
+   "surface": "UpgradeableBeacon.implementation() and BeaconProxy.smartAccount() code state on K3 cbBTC Vault versus published K3 Vault Infrastructure addresses and trust-assumptions pages",
+   "status": "Delta",
+   "classification": "parameter_delta",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x7b80bdb8F0777F52A6054A0E48AFc15200b780B8",
+   "targetLabel": "UpgradeableBeacon (K3 cbBTC Vault)",
+   "page": "https://pacta.wtf/protocols/k3-capital/#k3-capital-cbbtc-beacon-implementation-rpc-20261202"
   }
  ],
  "sources": {

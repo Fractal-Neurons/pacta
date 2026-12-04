@@ -4,19 +4,19 @@
  "protocol": "Metronome Synth",
  "slug": "metronome-synth",
  "page": "https://pacta.wtf/protocols/metronome-synth/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26545835,
+ "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "metronome-synth-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "metronome-synth-met-safe-3of5-governance-rpc-20261202",
  "finding": "Metronome2 · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0x2Ebd53d035150f328bd754D6DC66B99B0eDB89aa",
    "targetLabel": "Metronome2",
    "page": "https://pacta.wtf/protocols/metronome-synth/#metronome-synth-control-plane"
+  },
+  {
+   "recordId": "metronome-synth-met-safe-3of5-governance-rpc-20261202",
+   "surface": "Metronome2.owner() and PoolRegistry/Treasury/SmartFarmingManager governor() on 3-of-5 Gnosis Safe 0xd1DE3F9CD4AE2F23DA941a67cA4C739f8dD9Af33 versus published Governance Plan",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545835,
+   "blockHash": "0x16a871b395f24eb21ca1e0c82e5ea0b55ad1ecca2e4032b167bd7b274cb519c2",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x2Ebd53d035150f328bd754D6DC66B99B0eDB89aa",
+   "targetLabel": "Metronome2 ($MET Token)",
+   "page": "https://pacta.wtf/protocols/metronome-synth/#metronome-synth-met-safe-3of5-governance-rpc-20261202"
   }
  ],
  "sources": {

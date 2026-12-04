@@ -4,19 +4,19 @@
  "protocol": "Sui Canonical Bridge",
  "slug": "sui-canonical-bridge",
  "page": "https://pacta.wtf/protocols/sui-canonical-bridge/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26466974,
- "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
+ "pinnedBlock": 26545612,
+ "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-22",
- "readTimeUtc": "2026-11-22T00:09:59Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "sui-canonical-bridge-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "sui-canonical-bridge-committee-limiter-rpc-20261202",
  "finding": "Bridge proxy · EIP-1967 Proxy & Controller Chain",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0xda3bD1fE1973470312db04551B65f401Bc8a92fD",
    "targetLabel": "Bridge proxy",
    "page": "https://pacta.wtf/protocols/sui-canonical-bridge/#sui-canonical-bridge-control-plane"
+  },
+  {
+   "recordId": "sui-canonical-bridge-committee-limiter-rpc-20261202",
+   "surface": "SuiBridge committee() and limiter() governance and outflow-cap wiring on Ethereum Mainnet",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545612,
+   "blockHash": "0x79a61b13e8a649e3dc44a03a07a8629fcecd6b0440c1f45ebe0f2836ad8db950",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xda3bD1fE1973470312db04551B65f401Bc8a92fD",
+   "targetLabel": "SuiBridge (Ethereum Mainnet)",
+   "page": "https://pacta.wtf/protocols/sui-canonical-bridge/#sui-canonical-bridge-committee-limiter-rpc-20261202"
   }
  ],
  "sources": {

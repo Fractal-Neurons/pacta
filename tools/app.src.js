@@ -504,7 +504,8 @@
     var dr = el("div", { "class": "sc-dr" }, [
       el("div", { "class": "sc-ros" }, [big, el("span", { "class": "sc-meta", text: "Hover or focus a slice" })]),
       el("div", {}, [scEvidence(card), factorList(card)]),
-      el("p", { "class": "sc-meta", text: (eas ? "Base EAS attested" : "Observed, not EAS-attested") + " · " + n + " " + noun + " · pinned block #" + num(blk) + rp }),
+      el("p", { "class": "sc-meta", text: (eas ? "Base EAS attested" : (card.evidence || {}).provenance === "rpc_pinned"
+        ? "RPC-pinned, not EAS-attested" : "Observed, not EAS-attested") + " · " + n + " " + noun + " · pinned block #" + num(blk) + rp }),
       live]);
     if (p.target_contract) dr.appendChild(term(castCmd(p), "Reproduce on any archive node", "Copy the cast reproduction for " + String(card.name)));
     dr.appendChild(el("p", { "class": "links" }, [arrowLink({ href: pre + "protocols/" + slug + "/" }, "Full scorecard for " + String(card.name))]));
@@ -3838,8 +3839,10 @@
     var ev = card.evidence || {}, eas = card.easAttested !== false;
     return el("div", { "class": "sc-ev" }, [
       el("p", { "class": "sc-full" }, [el("b", { text: "Docs say: " }), plainText(ev.documented)]),
-      el("p", { "class": "sc-full" }, [el("b", { text: !eas ? "Chain (pinned; docs not compared): " : ev.provenance === "rpc_pinned"
-        ? "Chain says (RPC-pinned, not EAS-attested): " : "Chain says: " }), plainText(ev.observed || card.finding)])]);
+      // 4 Dec 2026: EAS provenance and the documentation comparison are separate (mirrors ev_chain_label() in build_site.py):
+      // evidence provenance "rpc_pinned" is set only on a record that compares the documentation
+      el("p", { "class": "sc-full" }, [el("b", { text: ev.provenance === "rpc_pinned" ? "Chain says (RPC-pinned, not EAS-attested): "
+        : eas ? "Chain says: " : "Chain (pinned; docs not compared): " }), plainText(ev.observed || card.finding)])]);
   }
 
   // T1: the radar's state badges stay skeletons until the live re-check settles (success, failure or timeout), then appear once

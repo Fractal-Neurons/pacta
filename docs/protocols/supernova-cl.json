@@ -4,19 +4,19 @@
  "protocol": "Supernova CL",
  "slug": "supernova-cl",
  "page": "https://pacta.wtf/protocols/supernova-cl/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26547942,
+ "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "supernova-cl-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "supernova-cl-algebrafactory-pooldeployer-4of8-safe-rpc-20261203",
  "finding": "AlgebraFactory · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0x44B7fBd4D87149eFa5347c451E74B9FD18E89c55",
    "targetLabel": "AlgebraFactory",
    "page": "https://pacta.wtf/protocols/supernova-cl/#supernova-cl-control-plane"
+  },
+  {
+   "recordId": "supernova-cl-algebrafactory-pooldeployer-4of8-safe-rpc-20261203",
+   "surface": "Supernova CL AlgebraFactory 0x44B7fBd4D87149eFa5347c451E74B9FD18E89c55 poolDeployer(), vaultFactory(), and owner() versus Algebra Contracts table",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26547942,
+   "blockHash": "0x8929a6e655ee81e3bf750ad4eaee786db8cd3240ff67704e767c990342f4fdb8",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0x44B7fBd4D87149eFa5347c451E74B9FD18E89c55",
+   "targetLabel": "Supernova CL AlgebraFactory",
+   "page": "https://pacta.wtf/protocols/supernova-cl/#supernova-cl-algebrafactory-pooldeployer-4of8-safe-rpc-20261203"
   }
  ],
  "sources": {

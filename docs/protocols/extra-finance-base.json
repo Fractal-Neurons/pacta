@@ -4,19 +4,19 @@
  "protocol": "Extra Finance (Base)",
  "slug": "extra-finance-base",
  "page": "https://pacta.wtf/protocols/extra-finance-base/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "base",
  "chains": [
   "base"
  ],
- "pinnedBlock": 60070202,
- "blockHash": "0x01b3f5dcecb67c63ba33350ec6942563f6b8a0d8ca9b4f69a752844a5bab4a20",
+ "pinnedBlock": 65327002,
+ "blockHash": "0xd67ba3fc01fabb6166eacb7d377c6283994f49c963cc3d18fd00ab4f6e70307b",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T19:53:36Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "extra-finance-base-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "extra-finance-base-lendingpool-registry-safe-rpc-20261202",
  "finding": "ExtraLendingPool_Base · Non-Proxy Bytecode & Role Architecture",
  "differences": [],
  "contracts": [
@@ -27,11 +27,11 @@
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +51,23 @@
    "targetContract": "0xBB505c54D71E9e599cB8435b4F0cEEc05fC71cbD",
    "targetLabel": "ExtraLendingPool_Base",
    "page": "https://pacta.wtf/protocols/extra-finance-base/#extra-finance-base-control-plane"
+  },
+  {
+   "recordId": "extra-finance-base-lendingpool-registry-safe-rpc-20261202",
+   "surface": "Extra Finance Base LendingPool.addressRegistry() -> AddressRegistry.owner() (3-of-6 Gnosis Safe) versus published Base contract and Access Control documentation",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "base",
+   "pinnedBlock": 65327002,
+   "blockHash": "0xd67ba3fc01fabb6166eacb7d377c6283994f49c963cc3d18fd00ab4f6e70307b",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xBB505c54D71E9e599cB8435b4F0cEEc05fC71cbD",
+   "targetLabel": "Extra Finance LendingPool (Base)",
+   "page": "https://pacta.wtf/protocols/extra-finance-base/#extra-finance-base-lendingpool-registry-safe-rpc-20261202"
   }
  ],
  "sources": {

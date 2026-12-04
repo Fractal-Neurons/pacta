@@ -4,19 +4,19 @@
  "protocol": "Hyperlane",
  "slug": "hyperlane",
  "page": "https://pacta.wtf/protocols/hyperlane/",
- "status": "Observed",
- "statusKey": "observed",
+ "status": "Aligned",
+ "statusKey": "aligned",
  "chain": "ethereum",
  "chains": [
   "ethereum"
  ],
- "pinnedBlock": 26458556,
- "blockHash": "0xe258bb1cbcc988e2dfdba4ba173f9f8690520dba3647cdcae18e0651822769d2",
+ "pinnedBlock": 26545229,
+ "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
  "readMethod": "RPC-pinned",
- "readDate": "2026-11-20",
- "readTimeUtc": "2026-11-20T20:00:23Z",
- "readTimeBasis": "block_time",
- "statusRecordId": "hyperlane-control-plane",
+ "readDate": "2026-12-03",
+ "readTimeUtc": "2026-12-03T22:28:00Z",
+ "readTimeBasis": "read_at_utc",
+ "statusRecordId": "hyperlane-ethereum-mailbox-owner-rpc-20261202",
  "finding": "XERC20Lockbox · Non-Proxy Bytecode & Controller",
  "differences": [],
  "contracts": [
@@ -24,14 +24,19 @@
    "chain": "ethereum",
    "address": "0x6D265C7dD8d76F25155F1a7687C693FDC1220D12",
    "label": "XERC20Lockbox"
+  },
+  {
+   "chain": "ethereum",
+   "address": "0xc005dc82818d67AF737725bD4bf75435d065D239",
+   "label": "Mailbox (Ethereum)"
   }
  ],
  "counts": {
-  "records": 1,
-  "currentRecords": 1,
+  "records": 2,
+  "currentRecords": 2,
   "supersededRecords": 0,
   "baseEasAttestedRecords": 0,
-  "rpcPinnedRecords": 1,
+  "rpcPinnedRecords": 2,
   "openDeltaRecords": 0
  },
  "findings": [
@@ -51,6 +56,23 @@
    "targetContract": "0x6D265C7dD8d76F25155F1a7687C693FDC1220D12",
    "targetLabel": "XERC20Lockbox",
    "page": "https://pacta.wtf/protocols/hyperlane/#hyperlane-control-plane"
+  },
+  {
+   "recordId": "hyperlane-ethereum-mailbox-owner-rpc-20261202",
+   "surface": "Hyperlane Ethereum Mailbox EIP-1967 ProxyAdmin, defaultIsm(), owner() 6-of-10 Safe, and non-timelocked config",
+   "status": "Aligned",
+   "classification": "aligned_baseline",
+   "current": true,
+   "readMethod": "RPC-pinned",
+   "chain": "ethereum",
+   "pinnedBlock": 26545229,
+   "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+   "readDate": "2026-12-03",
+   "readTimeUtc": "2026-12-03T22:28:00Z",
+   "readTimeBasis": "read_at_utc",
+   "targetContract": "0xc005dc82818d67AF737725bD4bf75435d065D239",
+   "targetLabel": "Mailbox (Ethereum)",
+   "page": "https://pacta.wtf/protocols/hyperlane/#hyperlane-ethereum-mailbox-owner-rpc-20261202"
   }
  ],
  "sources": {

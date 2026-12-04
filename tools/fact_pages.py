@@ -471,9 +471,9 @@ _SOURCE = re.compile(r"(?:^|(?<=[\s(:'\"]))(?:[a-z0-9-]+\.)+[a-z]{2,}(?=[/\s)(:;
 
 def doc_words(text, limit=DOC_WORDS, whole=False):
     """The documents' words as the record quotes them (documented_reference): whole, or when longer than limit, cut only between
-    two whole parts ("; ", " / " or ". " outside every quotation and bracket), so a shown quote always ends with its own mark and
-    the source that follows it. Returns (text, cut). whole: when no whole part fits, the words whole (never cut inside a quote),
-    up to twice the limit; else that fails."""
+    two whole parts ("; ", " / " or ". " outside every quotation and bracket; when none fits, right after a quoted source's closing
+    bracket that ", " or " and " follows), so a shown quote always ends with its own mark and the source that follows it. Returns
+    (text, cut). whole: when no whole part fits, the words whole (never cut inside a quote), up to twice the limit; else that fails."""
     t = re.sub(r"\s+", " ", (text or "").strip())
     if len(t) <= limit:
         return t, False
@@ -487,6 +487,8 @@ def doc_words(text, limit=DOC_WORDS, whole=False):
             db = max(0, db - 1)
         inside.append(dq or db)
     ends = [m.start() + (1 if m.group(0) == ". " else 0) for m in re.finditer(r"; | / |\. ", t) if m.start() <= limit and not inside[m.start()]]
+    if not ends:   # 4 Dec 2026: else right after a whole quoted source "(...)" that ", " or " and " follows (quotes joined by "and" / ",")
+        ends = [m.start() + 1 for m in re.finditer(r"\)(?=,? and |, )", t) if m.start() + 1 <= limit and not inside[m.start()]]
     if not ends and whole and len(t) <= 2 * limit:
         return t, False
     assert ends, ("no whole part of the documents' words fits", t[:120])
