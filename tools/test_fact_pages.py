@@ -225,6 +225,34 @@ class Lists(unittest.TestCase):
             if k_ == "listed":
                 self.assertEqual((p["quorum"]["k"], p["quorum"]["n"]), (k, n), slug)
 
+    def test_known_safe_threshold_with_an_unresolved_module(self):
+        # 4 Dec 2026 (DEC04B): Lagoon's UpgradeableBeacon owner is a 3-of-6 Safe, and the same record finds 1 enabled Safe module on it that
+        # the published records do not resolve (code, authority, permissions). A module can act without the owners' threshold, so the
+        # fact leaves a role holder open and no page states a fewest-signers minimum for Lagoon (as euler-v2-evk); the 3-of-6 role fact,
+        # the 0s beacon Delta and the status stay
+        Q = FP.quorum_kind
+        known = "Known controlling quorum: 3-of-6 Safe (UpgradeableBeacon owner; its 1 enabled Safe module is not resolved in the published records)"
+        self.assertEqual(Q("g", known), ("doubt", None, None))
+        self.assertEqual(Q("g", "3-of-6 Safe (UpgradeableBeacon owner)"), ("listed", 3, 6))      # control: the same Safe, no open module
+        cards = {c["slug"]: c for c in BS.scorecards(self.idx)}
+        self.assertEqual(FP._factor(cards["lagoon"], "quorum")["value"], known)
+        self.assertEqual(cards["lagoon"]["grade"], "delta")
+        F, L = self.w["F"], self.w["L"]
+        self.assertEqual((F["lagoon"]["quorum"]["kind"], F["lagoon"]["quorum"].get("doubt")), ("nd", True))
+        t = read("docs", "protocols", "lagoon", "index.html")
+        nav = re.search(r"data-fact-links>(.*?)</nav>", t).group(1)
+        self.assertNotIn("control/multisig/", nav)
+        self.assertNotIn("Fewest signers needed on any control", t)
+        self.assertIn("3-of-6 Safe (UpgradeableBeacon owner", t)
+        self.assertIn("0s on the Flagship cbBTC vault beacon upgrade path", t)
+        for rel in ("chains/ethereum/", "kinds/curated-vaults/"):
+            row = re.search(r'<tr><td data-label="Protocol"><a href="\.\./\.\./protocols/lagoon/">.*?</tr>', self.w["out"][rel]).group(0)
+            self.assertIn('<td data-label="Fewest signers needed">not determined</td>', row, rel)
+        ms = L["control/multisig/"]
+        self.assertIn("lagoon", [p["slug"] for p in ms["nd"]])
+        self.assertNotIn("lagoon", [p["slug"] for p in ms["rows"]])
+        self.assertNotIn("protocols/lagoon/", self.w["out"]["control/multisig/"])
+
     def test_rule_a_check_catches_a_changed_count(self):
         self.assertEqual(len(self.w["check"]), 5 + len(FP.CHAIN_PAGES) + 3 * len(FP.KIND_PAGES) + 3)  # + a side-by-side line per kind page and the hub
         self.assertTrue(all(line.endswith(": OK") for line in self.w["check"]))

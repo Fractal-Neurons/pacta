@@ -39,7 +39,7 @@
     },
     "quorum": {
      "state": "g",
-     "value": "3-of-6 Safe (UpgradeableBeacon owner)",
+     "value": "Known controlling quorum: 3-of-6 Safe (UpgradeableBeacon owner; its 1 enabled Safe module is not resolved in the published records)",
      "evidence": "lagoon-vault-beacon-upgrade-delay-rpc-20261204: … owner() = 0x6D46e28aB34622d9A39d0F306a37a8dC270951aF (Safe v1.3.0, getThreshold() = 3 of 6 owners, empty guard slot, 1 enabled module 0x7a97544aab9a7a6aE6ad8023269a25a9250785A8) …"
     }
    },

@@ -440,7 +440,9 @@ class V6(unittest.TestCase):
         # so the registry sets the upgrade and quorum states with evidence quoted from the record
         self.assertEqual(f["upgrade"]["value"], "Upgradeable · Immediate beacon upgrades via 3-of-6 Safe (0s delay on UpgradeableBeacon; the documented "
                                                 "24h-30d DelayProxyAdmin wait is not on that path)")
-        self.assertEqual(f["quorum"]["value"], "3-of-6 Safe (UpgradeableBeacon owner)")
+        # DEC04B: the owner Safe's 1 enabled module is not resolved, so the quorum fact leaves a role holder open (no fewest-signers minimum)
+        self.assertEqual(f["quorum"]["value"], "Known controlling quorum: 3-of-6 Safe (UpgradeableBeacon owner; its 1 enabled Safe module is "
+                                               "not resolved in the published records)")
         self.assertEqual((f["upgrade"]["state"], f["timelock"]["state"], f["quorum"]["state"], f["parity"]["state"]), ("a", "a", "g", "a"))
         rec = next(e for e in j("api", "v1", "rpc-pinned.json")["records_in_attested_protocols"]["entries"]
                    if e["id"] == "lagoon-vault-beacon-upgrade-delay-rpc-20261204")
@@ -1343,9 +1345,10 @@ class Scorecard87(unittest.TestCase):
     # supersedes it (still_delta): lagoon moves Unresolved -> Delta. Against BASE that adds exactly the 4 slices below, each moved
     # evidence citing the new record; its page and card; and its feed item, under a new feedId (unresolved_scope -> adverse_delta) at its
     # priority. 3F's REPAYER Safe record (the same file, under entries) adds a second open Delta record to 3F and moves none of its slices
-    # (3F's lead record, the STEAKHOUSE Safe's, stays: F3).
+    # (3F's lead record, the STEAKHOUSE Safe's, stays: F3). The quorum value moves too: the owner Safe's 1 enabled module is not resolved,
+    # so the fact states the 3-of-6 Safe and leaves a role holder open (no fewest-signers minimum, as stake-dao and metric-v1).
     DEC04B_SLICES = {"lagoon:parity": {"state", "value"},
-                     "lagoon:quorum": {"evidence", "evidenceRecordId", "evidenceCaption"},
+                     "lagoon:quorum": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
                      "lagoon:timelock": {"value", "evidence", "evidenceRecordId", "evidenceCaption"},
                      "lagoon:upgrade": {"value", "evidence", "evidenceRecordId", "evidenceCaption"}}
     DEC04B_RPC = "lagoon-vault-beacon-upgrade-delay-rpc-20261204"

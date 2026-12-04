@@ -3478,7 +3478,7 @@
      "label": "Signer quorum",
      "state": "g",
      "cue": "S",
-     "value": "3-of-6 Safe (UpgradeableBeacon owner)"
+     "value": "Known controlling quorum: 3-of-6 Safe (UpgradeableBeacon owner; its 1 enabled Safe module is not resolved in the published records)"
     },
     {
      "key": "emergency",
