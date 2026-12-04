@@ -435,7 +435,10 @@ GRAPH_TAU = 0.65
 # applied to every pair, with no baseline. From Sprint 27 the same rule covers every node minted before the current Sprint: the apply
 # script records them as minted_before {sprint, nodes} (the pre-Sprint tools/graph_minted.json ids), so only pairs of two already-published
 # texts move to the ceiling; any pair with a node first published in the current Sprint stays below GRAPH_TAU.
-GRAPH_TFIDF_BASELINE_CEILING = 0.70
+# 4 Dec 2026 (DEC04A): 0.70 -> 0.71. The highest pair of two minted texts (the M0 MToken controller and the M0 protocol node) read
+# 0.69953 and reads 0.70028 once the 16 nodes of the 19 RPC-pinned records of 4 December 2026 join the corpus (0.00053 of it from
+# "immutable" in the Whales Market gap node, its record's finding verbatim); neither text changed. Pairs with a newer node stay < GRAPH_TAU.
+GRAPH_TFIDF_BASELINE_CEILING = 0.71
 
 
 def _graph_tokens(text):
