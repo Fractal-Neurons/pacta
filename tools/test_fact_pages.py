@@ -980,7 +980,7 @@ class Kinds(unittest.TestCase):
             day = re.findall(r'<time datetime="([\d-]+)" data-change-date>', self.out[rel])
             self.assertTrue(day, rel)
             self.assertEqual(sm.count(f"<url><loc>{BS.BASE_URL}/{rel}</loc><lastmod>{day[0]}</lastmod></url>"), 1, rel)
-        self.assertEqual(sm.count("<url><loc>"), 392 + len(FP.KIND_RELS))   # 6 Dec 2026: + /disclosure/
+        self.assertEqual(sm.count("<url><loc>"), 394 + len(FP.KIND_RELS))   # 6 Dec 2026: + /disclosure/, + the 2 research briefs
 
 
 if __name__ == "__main__":

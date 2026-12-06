@@ -50,6 +50,10 @@ Generated deterministically from the feeds below (data as of 2026-11-20T20:00:23
 - https://pacta.wtf/kinds/other/: Every DeFi protocol Pacta has checked of the six smaller kinds, grouped by kind (Infrastructure and other; Launchpads, funding and token locks; NFT and social; Prediction and betting; Cover and insurance; Privacy): how each can be upgraded, the timelock delay and the fewest signers needed, read from the chain.
 - https://pacta.wtf/listed/: The directories and registries that list Pacta's MCP server and paid API, with a link to each listing.
 
+## Research briefs (block-pinned)
+- https://pacta.wtf/briefs/control-plane-2026-12-06/: the highest-ranked DeFi protocol families on Ethereum and Base by TVL that hold a compared Pacta record (DefiLlama, pinned sampling frame; one row per family), each with its held docs-vs-chain status, the block it was read at, its upgrade path, fewest signers and timelock delay; the higher-ranked entries left out, with the reason. JSON: https://pacta.wtf/briefs/control-plane-2026-12-06.json (schema `pacta.control_plane_brief.v1`).
+- https://pacta.wtf/briefs/post-quantum-readiness-2026-12-06/: DeFi post-quantum migration readiness: which of those protocols can upgrade in place and who holds the keys today (upgrade paths, sampled Safe and single-key controllers); no pass/fail label. JSON: https://pacta.wtf/briefs/post-quantum-readiness-2026-12-06.json (schema `pacta.post_quantum_readiness_brief.v1`).
+
 ## MCP server
 - Name: io.github.Fractal-Neurons/pacta · remote Streamable HTTP https://api.pacta.wtf/mcp (no install) · local stdio from a clone.
 - Status: registry_remote: io.github.Fractal-Neurons/pacta is published in the official MCP Registry as a remote Streamable HTTP server (no install): https://api.pacta.wtf/mcp. Local stdio server: git clone https://github.com/Fractal-Neurons/pacta.git, then node packages/mcp-server/bin/pacta-mcp.mjs.

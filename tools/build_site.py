@@ -45,6 +45,7 @@ import decoded_briefs as DB  # noqa: E402  v4.6: radar briefs rendered from tool
 import fact_pages as FP  # noqa: E402  pages for assistants: fact lists, chain pages, use pages, /listed/, record-page links
 import controller_chains as CC  # noqa: E402  2 Dec 2026: indexed controller chains of the 36 (docs/api/v1/controller-chains.json)
 import build_multisig_quorums_snapshot as MQ  # noqa: E402  6 Dec 2026: data/snapshots/multisig-quorums.json (served by the API host)
+import research_briefs as RB  # noqa: E402  6 Dec 2026: the Top 30 control-plane brief and the post-quantum readiness essay (+ JSON)
 
 ARR, EXT = U.arrow("right"), U.arrow("up-right")   # v4.4 (R-V4): inline icons, never a raw arrow glyph (U+2192 / U+2197) in HTML
 
@@ -6291,6 +6292,7 @@ def llms(idx, radar):
     ] + [f"- [{BASE_URL}/briefs/{b['slug']}/]({BASE_URL}/briefs/{b['slug']}/): {OR.summary(b)} ({b['forum']['name']} #{b['forum']['topic']}; {OR.CHAIN_NAME[b['chain']]} block {b['pin']['number']})"
          for b in load_onboarding()["briefs"]] + [
         f"- [{BASE_URL}/demos/swapio-x402/]({BASE_URL}/demos/swapio-x402/): 90-second x402 storyboard (TreasuryGuard) with a live, on-chain-verified Base USDC settlement receipt.", "",
+    ] + RB.llms_lines(BASE_URL, md=True) + ["",   # the research briefs (tools/research_briefs.py)
         "## Methodology",
         "- Scanner seats replay read-only eth_call / eth_getStorageAt at the cited block (two independent archive RPCs); an isolated verifier seat re-checks selectors, EIP-55 checksums, EIP-1967 slots and arithmetic offline.",
         f"- Classifications: {CLASS_DEFINITIONS}.",
@@ -7899,6 +7901,8 @@ def build_all():
         w(f"protocols/{v['slug']}.json", json.dumps(d_, indent=1, ensure_ascii=False) + "\n")
     w("protocols/index.json", json.dumps(protocol_status_index(st_docs, delta_count_key(idx)), indent=1, ensure_ascii=False) + "\n")
     w("request/resolutions.json", json.dumps(resolutions_doc(idx), indent=1, ensure_ascii=False) + "\n")
+    # 6 Dec 2026: the research briefs (pages + JSON twins), read from the scorecards.json and /protocols/<slug>.json just written
+    RB.write(sys.modules[__name__], idx, radar, w)
     w("api/v1/wallet-tokens.json", wallet_tokens_json(sc_cards, lookup_items(), idx, pinned))
     w("api/v1/curator-exposure-matrix.json", open(os.path.join(ROOT, "data", "curator-exposure-matrix.json"), encoding="utf-8").read())
     # root discovery copies (byte-identical): agents that probe /agent.json, /mcp.json or /openapi.json get the canonical files
@@ -7915,6 +7919,7 @@ def build_all():
          "/scorecards/", "/radar/", "/about/", "/methodology/", "/privacy/", "/terms/", "/disclosure/"] + [f"/protocols/{v['slug']}/" for v in sp.values()]
     fp_sm = [(f"/{rel_}", re.search(r'<time datetime="(\d{4}-\d\d-\d\d)" data-change-date>', wv["out"][rel_]).group(1)) for rel_ in FP.PAGES]
     kind_dates = [(f"/{rel}", wv["nums"][rel]["date"]) for rel in FP.KIND_RELS]   # the pages by kind, each with its own change date
+    kind_dates += [(f"/briefs/{s_}/", RB.DAY) for s_ in RB.SLUGS]   # the research briefs: dated by their sampling frame
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
       + "".join(f"  <url><loc>{BASE_URL}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
       + "".join(f"  <url><loc>{BASE_URL}{u}</loc><lastmod>{d_}</lastmod></url>\n" for u, d_ in fp_sm + kind_dates) + "</urlset>\n")

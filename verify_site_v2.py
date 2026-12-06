@@ -151,7 +151,7 @@ def no_watch_24h(t):
     return WATCH_24H_RE.sub("", t)
 
 
-NON_PROTOCOL_PAGES = 66                                                  # docs/**/*.html pages that are not /protocols/<slug>/ (40: + /curators/ /scan/ /webhook/ /seal/ /miniapp/, + the Cap, Compound V3 and Lista Lending briefs; 43: + /sponsor/; 44: + /check/; 45: + /proof/moonwell-cbeth/; 54: + the 9 pages for assistants of tools/fact_pages.py; 65: + its 11 pages by kind; 66: + /disclosure/)
+NON_PROTOCOL_PAGES = 68                                                  # docs/**/*.html pages that are not /protocols/<slug>/ (40: + /curators/ /scan/ /webhook/ /seal/ /miniapp/, + the Cap, Compound V3 and Lista Lending briefs; 43: + /sponsor/; 44: + /check/; 45: + /proof/moonwell-cbeth/; 54: + the 9 pages for assistants of tools/fact_pages.py; 65: + its 11 pages by kind; 66: + /disclosure/; 68: + the 2 research briefs of tools/research_briefs.py)
 
 
 def check(name, ok, detail=""):
@@ -1374,13 +1374,15 @@ def main(argv=None):
         fp_want = {f"{base}/{r_}": re.search(r'<time datetime="(\d{4}-\d\d-\d\d)" data-change-date>',
                                              read(f"docs/{r_}index.html")).group(1) for r_ in FPSM.PAGES}
         kind_locs = {f"{base}/{r_}" for r_ in FPSM.KIND_RELS}
+        import research_briefs as RBSM   # 6 Dec 2026: the two research briefs carry their sampling frame's day
+        fp_want.update({f"{base}/briefs/{s_}/": RBSM.DAY for s_ in RBSM.SLUGS})
         sm_bad = [(loc_, lm_) for loc_, lm_ in sm_pairs if loc_ not in kind_locs and lm_ != fp_want.get(loc_, want_day)]
         wall = [f for f in ("tools/build_site.py", "tools/build_b2a_feeds.py", "tools/build_lookup.py", "tools/fact_pages.py",
-                            "tools/build_multisig_quorums_snapshot.py")
+                            "tools/build_multisig_quorums_snapshot.py", "tools/research_briefs.py")
                 if re.search(r"date\.today\(|datetime\.now\(|datetime\.utcnow\(|time\.time\(|time\.gmtime\(\)|time\.localtime\(", read(f))]
         check("sitemap <lastmod> is deterministic: every entry = pinned-data date (or Wave 1 data-change-date; the pages by kind their own "
-              "pinned change date, checked with them below), 392 total entries + the pages by kind, no wall-clock call in the build scripts (Codex F3)",
-              not sm_bad and len(sm_pairs) == 392 + len(kind_locs) and fp_want.keys() <= locs and kind_locs <= locs and not wall,
+              "pinned change date, checked with them below; the research briefs their frame's day), 394 total entries + the pages by kind, no wall-clock call in the build scripts (Codex F3)",
+              not sm_bad and len(sm_pairs) == 394 + len(kind_locs) and fp_want.keys() <= locs and kind_locs <= locs and not wall,
               f"bad {sm_bad[:5]} count {len(sm_pairs)} want {want_day}; wall-clock in {wall}")
     except ET.ParseError as e:
         check("sitemap.xml parses", False, str(e))

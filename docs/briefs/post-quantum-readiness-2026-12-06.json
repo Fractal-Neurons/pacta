@@ -1,0 +1,1239 @@
+{
+ "schema": "pacta.post_quantum_readiness_brief.v1",
+ "slug": "post-quantum-readiness-2026-12-06",
+ "title": "DeFi Post-Quantum Migration Readiness: Which Protocols Can Upgrade in Place — and Who Holds the Keys Today",
+ "page": "https://pacta.wtf/briefs/post-quantum-readiness-2026-12-06/",
+ "companion": "https://pacta.wtf/briefs/control-plane-2026-12-06/",
+ "briefDate": "2026-12-06",
+ "outsideContext": {
+  "source": "NIST IR 8547",
+  "title": "Transition to Post-Quantum Cryptography Standards",
+  "url": "https://csrc.nist.gov/pubs/ir/8547/final",
+  "milestones": "2030 deprecation and 2035 disallowance milestones for quantum-vulnerable public-key signature algorithms, ECDSA included, under NIST standards and guidelines"
+ },
+ "mobilityClasses": [
+  {
+   "class": "delay",
+   "label": "Upgradeable behind an enforced delay"
+  },
+  {
+   "class": "no_delay",
+   "label": "Upgradeable with no enforced delay"
+  },
+  {
+   "class": "unsettled",
+   "label": "Upgradeable; the delay is not settled by the records"
+  },
+  {
+   "class": "not_proxy",
+   "label": "Sampled contract not upgradeable (not a proxy, immutable or renounced)"
+  },
+  {
+   "class": "nd",
+   "label": "Upgrade path not in the published records"
+  }
+ ],
+ "notProxyRule": "Sampled contract not upgradeable only when the record's upgradeability reading is determined and its sentence leaves no other upgrade path, mechanism or contract not assessed, unassessed, not verified, not established, not determined or not characterized; any other not-a-proxy reading counts as upgrade path not in the published records.",
+ "delayRule": "Upgradeable behind an enforced delay only when the sentence leaves no other upgrade path, mechanism or contract open (the same words); a named delay with another path open counts as upgradeable with the delay not settled by the records.",
+ "catalog": {
+  "indexedTotal": 324,
+  "upgradePath": {
+   "delay": 28,
+   "no_delay": 48,
+   "unsettled": 52,
+   "not_proxy": 19,
+   "nd": 177
+  },
+  "multisigQuorumsSnapshot": {
+   "url": "https://api.pacta.wtf/v1/snapshots/multisig-quorums",
+   "snapshotDate": "2026-12-04",
+   "determinedMinimums": 191,
+   "sampledControllers": 202,
+   "safeMultisig": 185,
+   "singleKey": 17,
+   "ownerLists": 117,
+   "docsCompared": 148,
+   "docsDiffer": 48
+  }
+ },
+ "comparedFamilies": {
+  "rows": [
+   {
+    "row": 1,
+    "slug": "lido-steth-dual-governance",
+    "name": "Lido (stETH / Dual Governance)",
+    "page": "https://pacta.wtf/protocols/lido-steth-dual-governance/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 3,
+     "ownersCount": 6,
+     "text": "3 of 6"
+    },
+    "sampledControllers": {
+     "safeMultisig": 3,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 259200,
+     "text": "3 days"
+    },
+    "statusRead": {
+     "recordId": "lido-dual-governance-reseal-safe-5-of-6-rotated-rpc-20261202",
+     "chain": "ethereum",
+     "pinnedBlock": 26544112,
+     "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-02"
+    },
+    "ethPlusBaseTvlUsd": 13499640931.82
+   },
+   {
+    "row": 2,
+    "slug": "aave-v3-gho",
+    "name": "Aave V3 / GHO",
+    "page": "https://pacta.wtf/protocols/aave-v3-gho/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 4,
+     "ownersCount": 7,
+     "text": "4 of 7"
+    },
+    "sampledControllers": {
+     "safeMultisig": 1,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 86400,
+     "text": "1 day"
+    },
+    "statusRead": {
+     "recordId": "aave-v3-gho-acl-manager-and-executor-lvl1",
+     "chain": "ethereum",
+     "pinnedBlock": 26402160,
+     "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-12"
+    },
+    "ethPlusBaseTvlUsd": 11032663988.07
+   },
+   {
+    "row": 3,
+    "slug": "ssv-network",
+    "name": "SSV Network",
+    "page": "https://pacta.wtf/protocols/ssv-network/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "unsettled",
+     "label": "Upgradeable; the delay is not settled by the records",
+     "delaySeconds": null,
+     "fact": "Upgradeable; the delay gating the upgrade path is not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 5,
+     "ownersCount": 9,
+     "text": "5 of 9"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "nd",
+     "seconds": null,
+     "text": "not determined"
+    },
+    "statusRead": {
+     "recordId": "ssv-network-operator-fee-guardrails-s21",
+     "chain": "ethereum",
+     "pinnedBlock": 26427612,
+     "blockHash": "0x1c5ef52eb0b586e49da2a11dc9f905cae4125008dc814d6781f53a142f6555ac",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-16"
+    },
+    "ethPlusBaseTvlUsd": 7234220103.13
+   },
+   {
+    "row": 4,
+    "slug": "layerzero-v2",
+    "name": "LayerZero V2",
+    "page": "https://pacta.wtf/protocols/layerzero-v2/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Sampled EndpointV2 has empty EIP-1967 implementation slot (not a proxy; owner OneSig registers message libraries without a timelock)",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 5,
+     "ownersCount": 9,
+     "text": "5 of 9"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "zero",
+     "seconds": 0,
+     "text": "none on a sampled control"
+    },
+    "statusRead": {
+     "recordId": "layerzero-v2-base-onesig-5-of-9-rotated-rpc-20261202",
+     "chain": "base",
+     "pinnedBlock": 65219528,
+     "blockHash": "0xeec7c7ea766e32593b9c38e15ebf1df82ea40401d0738ac3cd8f2a064e805333",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-02"
+    },
+    "ethPlusBaseTvlUsd": 6496197598.05
+   },
+   {
+    "row": 5,
+    "slug": "morpho-blue-core",
+    "name": "Morpho Blue Core",
+    "page": "https://pacta.wtf/protocols/morpho-blue-core/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "record facts",
+     "threshold": null,
+     "ownersCount": null,
+     "text": "not determined"
+    },
+    "sampledControllers": null,
+    "timelock": {
+     "kind": "nd",
+     "seconds": null,
+     "text": "not determined"
+    },
+    "statusRead": {
+     "recordId": "morpho-blue-singleton-owner",
+     "chain": "ethereum",
+     "pinnedBlock": 26401070,
+     "blockHash": "0xcf55f6a42ae610c1f8766b5c2fb676d91f178469fa10ef777eccbb76f6506234",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-12"
+    },
+    "ethPlusBaseTvlUsd": 6106284184.6
+   },
+   {
+    "row": 6,
+    "slug": "ethena-usde-susde",
+    "name": "Ethena (USDe / sUSDe)",
+    "page": "https://pacta.wtf/protocols/ethena-usde-susde/",
+    "status": "delta",
+    "statusWord": "Delta",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 5,
+     "ownersCount": 10,
+     "text": "5 of 10"
+    },
+    "sampledControllers": {
+     "safeMultisig": 2,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 86400,
+     "text": "1 day"
+    },
+    "statusRead": {
+     "recordId": "ethena-minting-ops-executed-rpc-20261202",
+     "chain": "ethereum",
+     "pinnedBlock": 26541944,
+     "blockHash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-02"
+    },
+    "ethPlusBaseTvlUsd": 4619366291.82
+   },
+   {
+    "row": 7,
+    "slug": "usdt0",
+    "name": "USDT0",
+    "page": "https://pacta.wtf/protocols/usdt0/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "no_delay",
+     "label": "Upgradeable with no enforced delay",
+     "delaySeconds": 0,
+     "fact": "Upgradeable with no enforced delay: ProxyAdmin controlled by a 3-of-5 Safe",
+     "factState": "a"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 3,
+     "ownersCount": 5,
+     "text": "3 of 5"
+    },
+    "sampledControllers": {
+     "safeMultisig": 2,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "zero",
+     "seconds": 0,
+     "text": "none on a sampled control"
+    },
+    "statusRead": {
+     "recordId": "usdt0-ethereum-oft-adapter-owner-rpc-20261202",
+     "chain": "ethereum",
+     "pinnedBlock": 26545229,
+     "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-03"
+    },
+    "ethPlusBaseTvlUsd": 3592788127.01
+   },
+   {
+    "row": 8,
+    "slug": "spark-sky",
+    "name": "Spark / Sky",
+    "page": "https://pacta.wtf/protocols/spark-sky/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "unsettled",
+     "label": "Upgradeable; the delay is not settled by the records",
+     "delaySeconds": null,
+     "fact": "Upgradeable; the delay gating the upgrade path is not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "record facts",
+     "threshold": null,
+     "ownersCount": null,
+     "text": "not determined"
+    },
+    "sampledControllers": null,
+    "timelock": {
+     "kind": "listed",
+     "seconds": 172800,
+     "text": "2 days"
+    },
+    "statusRead": {
+     "recordId": "spark-susdc-base-uups-as-documented-s36",
+     "chain": "base",
+     "pinnedBlock": 59903224,
+     "blockHash": "0xaa2914dfd5a622683bab79cf60de172e5d03b3c572aa19dc567689173d59bbd3",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-20"
+    },
+    "ethPlusBaseTvlUsd": 3382467837.28
+   },
+   {
+    "row": 9,
+    "slug": "eigenlayer-core",
+    "name": "EigenLayer Core",
+    "page": "https://pacta.wtf/protocols/eigenlayer-core/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "no_delay",
+     "label": "Upgradeable with no enforced delay",
+     "delaySeconds": 0,
+     "fact": "Upgradeable with no enforced delay: a 1-of-N executor co-owned by the timelock and a non-timelock signer bypasses the delay",
+     "factState": "a"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 9,
+     "ownersCount": 13,
+     "text": "9 of 13"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "zero",
+     "seconds": 0,
+     "text": "none on a sampled control"
+    },
+    "statusRead": {
+     "recordId": "eigenlayer-core-proxy-admin-and-timelock",
+     "chain": "ethereum",
+     "pinnedBlock": 26402160,
+     "blockHash": "0xd04a5e8aa3500c5b60d90c25a810ef28eb9d1bfffadf28f1da58a31ed90582dc",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-12"
+    },
+    "ethPlusBaseTvlUsd": 3338528325.65
+   },
+   {
+    "row": 10,
+    "slug": "ether-fi-core-eeth-weeth",
+    "name": "ether.fi Core (eETH / weETH)",
+    "page": "https://pacta.wtf/protocols/ether-fi-core-eeth-weeth/",
+    "status": "protective",
+    "statusWord": "Protective",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 4,
+     "ownersCount": 7,
+     "text": "4 of 7"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 172800,
+     "text": "2 days"
+    },
+    "statusRead": {
+     "recordId": "etherfi-core-op-0x244e-executed-10d-timelock-rpc-20261202",
+     "chain": "ethereum",
+     "pinnedBlock": 26544112,
+     "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-02"
+    },
+    "ethPlusBaseTvlUsd": 2697610699.01
+   },
+   {
+    "row": 11,
+    "slug": "arbitrum-canonical-bridge",
+    "name": "Arbitrum Canonical Bridge",
+    "page": "https://pacta.wtf/protocols/arbitrum-canonical-bridge/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "unsettled",
+     "label": "Upgradeable; the delay is not settled by the records",
+     "delaySeconds": null,
+     "fact": "Upgradeable; the delay gating the upgrade path is not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "record facts",
+     "threshold": null,
+     "ownersCount": null,
+     "text": "not determined"
+    },
+    "sampledControllers": null,
+    "timelock": {
+     "kind": "listed",
+     "seconds": 259200,
+     "text": "3 days"
+    },
+    "statusRead": {
+     "recordId": "arbitrum-canonical-bridge-core-proxy-admin-rpc-20261202",
+     "chain": "ethereum",
+     "pinnedBlock": 26545229,
+     "blockHash": "0x6c7bcf072a27e7b69c26c6425ed155476adbec74538c5529188bdd862eea6139",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-03"
+    },
+    "ethPlusBaseTvlUsd": 2319075319.12
+   },
+   {
+    "row": 12,
+    "slug": "base-bridge",
+    "name": "Base Bridge",
+    "page": "https://pacta.wtf/protocols/base-bridge/",
+    "status": "delta",
+    "statusWord": "Delta",
+    "upgradePath": {
+     "class": "no_delay",
+     "label": "Upgradeable with no enforced delay",
+     "delaySeconds": 0,
+     "fact": "Upgradeable with no enforced delay: upgraded by a Safe directly (a Safe has no delay of its own)",
+     "factState": "a"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 2,
+     "ownersCount": 2,
+     "text": "2 of 2"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "zero",
+     "seconds": 0,
+     "text": "none on a sampled control"
+    },
+    "statusRead": {
+     "recordId": "base-bridge-l1-proxyadmin-owner-s29",
+     "chain": "ethereum",
+     "pinnedBlock": 26448221,
+     "blockHash": "0xa7818c0e1b8807aac0c999c2dc9aeeea40b91b4f19b1b76a62ad02d8d17607c8",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-19"
+    },
+    "ethPlusBaseTvlUsd": 2117487982.24
+   },
+   {
+    "row": 13,
+    "slug": "polygon-bridge",
+    "name": "Polygon Bridge",
+    "page": "https://pacta.wtf/protocols/polygon-bridge/",
+    "status": "delta",
+    "statusWord": "Delta",
+    "upgradePath": {
+     "class": "no_delay",
+     "label": "Upgradeable with no enforced delay",
+     "delaySeconds": 0,
+     "fact": "Upgradeable with no enforced delay: RootChainManager and predicate proxies use a 0s TimelockController (5-of-9 Safe)",
+     "factState": "a"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 4,
+     "ownersCount": 12,
+     "text": "4 of 12"
+    },
+    "sampledControllers": {
+     "safeMultisig": 2,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "zero",
+     "seconds": 0,
+     "text": "none on a sampled control"
+    },
+    "statusRead": {
+     "recordId": "polygon-bridge-mapping-safe-4of12-rpc-20261202",
+     "chain": "ethereum",
+     "pinnedBlock": 26541848,
+     "blockHash": "0x0fb119705e7ebfb4d8015ca481fa310fdd13d93669eae1d6d2b430e6895dabae",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-02"
+    },
+    "ethPlusBaseTvlUsd": 1927205581.65
+   },
+   {
+    "row": 14,
+    "slug": "steakhouse-financial-ethereum",
+    "name": "Steakhouse Financial (Ethereum)",
+    "page": "https://pacta.wtf/protocols/steakhouse-financial-ethereum/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 3,
+     "ownersCount": 9,
+     "text": "3 of 9"
+    },
+    "sampledControllers": {
+     "safeMultisig": 1,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 604800,
+     "text": "7 days"
+    },
+    "statusRead": {
+     "recordId": "steakhouse-financial-ethereum-vaults-owner-safe-5-of-10-s24",
+     "chain": "ethereum",
+     "pinnedBlock": 26433001,
+     "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-17"
+    },
+    "ethPlusBaseTvlUsd": 1477430184.38
+   },
+   {
+    "row": 15,
+    "slug": "falcon-finance-usdf-susdf",
+    "name": "Falcon Finance (USDf / sUSDf)",
+    "page": "https://pacta.wtf/protocols/falcon-finance-usdf-susdf/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "no_delay",
+     "label": "Upgradeable with no enforced delay",
+     "delaySeconds": 0,
+     "fact": "Upgradeable with no enforced delay: USDf and sUSDf EIP-1967 proxy admin contracts are both owned by a 4-of-6 Safe",
+     "factState": "a"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 4,
+     "ownersCount": 6,
+     "text": "4 of 6"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "zero",
+     "seconds": 0,
+     "text": "none on a sampled control"
+    },
+    "statusRead": {
+     "recordId": "falcon-susdf-zero-cooldown-instant-unstake-s17",
+     "chain": "ethereum",
+     "pinnedBlock": 26418060,
+     "blockHash": "0x8914f5134a4488a812b61c1c7f479c3082d80f6fbe2f181abb9e5ef4ff973f3c",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-15"
+    },
+    "ethPlusBaseTvlUsd": 1299778134.55
+   },
+   {
+    "row": 16,
+    "slug": "chainlink-ccip",
+    "name": "Chainlink CCIP",
+    "page": "https://pacta.wtf/protocols/chainlink-ccip/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "no_delay",
+     "label": "Upgradeable with no enforced delay",
+     "delaySeconds": 0,
+     "fact": "Upgradeable with no enforced delay: RMN proxy owner RBACTimelock has a 3h scheduled delay and a ManyChainMultiSig bypasser role (0s via bypasserExecuteBatch)",
+     "factState": "a"
+    },
+    "fewestSigners": {
+     "source": "record facts",
+     "threshold": null,
+     "ownersCount": null,
+     "text": "not determined"
+    },
+    "sampledControllers": null,
+    "timelock": {
+     "kind": "zero",
+     "seconds": 0,
+     "text": "none on a sampled control"
+    },
+    "statusRead": {
+     "recordId": "chainlink-ccip-timelock-proposers-rpc-20261202",
+     "chain": "ethereum",
+     "pinnedBlock": 26541944,
+     "blockHash": "0x1e12738fdaa0eff70bbd2528fe18c8d856e3090a75a75f10c2d6b343819ea4d6",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-02"
+    },
+    "ethPlusBaseTvlUsd": 1179088193.26
+   },
+   {
+    "row": 17,
+    "slug": "obol-network",
+    "name": "Obol Network",
+    "page": "https://pacta.wtf/protocols/obol-network/",
+    "status": "delta",
+    "statusWord": "Delta",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 1,
+     "ownersCount": 2,
+     "text": "1 of 2"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "nd",
+     "seconds": null,
+     "text": "not determined"
+    },
+    "statusRead": {
+     "recordId": "obol-network-token-supply-cap-s24",
+     "chain": "ethereum",
+     "pinnedBlock": 26433001,
+     "blockHash": "0xa058ec92ccf0024822a76097f183d8e2d344d56e9539038c857e0cdaaa0ee5a7",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-17"
+    },
+    "ethPlusBaseTvlUsd": 887861170.41
+   },
+   {
+    "row": 18,
+    "slug": "compound-v3-comet",
+    "name": "Compound V3 (Comet)",
+    "page": "https://pacta.wtf/protocols/compound-v3-comet/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 5,
+     "ownersCount": 11,
+     "text": "5 of 11"
+    },
+    "sampledControllers": {
+     "safeMultisig": 3,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 172800,
+     "text": "2 days"
+    },
+    "statusRead": {
+     "recordId": "compound-v3-eth-pause-safe-5-of-11-rpc-20261202",
+     "chain": "ethereum",
+     "pinnedBlock": 26544112,
+     "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-02"
+    },
+    "ethPlusBaseTvlUsd": 859354875.59
+   },
+   {
+    "row": 19,
+    "slug": "curve-dex-ethereum",
+    "name": "Curve DEX (Ethereum)",
+    "page": "https://pacta.wtf/protocols/curve-dex-ethereum/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 5,
+     "ownersCount": 9,
+     "text": "5 of 9"
+    },
+    "sampledControllers": {
+     "safeMultisig": 1,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "nd",
+     "seconds": null,
+     "text": "not determined"
+    },
+    "statusRead": {
+     "recordId": "curve-dex-ethereum-safe-threshold-s26",
+     "chain": "ethereum",
+     "pinnedBlock": 26438867,
+     "blockHash": "0x6c477521320837df8611249a255cb7142052874937cddb9fe568f685763458ff",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-18"
+    },
+    "ethPlusBaseTvlUsd": 832491092.24
+   },
+   {
+    "row": 20,
+    "slug": "uniswap-governance-timelock",
+    "name": "Uniswap V3 & Governance Timelock",
+    "page": "https://pacta.wtf/protocols/uniswap-governance-timelock/",
+    "status": "delta",
+    "statusWord": "Delta",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "record facts",
+     "threshold": null,
+     "ownersCount": null,
+     "text": "not determined"
+    },
+    "sampledControllers": null,
+    "timelock": {
+     "kind": "listed",
+     "seconds": 172800,
+     "text": "2 days"
+    },
+    "statusRead": {
+     "recordId": "uniswap-governance-voting-period-40320-blocks-s23",
+     "chain": "ethereum",
+     "pinnedBlock": 26431152,
+     "blockHash": "0xfe2ed4e127f30bb42dd30c6fc1460a82d8438cff3a717ec89210805e55199a46",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-17"
+    },
+    "ethPlusBaseTvlUsd": 785390779.81
+   },
+   {
+    "row": 21,
+    "slug": "gauntlet-usdc-prime-base",
+    "name": "Gauntlet USDC Prime (Base)",
+    "page": "https://pacta.wtf/protocols/gauntlet-usdc-prime-base/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 3,
+     "ownersCount": 7,
+     "text": "3 of 7"
+    },
+    "sampledControllers": {
+     "safeMultisig": 1,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 604800,
+     "text": "7 days"
+    },
+    "statusRead": {
+     "recordId": "gauntlet-usdc-prime-base-control-roles-rpc-20261202",
+     "chain": "base",
+     "pinnedBlock": 65283074,
+     "blockHash": "0x26fdb15c935a9c24e4cf3407a16ace75a380418b34f1968708796473a58bad26",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-03"
+    },
+    "ethPlusBaseTvlUsd": 765810812.47
+   },
+   {
+    "row": 22,
+    "slug": "concrete",
+    "name": "Concrete",
+    "page": "https://pacta.wtf/protocols/concrete/",
+    "status": "unresolved",
+    "statusWord": "Unresolved",
+    "upgradePath": {
+     "class": "unsettled",
+     "label": "Upgradeable; the delay is not settled by the records",
+     "delaySeconds": null,
+     "fact": "Upgradeable; the delay gating the upgrade path is not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 1,
+     "ownersCount": 2,
+     "text": "1 of 2"
+    },
+    "sampledControllers": {
+     "safeMultisig": 1,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "nd",
+     "seconds": null,
+     "text": "not determined"
+    },
+    "statusRead": {
+     "recordId": "concrete-vault-owner-safe-1of2-s20",
+     "chain": "ethereum",
+     "pinnedBlock": 26425374,
+     "blockHash": "0xfa22e277760f1df7134b0af20499d6305ee4e017219a917a61a78aa76e89382d",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-16"
+    },
+    "ethPlusBaseTvlUsd": 757269155.57
+   },
+   {
+    "row": 23,
+    "slug": "wormhole-core-ntt",
+    "name": "Wormhole Core (NTT)",
+    "page": "https://pacta.wtf/protocols/wormhole-core-ntt/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "unsettled",
+     "label": "Upgradeable; the delay is not settled by the records",
+     "delaySeconds": null,
+     "fact": "Upgradeable; the delay gating the upgrade path is not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 13,
+     "ownersCount": 19,
+     "text": "13 of 19"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "nd",
+     "seconds": null,
+     "text": "not determined"
+    },
+    "statusRead": {
+     "recordId": "wormhole-core-ntt-eth-upgrade-governance-s25",
+     "chain": "ethereum",
+     "pinnedBlock": 26434786,
+     "blockHash": "0xb712439847099ec3e8b1617aafd1bc7ece29e22a88dc4e7c8afcf05e6944d987",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-17"
+    },
+    "ethPlusBaseTvlUsd": 752235388.09
+   },
+   {
+    "row": 24,
+    "slug": "maple-finance-v2-syrup",
+    "name": "Maple Finance V2 / Syrup",
+    "page": "https://pacta.wtf/protocols/maple-finance-v2-syrup/",
+    "status": "delta",
+    "statusWord": "Delta",
+    "upgradePath": {
+     "class": "no_delay",
+     "label": "Upgradeable with no enforced delay",
+     "delaySeconds": 0,
+     "fact": "Upgradeable with no enforced delay: sampled EIP-1967 admin slot held directly by a 4-of-7 Safe",
+     "factState": "a"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 4,
+     "ownersCount": 7,
+     "text": "4 of 7"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "zero",
+     "seconds": 0,
+     "text": "none on a sampled control"
+    },
+    "statusRead": {
+     "recordId": "maple-v2-syrup-ppm-admin",
+     "chain": "ethereum",
+     "pinnedBlock": 26401540,
+     "blockHash": "0x49324aaf84b0ffd4e21026c5345272788bff377f0f86fcdb74280cdfc32a9641",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-12"
+    },
+    "ethPlusBaseTvlUsd": 665520916.98
+   },
+   {
+    "row": 25,
+    "slug": "rocket-pool-reth",
+    "name": "Rocket Pool (rETH)",
+    "page": "https://pacta.wtf/protocols/rocket-pool-reth/",
+    "status": "delta",
+    "statusWord": "Delta",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 2,
+     "ownersCount": 3,
+     "text": "2 of 3"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 604800,
+     "text": "7 days"
+    },
+    "statusRead": {
+     "recordId": "rocket-pool-reth-security-council-leave-time-28d-s19",
+     "chain": "ethereum",
+     "pinnedBlock": 26422243,
+     "blockHash": "0xbbe80f9ef9966a9d04cea23db216847f8c8fcc8d66f87c215dc7f712f0743410",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-15"
+    },
+    "ethPlusBaseTvlUsd": 663596923.1
+   },
+   {
+    "row": 26,
+    "slug": "grove-finance",
+    "name": "Grove Finance",
+    "page": "https://pacta.wtf/protocols/grove-finance/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 2,
+     "ownersCount": 5,
+     "text": "2 of 5"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "nd",
+     "seconds": null,
+     "text": "not determined"
+    },
+    "statusRead": {
+     "recordId": "grove-finance-relayer-safe-4of7-s21",
+     "chain": "ethereum",
+     "pinnedBlock": 26427612,
+     "blockHash": "0x1c5ef52eb0b586e49da2a11dc9f905cae4125008dc814d6781f53a142f6555ac",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-16"
+    },
+    "ethPlusBaseTvlUsd": 566271085.77
+   },
+   {
+    "row": 27,
+    "slug": "pendle-finance-v2",
+    "name": "Pendle Finance V2",
+    "page": "https://pacta.wtf/protocols/pendle-finance-v2/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "no_delay",
+     "label": "Upgradeable with no enforced delay",
+     "delaySeconds": 0,
+     "fact": "Upgradeable with no enforced delay: upgraded by a Safe directly (a Safe has no delay of its own)",
+     "factState": "a"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 3,
+     "ownersCount": 5,
+     "text": "3 of 5"
+    },
+    "sampledControllers": {
+     "safeMultisig": 3,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "zero",
+     "seconds": 0,
+     "text": "none on a sampled control"
+    },
+    "statusRead": {
+     "recordId": "pendle-finance-v2-yt-interest-fee-5pct-s19",
+     "chain": "ethereum",
+     "pinnedBlock": 26422243,
+     "blockHash": "0xbbe80f9ef9966a9d04cea23db216847f8c8fcc8d66f87c215dc7f712f0743410",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-15"
+    },
+    "ethPlusBaseTvlUsd": 535452749.02
+   },
+   {
+    "row": 28,
+    "slug": "stakewise-v3-oseth",
+    "name": "StakeWise V3 (osETH)",
+    "page": "https://pacta.wtf/protocols/stakewise-v3-oseth/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "nd",
+     "label": "Upgrade path not in the published records",
+     "delaySeconds": null,
+     "fact": "Upgrade path not in the published records",
+     "factState": "n"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 4,
+     "ownersCount": 7,
+     "text": "4 of 7"
+    },
+    "sampledControllers": {
+     "safeMultisig": 1,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "nd",
+     "seconds": null,
+     "text": "not determined"
+    },
+    "statusRead": {
+     "recordId": "stakewise-v3-oseth-safe-threshold-s26",
+     "chain": "ethereum",
+     "pinnedBlock": 26438867,
+     "blockHash": "0x6c477521320837df8611249a255cb7142052874937cddb9fe568f685763458ff",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-18"
+    },
+    "ethPlusBaseTvlUsd": 498821107.34
+   },
+   {
+    "row": 29,
+    "slug": "kelp-dao-rseth",
+    "name": "Kelp DAO (rsETH)",
+    "page": "https://pacta.wtf/protocols/kelp-dao-rseth/",
+    "status": "aligned",
+    "statusWord": "Aligned",
+    "upgradePath": {
+     "class": "delay",
+     "label": "Upgradeable behind an enforced delay (10 days)",
+     "delaySeconds": 864000,
+     "fact": "Upgradeable behind a ≥48h delay (10d)",
+     "factState": "g"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 6,
+     "ownersCount": 10,
+     "text": "6 of 10"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 864000,
+     "text": "10 days"
+    },
+    "statusRead": {
+     "recordId": "kelp-rseth-oft-adapter-10d-timelock-and-safe-6-of-10-rpc-20261202",
+     "chain": "ethereum",
+     "pinnedBlock": 26544112,
+     "blockHash": "0x7f056a33978e54acd822627a2d3427d6d7fda2714b6658f25281e391398423ef",
+     "readMethod": "RPC-pinned",
+     "readDate": "2026-12-02"
+    },
+    "ethPlusBaseTvlUsd": 432226463.46
+   },
+   {
+    "row": 30,
+    "slug": "re",
+    "name": "Re Protocol (reUSD / reUSDe)",
+    "page": "https://pacta.wtf/protocols/re/",
+    "status": "protective",
+    "statusWord": "Protective",
+    "upgradePath": {
+     "class": "delay",
+     "label": "Upgradeable behind an enforced delay (2 days)",
+     "delaySeconds": 172800,
+     "fact": "Upgradeable behind a ≥48h delay (2d TimelockController holds UPGRADER_ROLE on reUSD and reUSDe)",
+     "factState": "g"
+    },
+    "fewestSigners": {
+     "source": "multisig-quorums snapshot",
+     "threshold": 3,
+     "ownersCount": 5,
+     "text": "3 of 5"
+    },
+    "sampledControllers": {
+     "safeMultisig": 0,
+     "singleKey": 0
+    },
+    "timelock": {
+     "kind": "listed",
+     "seconds": 172800,
+     "text": "2 days"
+    },
+    "statusRead": {
+     "recordId": "re-icl-admin-timelock-not-safe-s21",
+     "chain": "ethereum",
+     "pinnedBlock": 26427612,
+     "blockHash": "0x1c5ef52eb0b586e49da2a11dc9f905cae4125008dc814d6781f53a142f6555ac",
+     "readMethod": "Base-EAS-attested",
+     "readDate": "2026-11-16"
+    },
+    "ethPlusBaseTvlUsd": 424062284.0
+   }
+  ],
+  "ethPlusBaseTvlUsd": 81746198285.49,
+  "upgradePath": {
+   "delay": 2,
+   "no_delay": 8,
+   "unsettled": 5,
+   "not_proxy": 0,
+   "nd": 15
+  },
+  "statusCounts": {
+   "aligned": 20,
+   "delta": 7,
+   "protective": 2,
+   "unresolved": 1,
+   "total": 30
+  },
+  "notInSnapshot": 5
+ },
+ "notClaimed": [
+  "no quantum readiness label for any protocol",
+  "no date for post-quantum signatures on Ethereum or Base",
+  "no reading of contracts the records did not sample"
+ ]
+}

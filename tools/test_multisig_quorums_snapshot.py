@@ -22,12 +22,16 @@ scripts/sync-multisig-quorums-snapshot.py). Checked here:
    lines and the OpenAPI texts no promise to regenerate the snapshot ("regenerates", "whenever") and no row count ("all 191 rows"):
    pacta.wtf and the API host are deployed apart;
 7. the pointers: the head alternate and the one sentence on /control/multisig/, one line in llms.txt, /llms/ and llms-full.txt, the
-   route in both copies of openapi.json, and no other page names it;
+   route in both copies of openapi.json, the one line at the end of the links block of every record page whose status is not
+   Observed (fact_pages.MQ_POINTER; 223 on the base data), and the two research briefs and their JSON twins (tools/
+   research_briefs.py); no other page names it;
 8. frozen through 16 Dec 2026: the homepage, /disclosure/, /pricing/, /for-protocols/, /methodology/, every other page for
-   assistants and page by kind, all 324 record pages and record JSON files, and the top navigation and footer of /control/multisig/,
-   /llms/ and /request/ are byte-for-byte those of the build at a8a53554 (sha256 pins); /request/ is byte-for-byte that build's page
-   outside the body of its "Reports from outside" table, whose rows are that build's rows byte-for-byte, newest first (submitted day,
-   then checked day, then the later JSON entry on top).
+   assistants and page by kind, and the top navigation and footer of /control/multisig/, /llms/ and /request/ are byte-for-byte those
+   of the build at a8a53554 (sha256 pins); /request/ is byte-for-byte that build's page outside the body of its "Reports from
+   outside" table, whose rows are that build's rows byte-for-byte, newest first (submitted day, then checked day, then the later JSON
+   entry on top). The 101 Observed record pages and all 324 record JSON files are byte-for-byte those of the build at 46c92b32; the
+   223 other record pages are that build's pages with the one pointer line added at the end of their links block, nothing else
+   (no head alternate added).
 
     python3 -m pytest tools/test_multisig_quorums_snapshot.py   (or: python3 tools/test_multisig_quorums_snapshot.py)
 """
@@ -94,7 +98,10 @@ RR_TBODY_RE = r'<table class="tbl rr-tbl" data-request-resolutions>.*?<tbody>(.*
 RR_ROW_RE = r'<tr data-rr="([^"]+)">.*?</tr>'
 REQUEST_OUTSIDE_ROWS_SHA256 = "9561db5827cf10ceec84474898970f775be901abdb46930ae0c170e66def4415"
 REQUEST_ROWS_SHA256 = "aa165b4a1f98e7fc4f7a71eb3bb22c3d5137057fa9748a8e930c717774128f8e"
-FROZEN_RECORDS_SHA256 = "c4515362603ad27de96d180b5af7ccc34c025e8515fc7d21648c36efdddd8196"   # 324 record pages + 324 record JSON files
+# the record files at 46c92b32 (the same digest): the 101 Observed record pages + all 324 record JSON files; the 223 other record
+# pages with the pointer line taken out (they hold it once, at the end of their links block)
+OBSERVED_RECORDS_SHA256 = "e4182afa6f350ffe2b0d6860490a9da77e26e53f85bc8b3fa371de3370d54917"
+COMPARED_PAGES_SHA256 = "108d9cd74d13c10c5b19396af1e6be3cc5f3bc49ab6dc670e22cf1b4f79f5e34"
 NAV_RE = r'<nav data-slot="navigation-menu" class="nav" aria-label="Primary">.*?</nav>'
 CHROME = {("control", "multisig", "index.html"): ("1df4698179ebbf5a630409e3dcf7ab1956867a3640c443531fd14e51638552c2",
                                                    "8ec248b26c3a0802c0fef578dc8b843cae952c6b7c4a4510df9e1613f9d3969a"),
@@ -130,8 +137,14 @@ def prose(doc):
     return [(w, t) for w, t in strings(doc) if not (w.rsplit(".", 1)[-1] in ID_KEYS and ID_SHAPE.match(t))]
 
 
-def digest(rels):
-    return hashlib.sha256("".join(f"{r}\0{hashlib.sha256(read(*r.split('/'), mode='rb')).hexdigest()}\n" for r in sorted(rels)).encode()).hexdigest()
+def digest(rels, strip=b""):
+    return hashlib.sha256("".join(f"{r}\0{hashlib.sha256(read(*r.split('/'), mode='rb').replace(strip, b'') if strip else read(*r.split('/'), mode='rb')).hexdigest()}\n"
+                                  for r in sorted(rels)).encode()).hexdigest()
+
+
+def statuses():
+    with open(os.path.join(DOCS, "api", "v1", "scorecards.json"), encoding="utf-8") as f:
+        return {c["slug"]: c["grade"] for c in json.load(f)["protocols"]}
 
 
 class Snapshot(unittest.TestCase):
@@ -414,12 +427,35 @@ class Pointers(unittest.TestCase):
                              "The UTC day of the newest block read in this snapshot")
             self.assertIsNone(re.search(r"\d{4}-\d\d-\d\d", json.dumps(op)), p)
 
+    def test_record_pages_point_to_it_unless_observed(self):
+        want = ('<p class="s" data-multisig-snapshot>Dated multisig-quorums snapshot (JSON): '
+                f'<a href="{URL}">{URL}</a></p>')
+        self.assertEqual(FP.MQ_POINTER, want)
+        self.assertEqual(FP.MQ_SNAPSHOT_URL, URL)
+        self.assertEqual(FP.banned(re.sub(r"<[^>]+>", " ", want)), [])
+        self.assertNotIn("$", want)
+        st = statuses()
+        self.assertEqual(collections.Counter(st.values()), {"aligned": 153, "observed": 101, "delta": 58, "protective": 7, "unresolved": 5})
+        for slug, g in st.items():
+            page = read("protocols", slug, "index.html")
+            nav = re.findall(r'<nav class="fact-links" aria-label="Lists this record is on" data-fact-links>.*?</nav>', page, re.S)
+            self.assertEqual(len(nav), 1, slug)
+            if g == "observed":
+                self.assertEqual(page.count(URL), 0, slug)
+            else:
+                self.assertTrue(nav[0].endswith(want + "</nav>"), slug)
+                self.assertEqual([page.count(want), page.count(URL)], [1, 2], slug)
+            self.assertEqual(re.findall(r'<link rel="alternate" type="application/json" href="([^"]*)">', page), [f"../{slug}.json"], slug)
+
     def test_no_other_page_names_it(self):
         named = sorted(os.path.relpath(f, DOCS) for f in glob.glob(os.path.join(DOCS, "**", "*"), recursive=True)
                        if os.path.isfile(f) and f.endswith((".html", ".txt", ".json", ".xml", ".md"))
                        and "snapshots/multisig-quorums" in open(f, encoding="utf-8", errors="replace").read())
+        compared = [f"protocols/{s}/index.html" for s, g in statuses().items() if g != "observed"]
+        self.assertEqual(len(compared), 223)
+        briefs = [f"briefs/{s}{x}" for s in ("control-plane-2026-12-06", "post-quantum-readiness-2026-12-06") for x in ("/index.html", ".json")]
         self.assertEqual(named, sorted(["api/v1/openapi.json", "control/multisig/index.html", "llms-full.txt", "llms.txt", "llms/index.html",
-                                        "openapi.json"]))
+                                        "openapi.json"] + compared + briefs))
         self.assertEqual(read("request", "index.html").count("snapshots/multisig-quorums"), 0)
 
 
@@ -431,7 +467,14 @@ class Freeze(unittest.TestCase):
         self.assertEqual(digest(FROZEN_PAGES + others), FROZEN_PAGES_SHA256)
         slugs = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(DOCS, "protocols", "*", "index.html")))
         self.assertEqual(len(slugs), 324)
-        self.assertEqual(digest([f"protocols/{s}/index.html" for s in slugs] + [f"protocols/{s}.json" for s in slugs]), FROZEN_RECORDS_SHA256)
+        st = statuses()
+        self.assertEqual(sorted(st), slugs)
+        obs = [s for s in slugs if st[s] == "observed"]
+        cmp_ = [s for s in slugs if st[s] != "observed"]
+        self.assertEqual([len(obs), len(cmp_)], [101, 223])
+        self.assertEqual(digest([f"protocols/{s}/index.html" for s in obs] + [f"protocols/{s}.json" for s in slugs]), OBSERVED_RECORDS_SHA256)
+        # the 223 others: the pointer line taken out (once each, checked in Pointers), each page is the 46c92b32 page byte for byte
+        self.assertEqual(digest([f"protocols/{s}/index.html" for s in cmp_], strip=FP.MQ_POINTER.encode()), COMPARED_PAGES_SHA256)
 
     def test_request_page_moves_only_the_order_of_its_table_rows(self):
         h = read("request", "index.html")

@@ -395,7 +395,7 @@ def protocol_facts(H, idx, sp, cards):
             ch, b = _controller_pin(H, es, pred)
             return {"rid": None, "surface": None, "chain": ch, "block": b}
         p = {"slug": slug, "name": name, "chains": [c for c in H.CHAINS if any(H.chain_of(e) == c for e in es)],
-             "category": es[0].get("category", ""), "newest": {}}
+             "category": es[0].get("category", ""), "newest": {}, "status": card["grade"]}
         for e in es:
             p["newest"][H.chain_of(e)] = max(int(e["block_number"]), p["newest"].get(H.chain_of(e), 0))
         up = _factor(card, "upgrade")
@@ -1703,6 +1703,11 @@ def changed(rel, html_, newest_input):
     return html_.replace(CHANGED, _date(day)), day
 
 
+MQ_SNAPSHOT_URL = "https://api.pacta.wtf/v1/snapshots/multisig-quorums"
+MQ_POINTER = (f'<p class="s" data-multisig-snapshot>Dated multisig-quorums snapshot (JSON): '
+              f'<a href="{MQ_SNAPSHOT_URL}">{MQ_SNAPSHOT_URL}</a></p>')
+
+
 def record_links(H, F, slug):
     """The links block straight under a record page's lede: up to its chain page, its kind page or pages and each list it is on,
     five others of the same chain and first kind, and how to check it yourself."""
@@ -1725,6 +1730,8 @@ def record_links(H, F, slug):
             continue
         where = f"Others on {H.CHAINS[c][0]} of the same kind ({k})"
         lines.append(f'<p class="s" data-others>{H.E(where)}: ' + ", ".join(f'<a href="../{q["slug"]}/">{H.E(q["name"])}</a>' for q in os_) + "</p>")
+    if p["status"] != "observed":   # 6 Dec 2026: a compared record's page points to the dated multisig-quorums snapshot (an Observed page is unchanged)
+        lines.append(MQ_POINTER)
     return '<nav class="fact-links" aria-label="Lists this record is on" data-fact-links>' + "".join(lines) + "</nav>"
 
 

@@ -9,6 +9,9 @@ other page carries it. A <link> in <head> renders nothing (0 visual change).
 (https://api.pacta.wtf/v1/snapshots/multisig-quorums: the API host counts the calls, a static file would not be), so a --base-path
 staging copy leaves it as it is.
 
+6 Dec 2026: the two research briefs (tools/research_briefs.py) name theirs, relative: /briefs/<slug>/ points at ../<slug>.json.
+A record page keeps its one link (the multisig-quorums snapshot it points to in its links block is not its JSON twin).
+
     python3 -m pytest tools/test_json_alternate_link.py   (or: python3 tools/test_json_alternate_link.py)
 """
 import glob
@@ -30,6 +33,7 @@ DOCS = os.path.join(HERE, "..", "docs")
 LINK_RE = re.compile(r'<link rel="alternate" type="application/json" href="([^"]*)">')
 HOME_HREF = "api/v1/scorecards.json"
 MULTISIG_HREF = "https://api.pacta.wtf/v1/snapshots/multisig-quorums"
+BRIEF_SLUGS = ("control-plane-2026-12-06", "post-quantum-readiness-2026-12-06")
 
 
 def read(*p):
@@ -90,8 +94,18 @@ class BuiltPages(unittest.TestCase):
         self.assertLess(page.index('<link rel="alternate" type="text/html"'), page.index('type="application/json"'))
         self.assertLess(page.index('type="application/json"'), page.index("theme.js"))
 
+    def test_research_briefs_point_at_their_json(self):
+        for slug in BRIEF_SLUGS:
+            page = read("briefs", slug, "index.html")
+            self.assertEqual(LINK_RE.findall(page), [f"../{slug}.json"], slug)
+            self.assertIn(LINK_RE.search(page).group(0), head_of(page), slug)
+            self.assertEqual(urljoin(f"https://pacta.wtf/briefs/{slug}/", f"../{slug}.json"), f"https://pacta.wtf/briefs/{slug}.json")
+            with open(os.path.join(DOCS, "briefs", f"{slug}.json"), encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["slug"], slug)
+
     def test_no_other_page_carries_it(self):
         want = ({os.path.join(DOCS, "index.html"), os.path.join(DOCS, "control", "multisig", "index.html")}
+                | {os.path.join(DOCS, "briefs", s, "index.html") for s in BRIEF_SLUGS}
                 | set(glob.glob(os.path.join(DOCS, "protocols", "*", "index.html"))))
         for p in glob.glob(os.path.join(DOCS, "**", "*.html"), recursive=True):
             if p in want:
