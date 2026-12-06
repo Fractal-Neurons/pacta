@@ -134,7 +134,7 @@ EXPECT = {
 X = EXPECT
 # sha256 of docs/api/v1/graph-manifest.json: changes only through a deliberate re-pin (a Sprint stage / stamp rewrites it after the
 # rebuild); a merged Wave 2 claim or any site-only change must leave it as is
-GRAPH_MANIFEST_SHA256 = "72651a9b296399db87c43ee08a828b4a9d8759a4743092f84f55a581477cb400"   # re-pinned (4 Dec 2026, DEC04B): Lagoon's and 3F's RPC-pinned records of 4 December 2026: 4 nodes (the controller nodes of their targets, the T9cbBTC BeaconProxy and the REPAYER Safe, and their 2 gap nodes) and 4 edges added, minted in tools/graph_minted.json; Lagoon's Sprint 29 gap edge carries superseded_by; badge tiers and the source hashes move; no node or edge removed, no minted text changed. Before: 05a717840a4a349d6315f640f7100502f77b2c7ce0a90b18922dc59e99afe5a4 (the 19 reviewed RPC-pinned records of 18 EAS-attested protocols)
+GRAPH_MANIFEST_SHA256 = "77629bbaa77852a3973d5bc3ab4e23d56da2df5d32baa629c0149ebe50633fc5"   # re-pinned (6 Dec 2026, DEC06): Concrete's re-check of 6 December 2026 changes index.json and protocols.json, so only the manifest's two source hashes move; 0 nodes or edges added, removed or changed, no minted text changed. Before: 72651a9b296399db87c43ee08a828b4a9d8759a4743092f84f55a581477cb400. Re-pinned (4 Dec 2026, DEC04B): Lagoon's and 3F's RPC-pinned records of 4 December 2026: 4 nodes (the controller nodes of their targets, the T9cbBTC BeaconProxy and the REPAYER Safe, and their 2 gap nodes) and 4 edges added, minted in tools/graph_minted.json; Lagoon's Sprint 29 gap edge carries superseded_by; badge tiers and the source hashes move; no node or edge removed, no minted text changed. Before: 05a717840a4a349d6315f640f7100502f77b2c7ce0a90b18922dc59e99afe5a4 (the 19 reviewed RPC-pinned records of 18 EAS-attested protocols)
 # before: b374bb9b26002d4fc7ff1a29ed42198c920b3586d1d2e995107215540d7bc0cb, re-pinned (1 Dec 2026): Zama Aligned to Delta on an RPC-pinned record (2 nodes and 2 edges added, the token edge's badge tier moves; no minted text changed)
 R4_REREAD_HEADS = {"ethereum": (26466974, "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd"),   # wording-35 r4 re-read pins
                    "base": (60576992, "0x7780084ed01a331b77f78611578e99cb273c3a3dbad940d8205563f5068cfc30")}
@@ -151,7 +151,7 @@ def no_watch_24h(t):
     return WATCH_24H_RE.sub("", t)
 
 
-NON_PROTOCOL_PAGES = 65                                                  # docs/**/*.html pages that are not /protocols/<slug>/ (40: + /curators/ /scan/ /webhook/ /seal/ /miniapp/, + the Cap, Compound V3 and Lista Lending briefs; 43: + /sponsor/; 44: + /check/; 45: + /proof/moonwell-cbeth/; 54: + the 9 pages for assistants of tools/fact_pages.py; 65: + its 11 pages by kind)
+NON_PROTOCOL_PAGES = 66                                                  # docs/**/*.html pages that are not /protocols/<slug>/ (40: + /curators/ /scan/ /webhook/ /seal/ /miniapp/, + the Cap, Compound V3 and Lista Lending briefs; 43: + /sponsor/; 44: + /check/; 45: + /proof/moonwell-cbeth/; 54: + the 9 pages for assistants of tools/fact_pages.py; 65: + its 11 pages by kind; 66: + /disclosure/)
 
 
 def check(name, ok, detail=""):
@@ -1378,8 +1378,8 @@ def main(argv=None):
         wall = [f for f in ("tools/build_site.py", "tools/build_b2a_feeds.py", "tools/build_lookup.py", "tools/fact_pages.py")
                 if re.search(r"date\.today\(|datetime\.now\(|datetime\.utcnow\(|time\.time\(|time\.gmtime\(\)|time\.localtime\(", read(f))]
         check("sitemap <lastmod> is deterministic: every entry = pinned-data date (or Wave 1 data-change-date; the pages by kind their own "
-              "pinned change date, checked with them below), 391 total entries + the pages by kind, no wall-clock call in the build scripts (Codex F3)",
-              not sm_bad and len(sm_pairs) == 391 + len(kind_locs) and fp_want.keys() <= locs and kind_locs <= locs and not wall,
+              "pinned change date, checked with them below), 392 total entries + the pages by kind, no wall-clock call in the build scripts (Codex F3)",
+              not sm_bad and len(sm_pairs) == 392 + len(kind_locs) and fp_want.keys() <= locs and kind_locs <= locs and not wall,
               f"bad {sm_bad[:5]} count {len(sm_pairs)} want {want_day}; wall-clock in {wall}")
     except ET.ParseError as e:
         check("sitemap.xml parses", False, str(e))
@@ -2976,9 +2976,9 @@ def main(argv=None):
           and "L.replace(" in rescue_ and "w.pactaRescued=1" in rescue_ and "&&!w.pactaRescued" in bjs and all(res.get(k_) is True for k_ in r_keys),
           f"csp {csp_at} rescue {r_at} b.js {b_at}; failed {[k_ for k_ in r_keys if res.get(k_) is not True]}")
     b5_keys = ["b_v5_routes", "b_v5_campaign_fields", "b_v5_host", "b_watch_route"]
-    check("b.js v5.1: all live site routes (/curators/ /pricing/ /about/ /for-protocols/ /integrations/ /mcp/ /demos/ /privacy/ /terms/ /watch/ + Wave 1 + core v5 set); production-host-only gate "
+    check("b.js v5.1: all live site routes (/curators/ /pricing/ /about/ /for-protocols/ /integrations/ /mcp/ /demos/ /privacy/ /terms/ /disclosure/ /watch/ + Wave 1 + core v5 set); production-host-only gate "
           "(pacta.wtf | pacta.fractalneurons.com | pacta-fractalneurons.pages.dev; staging sends 0 beacons); allowlisted m, c, and h (harness)",
-          r"/^\/(protocols|scorecards|radar|curators|bounties|leaderboard|methodology|request|scan|seal|webhook|watch|miniapp|briefs|llms|pricing|about|for-protocols|integrations(\/vault-factories)?|mcp|demos(\/swapio-x402)?|privacy|terms|control\/(timelock|multisig)|docs-vs-chain|chains\/(ethereum|base)|learn\/(connect-mcp-agent|check-before-deposit|who-can-upgrade)|listed|proof\/moonwell-cbeth|kinds(\/(yield-strategies|bridges-rollups|staking|stablecoins|lending|curated-vaults|exchanges|derivatives|real-world-assets|other))?)$/" in bjs
+          r"/^\/(protocols|scorecards|radar|curators|bounties|leaderboard|methodology|request|scan|seal|webhook|watch|miniapp|briefs|llms|pricing|about|for-protocols|integrations(\/vault-factories)?|mcp|demos(\/swapio-x402)?|privacy|terms|disclosure|control\/(timelock|multisig)|docs-vs-chain|chains\/(ethereum|base)|learn\/(connect-mcp-agent|check-before-deposit|who-can-upgrade)|listed|proof\/moonwell-cbeth|kinds(\/(yield-strategies|bridges-rollups|staking|stablecoins|lending|curated-vaults|exchanges|derivatives|real-world-assets|other))?)$/" in bjs
           and r"/^(pacta\.wtf|pacta\.fractalneurons\.com|pacta-fractalneurons\.pages\.dev)$/.test(L.hostname)" in bjs
           and r'/^(paid|paid_search|cpc|organic|sponsor)$/.test(u=G("medium"))&&(b.m=u)' in bjs
           and r'(f||/^live/.test(e))&&/^[a-z\d_-]{1,32}$/.test(u=G("campaign"))&&(/^wk_20\d{6}$/.test(u)||!D.test(u)&&!/[\da-f]{12}/.test(u))&&(b.c=u)' in bjs

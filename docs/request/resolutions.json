@@ -99,6 +99,38 @@
    "resolution": "Resolved with REQ-2026-4f0c1346, sent 1 second earlier about the same Safe: the same RPC-pinned record at finalized Ethereum block 26,558,245."
   },
   {
+   "kind": "report_from_outside",
+   "requestId": "REQ-2026-bcab1290",
+   "protocol": "Concrete",
+   "slug": "concrete",
+   "chain": "ethereum",
+   "page": "https://pacta.wtf/protocols/concrete/",
+   "submittedDate": "2026-12-05",
+   "checkedDate": "2026-12-06",
+   "outcome": "checked_retained_unresolved",
+   "outcomeLabel": "Checked 6 Dec 2026, unresolved (single-key full control or drain not established)",
+   "protocolStatus": "Unresolved",
+   "reported": "Concrete's Risks and Safety page states no single key has full control or can drain a vault, while ctDeltaWeETH's owner and sole VAULT_MANAGER share a 1-of-2 Safe whose owners include an empty-code address.",
+   "finding": "Concrete's Risks and Safety page (docs.concrete.xyz/risks-and-safety/, read on 5 December 2026) says 'Separated roles. Vault operations are split across distinct roles. No single key has full control or can drain a vault.' and 'Multi-signature custody. All vault wallets require multiple approvals to move funds.' Its architecture page (docs.concrete.xyz/Developers/architecture-core-concepts/, read on 5 December 2026) says the factory is the immutable admin of every vault proxy and DEFAULT_ADMIN_ROLE is intentionally unassigned at the vault. At finalized Ethereum block 26,567,315 (read on 6 December 2026 from two RPC providers: 42 of 46 calls returned identical results, 3 reverted on both providers, 1 reverted on one provider while the other returned a transport error, and none returned differing results) and at block 26,567,410 (10 of 10 calls identical), the ctDeltaWeETH vault 0xB9DC54c8261745CB97070CeFBE3D3d815aee8f20's owner(), its only VAULT_MANAGER member and ConcreteFactory 0x0265d73a8E61F698d8EB0dfeb91Ddce55516844C's getFactoryManager() all return the Safe 0x8F5f1d40243b259cEB7aB44bA421Ff191bCD3381 (a 171-byte Safe proxy whose VERSION() is '1.4.1'; the code of its singleton was not read), which returns getThreshold() = 1 with 2 owners, an empty guard slot and no modules. Its owners are the 3-of-5 Safe 0x3cDeba5e793b4b1e3e204ADDC16057819249dda0 and 0x2a07A21b75c38fB0506A3D4b14D0AfcC24bADA0c, an address with no code; chain state does not show whether that address is one person's key or an off-chain multi-party (MPC) signer. DEFAULT_ADMIN_ROLE has 0 members; each of the vault's five *_ADMIN roles has one member, the 2-of-3 Safe 0x70EBF87bA7a1517c204979e51979cfbf693364F9; WITHDRAWAL_MANAGER and ALLOCATOR member 0 (of 4; the other three were not read) are 0xE83BF54F0Ebd70Caa64224Ecfd24A62d569BE13e; ConcreteFactory's owner() is the 3-of-5 Safe 0xdc29BD10CB9000dffBb5aAcD30606c66f07c866C. These readings establish one management Safe with a 1-of-2 threshold; they do not establish single-key full control of the vault or a path to drain its funds.",
+   "resolution": "Concrete stays Unresolved at its pinned Ethereum block 26,425,374, and its Sprint 20 attestation on Base EAS is unchanged; its explanation, documented reference and on-chain observation record the documentation read on 5 December 2026, the re-check of 6 December 2026 and why single-key full control or a drain is not established."
+  },
+  {
+   "kind": "report_from_outside",
+   "requestId": "REQ-2026-f85f766a",
+   "protocol": "Lagoon",
+   "slug": "lagoon",
+   "chain": "ethereum",
+   "page": "https://pacta.wtf/protocols/lagoon/",
+   "submittedDate": "2026-12-05",
+   "checkedDate": "2026-12-06",
+   "outcome": "checked_already_recorded",
+   "outcomeLabel": "Checked 6 Dec 2026, already recorded as Delta (4 Dec 2026)",
+   "protocolStatus": "Delta",
+   "reported": "Lagoon's documentation states every vault upgrade has a mandatory waiting period of one day (minimum) to 30 days (maximum), while the Ethereum Flagship cbBTC vault 0xB09F761Cb13baCa8eC087Ac476647361b6314F98 (v0.6.0) is a BeaconProxy on UpgradeableBeacon 0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27 with no on-chain delay and a 3-of-6 owner Safe with an empty guard slot.",
+   "finding": "Pacta's RPC-pinned record of 4 December 2026 already holds this difference. Lagoon's documentation (docs.lagoon.finance/vault/upgradability-and-opt-in-proxy.md, read on 4 December 2026) says every upgrade is subject to a mandatory waiting period, configurable by the vault admin within bounds of one day (minimum) to 30 days (maximum). At finalized Ethereum block 26,558,118 (block hash 0x9b1dc2c0fadd50dd7192debc9e25793e207f902cf8f4f7c200b724a8cd669ba3, read on 4 December 2026, two RPC providers with identical responses), the Flagship cbBTC vault 0xB09F761Cb13baCa8eC087Ac476647361b6314F98 (version() 'v0.6.0') is a BeaconProxy whose beacon is the UpgradeableBeacon 0x707D622cdA4b5459e7DcEe8Ba8E429F154f96A27; the beacon holds no delay logic (0 seconds of on-chain delay), and its owner() is the 3-of-6 Safe 0x6D46e28aB34622d9A39d0F306a37a8dC270951aF, with an empty guard slot and 1 enabled Safe module, 0x7a97544aab9a7a6aE6ad8023269a25a9250785A8, that is not resolved in the published records. The report matches the record.",
+   "resolution": "No record changed: Lagoon has been Delta since 4 December 2026, when Pacta's RPC-pinned record (not EAS-attested) at finalized Ethereum block 26,558,118 recorded this difference and moved Lagoon from Unresolved to Delta, before this report was submitted on 5 December 2026. That record stays open; Lagoon's status and the Delta count key (58 Delta protocols, 63 open Delta records) are unchanged by this report."
+  },
+  {
    "kind": "record_closed_on_chain",
    "recordId": "chainlink-ccip-timelock-proposers-s24",
    "supersededBy": "chainlink-ccip-timelock-proposers-rpc-20261202",

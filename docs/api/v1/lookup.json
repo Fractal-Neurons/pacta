@@ -3584,6 +3584,10 @@
    "relatedContracts": [
     "0x70EBF87bA7a1517c204979e51979cfbf693364F9",
     "0x0265d73a8E61F698d8EB0dfeb91Ddce55516844C",
+    "0x3cDeba5e793b4b1e3e204ADDC16057819249dda0",
+    "0x2a07A21b75c38fB0506A3D4b14D0AfcC24bADA0c",
+    "0xE83BF54F0Ebd70Caa64224Ecfd24A62d569BE13e",
+    "0xdc29BD10CB9000dffBb5aAcD30606c66f07c866C",
     "0xFB65336D4323BA79d07F7024c81B8B69E1781527"
    ],
    "scorecardStatus": "unresolved",
@@ -3630,7 +3634,7 @@
     "changed": [
      {
       "classification": "parameter_delta",
-      "documented": "docs.concrete.xyz (risks and safety), 16 November 2026 snapshot: 'Separated roles. Vault operations are split across distinct roles. No single key has full control or can drain a vault.' The page's current wording could…",
+      "documented": "'Separated roles. Vault operations are split across distinct roles. No single key has full control or can drain a vault.' and 'Multi-signature custody. All vault wallets require multiple approvals to move funds.' (docs.…",
       "observed": "Safe 0x8F5f1d40243b259cEB7aB44bA421Ff191bCD3381: getThreshold() = 1 with 2 owners;",
       "parameter": "ctDeltaWeETH: owner, VAULT_MANAGER and factory-manager roles share a 1-of-2 Safe; single-key full control or draining is not established",
       "recordId": "concrete-vault-owner-safe-1of2-s20"

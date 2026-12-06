@@ -4332,6 +4332,7 @@ def for_protocols_page(idx):
 <section class="sec" id="faq"><div class="wrap">
 <div class="sec-head"><h2>Editorial independence &amp; security</h2></div>
 <dl class="fp-faq">{faq}</dl>
+<p class="s" data-disclosure-link>What Pacta publishes and never publishes, public notice, a protocol's right of reply and how Pacta corrects a mistake: the <a href="../disclosure/">disclosure policy</a>.</p>
 </div></section>
 <section class="sec" id="request"><div class="wrap">
 <div class="sec-head"><h2>Work with Pacta</h2><p class="aside">A re-check after a fix is free. Custom control-plane dossiers and API SLAs are by arrangement on the <a href="../request/">request page</a>.</p></div>
@@ -4356,7 +4357,8 @@ def for_protocols_page(idx):
 # together, with the Delta count key: /request/resolutions.json. Each "What the check found" summary is a native disclosure with a
 # 44 px minimum hit height (the same page-local <style>; it keeps its wrapping, the disclosure marker, keyboard activation and focus).
 REQUEST_RESOLUTIONS_SRC = os.path.join(DOCS, "api", "v1", "request-resolutions.json")
-RR_STATUS = {"checked_record_updated": "neutral", "checked_unresolved_canonical_docs": "outline"}   # status code -> badge variant
+RR_STATUS = {"checked_record_updated": "neutral", "checked_unresolved_canonical_docs": "outline",   # status code -> badge variant
+             "checked_retained_unresolved": "outline", "checked_already_recorded": "neutral"}         # 6 Dec 2026: + two codes
 REQ_RES_CSS = ("<style>table.rr-tbl td code,table.rr-tbl time{white-space:nowrap}table.rr-tbl .ev-full{margin-top:6px}"
                "table.rr-tbl .ev-full>summary{display:list-item;min-height:44px;padding:11px 0;box-sizing:border-box;cursor:pointer}"
                "#resolutions h3{margin:28px 0 12px}#resolutions [data-count-key]{margin:20px 0 0;"
@@ -4369,13 +4371,15 @@ REQ_RES_CSS = ("<style>table.rr-tbl td code,table.rr-tbl time{white-space:nowrap
                "table.rr-tbl tr{padding:12px 0;border-bottom:1px solid var(--border)}table.rr-tbl td{padding:4px 0;border:0}"
                "table.rr-tbl td[data-label]::before{content:attr(data-label) \": \";color:var(--muted-foreground);font-size:0.75rem}}</style>")
 
-RR_ADDR = re.compile(r"(?<![0-9A-Za-z])0x[0-9a-fA-F]{40}(?![0-9A-Za-z])")
+# 6 Dec 2026: a 32-byte 0x hash (a block hash) takes the same span as a 20-byte address
+RR_ADDR = re.compile(r"(?<![0-9A-Za-z])0x(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(?![0-9A-Za-z])")
 
 
 def rr_text(text):
-    """Escaped resolution text with every 0x address in <span class="rr-addr">: an address may wrap at any character inside its cell
-    (REQ_RES_CSS), while every other word keeps the page's normal wrapping, so no ordinary word is split and no column of the desktop
-    table shrinks below a word. The span adds no character: the text, a copied selection and the JSON stay the same."""
+    """Escaped resolution text with every 0x address (and every 32-byte 0x hash) in <span class="rr-addr">: an address may wrap at
+    any character inside its cell (REQ_RES_CSS), while every other word keeps the page's normal wrapping, so no ordinary word is split
+    and no column of the desktop table shrinks below a word. The span adds no character: the text, a copied selection and the JSON
+    stay the same."""
     return RR_ADDR.sub(lambda m: f'<span class="rr-addr">{m.group(0)}</span>', E(text))
 
 
@@ -4473,7 +4477,9 @@ def resolutions_section(idx, prefix="../"):
             f'no turnaround time is promised. Each row gives the request ID its sender received, the protocol, the day the request came in, '
             f'the day Pacta checked it and what the check found. A request ID is derived from the request type and subject only, never '
             f'from the sender. Machine-readable: <a href="{prefix}request/resolutions.json">/request/resolutions.json</a> (with the closures '
-            f'below) and <a href="{prefix}api/v1/request-resolutions.json">/api/v1/request-resolutions.json</a>.</p>'
+            f'below) and <a href="{prefix}api/v1/request-resolutions.json">/api/v1/request-resolutions.json</a>. Public notice of a record, '
+            f'how a protocol replies to it and how a mistake is corrected: the <a href="{prefix}disclosure/" data-disclosure-link>disclosure '
+            f'policy</a>.</p>'
             f'<h3>Reports from outside</h3>'
             f'<div class="tbl-wrap"><table class="tbl rr-tbl" data-request-resolutions><caption class="sr-only">Resolved reports from outside: '
             f'request ID, protocol, submitted and checked dates, status and resolution.</caption><thead><tr>{th}</tr></thead>'
@@ -6286,7 +6292,8 @@ def llms(idx, radar):
         "- Scanner seats replay read-only eth_call / eth_getStorageAt at the cited block (two independent archive RPCs); an isolated verifier seat re-checks selectors, EIP-55 checksums, EIP-1967 slots and arithmetic offline.",
         f"- Classifications: {CLASS_DEFINITIONS}.",
         f"- {VULN_ROUTE}",
-        f"- {EDITORIAL_FIREWALL} {EDITORIAL_INDEPENDENCE} Independence policy: {BASE_URL}/methodology/#independence", "",
+        f"- {EDITORIAL_FIREWALL} {EDITORIAL_INDEPENDENCE} Independence policy: {BASE_URL}/methodology/#independence",
+        "- " + B2A.LLMS_DISCLOSURE_DOC, "",
         "## Access",
         "- Free and real-time for everyone, including vault curators, allocators and AI risk agents: every indexed record, the timelock radar, the briefs, /api/v1/*.json and this file. No key and no paywall on scorecards, radar, briefs, /api/v1/*.json, protocol lookup and live timelocks (REST or MCP); preflight, wallet-exposure, verdict and dossier checks (MCP pacta_get_verdict, pacta_get_dossier, pacta_scan_wallet_exposure) and the three scans: Free, up to 100/day (keyless) each, then x402; only calldata-sim and deep-scan charge from the first call.", "",
         "## On-chain anchoring (Base, chain id 8453)",
@@ -6987,7 +6994,8 @@ def methodology_page(idx):
          f'<a href="../api/v1/scorecards.json">scorecards.json</a>, <a href="../api/v1/index.json">index.json</a>, '
          f'<a href="../api/v1/rpc-pinned.json">rpc-pinned.json</a>.</p>'),
         ("independence", "Independence policy", f'<p>{E(EDITORIAL_FIREWALL)} {E(EDITORIAL_INDEPENDENCE)} {E(SELF_CORRECTION)}</p>'
-         f'<p>Paid verification work for protocol teams funds the engineering; every scorecard, public JSON feed, protocol lookup and live-timelock read stays free; {E(FREE_FIRST_LINE)}.</p>'),
+         f'<p>Paid verification work for protocol teams funds the engineering; every scorecard, public JSON feed, protocol lookup and live-timelock read stays free; {E(FREE_FIRST_LINE)}.</p>'
+         '<p data-disclosure-link>Public notice, when records are published, right of reply and corrections: the <a href="../disclosure/">disclosure policy</a>.</p>'),
         ("corrections", "Corrections Log",
          '<p>Pacta logs parser, schema and record corrections transparently so institutional allocators and protocol teams can audit every change:</p>'
          '<ul class="corr-log" data-corrections-log>'
@@ -7245,6 +7253,79 @@ def terms_page(idx):
     return simple_page("terms", "Terms of use · Pacta",   # v4.5 G-P2-8: a 113-character description
                        "Terms for Pacta's free data, API and MCP server, and for paid verification: what Pacta does and does not promise.",
                        "Terms of use", "Plain terms for the free data, the API and paid verification work.", sections, idx, og_title="Pacta terms of use")
+
+
+# 6 Dec 2026: /disclosure/, the plain ten-clause disclosure policy. It carries no price, fee or dollar figure (prices
+# live on /#pricing), no rating word and no count: each clause is one rule. Linked from security.txt (Policy), /for-protocols/,
+# /methodology/, /request/, the sitemap, llms.txt, /llms/ and llms-full.txt; the homepage, the top navigation and the footer stay as they
+# are. tools/test_disclosure_page.py pins the ten clauses and the bans.
+DISCLOSURE_STATUSES = (
+    ("Aligned", "The documentation matches the on-chain controls read at the block. It says the documentation is accurate, not that the "
+                "protocol is low-risk."),
+    ("Protective", "Documentation and chain differ in the protective direction: the live controls are stricter than documented."),
+    ("Delta", "Documentation and chain differ: the live controls are looser than, or different from, what the protocol documents. A Delta "
+              "stays open until a re-read closes it; it does not expire."),
+    ("Unresolved", "The chain was read, but the comparison does not establish that a documented commitment is broken (the scope of the "
+                   "documentation, or what the observed value implies, is not established). Never Delta, never Aligned."),
+    ("Observed", "The on-chain control plane is pinned at a finalized block over RPC; the documentation has not been compared yet."),
+)
+DISCLOSURE_MOVES = (
+    ("CHAIN_ALIGNED", "The on-chain value changed and agrees with the documented commitment."),
+    ("DOCS_ALIGNED", "The documentation changed and agrees with the on-chain value."),
+    ("CLAIM_WITHDRAWN", "The documented commitment is no longer published, so no claim is left to compare."),
+    ("WORSENED", "The on-chain value moved further from the documented commitment."),
+    ("UNCHANGED", "Both sides read as before; the record stays open."),
+    ("UNVERIFIABLE", "One side could not be read at the re-read (for example, the page or the call is no longer available), so no "
+                     "movement is established."),
+)
+DISCLOSURE_GRADES = (
+    ("R1", "Both sides, the documentation and the chain, freshly re-read in the cycle."),
+    ("R2", "One side re-read in the cycle."),
+    ("R3", "A third-party trace note only."),
+)
+
+
+def disclosure_page(idx):
+    def dl(rows, attr):
+        return (f'<dl class="deflist" {attr}>' + "".join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + "</dl>")
+    sections = [
+        ("publish", "1. What we publish", '<p>A documented public commitment (its verbatim quote, URL, capture date and SHA-256 digest) and '
+         'the deployed on-chain control-plane value at a named finalized block on a named chain, with the read method stated: '
+         'Base-EAS-attested or RPC-pinned. Nothing else.</p>'),
+        ("not-published", "2. What we do not publish", '<p>Severity scores, risk ratings, exploitability claims, safety endorsements or '
+         'audit seals, attack paths, code-audit opinions, or liquidity and economic judgements.</p>'),
+        ("notice", "3. Public notice", '<p>Publication on pacta.wtf is public notice of a record. Pacta does not promise separate prior '
+         'notice to a protocol before a record is published.</p>'),
+        ("when-published", "4. When records are published", '<p>Pacta publishes records and re-reads from its own checks and from '
+         'unscheduled checks of the <a href="../request/">public request queue</a>. A protocol team never sets or alters when a record '
+         'is published, and payment never delays or suppresses publication.</p>'),
+        ("reply", "5. Right of reply", '<p>A protocol\'s reply has no length limit. It is published verbatim and unedited and linked from '
+         'the protocol\'s record; Pacta never summarises or characterises it.</p>'),
+        ("correction", "6. Correction", '<p>If reproducible on-chain or canonical-document evidence shows that Pacta misread an address, '
+         'a block, an ABI or a published document, Pacta corrects the record promptly and keeps the prior text visible, struck through '
+         'and timestamped. Records are never silently deleted.</p>'),
+        ("no-pay-for-silence", "7. No pay-for-silence", '<p>Payment never changes a finding, never delays publication and never removes '
+         'a record.</p>'),
+        ("no-causation", "8. No causation", '<p>Pacta reports that a documented claim and an on-chain value differed at one block and '
+         'agreed at a later block. Pacta never asserts intent or cause, or that anyone acted because of Pacta.</p>'),
+        ("scope", "9. Scope and independence from payment", '<p>Pacta compares documented control-plane commitments with the deployed '
+         'on-chain control-plane state at a named block. This is not a smart-contract security audit. Whether a check is free and '
+         'unscheduled or commissioned by arrangement, Pacta applies the identical rule and returns the identical status at an identical '
+         'block.</p>'),
+        ("definitions", "10. Definitions", '<h3>Statuses</h3><p>One status per protocol, used in every table, badge and feed.</p>'
+         + dl(DISCLOSURE_STATUSES, "data-disclosure-statuses")
+         + '<h3>Re-read movement states</h3><p>When Pacta re-reads an open record, the record moves to one of six states.</p>'
+         + dl(DISCLOSURE_MOVES, "data-disclosure-moves")
+         + '<h3>Evidence grades</h3><p>Each re-read carries one grade. Only R1 counts as a closure: a record closes only when both sides '
+           'were re-read and agree at a pinned block.</p>'
+         + dl(DISCLOSURE_GRADES, "data-disclosure-grades")
+         + '<p>The status table with what each status means on the site: <a href="../methodology/#docs-vs-chain">Methodology</a>.</p>'),
+    ]
+    return simple_page("disclosure", "Disclosure policy · Pacta",
+                       "Pacta's disclosure policy: what it publishes and never publishes, public notice, when records are published, "
+                       "right of reply, corrections and definitions.",
+                       "Disclosure policy", "Ten plain rules for what Pacta publishes about a protocol, how publication serves as notice, "
+                       "how a protocol can reply and how Pacta corrects a mistake.", sections, idx, og_title="Pacta disclosure policy")
 
 
 def scorecards_page(idx):
@@ -7785,6 +7866,7 @@ def build_all():
     w("methodology/index.html", methodology_page(idx))
     w("privacy/index.html", privacy_page(idx))
     w("terms/index.html", terms_page(idx))
+    w("disclosure/index.html", disclosure_page(idx))   # 6 Dec 2026: the ten-clause disclosure policy (security.txt Policy)
     w(PROOF_MOONWELL_SLUG + "/index.html", proof_moonwell_page(idx))   # linked from /, /mcp/, llms.txt and README.md only; no sitemap or feed entry
     w("pricing/index.html", pricing_redirect_page())   # T5: /pricing -> /#pricing
     w("robots.txt", ROBOTS_TXT)
@@ -7824,7 +7906,7 @@ def build_all():
         [f"/briefs/{b['slug']}/" for b in load_onboarding()["briefs"]] + (["/api/v1/onboarding.json"] if load_onboarding()["briefs"] else []) + \
         ["/api/v1/proposals.json", "/api/v1/rpc-pinned.json", "/api/v1/lookup.json", "/api/v1/protocols.json", "/api/v1/graph-manifest.json", "/api/v1/wallet-tokens.json", "/api/v1/curator-exposure-matrix.json", "/integrations/vault-factories/", "/for-protocols/", "/llms/", "/llms-full.txt", "/SKILL.md", "/.well-known/agent.json", "/.well-known/mcp.json",
          "/demos/swapio-x402/", "/bounties/", "/leaderboard/", "/mcp/", "/protocols/", "/feed.xml", "/api/v1/feed.json",
-         "/scorecards/", "/radar/", "/about/", "/methodology/", "/privacy/", "/terms/"] + [f"/protocols/{v['slug']}/" for v in sp.values()]
+         "/scorecards/", "/radar/", "/about/", "/methodology/", "/privacy/", "/terms/", "/disclosure/"] + [f"/protocols/{v['slug']}/" for v in sp.values()]
     fp_sm = [(f"/{rel_}", re.search(r'<time datetime="(\d{4}-\d\d-\d\d)" data-change-date>', wv["out"][rel_]).group(1)) for rel_ in FP.PAGES]
     kind_dates = [(f"/{rel}", wv["nums"][rel]["date"]) for rel in FP.KIND_RELS]   # the pages by kind, each with its own change date
     w("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -7834,7 +7916,7 @@ def build_all():
     w("google9232d852c0706689.html", "google-site-verification: google9232d852c0706689.html")
     w("BingSiteAuth.xml", '<?xml version="1.0"?>\n<users>\n\t<user>E636BB57E9F39AD391DCAC0C3B6BEAB7</user>\n</users>\n')
     w(".well-known/security.txt", f"Contact: mailto:{CONTACT}\nExpires: 2027-11-13T00:00:00.000Z\nPreferred-Languages: en\n"
-      f"Canonical: {BASE_URL}/.well-known/security.txt\nPolicy: {BASE_URL}/for-protocols/#faq\n")
+      f"Canonical: {BASE_URL}/.well-known/security.txt\nPolicy: {BASE_URL}/disclosure/\n")   # 6 Dec 2026: Policy -> /disclosure/
     w(".well-known/x402list.txt", X402LIST_TOKEN + "\n")    # served as text/plain by GitHub Pages and the Pages mirror
     w(".nojekyll", "")    # GitHub Pages: serve dot-directories such as /.well-known/
     c = counts(idx)

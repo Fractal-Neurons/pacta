@@ -1354,6 +1354,14 @@ class Scorecard87(unittest.TestCase):
     DEC04B_RPC = "lagoon-vault-beacon-upgrade-delay-rpc-20261204"
     DEC04B_PAGES = {"lagoon"}
     DEC04B_FEED = {"finding:lagoon:S29:unresolved_scope": "finding:lagoon:S29:adverse_delta"}
+    # 6 Dec 2026 (DEC06, REQ-2026-bcab1290: a report from outside of 5 December 2026): Concrete stays Unresolved at its pinned block; the
+    # documentation read on 5 December 2026 and the re-check of 6 December 2026 (finalized Ethereum blocks 26,567,315 and 26,567,410, two
+    # RPC providers) are recorded in the wording of its lead record concrete-vault-owner-safe-1of2-s20 (its Unresolved entry:
+    # explanatorySentence and recordOverrides; status, pinnedBlock, headline and summaryShort unchanged), as REQ30 records Seamless's.
+    # Against BASE that adds exactly: Concrete's page and the record's two wording fields in index.json (DEC06_RECORDS) with its scope in
+    # its wording override. No factor slice, card or feed item moves.
+    DEC06_PAGES = {"concrete"}
+    DEC06_RECORDS = {"concrete-vault-owner-safe-1of2-s20": {"documented_reference", "onchain_observed"}}
 
     @staticmethod
     def _dec04a_records():
@@ -1724,8 +1732,8 @@ class Scorecard87(unittest.TestCase):
 
     def test_clean_pages_and_cards_byte_identical_and_every_feed_rosette_follows_its_scorecard(self):
         clean = sorted(set(CARDS) - self.pages - {self.A40} - QUICK_BATCH_SLUGS - self.REQ30_PAGES - self.DEC02_PAGES - self.CTRL02_PAGES
-                       - self.F3_PAGES - self.DEC04_PAGES - self.DEC04A_PAGES - self.DEC04B_PAGES)
-        self.assertEqual(len(clean), 187)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02); 3 Dec 2026: less 3f (F3); 4 Dec 2026: less the 23 DEC04 pages that were clean; DEC04A: less its 12 pages that were clean; DEC04B: less lagoon
+                       - self.F3_PAGES - self.DEC04_PAGES - self.DEC04A_PAGES - self.DEC04B_PAGES - self.DEC06_PAGES)
+        self.assertEqual(len(clean), 186)                       # 6 Dec 2026: less concrete (DEC06)                       # 1 Dec 2026: 228 less the two REQ30 pages; 2 Dec 2026: less ethena-usde-susde (DEC02) and harvest-finance (CTRL02); 3 Dec 2026: less 3f (F3); 4 Dec 2026: less the 23 DEC04 pages that were clean; DEC04A: less its 12 pages that were clean; DEC04B: less lagoon
         for s in sorted(self.DEC04B_PAGES):                       # DEC04B: the page reads the new record (Delta); its card is redrawn
             for p in (os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")):
                 self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
@@ -1746,6 +1754,10 @@ class Scorecard87(unittest.TestCase):
             self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
             c = os.path.join("docs", "cards", f"{s}.png")
             (self.assertNotEqual if s in self.DEC02_CARDS else self.assertEqual)(_read(os.path.join(ROOT, c), "rb"), self._git(c, binary=True), c)
+        for s in sorted(self.DEC06_PAGES):                        # DEC06: the page carries the re-check; no factor moves, so the card stays
+            p, c = os.path.join("docs", "protocols", s, "index.html"), os.path.join("docs", "cards", f"{s}.png")
+            self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
+            (self.assertNotEqual if s in self.REDRAWN else self.assertEqual)(_read(os.path.join(ROOT, c), "rb"), self._git(c, binary=True), c)
         for s in sorted(self.REQ30_PAGES):                      # REQ30: the page carries the re-check; only Zama's card is redrawn
             p = os.path.join("docs", "protocols", s, "index.html")
             self.assertNotEqual(_read(os.path.join(ROOT, p), "rb"), self._git(p, binary=True), p)
@@ -2197,6 +2209,18 @@ class Scorecard87(unittest.TestCase):
         self.assertEqual({k for k in set(yw) | set(bw) if yw.get(k) != bw.get(k)}, {"headline", "pinnedBlock", "scope", "recentChange"})
         self.assertEqual((yw["headline"], yw["pinnedBlock"], yw["scope"], yw["recentChange"]), (yc["headline"], yc["pinnedBlock"], yc["explanatorySentence"], False))
         base_ix["scorecard_wording_overrides"]["yearn-v3-role-manager-timelock"] = yw
+        # 6 Dec 2026 (DEC06): Concrete's lead record's two wording fields only (every attested field stays BASE); its scope follows its
+        # registry explanatorySentence in its wording override
+        for r, fields in self.DEC06_RECORDS.items():
+            b_e, n_e = (next(e for e in d["entries"] if e["id"] == r) for d in (base_ix, ix))
+            self.assertEqual({k for k in set(b_e) | set(n_e) if b_e.get(k) != n_e.get(k)}, fields, r)
+            self.assertIn("Re-checked on 6 December 2026 at finalized Ethereum block 26,567,315", n_e["onchain_observed"], r)
+            self.assertTrue(n_e["onchain_observed"].startswith(b_e["onchain_observed"]), r)        # the Sprint 20 reading stays, first
+            b_e.update({k: n_e[k] for k in fields})
+            cw, bw = ix["scorecard_wording_overrides"][r], base_ix["scorecard_wording_overrides"][r]
+            self.assertEqual({k for k in set(cw) | set(bw) if cw.get(k) != bw.get(k)}, {"scope"}, r)
+            self.assertEqual(cw["scope"], CORR.get("concrete")["explanatorySentence"])
+            bw["scope"] = cw["scope"]
         self.assertEqual(ix, base_ix)
         # packages/mcp-server/ equals BASE while the package is still 0.1.5; the 0.1.6 package is its own later push
         if _load(os.path.join(ROOT, "packages", "mcp-server", "package.json"), encoding="utf-8")["version"] == "0.1.5":

@@ -432,7 +432,8 @@ def llms_full(idx, radar, prop, onb, pinned=None):
          "## How to verify any value",
          "1. Take the record's target, call signature and arguments, block number and block hash.",
          "2. Run the listed `cast call … --block N` (or eth_call with EIP-1898 {blockHash, requireCanonical: true}) on any archive node.",
-         "3. Run `cast block N --field hash` and compare with the recorded block hash.", ""] + FP.llms_lines(BASE, md=False) + ["",
+         "3. Run `cast block N --field hash` and compare with the recorded block hash.", "",
+         "## Disclosure policy", f"- {LLMS_DISCLOSURE_DOC}", ""] + FP.llms_lines(BASE, md=False) + ["",
          "## MCP server", f"- Name: {MCP_NAME} · remote Streamable HTTP {MCP_REMOTE_URL} (no install) · local stdio from a clone.", f"- Status: {MCP_STATUS}",
          f"- Remote MCP (primary, zero install, Streamable HTTP): {MCP_REMOTE_URL} · Claude Code: `claude mcp add --transport http pacta {MCP_REMOTE_URL}` · "
          f"MCP client config: {{\"mcpServers\": {{\"pacta\": {{\"url\": \"{MCP_REMOTE_URL}\"}}}}}} · tools ({LLMS_REMOTE_TOOLS_DOC}; remote and stdio list the same {len(REMOTE_TOOLS)}): {', '.join(LLMS_REMOTE_TOOLS)} ({LLMS_REMOTE_ALIAS_NOTE}: {', '.join(ACCEPTED_ALIASES)}).",
@@ -717,6 +718,12 @@ TRACE_TOOL, TRACE_ALIAS, TRACE_DAILY_QUOTA = "pacta_trace_dependencies", "trace_
 FEATURE_REQUEST_DAILY_LIMIT = 5
 # The llms texts state the same 11 tools as SKILL.md, mcp.json, /mcp/ and the home page.
 LLMS_REMOTE_TOOLS = REMOTE_TOOLS
+# 6 Dec 2026: the /disclosure/ line of llms.txt, /llms/ and llms-full.txt (no price, fee or count)
+LLMS_DISCLOSURE_DOC = (f"Disclosure policy: {BASE}/disclosure/ (ten plain rules: what Pacta publishes, a documented commitment and the "
+                       "on-chain value at a named finalized block, Base-EAS-attested or RPC-pinned, and what it never publishes, such as "
+                       "severity scores, risk ratings or safety endorsements; public notice; when records are published; right of reply; "
+                       "corrections; no pay-for-silence; no causation; scope and independence from payment; and the definitions of the "
+                       "statuses, the six re-read movement states and the evidence grades R1, R2 and R3).")
 LLMS_REMOTE_TOOLS_DOC = REMOTE_TOOLS_DOC
 LLMS_REMOTE_ALIAS_NOTE = "legacy tool names such as who_controls and trace_dependencies remain accepted as aliases on tools/call"
 LLMS_WHO_CONTROLS_DOC = (f"Who controls this contract (free): GET {X402_URL}/v1/check?chain=ethereum|base&address=0x... and the MCP tool {WHO_CONTROLS_TOOL} "
