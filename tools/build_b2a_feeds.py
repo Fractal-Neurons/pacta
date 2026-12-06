@@ -340,6 +340,21 @@ FEEDS = [("/api/v1/index.json", "Block-pinned control-plane index (every record:
          ("/api/v1/radar.json", "Queued timelock operations with on-chain ETAs at a finalized block"),
          ("/llms.txt", "Short index for language models"), ("/llms-full.txt", "This file: the complete agent reference"),
          ("/.well-known/agent.json", "A2A Agent Card"), ("/.well-known/mcp.json", "MCP discovery manifest"), ("/SKILL.md", "Portable agent skill")]
+# 6 Dec 2026: the multisig-quorums snapshot (tools/build_multisig_quorums_snapshot.py; data/snapshots/multisig-quorums.json), answered from
+# memory by the edge Worker: one line in llms.txt ("Agent feeds", mirrored on /llms/) and in llms-full.txt ("Feeds"). The line names the
+# list by its title, not its address (each page for assistants is named once in an llms file: its "Guides and lists" line), and no row
+# count or date: the Worker answers the snapshot of its own deploy (version and snapshotDate in the response)
+MULTISIG_SNAPSHOT_URL = f"{X402_URL}/v1/snapshots/multisig-quorums"
+
+
+def multisig_snapshot_doc():
+    return ("schema `pacta.multisig_quorums_snapshot_answer.v1`; free, keyless GET: a dated static snapshot of the list "
+            f"\"{FP.TITLES['control/multisig/']}\" (Guides and lists), organised by protocol as of its snapshotDate (the fewest signers "
+            "needed on any sampled control, the sampled multisig and single-key controllers with their blocks, and how the documentation "
+            "compares with the chain); ?protocol=<slug> returns one protocol. Built from Pacta's pinned repository data as of the current "
+            "Worker deploy (version and snapshotDate in the response); no live RPC read and no batch comparison of addresses.")
+
+
 LOOKUP_URL = f"{X402_URL}/v1/protocols/lookup"
 LOOKUP_DOC = (f"Name lookup first: if you only have a protocol or token name (e.g. Aave, Ethena, USDe, Moonwell, kUSD), call pacta_lookup_protocol "
               f"(or GET {LOOKUP_URL}?q=<name>) to resolve its block-pinned record: canonical slug and page URL, checksummed primary contract and "
@@ -428,7 +443,8 @@ def llms_full(idx, radar, prop, onb, pinned=None):
          f"Generated deterministically from the feeds below (data as of {max(idx['generated_at'], onb['generated_at'])}). "
          f"{m['sprints_completed']} sprints · {m['records_indexed']} indexed records · {len(radar['items'])} queued-operation groups · "
          f"{len(prop['proposals'])} governance proposals · {len(onb['briefs'])} onboarding briefs.", "",
-         "## Feeds (all free, no key, no paywall)"] + [f"- {BASE}{p}: {d}" for p, d in FEEDS] + ["",
+         "## Feeds (all free, no key, no paywall)"] + [f"- {BASE}{p}: {d}" for p, d in FEEDS] + [
+         f"- {MULTISIG_SNAPSHOT_URL}: {multisig_snapshot_doc()}", "",
          "## How to verify any value",
          "1. Take the record's target, call signature and arguments, block number and block hash.",
          "2. Run the listed `cast call … --block N` (or eth_call with EIP-1898 {blockHash, requireCanonical: true}) on any archive node.",

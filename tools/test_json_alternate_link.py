@@ -5,6 +5,10 @@
 (stage_site) keeps it pointing inside the mount; it sits beside the llms.txt alternates, after the 1.2 KB social block, and no
 other page carries it. A <link> in <head> renders nothing (0 visual change).
 
+6 Dec 2026: /control/multisig/ names its JSON twin too, the multisig-quorums snapshot on the API host. That one is absolute
+(https://api.pacta.wtf/v1/snapshots/multisig-quorums: the API host counts the calls, a static file would not be), so a --base-path
+staging copy leaves it as it is.
+
     python3 -m pytest tools/test_json_alternate_link.py   (or: python3 tools/test_json_alternate_link.py)
 """
 import glob
@@ -25,6 +29,7 @@ import build_site as BS  # noqa: E402
 DOCS = os.path.join(HERE, "..", "docs")
 LINK_RE = re.compile(r'<link rel="alternate" type="application/json" href="([^"]*)">')
 HOME_HREF = "api/v1/scorecards.json"
+MULTISIG_HREF = "https://api.pacta.wtf/v1/snapshots/multisig-quorums"
 
 
 def read(*p):
@@ -76,8 +81,18 @@ class BuiltPages(unittest.TestCase):
                 self.assertEqual(json.load(f)["slug"], slug)
             self.assertEqual(urljoin(f"https://pacta.wtf/protocols/{slug}/", f"../{slug}.json"), f"https://pacta.wtf/protocols/{slug}.json")
 
+    def test_multisig_page_points_at_the_snapshot(self):
+        page = read("control", "multisig", "index.html")
+        self.assertEqual(LINK_RE.findall(page), [MULTISIG_HREF])
+        self.assertIn(LINK_RE.search(page).group(0), head_of(page))
+        self.assertEqual(BS.B2A.X402_URL + "/v1/snapshots/multisig-quorums", MULTISIG_HREF)
+        # beside the other alternates: after the text/html llms.txt mirror, before the scripts
+        self.assertLess(page.index('<link rel="alternate" type="text/html"'), page.index('type="application/json"'))
+        self.assertLess(page.index('type="application/json"'), page.index("theme.js"))
+
     def test_no_other_page_carries_it(self):
-        want = {os.path.join(DOCS, "index.html")} | set(glob.glob(os.path.join(DOCS, "protocols", "*", "index.html")))
+        want = ({os.path.join(DOCS, "index.html"), os.path.join(DOCS, "control", "multisig", "index.html")}
+                | set(glob.glob(os.path.join(DOCS, "protocols", "*", "index.html"))))
         for p in glob.glob(os.path.join(DOCS, "**", "*.html"), recursive=True):
             if p in want:
                 continue
@@ -99,7 +114,9 @@ class StagingCopy(unittest.TestCase):
         tmp = tempfile.mkdtemp(dir=os.environ.get("TMPDIR"))
         try:
             os.makedirs(os.path.join(tmp, "protocols", "lagoon"))
+            os.makedirs(os.path.join(tmp, "control", "multisig"))
             shutil.copy(os.path.join(DOCS, "index.html"), os.path.join(tmp, "index.html"))
+            shutil.copy(os.path.join(DOCS, "control", "multisig", "index.html"), os.path.join(tmp, "control", "multisig", "index.html"))
             shutil.copy(os.path.join(DOCS, "protocols", "lagoon", "index.html"), os.path.join(tmp, "protocols", "lagoon", "index.html"))
             BS.stage_site(tmp, "/website-test")
             with open(os.path.join(tmp, "index.html"), encoding="utf-8") as f:
@@ -109,6 +126,8 @@ class StagingCopy(unittest.TestCase):
             self.assertIn('data-base-path="/website-test"', home)
             self.assertEqual(LINK_RE.findall(home), [HOME_HREF])
             self.assertEqual(LINK_RE.findall(lag), ["../lagoon.json"])
+            with open(os.path.join(tmp, "control", "multisig", "index.html"), encoding="utf-8") as f:
+                self.assertEqual(LINK_RE.findall(f.read()), [MULTISIG_HREF], "absolute: the staging copy leaves it as it is")
             self.assertEqual(urljoin("https://host/website-test/", HOME_HREF), "https://host/website-test/api/v1/scorecards.json")
             self.assertEqual(urljoin("https://host/website-test/protocols/lagoon/", "../lagoon.json"), "https://host/website-test/protocols/lagoon.json")
         finally:

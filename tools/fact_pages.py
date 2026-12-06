@@ -33,6 +33,7 @@ import os
 import re
 import urllib.parse
 
+import build_multisig_quorums_snapshot as MQ
 import control_diff as CD
 import scorecard as SC
 
@@ -709,10 +710,12 @@ def _rec(H, p, prefix, rid=None, text=None):
     return f'<a href="{H.E(href)}">{H.E(text or p["name"])}</a>'
 
 
-def page(H, idx, rel, desc, head_html, sections, crumbs=None, wide=False, css=""):
+def page(H, idx, rel, desc, head_html, sections, crumbs=None, wide=False, css="", alt_json=""):
     """The chrome of these pages: the site's top bar and footer, one h1 (= the title tag), the first lines straight under it.
     wide: the site's wide container (memo-wide, as on /bounties/) for the long tables; the prose keeps its reading width.
-    css: a page-local <style> in the head (KIND_CSS on the pages by kind); docs/styles.css is not edited."""
+    css: a page-local <style> in the head (KIND_CSS on the pages by kind); docs/styles.css is not edited.
+    alt_json: the page's machine-readable JSON twin (H.head(alt_json=...)); 6 Dec 2026: /control/multisig/ only, the absolute
+    address of the multisig-quorums snapshot on the API host."""
     depth = rel.count("/")
     pre = "../" * depth
     url = f"{H.BASE_URL}/{rel}"
@@ -734,7 +737,7 @@ def page(H, idx, rel, desc, head_html, sections, crumbs=None, wide=False, css=""
 <script type="application/ld+json">{ld_json}</script>
 </body></html>
 """
-    return H.head(title, desc, url, prefix=pre, og_title=title, extra=css) + "\n" + body
+    return H.head(title, desc, url, prefix=pre, og_title=title, extra=css, alt_json=alt_json) + "\n" + body
 
 
 _SOFT_TOK = re.compile(r"[^\s<>]{17,}")
@@ -924,10 +927,12 @@ def multisig_page(H, idx, L, times):
                     "Protocols by the fewest signers needed on any control, fewest first")),
             ("meaning", "What the number means",
              '<p>A multisig spreads one key over several holders. "3 of 5" means any three of five holders can act together. The count says '
-             'how many must agree; it does not say who they are or how they decide. A single key is one holder acting alone.</p>' + _call(H)),
+             'how many must agree; it does not say who they are or how they decide. A single key is one holder acting alone.</p>' + _call(H)
+             + '<p>A dated, machine-readable snapshot of this list, organised by protocol as of its <code>snapshotDate</code>, is at '
+             f'<code>GET {H.E(MQ.canonical_url(H))}</code>.</p>'),
             ("next", "Read next", read_next(H, pre, ["control/timelock/", "docs-vs-chain/", "chains/ethereum/", "chains/base/",
                                                      "learn/who-can-upgrade/"]))]
-    return page(H, idx, "control/multisig/", desc, head_html, secs, wide=True), {"rows": n, "stated": n, "left_out": {"not determined": k, "token vote": g}, "total": m, "date": day}
+    return page(H, idx, "control/multisig/", desc, head_html, secs, wide=True, alt_json=MQ.canonical_url(H)), {"rows": n, "stated": n, "left_out": {"not determined": k, "token vote": g}, "total": m, "date": day}
 
 
 def docs_page(H, idx, L, times):

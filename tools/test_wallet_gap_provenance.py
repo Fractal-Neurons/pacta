@@ -192,12 +192,14 @@ class RequestEvidenceWrap(unittest.TestCase):
         value = re.compile(r"(?<![0-9A-Za-z])0x(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})(?![0-9A-Za-z])")
         with open(os.path.join(DOCS, "api", "v1", "request-resolutions.json"), encoding="utf-8") as fh:
             items = json.load(fh)["items"]
-        want = [a for it in items for k in ("action_taken", "finding") for a in value.findall(it[k])]
+        # 6 Dec 2026: the table prints the newest report first (submitted day, then checked day, then the later JSON entry)
+        rows = [it for _, it in sorted(enumerate(items), key=lambda x: (x[1]["submitted_date"], x[1]["checked_date"], x[0]), reverse=True)]
+        want = [a for it in rows for k in ("action_taken", "finding") for a in value.findall(it[k])]
         # 3 Dec 2026: + the two Safes of REQ-2026-600f33ba's finding (3F); 4 Dec 2026: + the 12 addresses of each REPAYER Safe finding;
         # 6 Dec 2026: + the 8 addresses of Concrete's finding, and the 4 addresses and the one block hash of Lagoon's
         self.assertEqual((sum(len(a) == 42 for a in want), sum(len(a) == 66 for a in want)), (46, 1))
         sec = page[page.index('id="resolutions"'):page.index("</section>", page.index('id="resolutions"'))]
-        # every address (and block hash) of the resolutions is printed once, inside its own span, in data order
+        # every address (and block hash) of the resolutions is printed once, inside its own span, in the table's order
         self.assertEqual(re.findall(r'<span class="rr-addr">(0x[0-9a-fA-F]{64}|0x[0-9a-fA-F]{40})</span>', sec), want)
         self.assertEqual(addr.findall(re.sub(r'<span class="rr-addr">0x(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{40})</span>', "", sec)), [])
         # the span adds no character: without its tags each text is the escaped JSON text

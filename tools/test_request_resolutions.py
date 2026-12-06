@@ -9,7 +9,9 @@ fourth and fifth (REQ-2026-4f0c1346 and REQ-2026-2623f12b, 3F's REPAYER Safe, bo
 second was sent 1 second after the first) are appended. 6 Dec 2026: the sixth and seventh, both submitted 5 Dec 2026 and checked
 6 Dec 2026, are appended: REQ-2026-bcab1290 (Concrete, checked_retained_unresolved: still Unresolved, single-key full control or a drain
 not established) and REQ-2026-f85f766a (Lagoon, checked_already_recorded: the RPC-pinned Delta record of 4 Dec 2026 already holds it).
-Lagoon's finding cites its record's block hash, which the page prints in the same rr-addr span as an address.
+Lagoon's finding cites its record's block hash, which the page prints in the same rr-addr span as an address. Also 6 Dec 2026: the
+table prints the newest report first (the latest submitted day on top, then the latest checked day, then the later JSON entry); the
+JSON keeps its order.
 
     python3 -m pytest tools/test_request_resolutions.py   (or: python3 tools/test_request_resolutions.py)
 """
@@ -190,6 +192,9 @@ class RequestResolutions(unittest.TestCase):
             page = f.read()
         self.assertEqual(page.count("<table class=\"tbl rr-tbl\" data-request-resolutions>"), 1)
         self.assertIn("The public request queue is unscheduled: requests are checked in no set order and no turnaround time is promised.", page)
+        # newest first: the latest submitted day on top, then the latest checked day, then the later JSON entry (the JSON keeps its order)
+        newest_first = sorted(enumerate(self.d["items"]), key=lambda x: (x[1]["submitted_date"], x[1]["checked_date"], x[0]), reverse=True)
+        self.assertEqual([m for m in re.findall(r'<tr data-rr="([^"]+)">', page)], [it["request_id"] for _, it in newest_first])
         for it in self.d["items"]:
             row = re.search(r'<tr data-rr="' + re.escape(it["request_id"]) + r'">(.*?)</tr>', page, re.S)
             self.assertIsNotNone(row, it["request_id"])

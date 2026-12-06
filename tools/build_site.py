@@ -44,6 +44,7 @@ import ui as U  # noqa: E402  shadcn/ui component markup (data-slot anatomy)
 import decoded_briefs as DB  # noqa: E402  v4.6: radar briefs rendered from tools/briefs_decoded.json
 import fact_pages as FP  # noqa: E402  pages for assistants: fact lists, chain pages, use pages, /listed/, record-page links
 import controller_chains as CC  # noqa: E402  2 Dec 2026: indexed controller chains of the 36 (docs/api/v1/controller-chains.json)
+import build_multisig_quorums_snapshot as MQ  # noqa: E402  6 Dec 2026: data/snapshots/multisig-quorums.json (served by the API host)
 
 ARR, EXT = U.arrow("right"), U.arrow("up-right")   # v4.4 (R-V4): inline icons, never a raw arrow glyph (U+2192 / U+2197) in HTML
 
@@ -4444,7 +4445,8 @@ def resolutions_section(idx, prefix="../"):
     names = {v["slug"]: n for n, v in site_protocols(idx).items()}
     cols = ["Request ID", "Protocol", "Submitted", "Checked", "Status", "Resolution"]
     rows = []
-    for it in d["items"]:
+    # newest first: the latest submitted day on top (then the latest checked day, then the later JSON entry); the JSON order stays
+    for _, it in sorted(enumerate(d["items"]), key=lambda x: (x[1]["submitted_date"], x[1]["checked_date"], x[0]), reverse=True):
         assert names.get(it["protocol_slug"]) == it["protocol_name"], it["request_id"]   # a published page, under its own name
         cells = [f'<code class="mono">{E(it["request_id"])}</code>',
                  f'<a href="{prefix}protocols/{E(it["protocol_slug"])}/">{E(it["protocol_name"])}</a>',
@@ -6272,6 +6274,7 @@ def llms(idx, radar):
         f"- [{BASE_URL}/llms-full.txt]({BASE_URL}/llms-full.txt): complete single-file reference (feeds, MCP tools, x402, anchoring, every record, proposal and queued operation).",
         f"- [{BASE_URL}/protocols/<slug>.json]({BASE_URL}/protocols/): static per-protocol JSON record for each of the {site_numbers(idx)['protocols']} indexed slugs (bulk catalog at [{BASE_URL}/api/v1/protocols.json]({BASE_URL}/api/v1/protocols.json) and [{BASE_URL}/api/v1/scorecards.json]({BASE_URL}/api/v1/scorecards.json)).",
         f"- [{BASE_URL}/request/resolutions.json]({BASE_URL}/request/resolutions.json) ([{BASE_URL}/api/v1/request-resolutions.json]({BASE_URL}/api/v1/request-resolutions.json)): schema `pacta.request_resolutions.v1`; machine-readable log of outside coverage and re-check requests checked by Pacta.",
+        f"- [{B2A.MULTISIG_SNAPSHOT_URL}]({B2A.MULTISIG_SNAPSHOT_URL}): {B2A.multisig_snapshot_doc()}",
         f"- [{BASE_URL}/api/v1/proposals.json]({BASE_URL}/api/v1/proposals.json): schema `pacta.governance_proposals_feed.v1`; live Aave / Euler / Morpho / Sky proposals mapped to block-pinned observations.",
         f"- [{BASE_URL}/.well-known/agent.json]({BASE_URL}/.well-known/agent.json) (A2A Agent Card) · [{BASE_URL}/.well-known/mcp.json]({BASE_URL}/.well-known/mcp.json) (MCP manifest) · [{BASE_URL}/SKILL.md]({BASE_URL}/SKILL.md) (portable agent skill).", "",
         "## Data",
@@ -7846,6 +7849,9 @@ def build_all():
         w(rel_ + "index.html", html_)
     for line_ in wv["check"]:
         print("first-lines check:", line_)
+    # 6 Dec 2026: the multisig-quorums snapshot, outside docs/ (the API host answers it; scripts/sync-multisig-quorums-snapshot.py in
+    # pacta-core embeds it); its rows are the page's (MQ.snapshot() checks the count and the page's "Newest reading")
+    MQ.write(ROOT, MQ.snapshot(sys.modules[__name__], idx, radar, sp, wv))
     w("sponsor/index.html", sponsor_page(idx))   # quotes the protocol pages just written (five lead pools, one CTA to /watch/#fund-check)
     w("integrations/vault-factories/index.html", vault_factories_page(idx, sp))
     claims = load_wave2_claims()

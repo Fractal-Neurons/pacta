@@ -18,6 +18,7 @@ Generated deterministically from the feeds below (data as of 2026-11-20T20:00:23
 - https://pacta.wtf/.well-known/agent.json: A2A Agent Card
 - https://pacta.wtf/.well-known/mcp.json: MCP discovery manifest
 - https://pacta.wtf/SKILL.md: Portable agent skill
+- https://api.pacta.wtf/v1/snapshots/multisig-quorums: schema `pacta.multisig_quorums_snapshot_answer.v1`; free, keyless GET: a dated static snapshot of the list "Protocols by the fewest signers needed on any control" (Guides and lists), organised by protocol as of its snapshotDate (the fewest signers needed on any sampled control, the sampled multisig and single-key controllers with their blocks, and how the documentation compares with the chain); ?protocol=<slug> returns one protocol. Built from Pacta's pinned repository data as of the current Worker deploy (version and snapshotDate in the response); no live RPC read and no batch comparison of addresses.
 
 ## How to verify any value
 1. Take the record's target, call signature and arguments, block number and block hash.

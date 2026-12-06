@@ -1375,7 +1375,8 @@ def main(argv=None):
                                              read(f"docs/{r_}index.html")).group(1) for r_ in FPSM.PAGES}
         kind_locs = {f"{base}/{r_}" for r_ in FPSM.KIND_RELS}
         sm_bad = [(loc_, lm_) for loc_, lm_ in sm_pairs if loc_ not in kind_locs and lm_ != fp_want.get(loc_, want_day)]
-        wall = [f for f in ("tools/build_site.py", "tools/build_b2a_feeds.py", "tools/build_lookup.py", "tools/fact_pages.py")
+        wall = [f for f in ("tools/build_site.py", "tools/build_b2a_feeds.py", "tools/build_lookup.py", "tools/fact_pages.py",
+                            "tools/build_multisig_quorums_snapshot.py")
                 if re.search(r"date\.today\(|datetime\.now\(|datetime\.utcnow\(|time\.time\(|time\.gmtime\(\)|time\.localtime\(", read(f))]
         check("sitemap <lastmod> is deterministic: every entry = pinned-data date (or Wave 1 data-change-date; the pages by kind their own "
               "pinned change date, checked with them below), 392 total entries + the pages by kind, no wall-clock call in the build scripts (Codex F3)",
@@ -2282,6 +2283,95 @@ def main(argv=None):
           "/chains/ethereum/ + /chains/base/, 3 use pages, /listed/; first-line counts = rows (rule a); no grade words; use-page limits, prices, "
           "routes and tools from the site's own lists, page:button copy markers; the links block on every record page; in no sitemap, feed or llms file",
           all(fp_ok.values()), str([k_ for k_, v_ in fp_ok.items() if not v_]))
+
+    # 6 Dec 2026: the multisig-quorums snapshot (tools/build_multisig_quorums_snapshot.py), data/snapshots/multisig-quorums.json: outside
+    # docs/ (the API host answers it from memory), recomputed here from the built /control/multisig/ page and the record files alone:
+    # one entry per row of the page (slug A-Z) with the row's fewest signers and block, the page's first-line counts, snapshotDate = the
+    # UTC day of the newest block it prints (rows, controllers, comparisons; on or after the page's "Newest reading"), the head alternate
+    # and the one sentence that name it, the llms lines, no rating, price or schedule word in its words, and no promise to regenerate it
+    # and no row count in its prose (the page sentence, the llms lines and the route's OpenAPI texts outlive a Worker deploy)
+    import build_multisig_quorums_snapshot as MQ_
+    mq_ = json.loads(read(os.path.join(*MQ_.REL)))
+    ms_pg = fp["control/multisig/"]
+    ms_tb = re.search(r"<tbody data-rows>(.*?)</tbody>", ms_pg, re.S).group(1)
+    ms_cells = [dict(re.findall(r'<td data-label="([^"]+)">(.*?)</td>', r_)) for r_ in re.findall(r"<tr>(.*?)</tr>", ms_tb)]
+    ms_rows = {re.search(r'href="../../protocols/([^/"]+)/"', c_["Protocol"]).group(1):
+               (tuple(int(x_) for x_ in re.match(r"(\d+) of (\d+)", c_["Fewest signers needed"]).groups()),
+                int(re.search(r"#([\d,]+)</span>", c_["Block"]).group(1).replace(",", ""))) for c_ in ms_cells}
+    mq_p = mq_.get("protocols", [])
+    mq_url = BS.B2A.X402_URL + MQ_.PATH
+    ms_day = re.search(r'Newest reading <time datetime="(\d{4}-\d\d-\d\d)" data-change-date>', ms_pg).group(1)
+    mq_c = mq_.get("counts", {})
+    mq_states = {s_: sum(1 for p_ in mq_p if p_["documentation"]["comparisonState"] == s_) for s_ in MQ_.STATE.values()}
+    mq_rec_ok = all(os.path.isfile(os.path.join(DOCS, "protocols", p_["slug"], "index.html"))
+                    and json.loads(read(f"docs/protocols/{p_['slug']}.json"))["statusKey"] == p_["status"]
+                    and p_["recordUrl"] == f"{base}/protocols/{p_['slug']}/" and p_["recordJsonUrl"] == f"{base}/protocols/{p_['slug']}.json"
+                    and ((p_["status"] == "delta") == (p_["documentation"]["comparisonState"] == "differ") == p_["documentation"]["diffFlag"])
+                    and (p_["documentation"]["comparisonState"] == "uncompared") == (p_["documentation"]["comparisonRecordId"] is None)
+                    for p_ in mq_p)
+    mq_ctl_ok = all(c_["controllerKind"] in ("safe_multisig", "single_key") and re.fullmatch(r"0x[0-9a-f]{40}", c_["targetContract"])
+                    and re.fullmatch(r"0x[0-9a-f]{40}", c_["controllerAddress"]) and c_["chain"] in p_["chains"] + ["ethereum", "base"]
+                    and 1 <= c_["observedThreshold"] <= c_["observedOwnersCount"] and isinstance(c_["blockNumber"], int)
+                    and (c_["observedOwners"] is None or (len(c_["observedOwners"]) == c_["observedOwnersCount"]
+                                                          and all(re.fullmatch(r"0x[0-9a-f]{40}", o_) for o_ in c_["observedOwners"])))
+                    and (c_["controllerKind"] == "safe_multisig" or (c_["observedThreshold"], c_["observedOwnersCount"], c_["observedOwners"]) == (1, 1, None))
+                    for p_ in mq_p for c_ in p_["controllers"])
+    mq_line = BS.B2A.multisig_snapshot_doc()
+    mq_words = [(w_, MQ_.terms(x_)) for w_, x_ in MQ_.prose(mq_) if MQ_.terms(x_)]
+    mq_sentence = ('<p>A dated, machine-readable snapshot of this list, organised by protocol as of its <code>snapshotDate</code>, is at '
+                   f'<code>GET {html.escape(mq_url)}</code>.</p>')
+    # the blocks it prints, each on its chain (a comparison record's chain from its record JSON), and their days: the pinned data's block
+    # times, or the controller-chains file's readDate for its view reads; the newest block of each chain, then the latest day
+    mq_rchain = {f_["recordId"]: f_["chain"] for p_ in mq_p for f_ in json.loads(read(f"docs/protocols/{p_['slug']}.json"))["findings"]}
+    mq_blocks = ([(p_["fewestSigners"]["chain"], p_["fewestSigners"]["blockNumber"]) for p_ in mq_p]
+                 + [(c_["chain"], c_["blockNumber"]) for p_ in mq_p for c_ in p_["controllers"]]
+                 + [(mq_rchain.get(p_["documentation"]["comparisonRecordId"]), p_["documentation"]["comparisonBlockNumber"])
+                    for p_ in mq_p if p_["documentation"]["comparisonRecordId"]])
+    mq_days = {k_: FP_.day_of(t_) for k_, t_ in FP_.block_times(ROOT, radar).items()}
+    mq_cc = json.loads(read("tools/controller_chains_20261202.json"))
+    for ch_, bs_ in mq_cc["pins"]["viewReads"].items():
+        for b_ in (bs_ if isinstance(bs_, list) else []):
+            mq_days.setdefault((ch_, b_), mq_cc["readDate"])
+    mq_top = {}
+    for ch_, b_ in mq_blocks:
+        mq_top[ch_] = max(b_, mq_top.get(ch_, 0))
+    mq_day = max(mq_days[k_] for k_ in mq_top.items()) if all(k_ in mq_days for k_ in mq_top.items()) and None not in mq_top else None
+    mq_never = re.compile(r"regenerates|whenever|\ball \d+ rows\b")
+    mq_api = [x_ for f_ in ("openapi.json", "api/v1/openapi.json") for w_, x_ in MQ_.strings(json.loads(read(f"docs/{f_}"))["paths"].get(MQ_.PATH, {}))
+              if w_.rsplit(".", 1)[-1] in ("summary", "description")]
+    mq_ok = {
+        "schema, snapshotDate = the day of the newest block it prints (on or after the page's Newest reading), version = snapshotDate + .1, "
+        "the three addresses": mq_.get("schema") == MQ_.SCHEMA and mq_day is not None and mq_.get("snapshotDate") == mq_day >= ms_day
+            and mq_.get("version") == mq_day + ".1" and mq_.get("canonicalUrl") == mq_url == "https://api.pacta.wtf/v1/snapshots/multisig-quorums"
+            and mq_.get("methodologyUrl") == f"{base}/control/multisig/" and mq_.get("disclosureUrl") == f"{base}/disclosure/"
+            and os.path.isfile(os.path.join(DOCS, "disclosure", "index.html")),
+        "one entry per page row, slug A-Z, the row's fewest signers and block": [p_["slug"] for p_ in mq_p] == sorted(ms_rows)
+            and all(ms_rows[p_["slug"]] == ((p_["fewestSigners"]["threshold"], p_["fewestSigners"]["ownersCount"]), p_["fewestSigners"]["blockNumber"])
+                    for p_ in mq_p),
+        "counts = the page's first lines; the documentation counts = the entries": mq_c.get("determinedMinimums") == ms_n["rows"] == len(mq_p)
+            and mq_c.get("notDetermined") == ms_n["nd"] and mq_c.get("tokenGovernor") == ms_n.get("governor", 0)
+            and mq_c.get("indexedTotal") == ms_n["total"] == n_all
+            and [mq_c.get(k_) for k_ in ("docsAgree", "docsDiffer", "docsStricterOnChain", "docsUncompared", "docsDiffNotDetermined")]
+                == [mq_states[s_] for s_ in ("agree", "differ", "chain_stricter", "uncompared", "not_determined")]
+            and mq_c.get("docsCompared") == len(mq_p) - mq_states["uncompared"],
+        "every entry's record page and JSON exist, status = the record's statusKey, differ = Delta = diffFlag": mq_rec_ok,
+        "controllers: closed kinds, lowercase addresses, owner lists only as long as the owners count": mq_ctl_ok,
+        "no rating, price or schedule word (record ids and addresses are not words)": not mq_words,
+        "outside docs/: no copy under docs/": not glob.glob(os.path.join(DOCS, "**", "multisig-quorums*"), recursive=True),
+        "/control/multisig/: the head alternate (absolute, the only JSON alternate) and the one sentence": re.findall(r'<link rel="alternate" type="application/json" href="([^"]*)">', ms_pg) == [mq_url]
+            and ms_pg.index(f'type="application/json" href="{mq_url}"') < ms_pg.index("</head>") and ms_pg.count(mq_sentence) == 1
+            and ms_pg.count(mq_url) == 2,
+        "llms.txt, /llms/ and llms-full.txt: the one line": read("docs/llms.txt").count(f"- [{mq_url}]({mq_url}): {mq_line}\n") == 1
+            and read("docs/llms-full.txt").count(f"- {mq_url}: {mq_line}\n") == 1 and html.escape(mq_line) in read("docs/llms/index.html"),
+        "the description names the page's Newest reading": mq_.get("description") == MQ_.description(BS, ms_day),
+        "no promise to regenerate and no row count (description, page sentence, llms lines, OpenAPI texts of both copies; no held date in "
+        "the OpenAPI texts)": len(mq_api) >= 20 and not [t_ for t_ in [mq_.get("description", ""), mq_sentence, mq_line] + mq_api if mq_never.search(t_)]
+            and not [t_ for t_ in mq_api if re.search(r"\d{4}-\d\d-\d\d", t_)],
+    }
+    check(f"multisig-quorums snapshot (data/snapshots/multisig-quorums.json): {len(mq_p)} protocols as on /control/multisig/, "
+          f"snapshotDate {mq_.get('snapshotDate')}, {sum(len(p_['controllers']) for p_ in mq_p)} sampled controllers; head alternate, "
+          "one sentence and the llms lines name it",
+          all(mq_ok.values()), str([k_ for k_, v_ in mq_ok.items() if not v_] + mq_words[:3]))
 
     # Pages by kind (tools/fact_pages.py KINDS): the hub /kinds/ and one page per kind, the kind of each record read from the hand-made
     # table data/protocol-kinds.tsv (its SHA-256 pinned in KINDS_PIN). Recomputed here from the built HTML and the table alone: each
