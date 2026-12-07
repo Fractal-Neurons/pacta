@@ -264,11 +264,12 @@ class RequestResolutions(unittest.TestCase):
                      "What the report has right:", "ConcreteFactory 0x0265d73a8E61F698d8EB0dfeb91Ddce55516844C's implementation "
                      "0xf2f7e34f3e9b1f62b4754e5d926a432ead72c561", "approveImplementation(address), setMigratable(uint64,uint64) and "
                      "setMigratableByAddress(address,address) by onlyFactoryManager afterDelay", "the 3-of-5 Safe 0xdc29BD10CB9000dffBb5aAcD30606c66f07c866C",
-                     "PROPOSER_ROLE", "read on 5 December 2026 and not read again", "The Safe's nonce() is 112; of 105 execTransaction calls "
-                     "reconstructed, 103 carry an ECDSA signature that recovers 0x2a07A21b75c38fB0506A3D4b14D0AfcC24bADA0c",
-                     "2 are on-chain approvals (v = 1) by 0x3cDeba5e793b4b1e3e204ADDC16057819249dda0 and by "
-                     "0xbc988b52b7d1af8294f20068836a05b3d0b1c530, which is not a current owner", "6 executions routed through a DelegationManager "
-                     "contract were not reconstructed and 1 nonce is not attributed, so this is not a count of all 112.",
+                     "PROPOSER_ROLE", "read on 5 December 2026 and not read again", "The Safe's nonce() is 112. Of 105 saved execTransaction "
+                     "calldata records reconstructed, 103 ECDSA signatures recover 0x2a07A21b75c38fB0506A3D4b14D0AfcC24bADA0c; two v=1 "
+                     "approved-hash/sender-authorization entries encode 0x3cDeba5e793b4b1e3e204ADDC16057819249dda0 and "
+                     "0xbc988b52b7d1af8294f20068836a05b3d0b1c530, which is not a current owner.", "Six additional entries described by the "
+                     "producer as DelegationManager routes lack matching sealed transaction inputs/receipts, and one nonce is unattributed; "
+                     "this is not a receipt-level execution census.",
                      # (b) what does not hold
                      "What does not hold: an instant (0-second) swap by this Safe alone",
                      "ConcreteFactory.getTimelock() returns the Timelock 0x4d575bf3d22c9cd34e4ac19084397d905741d195, active (isActive() = true)",
@@ -286,8 +287,8 @@ class RequestResolutions(unittest.TestCase):
         for part in ("Concrete stays Unresolved at its pinned Ethereum block 26,425,374; its Sprint 20 attestation on Base EAS and the Delta count "
                      "key (58 Delta protocols, 63 open Delta records) are unchanged.", "'Separated roles' and 'Multi-signature custody'",
                      "do not say which role or Safe holds each factory function", "off-chain multi-party (MPC) signer",
-                     "the active 24h TIER_2 timelock, which the 2-of-3 and 2-of-6 guardian Safes can cancel at 0 seconds, gates any newly "
-                     "registered implementation", "Single-key full control of the vault or a path to drain its funds is not established.",
+                     "the active 24h TIER_2 timelock, which the 2-of-3 and 2-of-6 guardian Safes can cancel at 0 seconds, ordinarily gates any "
+                     "newly registered implementation, unless that 2-of-3 Safe, the timelock admin, invokes its immediate override.", "Single-key full control of the vault or a path to drain its funds is not established.",
                      "this clarification of 7 December 2026 at finalized Ethereum block 26,579,859"):
             self.assertIn(part, it["action_taken"], part)
         for k in ("submitted_claim_summary", "finding", "action_taken"):
@@ -326,6 +327,45 @@ class RequestResolutions(unittest.TestCase):
                                              if int(k) <= int(n)))
         before = ro["onchain_observed"][:-len(adds[2])]
         self.assertEqual((shapes(ro["onchain_observed"]), pairs(ro["onchain_observed"])), (shapes(before), pairs(before)))
+        # the census of the Safe's nonces says only what the saved calldata records show (two v=1 entries encode two addresses; six
+        # further entries are only described as DelegationManager routes; one nonce is unattributed), and a newly registered
+        # implementation waits 24 hours only ordinarily (the separate 2-of-3 timelock admin can invoke its immediate override): the
+        # earlier wording is gone from every Concrete text, source and built, and each reworded passage stands where it should
+        with open(REQUEST_PAGE, encoding="utf-8") as f:
+            row = re.search(r'<tr data-rr="REQ-2026-7b41114e">(.*?)</tr>', f.read(), re.S).group(1)
+        row = html.unescape(re.sub(r"<[^>]+>", "", row))
+        texts = {"finding": it["finding"], "action_taken": it["action_taken"], "resolutions.json finding": r["finding"],
+                 "resolutions.json resolution": r["resolution"], "/request/ row": row, "explanatorySentence": co["explanatorySentence"],
+                 "documented_reference": ro["documented_reference"], "onchain_observed": ro["onchain_observed"], "Concrete page": page}
+        earlier = re.compile(r"on-chain approvals|executions routed through|were not reconstructed|\bwaits out\b|count of all 112|"
+                             r"(?<!ordinarily )gates any newly registered implementation")
+        for k, t in texts.items():
+            self.assertIsNone(earlier.search(t), k)
+        census = ("nonce() is 112. Of 105 saved execTransaction calldata records reconstructed, 103 ECDSA signatures recover "
+                  "0x2a07A21b75c38fB0506A3D4b14D0AfcC24bADA0c; two v=1 approved-hash/sender-authorization entries encode "
+                  "0x3cDeba5e793b4b1e3e204ADDC16057819249dda0 and 0xbc988b52")
+        rest = ("Six additional entries described by the producer as DelegationManager routes lack matching sealed transaction "
+                "inputs/receipts, and one nonce is unattributed; this is not a receipt-level execution census.")
+        for k in ("finding", "resolutions.json finding", "/request/ row", "onchain_observed", "Concrete page"):
+            self.assertEqual((texts[k].count(census), texts[k].count(rest)), (1, 1), k)
+        self.assertIn("0xbc988b52b7d1af8294f20068836a05b3d0b1c530, which is not a current owner. Six additional", it["finding"])
+        self.assertIn("0xbc988b52\u2026c530 (not a current owner). Six additional", ro["onchain_observed"])
+        ordinary = ("A newly registered implementation therefore ordinarily waits 24 hours unless the separate 2-of-3 timelock admin invokes "
+                    "its immediate override; while it waits it is open to cancellation, and single-key full control or a drain path stays "
+                    "not established.")
+        self.assertTrue(co["explanatorySentence"].endswith(ordinary))
+        self.assertEqual(page.count(ordinary), 2)                    # the scope is printed twice
+        admin = ("ordinarily gates any newly registered implementation, unless that 2-of-3 Safe, the timelock admin, invokes its immediate "
+                 "override.")
+        for k in ("action_taken", "resolutions.json resolution", "/request/ row"):
+            self.assertEqual(texts[k].count(admin), 1, k)
+        # the built copies of the explanation and the observation carry no earlier sentence either
+        for rel in (("api", "v1", "index.json"), ("api", "v1", "scorecards.json"), ("llms-full.txt",), ("scorecards", "index.html")):
+            with open(os.path.join(HERE, "..", "docs", *rel), encoding="utf-8") as f:
+                built = html.unescape(f.read())
+            for old in ("2 are on-chain approvals (v = 1)", "6 executions routed through a DelegationManager contract",
+                        "A newly registered implementation therefore waits out the 24h delay"):
+                self.assertNotIn(old, built, (rel, old))
 
     def test_request_page_table(self):
         import html

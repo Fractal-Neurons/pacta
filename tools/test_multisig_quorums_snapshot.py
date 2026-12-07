@@ -111,6 +111,38 @@ COMPARED_PAGES_SHA256 = "108d9cd74d13c10c5b19396af1e6be3cc5f3bc49ab6dc670e22cf1b
 # page byte for byte, so it joins the 223 that way
 CONCRETE_DEC07_RE = re.compile(rb" (?:Clarified|Re-read) on 7 December 2026(?:(?!</p>).)*", re.S)
 CONCRETE_DEC07_SHA256 = "6f3fefc94e297fda7be285ede27f0584dd5931420ef4c8a2e6eca73d3eca8139"   # the page, the pointer line taken out
+# 7 Dec 2026, later: two passages of Concrete's answer and of its appended texts are reworded (the census of the Safe's nonces; a
+# newly registered implementation waits 24 hours only ordinarily). With the earlier wording put back, each passage exactly as often
+# as it stands, REQ-2026-7b41114e's row and Concrete's page are the ones pinned above byte for byte; the reworded ones have own pins
+_ADDR = rb'((?:<span class="[a-z-]+">)?0x[0-9a-fA-F]{40}(?:</span>)?|0x[0-9a-fA-F]{8}\xe2\x80\xa6[0-9a-fA-F]{4})'
+_CENSUS = (rb"nonce\(\) is 112\. Of 105 saved execTransaction calldata records reconstructed, 103 ECDSA signatures recover " + _ADDR
+           + rb"; two v=1 approved-hash/sender-authorization entries encode " + _ADDR + rb" and " + _ADDR + rb"(, which is not a current owner|"
+           rb" \(not a current owner\))\. Six additional entries described by the producer as DelegationManager routes lack matching sealed "
+           rb"transaction inputs/receipts, and one nonce is unattributed; this is not a receipt-level execution census\.")
+REWORDED_ROW = [
+    (re.compile(_CENSUS), lambda m: b"nonce() is 112; of 105 execTransaction calls reconstructed, 103 carry an ECDSA signature that recovers "
+     + m.group(1) + b" and 2 are on-chain approvals (v = 1) by " + m.group(2) + b" and by " + m.group(3) + m.group(4)
+     + b"; 6 executions routed through a DelegationManager contract were not reconstructed and 1 nonce is not attributed, so this is not "
+     b"a count of all 112.", 1),
+    (re.compile(rb"ordinarily gates any newly registered implementation, unless that 2-of-3 Safe, the timelock admin, invokes its immediate "
+                rb"override\."), lambda m: b"gates any newly registered implementation.", 1)]
+REWORDED_PAGE = [
+    (re.compile(_CENSUS), lambda m: b"nonce() is 112: of 105 execTransaction calls reconstructed, 103 carry an ECDSA signature that recovers "
+     + m.group(1) + b" and 2 are on-chain approvals (v = 1), by " + m.group(2) + b" and by " + m.group(3) + m.group(4)
+     + b"; 6 executions routed through a DelegationManager contract were not reconstructed and 1 nonce is not attributed.", 1),
+    (re.compile(rb"therefore ordinarily waits 24 hours unless the separate 2-of-3 timelock admin invokes its immediate override; while it "
+                rb"waits it is open to cancellation, and"), lambda m: b"therefore waits out the 24h delay, open to cancellation, and", 2)]
+REQUEST_ROW_7B41114E_SHA256 = "7f825c8c8aa359466b38fd417edf3ab49d8fcba0a448cfbbf315b003668ff70c"
+CONCRETE_DEC07_REWORDED_SHA256 = "49c9924eece99824ecedbc3c90108d551ffbde5639bf10d3e2efd905afd5213f"   # the page, the pointer line taken out
+
+
+def put_back(b, pairs):
+    """The earlier wording put back: each pattern must match exactly as often as given."""
+    for rx, repl, n in pairs:
+        b, k = rx.subn(repl, b)
+        if k != n:
+            raise AssertionError(f"{rx.pattern[:60]!r}: {k} matches, not {n}")
+    return b
 NAV_RE = r'<nav data-slot="navigation-menu" class="nav" aria-label="Primary">.*?</nav>'
 CHROME = {("control", "multisig", "index.html"): ("1df4698179ebbf5a630409e3dcf7ab1956867a3640c443531fd14e51638552c2",
                                                    "8ec248b26c3a0802c0fef578dc8b843cae952c6b7c4a4510df9e1613f9d3969a"),
@@ -486,7 +518,8 @@ class Freeze(unittest.TestCase):
         ptr, cc = FP.MQ_POINTER.encode(), "protocols/concrete/index.html"
         self.assertIn("concrete", cmp_)
         page = read(*cc.split("/"), mode="rb").replace(ptr, b"")
-        self.assertEqual(hashlib.sha256(page).hexdigest(), CONCRETE_DEC07_SHA256)
+        self.assertEqual(hashlib.sha256(page).hexdigest(), CONCRETE_DEC07_REWORDED_SHA256)
+        self.assertEqual(hashlib.sha256(put_back(page, REWORDED_PAGE)).hexdigest(), CONCRETE_DEC07_SHA256)
         self.assertEqual(len(CONCRETE_DEC07_RE.findall(page)), 4)
         sha = {r: hashlib.sha256(CONCRETE_DEC07_RE.sub(b"", page) if r == cc else read(*r.split("/"), mode="rb").replace(ptr, b"")).hexdigest()
                for r in (f"protocols/{s}/index.html" for s in cmp_)}
@@ -504,8 +537,11 @@ class Freeze(unittest.TestCase):
         self.assertEqual(hashlib.sha256("\n".join(sorted(r for r in rows if rid(r) not in REQUEST_ROWS_DEC07)).encode()).hexdigest(),
                          REQUEST_ROWS_SHA256)
         self.assertEqual(sorted(rid(r) for r in rows if rid(r) in REQUEST_ROWS_DEC07), sorted(REQUEST_ROWS_DEC07))
-        self.assertEqual(hashlib.sha256("\n".join(sorted(r for r in rows if rid(r) in REQUEST_ROWS_DEC07)).encode()).hexdigest(),
+        back = lambda r: put_back(r.encode(), REWORDED_ROW).decode() if rid(r) == "REQ-2026-7b41114e" else r
+        self.assertEqual(hashlib.sha256("\n".join(sorted(back(r) for r in rows if rid(r) in REQUEST_ROWS_DEC07)).encode()).hexdigest(),
                          REQUEST_ROWS_DEC07_SHA256)
+        self.assertEqual(hashlib.sha256(next(r for r in rows if rid(r) == "REQ-2026-7b41114e").encode()).hexdigest(),
+                         REQUEST_ROW_7B41114E_SHA256)
         with open(os.path.join(DOCS, "api", "v1", "request-resolutions.json"), encoding="utf-8") as f:
             items = json.load(f)["items"]
         newest_first = [it["request_id"] for _, it in sorted(enumerate(items), key=lambda x: (x[1]["submitted_date"], x[1]["checked_date"], x[0]),
