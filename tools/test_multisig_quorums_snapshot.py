@@ -98,10 +98,19 @@ RR_TBODY_RE = r'<table class="tbl rr-tbl" data-request-resolutions>.*?<tbody>(.*
 RR_ROW_RE = r'<tr data-rr="([^"]+)">.*?</tr>'
 REQUEST_OUTSIDE_ROWS_SHA256 = "9561db5827cf10ceec84474898970f775be901abdb46930ae0c170e66def4415"
 REQUEST_ROWS_SHA256 = "aa165b4a1f98e7fc4f7a71eb3bb22c3d5137057fa9748a8e930c717774128f8e"
+# 7 Dec 2026: three report rows join the table (two reports of 1 December 2026 and Concrete's follow-up of 7 December 2026); the seven
+# rows above stay byte for byte, and the three new rows are pinned on their own (sorted the same way)
+REQUEST_ROWS_DEC07 = {"REQ-2026-1912b1db", "REQ-2026-d0e12473", "REQ-2026-7b41114e"}
+REQUEST_ROWS_DEC07_SHA256 = "c74d66a92ce4abb37662526b27d4adf386606796cba71f75f035ac245ba341f8"
 # the record files at 46c92b32 (the same digest): the 101 Observed record pages + all 324 record JSON files; the 223 other record
 # pages with the pointer line taken out (they hold it once, at the end of their links block)
 OBSERVED_RECORDS_SHA256 = "e4182afa6f350ffe2b0d6860490a9da77e26e53f85bc8b3fa371de3370d54917"
 COMPARED_PAGES_SHA256 = "108d9cd74d13c10c5b19396af1e6be3cc5f3bc49ab6dc670e22cf1b4f79f5e34"
+# 7 Dec 2026: Concrete's page appends the clarification of 7 December 2026 (REQ-2026-7b41114e) at the end of four paragraphs (its scope,
+# printed twice, its documented reference and its on-chain observation); with those four appended texts taken out it is the 46c92b32
+# page byte for byte, so it joins the 223 that way
+CONCRETE_DEC07_RE = re.compile(rb" (?:Clarified|Re-read) on 7 December 2026(?:(?!</p>).)*", re.S)
+CONCRETE_DEC07_SHA256 = "6f3fefc94e297fda7be285ede27f0584dd5931420ef4c8a2e6eca73d3eca8139"   # the page, the pointer line taken out
 NAV_RE = r'<nav data-slot="navigation-menu" class="nav" aria-label="Primary">.*?</nav>'
 CHROME = {("control", "multisig", "index.html"): ("1df4698179ebbf5a630409e3dcf7ab1956867a3640c443531fd14e51638552c2",
                                                    "8ec248b26c3a0802c0fef578dc8b843cae952c6b7c4a4510df9e1613f9d3969a"),
@@ -474,7 +483,14 @@ class Freeze(unittest.TestCase):
         self.assertEqual([len(obs), len(cmp_)], [101, 223])
         self.assertEqual(digest([f"protocols/{s}/index.html" for s in obs] + [f"protocols/{s}.json" for s in slugs]), OBSERVED_RECORDS_SHA256)
         # the 223 others: the pointer line taken out (once each, checked in Pointers), each page is the 46c92b32 page byte for byte
-        self.assertEqual(digest([f"protocols/{s}/index.html" for s in cmp_], strip=FP.MQ_POINTER.encode()), COMPARED_PAGES_SHA256)
+        ptr, cc = FP.MQ_POINTER.encode(), "protocols/concrete/index.html"
+        self.assertIn("concrete", cmp_)
+        page = read(*cc.split("/"), mode="rb").replace(ptr, b"")
+        self.assertEqual(hashlib.sha256(page).hexdigest(), CONCRETE_DEC07_SHA256)
+        self.assertEqual(len(CONCRETE_DEC07_RE.findall(page)), 4)
+        sha = {r: hashlib.sha256(CONCRETE_DEC07_RE.sub(b"", page) if r == cc else read(*r.split("/"), mode="rb").replace(ptr, b"")).hexdigest()
+               for r in (f"protocols/{s}/index.html" for s in cmp_)}
+        self.assertEqual(hashlib.sha256("".join(f"{r}\0{sha[r]}\n" for r in sorted(sha)).encode()).hexdigest(), COMPARED_PAGES_SHA256)
 
     def test_request_page_moves_only_the_order_of_its_table_rows(self):
         h = read("request", "index.html")
@@ -484,7 +500,12 @@ class Freeze(unittest.TestCase):
         self.assertEqual(hashlib.sha256(outside.encode()).hexdigest(), REQUEST_OUTSIDE_ROWS_SHA256)
         rows = [r.group(0) for r in re.finditer(RR_ROW_RE, m.group(1), re.S)]
         self.assertEqual("".join(rows), m.group(1))                  # the body holds the rows and nothing else
-        self.assertEqual(hashlib.sha256("\n".join(sorted(rows)).encode()).hexdigest(), REQUEST_ROWS_SHA256)
+        rid = lambda r: re.match(RR_ROW_RE, r, re.S).group(1)
+        self.assertEqual(hashlib.sha256("\n".join(sorted(r for r in rows if rid(r) not in REQUEST_ROWS_DEC07)).encode()).hexdigest(),
+                         REQUEST_ROWS_SHA256)
+        self.assertEqual(sorted(rid(r) for r in rows if rid(r) in REQUEST_ROWS_DEC07), sorted(REQUEST_ROWS_DEC07))
+        self.assertEqual(hashlib.sha256("\n".join(sorted(r for r in rows if rid(r) in REQUEST_ROWS_DEC07)).encode()).hexdigest(),
+                         REQUEST_ROWS_DEC07_SHA256)
         with open(os.path.join(DOCS, "api", "v1", "request-resolutions.json"), encoding="utf-8") as f:
             items = json.load(f)["items"]
         newest_first = [it["request_id"] for _, it in sorted(enumerate(items), key=lambda x: (x[1]["submitted_date"], x[1]["checked_date"], x[0]),

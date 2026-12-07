@@ -19,6 +19,8 @@ and six Unresolved protocols move, and records_in_attested_protocols grows from 
 4 Dec 2026 (DEC04B): Lagoon's RPC-pinned record of 4 December 2026 supersedes its Sprint 29 record (still Delta): Lagoon moves from
 Unresolved to Delta with one open Delta record (records_in_attested_protocols 24); 3F's REPAYER Safe record gives 3F a second open Delta
 record; two more reports from outside (REQ-2026-4f0c1346, REQ-2026-2623f12b).
+7 Dec 2026: three more reports from outside (REQ-2026-1912b1db, REQ-2026-d0e12473, REQ-2026-7b41114e) join before the closure row; no
+status or count moves.
 
     python3 tools/test_reread_json_20261202.py
 """
@@ -319,7 +321,9 @@ class Reread(unittest.TestCase):
         self.assertEqual(kinds, [("report_from_outside", "REQ-2026-d4da343e"), ("report_from_outside", "REQ-2026-41721446"),
                                  ("report_from_outside", "REQ-2026-600f33ba"), ("report_from_outside", "REQ-2026-4f0c1346"),
                                  ("report_from_outside", "REQ-2026-2623f12b"), ("report_from_outside", "REQ-2026-bcab1290"),   # 6 Dec 2026: + two
-                                 ("report_from_outside", "REQ-2026-f85f766a"), ("record_closed_on_chain", "chainlink-ccip-timelock-proposers-s24")])
+                                 ("report_from_outside", "REQ-2026-f85f766a"),
+                                 ("report_from_outside", "REQ-2026-1912b1db"), ("report_from_outside", "REQ-2026-d0e12473"),  # 7 Dec 2026: + three
+                                 ("report_from_outside", "REQ-2026-7b41114e"), ("record_closed_on_chain", "chainlink-ccip-timelock-proposers-s24")])
         co, la = self.res["items"][5:7]       # 6 Dec 2026: Concrete stays Unresolved; Lagoon was already a Delta (4 Dec 2026)
         self.assertEqual((co["slug"], co["submittedDate"], co["checkedDate"], co["outcome"], co["protocolStatus"]),
                          ("concrete", "2026-12-05", "2026-12-06", "checked_retained_unresolved", "Unresolved"))
@@ -331,7 +335,7 @@ class Reread(unittest.TestCase):
         f3 = self.res["items"][2]
         self.assertEqual((f3["slug"], f3["submittedDate"], f3["checkedDate"], f3["outcome"], f3["protocolStatus"]),
                          ("3f", "2026-12-02", "2026-12-03", "checked_record_updated", "Delta"))
-        cl = self.res["items"][7]
+        cl = self.res["items"][10]
         self.assertEqual((cl["notifiedByPacta"], cl["requestReceived"], cl["changedAtBlock"], cl["pinnedBlock"], cl["readMethod"],
                           cl["protocolStatus"]), (False, False, 26508507, 26541944, "RPC-pinned", "Aligned"))
         self.assertEqual(self.res["schema"], "pacta.resolutions.v1")

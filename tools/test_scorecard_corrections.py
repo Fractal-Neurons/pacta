@@ -2215,6 +2215,9 @@ class Scorecard87(unittest.TestCase):
             b_e, n_e = (next(e for e in d["entries"] if e["id"] == r) for d in (base_ix, ix))
             self.assertEqual({k for k in set(b_e) | set(n_e) if b_e.get(k) != n_e.get(k)}, fields, r)
             self.assertIn("Re-checked on 6 December 2026 at finalized Ethereum block 26,567,315", n_e["onchain_observed"], r)
+            # 7 Dec 2026 (REQ-2026-7b41114e): the clarification at finalized Ethereum block 26,579,859 follows, in the same two fields
+            self.assertIn("Clarified on 7 December 2026 at finalized Ethereum block 26,579,859", n_e["onchain_observed"], r)
+            self.assertIn("Re-read on 7 December 2026", n_e["documented_reference"], r)
             self.assertTrue(n_e["onchain_observed"].startswith(b_e["onchain_observed"]), r)        # the Sprint 20 reading stays, first
             b_e.update({k: n_e[k] for k in fields})
             cw, bw = ix["scorecard_wording_overrides"][r], base_ix["scorecard_wording_overrides"][r]
