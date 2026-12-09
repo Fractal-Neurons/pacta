@@ -1430,9 +1430,10 @@
       set("[data-req-votes]", typeof j.demand_votes === "number" ? String(j.demand_votes) : "1");
       set("[data-req-done-title]", up ? "Request recorded" : "Request received");
       set("[data-req-done-text]", up ? "Someone asked for the same scope; your request was added to it." : "Your request is in the queue.");
-      // the receipt's resolutions_url (the Worker's GET /v1/requests/resolutions) with this request ID; the default when it is absent
-      var ra = $("[data-req-res]", done), ru = String(j.resolutions_url || "https://api.pacta.wtf/v1/requests/resolutions"), rid = String(j.request_id);
-      if (ra && /^https:\/\/[^\s"<>?#]+$/.test(ru) && /^REQ-\d{4}-[0-9a-f]{8}$/.test(rid)) { ra.setAttribute("href", ru + "?request_id=" + rid); ra.textContent = ru + "?request_id=" + rid; }
+      // the receipt's resolutions_url (the Worker's POST /v1/requests/resolutions; the default when it is absent) and the JSON body that
+      // reads this request's answer, as text: a link would send a GET, which the Worker answers 405
+      var ra = $("[data-req-res]", done), rb = $("[data-req-body]", done), ru = String(j.resolutions_url || "https://api.pacta.wtf/v1/requests/resolutions"), rid = String(j.request_id);
+      if (ra && rb && /^https:\/\/[^\s"<>?#]+$/.test(ru) && /^REQ-\d{4}-[0-9a-f]{8}$/.test(rid)) { ra.textContent = "POST " + ru; rb.textContent = '{"request_id":"' + rid + '"}'; }
       var fr = $("[data-req-fast-row]", done), fa = $("[data-req-fast]", done), fu = String(j.fast_track_url || "");
       if (fr && fa && /^https:\/\/[^\s"<>]+$/.test(fu)) { fa.setAttribute("href", fu); fr.hidden = false; } else if (fr) fr.hidden = true;
       form.hidden = true; done.hidden = false;

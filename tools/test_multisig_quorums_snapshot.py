@@ -121,7 +121,13 @@ FROZEN_DEC09_BACK = {"chains/ethereum/index.html": [_DEC09_DATE(b"data-change-da
                      "kinds/index.html": [_DEC09_DATE(b"data-change-date", 1)],
                      "kinds/yield-strategies/index.html": [_DEC09_DATE(b"data-reading-date", 1), _DEC09_DATE(b"data-change-date", 1), _DEC09_BLOCK,
                                                            _DEC09_UPGRADE]}
-FROZEN_PAGES_DEC09_SHA256 = "9da428e6d287b65ee24fd6aefa20727acccf27dc050c2d1944bd7b516184a2c0"
+# 9 Dec 2026, later: /v1/requests/resolutions answers POST, so app.src.js moves and with it the app.js ?v= stamp of every page
+# (5cd2998d -> 2e66861f); put back once on each of the 24 pages that load it (/pricing/ loads no app.js). /request/ outside its table body also puts back its confirmation box
+# (the on-page link, then the POST call and its JSON body as text: no link to the API) and its one new CSS rule
+_DEC09_STAMP = (re.compile(rb'app\.js\?v=2e66861f'), lambda m: b'app.js?v=5cd2998d', 1)
+REQUEST_DEC09_POST_BACK = [_DEC09_STAMP, (re.compile(rb'#req-done \[data-req-body\]\{overflow-wrap:anywhere\}'), lambda m: b'', 1),
+                           (re.compile(re.escape('href="#resolutions">/request/#resolutions</a>. Through the API: <code data-req-res>POST https://api.pacta.wtf/v1/requests/resolutions</code> with the JSON body <code data-req-body>{"request_id":"&lt;id&gt;"}</code>. For'.encode())), lambda m: 'href="#resolutions">/request/#resolutions</a> or <a data-req-res href="https://api.pacta.wtf/v1/requests/resolutions">https://api.pacta.wtf/v1/requests/resolutions?request_id=&lt;id&gt;</a>; for'.encode(), 1)]
+FROZEN_PAGES_DEC09_SHA256 = "49eb9564f7e359ff226b84c5064c6682a509ce7c81f04b9c7bff3117b5c48d84"
 # 9 Dec 2026: StableHodl's page and record JSON (Observed, so among the files of OBSERVED_RECORDS_SHA256): (sha256 at 46c92b32, as built).
 # With the earlier sha256 in their place, the 101 + 324 files are the ones pinned
 OBSERVED_DEC09 = {"protocols/stablehodl/index.html": ("a735787d8bf299b2ea5bfc6392081fa5e880fb2c58eb447e54a9175c28abddf5",
@@ -169,6 +175,11 @@ def put_back(b, pairs):
         if k != n:
             raise AssertionError(f"{rx.pattern[:60]!r}: {k} matches, not {n}")
     return b
+
+
+def unstamp(rel, b):
+    """9 Dec 2026, later: an HTML page with the app.js ?v= stamp put back (exactly once); a JSON file is read as it is"""
+    return put_back(b, [_DEC09_STAMP]) if rel.endswith(".html") else b
 NAV_RE = r'<nav data-slot="navigation-menu" class="nav" aria-label="Primary">.*?</nav>'
 CHROME = {("control", "multisig", "index.html"): ("1df4698179ebbf5a630409e3dcf7ab1956867a3640c443531fd14e51638552c2",
                                                    "8ec248b26c3a0802c0fef578dc8b843cae952c6b7c4a4510df9e1613f9d3969a"),
@@ -537,7 +548,9 @@ class Freeze(unittest.TestCase):
         others = [r + "index.html" for r in FP.PAGES + FP.KIND_RELS if r != "control/multisig/"]
         self.assertEqual(len(FROZEN_PAGES + others), 24)
         self.assertNotIn("request/index.html", FROZEN_PAGES + others)
-        self.assertEqual(digest_back(FROZEN_PAGES + others, FROZEN_DEC09_BACK), FROZEN_PAGES_SHA256)
+        self.assertEqual(digest_back(FROZEN_PAGES + others, {r: FROZEN_DEC09_BACK.get(r, []) + ([] if r == "pricing/index.html" else [_DEC09_STAMP])
+                                                             for r in FROZEN_PAGES + others}), FROZEN_PAGES_SHA256)
+        self.assertNotIn(b"app.js", read("pricing", "index.html", mode="rb"))
         self.assertTrue(set(FROZEN_DEC09_BACK) <= set(FROZEN_PAGES + others))
         self.assertEqual(digest(FROZEN_PAGES + others), FROZEN_PAGES_DEC09_SHA256)
         slugs = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(DOCS, "protocols", "*", "index.html")))
@@ -548,7 +561,7 @@ class Freeze(unittest.TestCase):
         cmp_ = [s for s in slugs if st[s] != "observed"]
         self.assertEqual([len(obs), len(cmp_)], [101, 223])
         files = [f"protocols/{s}/index.html" for s in obs] + [f"protocols/{s}.json" for s in slugs]
-        file_sha = lambda r: hashlib.sha256(read(*r.split("/"), mode="rb")).hexdigest()
+        file_sha = lambda r: hashlib.sha256(unstamp(r, read(*r.split("/"), mode="rb"))).hexdigest()
         self.assertTrue(set(OBSERVED_DEC09) <= set(files))
         self.assertEqual({r: file_sha(r) for r in OBSERVED_DEC09}, {r: v[1] for r, v in OBSERVED_DEC09.items()})
         self.assertEqual(hashlib.sha256("".join(f"{r}\0{OBSERVED_DEC09[r][0] if r in OBSERVED_DEC09 else file_sha(r)}\n"
@@ -556,11 +569,11 @@ class Freeze(unittest.TestCase):
         # the 223 others: the pointer line taken out (once each, checked in Pointers), each page is the 46c92b32 page byte for byte
         ptr, cc = FP.MQ_POINTER.encode(), "protocols/concrete/index.html"
         self.assertIn("concrete", cmp_)
-        page = read(*cc.split("/"), mode="rb").replace(ptr, b"")
+        page = unstamp(cc, read(*cc.split("/"), mode="rb")).replace(ptr, b"")
         self.assertEqual(hashlib.sha256(page).hexdigest(), CONCRETE_DEC07_REWORDED_SHA256)
         self.assertEqual(hashlib.sha256(put_back(page, REWORDED_PAGE)).hexdigest(), CONCRETE_DEC07_SHA256)
         self.assertEqual(len(CONCRETE_DEC07_RE.findall(page)), 4)
-        sha = {r: hashlib.sha256(CONCRETE_DEC07_RE.sub(b"", page) if r == cc else read(*r.split("/"), mode="rb").replace(ptr, b"")).hexdigest()
+        sha = {r: hashlib.sha256(CONCRETE_DEC07_RE.sub(b"", page) if r == cc else unstamp(r, read(*r.split("/"), mode="rb")).replace(ptr, b"")).hexdigest()
                for r in (f"protocols/{s}/index.html" for s in cmp_)}
         self.assertEqual(hashlib.sha256("".join(f"{r}\0{sha[r]}\n" for r in sorted(sha)).encode()).hexdigest(), COMPARED_PAGES_SHA256)
 
@@ -569,7 +582,7 @@ class Freeze(unittest.TestCase):
         self.assertEqual(h.count('<table class="tbl rr-tbl" data-request-resolutions>'), 1)
         m = re.search(RR_TBODY_RE, h, re.S)
         outside = h[:m.start(1)] + h[m.end(1):]
-        self.assertEqual(hashlib.sha256(outside.encode()).hexdigest(), REQUEST_OUTSIDE_ROWS_SHA256)
+        self.assertEqual(hashlib.sha256(put_back(outside.encode(), REQUEST_DEC09_POST_BACK)).hexdigest(), REQUEST_OUTSIDE_ROWS_SHA256)
         rows = [r.group(0) for r in re.finditer(RR_ROW_RE, m.group(1), re.S)]
         self.assertEqual("".join(rows), m.group(1))                  # the body holds the rows and nothing else
         rid = lambda r: re.match(RR_ROW_RE, r, re.S).group(1)

@@ -1777,9 +1777,10 @@ def request_builder(idx, home=""):
             f'<noscript><p class="note">Sending needs JavaScript. Without it, open a <a href="{E(gh)}">GitHub intake issue</a> or write to {CONTACT}.</p></noscript>'
             f'</form>')
     done = (U.card(U.card_header('<span data-req-done-title>Request received</span>',
-                                 f'Pacta queued your request. Read published answers by request ID at <a href="#resolutions">/request/#resolutions</a> '
-                                 f'or <a data-req-res href="{E(B2A.REQUEST_RESOLUTIONS_URL)}">{E(B2A.REQUEST_RESOLUTIONS_URL)}?request_id=&lt;id&gt;</a>; '
-                                 f'for a scoped commercial track, write to {CONTACT}.')
+                                 f'Pacta queued your request. Read published answers by request ID at <a href="#resolutions">/request/#resolutions</a>. '
+                                 f'Through the API: <code data-req-res>POST {E(B2A.REQUEST_RESOLUTIONS_URL)}</code> with the JSON body '
+                                 f'<code data-req-body>{{"request_id":"&lt;id&gt;"}}</code>. '
+                                 f'For a scoped commercial track, write to {CONTACT}.')
                    + U.alert("", '<span data-req-done-text>Your request is in the public queue.</span>', icon_name="circle-check")
                    + '<dl><div><dt>Request ID</dt><dd><span class="mono" data-req-id></span></dd></div><div><dt>Status</dt><dd data-req-st></dd></div>'
                    '<div><dt>Demand votes</dt><dd data-req-votes></dd></div><div data-req-fast-row hidden><dt>Next step</dt><dd><a data-req-fast href="#">Fast-track this request</a></dd></div></dl>'
@@ -4365,7 +4366,7 @@ REQ_RES_CSS = ("<style>table.rr-tbl td code,table.rr-tbl time{white-space:nowrap
                "table.rr-tbl .ev-full>summary{display:list-item;min-height:44px;padding:11px 0;box-sizing:border-box;cursor:pointer}"
                "#resolutions h3{margin:28px 0 12px}#resolutions [data-count-key]{margin:20px 0 0;"
                "max-width:var(--container-prose)}"
-               "table.rr-tbl .rr-addr{overflow-wrap:anywhere}#req-done [data-req-res]{overflow-wrap:anywhere}"
+               "table.rr-tbl .rr-addr{overflow-wrap:anywhere}#req-done [data-req-res]{overflow-wrap:anywhere}#req-done [data-req-body]{overflow-wrap:anywhere}"
                "table.rr-tbl td[data-label=\"Status\"] [data-slot=\"badge\"]{height:auto;min-height:22px;padding:3px 8px;white-space:normal;line-height:1.35}"
                "@media (min-width:900px){table.rr-tbl td[data-label=\"Status\"]{width:11rem}table.rr-tbl td[data-label=\"Resolution\"]{width:46%}}"
                "@media (max-width:899px){table.rr-tbl,table.rr-tbl tbody,table.rr-tbl tr,table.rr-tbl td{display:block;width:100%}"

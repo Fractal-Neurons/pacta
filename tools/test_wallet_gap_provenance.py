@@ -176,7 +176,9 @@ class RequestEvidenceWrap(unittest.TestCase):
         self.assertIn("table.rr-tbl .rr-addr{overflow-wrap:anywhere}", css)
         # 3 Dec 2026: ... and the receipt's resolutions link, whose text is one URL with no space (it must wrap on a 390 px phone)
         self.assertIn("#req-done [data-req-res]{overflow-wrap:anywhere}", css)
-        self.assertEqual(len(re.findall(r"overflow-wrap|word-break", css)), 2)
+        # 9 Dec 2026: the receipt shows the POST call and its JSON body as text; the body has no space either
+        self.assertIn("#req-done [data-req-body]{overflow-wrap:anywhere}", css)
+        self.assertEqual(len(re.findall(r"overflow-wrap|word-break", css)), 3)
         # below 900 px the rows stack (the six columns need about 810 px with the evidence open), so no width between the phone and
         # the desktop layout scrolls the table sideways; the two queries meet with no gap
         self.assertEqual(re.findall(r"@media \((m(?:in|ax)-width:\d+px)\)", css), ["min-width:900px", "max-width:899px"])

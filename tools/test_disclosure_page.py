@@ -46,6 +46,8 @@ UNKEPT = ["first tuesday", "publication calendar", "sends written notice", "sche
 # frozen through 16 Dec 2026: the homepage file and, on the depth-1 pages that link /disclosure/, the top navigation and the footer
 # (sha256 of the canonical build at d556c652)
 HOME_SHA256 = "511c38900039b7fddd3d6e7b6d0460b241144aa4ea9f1571581e7bedce5834a6"
+# 9 Dec 2026: app.src.js moves (/v1/requests/resolutions answers POST), so does the homepage's app.js ?v= stamp; put back exactly once
+HOME_STAMP_BACK = (b"app.js?v=2e66861f", b"app.js?v=5cd2998d")
 NAV_SHA256 = "8a3c295335ccce0b890b84fb9cc5f54cb9e4778462fa65bd1e391010d26000fe"
 FOOTER_SHA256 = "49cd648a94b5b134cc8a5816c493523f88f354a8a770f8389bdf02934b02895c"
 NAV_RE = r'<nav data-slot="navigation-menu" class="nav" aria-label="Primary">.*?</nav>'
@@ -175,7 +177,9 @@ class DisclosurePage(unittest.TestCase):
 
     def test_homepage_and_top_navigation_untouched(self):
         with open(os.path.join(DOCS, "index.html"), "rb") as f:
-            self.assertEqual(hashlib.sha256(f.read()).hexdigest(), HOME_SHA256)         # byte-identical homepage
+            hb = f.read()
+        self.assertEqual(hb.count(HOME_STAMP_BACK[0]), 1)
+        self.assertEqual(hashlib.sha256(hb.replace(*HOME_STAMP_BACK)).hexdigest(), HOME_SHA256)   # byte-identical homepage but the stamp
         home = read("index.html")
         self.assertNotIn("disclosure/", home)
         for p in (("disclosure", "index.html"), ("for-protocols", "index.html"), ("methodology", "index.html"), ("request", "index.html")):

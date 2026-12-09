@@ -1286,7 +1286,8 @@ async function requestNotStoredScenario() {
   const NOT_SAVED = "We could not confirm whether your submission was saved. Your entries are still here \u2014 please try again, or write to pacta@dri.network.";   // NOT_SAVED_TXT: "could not confirm", never "not saved"
   const R = { schema: "pacta.demand_receipt.v1", request_id: "REQ-2026-0a1b2c3d", status: "queued", demand_votes: 1, fast_track_url: "https://pacta.wtf/request/?tier=clearance",
               resolutions_url: "https://api.pacta.wtf/v1/requests/resolutions" };
-  const RES = "https://api.pacta.wtf/v1/requests/resolutions?request_id=REQ-2026-0a1b2c3d";   // the published-answer link names this request ID
+  // the published-answer API call, as text (no link: the Worker answers a GET with 405): POST <resolutions_url> and the JSON body with this ID
+  const RES = "POST https://api.pacta.wtf/v1/requests/resolutions", RES_BODY = '{"request_id":"REQ-2026-0a1b2c3d"}';
   const NS = "The contact handle was NOT stored (no private store available); nothing was published.";
   const cases = [
     ["contact:persisted_false", "risk.desk@fund-ops.co", 200, { ...R, has_contact_opt_in: false, persisted: false, note: NS }, false],
@@ -1310,7 +1311,9 @@ async function requestNotStoredScenario() {
     const bodyOk = calls.length === 1 && calls[0][0] === "https://api.pacta.wtf/v1/requests" && (contact ? sent.contact_handle === contact : !("contact_handle" in sent));
     out[name] = ok
       ? bodyOk && form.hidden === true && done.hidden === false && d.querySelector("[data-req-done-title]").textContent === "Request received"
-        && d.querySelector("[data-req-res]").getAttribute("href") === RES && d.querySelector("[data-req-res]").textContent === RES
+        && d.querySelector("[data-req-res]").getAttribute("href") === null && d.querySelector("[data-req-res]").textContent === RES
+        && d.querySelector("[data-req-body]").textContent === RES_BODY
+        && done.querySelectorAll("a").every((a) => !String(a.getAttribute("href") || "").includes("/v1/requests/resolutions"))
       : bodyOk && form.hidden !== true && done.hidden === true && st.textContent === NOT_SAVED && send.disabled === false
         && ["req-org", "req-contact"].map((id) => d.getElementById(id).value).join("|") === before;
   }

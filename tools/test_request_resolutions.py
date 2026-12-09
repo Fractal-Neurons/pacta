@@ -484,5 +484,33 @@ class RequestResolutions(unittest.TestCase):
                 self.assertIn(want, r, (it["request_id"], want[:60]))
 
 
+    def test_request_page_confirmation_box_posts(self):
+        # 9 Dec 2026: the Worker answers GET /v1/requests/resolutions with 405, so the box shown after a submission links only the
+        # on-page table and shows the API call as text: POST <resolutions_url> with the JSON body (the script fills in the receipt's)
+        with open(REQUEST_PAGE, encoding="utf-8") as f:
+            page = f.read()
+        b = page[page.index('id="req-done"'):]
+        b = b[:b.index("</dl>")]
+        self.assertIn('Read published answers by request ID at <a href="#resolutions">/request/#resolutions</a>. Through the API: '
+                      '<code data-req-res>POST https://api.pacta.wtf/v1/requests/resolutions</code> with the JSON body '
+                      '<code data-req-body>{"request_id":"&lt;id&gt;"}</code>.', b)
+        self.assertEqual(re.findall(r'href="([^"]*)"', b), ["#resolutions", "#"])     # the on-page table, and the fast-track link the script fills
+        self.assertNotIn("?request_id", page)
+        with open(os.path.join(HERE, "..", "docs", "app.js"), encoding="utf-8") as f:
+            js = f.read()
+        self.assertIn(r'''ra.textContent = "POST " + ru; rb.textContent = '{"request_id":"' + rid + '"}';''', js)
+        self.assertNotIn('?request_id=', js)
+        for rel in (("llms.txt",), ("llms-full.txt",)):
+            with open(os.path.join(HERE, "..", "docs", *rel), encoding="utf-8") as f:
+                t = f.read()
+            self.assertIn("Published answers, by request ID: POST https://api.pacta.wtf/v1/requests/resolutions with the JSON body "
+                          '`{"request_id":"REQ-2026-xxxxxxxx"}` (free, keyless; no body lists every answer;', t, rel)
+            self.assertNotIn("resolutions?request_id", t, rel)
+        for rel in (("openapi.json",), ("api", "v1", "openapi.json")):
+            with open(os.path.join(HERE, "..", "docs", *rel), encoding="utf-8") as f:
+                o = json.load(f)
+            self.assertEqual(list(o["paths"]["/v1/requests/resolutions"]), ["post"], rel)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -70,7 +70,7 @@ ACCEPTED_ALIASES = ["pacta_check_preflight", "pacta_dossier", "pacta_get_anchori
 LEGACY_SCAN_NOTE = ("pacta_scan_control_plane is the 0.1.8 name of the raw scan, not an earlier name of pacta_inspect_controls: it still "
                     "returns the raw block-pinned scan of GET /v1/scan/control-plane (a past block allowed), without the controller chain.")
 REQUESTS_URL = "https://api.pacta.wtf/v1/requests"
-REQUEST_RESOLUTIONS_URL = REQUESTS_URL + "/resolutions"     # GET, keyless, optional ?request_id=REQ-YYYY-xxxxxxxx (the Worker's resolutions_url)
+REQUEST_RESOLUTIONS_URL = REQUESTS_URL + "/resolutions"     # POST, keyless, optional JSON body {"request_id": "REQ-YYYY-xxxxxxxx"} (the Worker's resolutions_url)
 REMOTE_TOOLS_DOC = "10 read-only inspection tools + 1 opt-in request tool"
 STDIO_TOOLS_DOC = REMOTE_TOOLS_DOC
 TOOL_SUMMARY_DOC = ("10 read-only DeFi control-plane & dependency inspection tools + 1 opt-in coverage/feature request tool "
@@ -116,8 +116,9 @@ REQUEST_DOC = REQUEST_DOC_FMT.format(urgency=URGENCY_DOC)
 REQUEST_EXAMPLE_JSON = ('{"request_type":"unsupported_chain","target_subject":"arbitrum","requested_capability":"Index the upgrade and admin '
                         'controls of the largest Arbitrum lending markets.","urgency_track":"community_queue_free"}')
 REQUEST_EXAMPLE_DOC = ("Example: POST " + REQUESTS_URL + " with Content-Type: application/json and the body `" + REQUEST_EXAMPLE_JSON + "`. "
-                       "Published answers, by request ID: GET " + REQUEST_RESOLUTIONS_URL + "?request_id=REQ-2026-xxxxxxxx (free, keyless; the "
-                       "receipt's resolutions_url) and https://pacta.wtf/request/#resolutions. The public request queue is unscheduled.")
+                       "Published answers, by request ID: POST " + REQUEST_RESOLUTIONS_URL + " with the JSON body `{\"request_id\":\"REQ-2026-xxxxxxxx\"}` "
+                       "(free, keyless; no body lists every answer; the receipt's resolutions_url) and https://pacta.wtf/request/#resolutions. The public "
+                       "request queue is unscheduled.")
 
 
 # Copy-paste MCP recipes (receipt/1818): Claude Code, OpenAI Agents SDK, LangChain (each <= 10 lines).
