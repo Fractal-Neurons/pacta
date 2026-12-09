@@ -14782,8 +14782,8 @@
    "surfaces": [
     {
      "baseEasUid": null,
-     "blockHash": "0x9265e0f25e8ff2d7358bb5edd03a563a6fa469772bad21dafbadec78d4bc4bdd",
-     "blockNumber": 26466974,
+     "blockHash": "0x75723f02dd16777d1b3f860e57e0e68583841d938b10cceba06cd45d395117d5",
+     "blockNumber": 26590521,
      "chain": "ethereum",
      "classification": "rpc_observed",
      "id": "stablehodl-control-plane",

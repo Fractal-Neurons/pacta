@@ -102,6 +102,28 @@ REQUEST_ROWS_SHA256 = "aa165b4a1f98e7fc4f7a71eb3bb22c3d5137057fa9748a8e930c71777
 # rows above stay byte for byte, and the three new rows are pinned on their own (sorted the same way)
 REQUEST_ROWS_DEC07 = {"REQ-2026-1912b1db", "REQ-2026-d0e12473", "REQ-2026-7b41114e"}
 REQUEST_ROWS_DEC07_SHA256 = "c74d66a92ce4abb37662526b27d4adf386606796cba71f75f035ac245ba341f8"
+# 9 Dec 2026: REQ-2026-401647eb (StableHodl, a report from outside of 9 December 2026) joins the table; the ten rows above stay as
+# pinned, and the new row has its own pin
+REQUEST_ROWS_DEC09 = {"REQ-2026-401647eb"}
+REQUEST_ROW_401647EB_SHA256 = "bb932e5f1bf9af70638746091c21dfcce87f034d80c901353ef588f1cf8e6d51"
+# 9 Dec 2026: StableHodl's RPC-pinned record is read again at finalized Ethereum block 26,590,521 (StableHodl stays Observed). Three of
+# the 24 pages above print StableHodl's newest block or the day of the newest reading it is: /chains/ethereum/ (its row's "Newest block"
+# cell and the "Newest reading" date), /kinds/ (the "Changed" date) and /kinds/yield-strategies/ (its row's cell and both dates). With
+# those cells put back, each exactly as often as it stands, the 24 pages are the a8a53554 build byte for byte; as built they have
+# their own pin
+_DEC09_DATE = lambda attr, n: (re.compile(rb'<time datetime="2026-12-09" ' + attr + rb'>2026-12-09</time>'),
+                               lambda m: b'<time datetime="2026-12-04" ' + attr + b'>2026-12-04</time>', n)
+_DEC09_BLOCK = (re.compile(rb'Ethereum <span class="num">#26,590,521</span>'), lambda m: b'Ethereum <span class="num">#26,466,974</span>', 1)
+FROZEN_DEC09_BACK = {"chains/ethereum/index.html": [_DEC09_DATE(b"data-change-date", 1), _DEC09_BLOCK],
+                     "kinds/index.html": [_DEC09_DATE(b"data-change-date", 1)],
+                     "kinds/yield-strategies/index.html": [_DEC09_DATE(b"data-reading-date", 1), _DEC09_DATE(b"data-change-date", 1), _DEC09_BLOCK]}
+FROZEN_PAGES_DEC09_SHA256 = "1ef3e6d2b0f0184992973fe4b7d14953edf813c60356601d21d9e4b4ac40ddf9"
+# 9 Dec 2026: StableHodl's page and record JSON (Observed, so among the files of OBSERVED_RECORDS_SHA256): (sha256 at 46c92b32, as built).
+# With the earlier sha256 in their place, the 101 + 324 files are the ones pinned
+OBSERVED_DEC09 = {"protocols/stablehodl/index.html": ("a735787d8bf299b2ea5bfc6392081fa5e880fb2c58eb447e54a9175c28abddf5",
+                                                      "0a86aaa4e7a0ac1b4a7c94a4416eb7a4478851c5cee6a7292ab6620bee53a559"),
+                  "protocols/stablehodl.json": ("775911feeecb5cd808b8781799d19112226754d4ec5334d212ad924aa2cafc34",
+                                                "b05ecd0e027ac76c997c99fcc8b45c4ba9bd5f988b3280d2e782de0f5d0a6aa9")}
 # the record files at 46c92b32 (the same digest): the 101 Observed record pages + all 324 record JSON files; the 223 other record
 # pages with the pointer line taken out (they hold it once, at the end of their links block)
 OBSERVED_RECORDS_SHA256 = "e4182afa6f350ffe2b0d6860490a9da77e26e53f85bc8b3fa371de3370d54917"
@@ -176,6 +198,12 @@ def strings(v, where=""):
 
 def prose(doc):
     return [(w, t) for w, t in strings(doc) if not (w.rsplit(".", 1)[-1] in ID_KEYS and ID_SHAPE.match(t))]
+
+
+def digest_back(rels, back):
+    """digest() of the files with the pairs of back[<path>] put back into the file at <path> (put_back: exact counts)"""
+    return hashlib.sha256("".join(f"{r}\0{hashlib.sha256(put_back(read(*r.split('/'), mode='rb'), back.get(r, []))).hexdigest()}\n"
+                                  for r in sorted(rels)).encode()).hexdigest()
 
 
 def digest(rels, strip=b""):
@@ -505,7 +533,9 @@ class Freeze(unittest.TestCase):
         others = [r + "index.html" for r in FP.PAGES + FP.KIND_RELS if r != "control/multisig/"]
         self.assertEqual(len(FROZEN_PAGES + others), 24)
         self.assertNotIn("request/index.html", FROZEN_PAGES + others)
-        self.assertEqual(digest(FROZEN_PAGES + others), FROZEN_PAGES_SHA256)
+        self.assertEqual(digest_back(FROZEN_PAGES + others, FROZEN_DEC09_BACK), FROZEN_PAGES_SHA256)
+        self.assertTrue(set(FROZEN_DEC09_BACK) <= set(FROZEN_PAGES + others))
+        self.assertEqual(digest(FROZEN_PAGES + others), FROZEN_PAGES_DEC09_SHA256)
         slugs = sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(DOCS, "protocols", "*", "index.html")))
         self.assertEqual(len(slugs), 324)
         st = statuses()
@@ -513,7 +543,12 @@ class Freeze(unittest.TestCase):
         obs = [s for s in slugs if st[s] == "observed"]
         cmp_ = [s for s in slugs if st[s] != "observed"]
         self.assertEqual([len(obs), len(cmp_)], [101, 223])
-        self.assertEqual(digest([f"protocols/{s}/index.html" for s in obs] + [f"protocols/{s}.json" for s in slugs]), OBSERVED_RECORDS_SHA256)
+        files = [f"protocols/{s}/index.html" for s in obs] + [f"protocols/{s}.json" for s in slugs]
+        file_sha = lambda r: hashlib.sha256(read(*r.split("/"), mode="rb")).hexdigest()
+        self.assertTrue(set(OBSERVED_DEC09) <= set(files))
+        self.assertEqual({r: file_sha(r) for r in OBSERVED_DEC09}, {r: v[1] for r, v in OBSERVED_DEC09.items()})
+        self.assertEqual(hashlib.sha256("".join(f"{r}\0{OBSERVED_DEC09[r][0] if r in OBSERVED_DEC09 else file_sha(r)}\n"
+                                                for r in sorted(files)).encode()).hexdigest(), OBSERVED_RECORDS_SHA256)
         # the 223 others: the pointer line taken out (once each, checked in Pointers), each page is the 46c92b32 page byte for byte
         ptr, cc = FP.MQ_POINTER.encode(), "protocols/concrete/index.html"
         self.assertIn("concrete", cmp_)
@@ -534,8 +569,9 @@ class Freeze(unittest.TestCase):
         rows = [r.group(0) for r in re.finditer(RR_ROW_RE, m.group(1), re.S)]
         self.assertEqual("".join(rows), m.group(1))                  # the body holds the rows and nothing else
         rid = lambda r: re.match(RR_ROW_RE, r, re.S).group(1)
-        self.assertEqual(hashlib.sha256("\n".join(sorted(r for r in rows if rid(r) not in REQUEST_ROWS_DEC07)).encode()).hexdigest(),
+        self.assertEqual(hashlib.sha256("\n".join(sorted(r for r in rows if rid(r) not in REQUEST_ROWS_DEC07 | REQUEST_ROWS_DEC09)).encode()).hexdigest(),
                          REQUEST_ROWS_SHA256)
+        self.assertEqual([hashlib.sha256(r.encode()).hexdigest() for r in rows if rid(r) in REQUEST_ROWS_DEC09], [REQUEST_ROW_401647EB_SHA256])
         self.assertEqual(sorted(rid(r) for r in rows if rid(r) in REQUEST_ROWS_DEC07), sorted(REQUEST_ROWS_DEC07))
         back = lambda r: put_back(r.encode(), REWORDED_ROW).decode() if rid(r) == "REQ-2026-7b41114e" else r
         self.assertEqual(hashlib.sha256("\n".join(sorted(back(r) for r in rows if rid(r) in REQUEST_ROWS_DEC07)).encode()).hexdigest(),

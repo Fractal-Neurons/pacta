@@ -323,7 +323,8 @@ class Reread(unittest.TestCase):
                                  ("report_from_outside", "REQ-2026-2623f12b"), ("report_from_outside", "REQ-2026-bcab1290"),   # 6 Dec 2026: + two
                                  ("report_from_outside", "REQ-2026-f85f766a"),
                                  ("report_from_outside", "REQ-2026-1912b1db"), ("report_from_outside", "REQ-2026-d0e12473"),  # 7 Dec 2026: + three
-                                 ("report_from_outside", "REQ-2026-7b41114e"), ("record_closed_on_chain", "chainlink-ccip-timelock-proposers-s24")])
+                                 ("report_from_outside", "REQ-2026-7b41114e"), ("report_from_outside", "REQ-2026-401647eb"),   # 9 Dec 2026: + one
+                                 ("record_closed_on_chain", "chainlink-ccip-timelock-proposers-s24")])
         co, la = self.res["items"][5:7]       # 6 Dec 2026: Concrete stays Unresolved; Lagoon was already a Delta (4 Dec 2026)
         self.assertEqual((co["slug"], co["submittedDate"], co["checkedDate"], co["outcome"], co["protocolStatus"]),
                          ("concrete", "2026-12-05", "2026-12-06", "checked_retained_unresolved", "Unresolved"))
@@ -335,7 +336,7 @@ class Reread(unittest.TestCase):
         f3 = self.res["items"][2]
         self.assertEqual((f3["slug"], f3["submittedDate"], f3["checkedDate"], f3["outcome"], f3["protocolStatus"]),
                          ("3f", "2026-12-02", "2026-12-03", "checked_record_updated", "Delta"))
-        cl = self.res["items"][10]
+        cl = self.res["items"][11]                                  # 9 Dec 2026: after the eleven reports from outside
         self.assertEqual((cl["notifiedByPacta"], cl["requestReceived"], cl["changedAtBlock"], cl["pinnedBlock"], cl["readMethod"],
                           cl["protocolStatus"]), (False, False, 26508507, 26541944, "RPC-pinned", "Aligned"))
         self.assertEqual(self.res["schema"], "pacta.resolutions.v1")

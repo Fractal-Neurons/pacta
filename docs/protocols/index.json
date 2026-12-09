@@ -3036,9 +3036,9 @@
    "status": "Observed",
    "statusKey": "observed",
    "chain": "ethereum",
-   "pinnedBlock": 26466974,
+   "pinnedBlock": 26590521,
    "readMethod": "RPC-pinned",
-   "readDate": "2026-11-22",
+   "readDate": "2026-12-09",
    "json": "https://pacta.wtf/protocols/stablehodl.json",
    "page": "https://pacta.wtf/protocols/stablehodl/"
   },

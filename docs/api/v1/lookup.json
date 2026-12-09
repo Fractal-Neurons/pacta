@@ -14158,7 +14158,7 @@
    "kind": "protocol",
    "name": "StableHodl",
    "observedDelaySeconds": null,
-   "pinnedBlock": 26466974,
+   "pinnedBlock": 26590521,
    "preflightArgs": {
     "address": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
     "chain": "ethereum"
@@ -14170,7 +14170,7 @@
    "slug": "stablehodl",
    "surfaces": [
     {
-     "blockNumber": 26466974,
+     "blockNumber": 26590521,
      "chain": "ethereum",
      "classification": "rpc_observed",
      "id": "stablehodl-control-plane",

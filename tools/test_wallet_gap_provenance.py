@@ -197,8 +197,9 @@ class RequestEvidenceWrap(unittest.TestCase):
         want = [a for it in rows for k in ("action_taken", "finding") for a in value.findall(it[k])]
         # 3 Dec 2026: + the two Safes of REQ-2026-600f33ba's finding (3F); 4 Dec 2026: + the 12 addresses of each REPAYER Safe finding;
         # 6 Dec 2026: + the 8 addresses of Concrete's finding, and the 4 addresses and the one block hash of Lagoon's; 7 Dec 2026: + the 6
-        # addresses and one block hash of Hakka Finance's, the 4 and one of Odyssey Finance's, and the 20 and one of Concrete's follow-up
-        self.assertEqual((sum(len(a) == 42 for a in want), sum(len(a) == 66 for a in want)), (76, 4))
+        # addresses and one block hash of Hakka Finance's, the 4 and one of Odyssey Finance's, and the 20 and one of Concrete's follow-up;
+        # 9 Dec 2026: + the 4 addresses and one block hash of StableHodl's finding
+        self.assertEqual((sum(len(a) == 42 for a in want), sum(len(a) == 66 for a in want)), (80, 5))
         sec = page[page.index('id="resolutions"'):page.index("</section>", page.index('id="resolutions"'))]
         # every address (and block hash) of the resolutions is printed once, inside its own span, in the table's order
         self.assertEqual(re.findall(r'<span class="rr-addr">(0x[0-9a-fA-F]{64}|0x[0-9a-fA-F]{40})</span>', sec), want)

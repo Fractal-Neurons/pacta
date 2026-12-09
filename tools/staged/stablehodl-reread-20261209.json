@@ -1,0 +1,506 @@
+{
+  "schema": "pacta.request_verification_evidence.v1",
+  "request_id": "REQ-2026-401647eb",
+  "protocol_slug": "stablehodl",
+  "protocol_name": "StableHodl",
+  "submitted_at_utc": "2026-12-09T05:34:53Z",
+  "verified_at_utc": "2026-12-09T05:47:30Z",
+  "chain": "ethereum",
+  "pinned_block": 26590521,
+  "block_hash": "0x75723f02dd16777d1b3f860e57e0e68583841d938b10cceba06cd45d395117d5",
+  "block_time_utc": "2026-12-09T05:23:35Z",
+  "rpc_providers": [
+    "https://rpc.mevblocker.io",
+    "https://eth-mainnet.public.blastapi.io"
+  ],
+  "paired_checks_total": 33,
+  "paired_checks_identical": 33,
+  "mismatches": 0,
+  "docs_captures": {
+    "https://docs.stablehodl.com/team/key-addresses.md": {
+      "bytes": 4111,
+      "sha256": "0dda811f7a2e30f8e3432a864e7ebf804052ca01da00e9ea5551fa00adc9b06d"
+    },
+    "https://docs.stablehodl.com/llms-full.txt": {
+      "bytes": 33340,
+      "sha256": "ecfa8622940fbdbed0aafb760340bde90efc1a1dd3f318586ea006d5bd37b749"
+    }
+  },
+  "docs_verbatim_excerpts": {
+    "key_addresses_url": "https://docs.stablehodl.com/team/key-addresses",
+    "key_addresses_md_url": "https://docs.stablehodl.com/team/key-addresses.md",
+    "staking_ethereum": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+    "section_heading": "## Multisig Wallets",
+    "admin_wallet": "Admin Wallet: 0x3669baBd47438aC32621cBD83f13E8d0c8052660 \u2014 'Owner of StableHodl's deployed mainnet smart contracts & able to modify contract parameters.' (no signer threshold stated)",
+    "master_wallet_new": "Master Wallets -> New Wallet ( BNB, Polygon, Ethereum, HeLa ): 0x6a102C501a9eADe49e6224cec7834c89112CcEAD \u2014 '2/3 signers. Users staking from \"Staking Contract\" transferred here. Funds here will be deployed to the trading team for their yield-generation strategies.'",
+    "mpc_cross_pages": [
+      "docs.stablehodl.com/product/hlusd-stable-mining.md: 'Post-deposit, the stablecoins are transferred into a secure custody account or a Multi-Party Computation (MPC) wallet, ensuring safety and security of the funds.'",
+      "docs.stablehodl.com/product/benefits-of-stablehodl.md: 'MPC Wallets with Multiple Signatories: Multi-Party Computation (MPC) wallets increase security through the requirement of multiple approvals before transactions can be executed, thus enhancing operational security and efficiency.'",
+      "docs.stablehodl.com/risk.md & disclaimer.md: 'The protocol also intends to utilize technology such as MPC wallets to mitigate Defi risks to a certain extent.' / 'As assets are stored with off-exchange settlement providers and MPC wallets, there are inherent custodial risks if the custodian were to become insolvent.'"
+    ]
+  },
+  "other_chains_single_rpc_context": {
+    "note": "Supplementary non-Ethereum single-RPC reads (not part of the Ethereum-pinned record, reported transparently as context only)",
+    "polygon_block": 98726136,
+    "bsc_block": 138284012,
+    "hela_block": 1094385,
+    "summary": "Admin (0x3669...2660) and Master (0x6a10...cEAD) also have 0 bytes runtime code on Polygon, BNB Chain, and HeLa; Admin holds ADMIN_ROLE and SUPER_ADMIN_ROLE and slot[0] holds Master on all three chains' documented staking contracts."
+  },
+  "paired_ethereum_checks": [
+    {
+      "label": "block",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "0x195bd39",
+        false
+      ],
+      "identical": true,
+      "value": {
+        "number": "0x195bd39",
+        "hash": "0x75723f02dd16777d1b3f860e57e0e68583841d938b10cceba06cd45d395117d5",
+        "timestamp": "0x6b18e5d7"
+      }
+    },
+    {
+      "label": "stake_pool_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": {
+        "bytes": 170,
+        "sha256": "ec9c737dafc40dfe31c9d46ac0f6cb1f40180d31428a9a4e96453b036170fc2a"
+      }
+    },
+    {
+      "label": "impl_code",
+      "method": "eth_getCode",
+      "params": [
+        "0xc34df695167aa2f9571976ffd5e3e0e95a53e470",
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": {
+        "bytes": 7099,
+        "sha256": "3c1fa01ac51d6a2c3ab5d61dc352a207784fcfdda55575132647159cc63424a6"
+      }
+    },
+    {
+      "label": "admin_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x3669baBd47438aC32621cBD83f13E8d0c8052660",
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x"
+    },
+    {
+      "label": "master_code",
+      "method": "eth_getCode",
+      "params": [
+        "0x6a102C501a9eADe49e6224cec7834c89112CcEAD",
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x"
+    },
+    {
+      "label": "eip1967_impl_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+        "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x000000000000000000000000c34df695167aa2f9571976ffd5e3e0e95a53e470"
+    },
+    {
+      "label": "eip1967_admin_slot",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+        "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "slot0_masterAddress",
+      "method": "eth_getStorageAt",
+      "params": [
+        "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+        "0x0",
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead"
+    },
+    {
+      "label": "SUPER_ADMIN_ROLE()",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x4460bdd6"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x7613a25ecc738585a232ad50a301178f12b3ba8887d13e138b523c4269c47689"
+    },
+    {
+      "label": "ADMIN_ROLE()",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x75b238fc"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775"
+    },
+    {
+      "label": "MOD_ROLE()",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0xe932406f"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x950b8f2d7415defaee398bb4898e8e094a64c725873b81952b7ab9f08d70efb3"
+    },
+    {
+      "label": "DEFAULT_ADMIN_ROLE()",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0xa217fddf"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "masterAddress()",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0xd365a08e"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead"
+    },
+    {
+      "label": "paused()",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x5c975abb"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "owner()",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x8da5cb5b"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": {
+        "error": {
+          "code": 3,
+          "message": "execution reverted",
+          "data": "0x"
+        }
+      }
+    },
+    {
+      "label": "getRoleAdmin(ADMIN_ROLE)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x248a9ca3a49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x7613a25ecc738585a232ad50a301178f12b3ba8887d13e138b523c4269c47689"
+    },
+    {
+      "label": "getRoleAdmin(SUPER_ADMIN_ROLE)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x248a9ca37613a25ecc738585a232ad50a301178f12b3ba8887d13e138b523c4269c47689"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "getRoleAdmin(MOD_ROLE)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x248a9ca3950b8f2d7415defaee398bb4898e8e094a64c725873b81952b7ab9f08d70efb3"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775"
+    },
+    {
+      "label": "hasRole(SUPER_ADMIN_ROLE, Admin)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x91d148547613a25ecc738585a232ad50a301178f12b3ba8887d13e138b523c4269c476890000000000000000000000003669babd47438ac32621cbd83f13e8d0c8052660"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "label": "hasRole(ADMIN_ROLE, Admin)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x91d14854a49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c217750000000000000000000000003669babd47438ac32621cbd83f13e8d0c8052660"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "label": "hasRole(MOD_ROLE, Admin)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x91d14854950b8f2d7415defaee398bb4898e8e094a64c725873b81952b7ab9f08d70efb30000000000000000000000003669babd47438ac32621cbd83f13e8d0c8052660"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "label": "hasRole(DEFAULT_ADMIN_ROLE, Admin)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x91d1485400000000000000000000000000000000000000000000000000000000000000000000000000000000000000003669babd47438ac32621cbd83f13e8d0c8052660"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "hasRole(SUPER_ADMIN_ROLE, Master)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x91d148547613a25ecc738585a232ad50a301178f12b3ba8887d13e138b523c4269c476890000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "hasRole(ADMIN_ROLE, Master)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x91d14854a49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c217750000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "hasRole(MOD_ROLE, Master)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x91d14854950b8f2d7415defaee398bb4898e8e094a64c725873b81952b7ab9f08d70efb30000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "hasRole(DEFAULT_ADMIN_ROLE, Master)",
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x91d1485400000000000000000000000000000000000000000000000000000000000000000000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "eth_call_upgradeToAndCall(from=Admin)",
+      "method": "eth_call",
+      "params": [
+        {
+          "from": "0x3669baBd47438aC32621cBD83f13E8d0c8052660",
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x4f1ef286000000000000000000000000c34df695167aa2f9571976ffd5e3e0e95a53e47000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x"
+    },
+    {
+      "label": "eth_call_upgradeToAndCall(from=Master)",
+      "method": "eth_call",
+      "params": [
+        {
+          "from": "0x6a102C501a9eADe49e6224cec7834c89112CcEAD",
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x4f1ef286000000000000000000000000c34df695167aa2f9571976ffd5e3e0e95a53e47000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": {
+        "error": {
+          "code": 3,
+          "message": "execution reverted",
+          "data": "0xe2517d3f0000000000000000000000006a102c501a9eade49e6224cec7834c89112cceada49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775"
+        }
+      }
+    },
+    {
+      "label": "eth_call_setMasterAddress(from=Admin)",
+      "method": "eth_call",
+      "params": [
+        {
+          "from": "0x3669baBd47438aC32621cBD83f13E8d0c8052660",
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x5d06a6110000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x"
+    },
+    {
+      "label": "eth_call_setMasterAddress(from=Master)",
+      "method": "eth_call",
+      "params": [
+        {
+          "from": "0x6a102C501a9eADe49e6224cec7834c89112CcEAD",
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x5d06a6110000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": {
+        "error": {
+          "code": 3,
+          "message": "execution reverted",
+          "data": "0xe2517d3f0000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead950b8f2d7415defaee398bb4898e8e094a64c725873b81952b7ab9f08d70efb3"
+        }
+      }
+    },
+    {
+      "label": "eth_call_emergencyWithdraw(from=Master)",
+      "method": "eth_call",
+      "params": [
+        {
+          "from": "0x6a102C501a9eADe49e6224cec7834c89112CcEAD",
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0xe63ea4080000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead0000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": {
+        "error": {
+          "code": 3,
+          "message": "execution reverted",
+          "data": "0xe2517d3f0000000000000000000000006a102c501a9eade49e6224cec7834c89112cceada49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775"
+        }
+      }
+    },
+    {
+      "label": "eth_call_setWhitelistToken(from=Admin)",
+      "method": "eth_call",
+      "params": [
+        {
+          "from": "0x3669baBd47438aC32621cBD83f13E8d0c8052660",
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x7c374f990000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": "0x"
+    },
+    {
+      "label": "eth_call_setWhitelistToken(from=Master)",
+      "method": "eth_call",
+      "params": [
+        {
+          "from": "0x6a102C501a9eADe49e6224cec7834c89112CcEAD",
+          "to": "0x109D3042a3c682F94107b3818e93b3aDE2A47544",
+          "data": "0x7c374f990000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead0000000000000000000000000000000000000000000000000000000000000001"
+        },
+        "0x195bd39"
+      ],
+      "identical": true,
+      "value": {
+        "error": {
+          "code": 3,
+          "message": "execution reverted",
+          "data": "0xe2517d3f0000000000000000000000006a102c501a9eade49e6224cec7834c89112ccead950b8f2d7415defaee398bb4898e8e094a64c725873b81952b7ab9f08d70efb3"
+        }
+      }
+    }
+  ]
+}

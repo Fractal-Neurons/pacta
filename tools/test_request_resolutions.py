@@ -15,7 +15,10 @@ JSON keeps its order. 7 Dec 2026: the eighth and ninth, both submitted 1 Dec 202
 REQ-2026-1912b1db (Hakka Finance) and REQ-2026-d0e12473 (Odyssey Finance), both checked_already_recorded (Pacta did not see them until
 7 December 2026; Pacta's own re-read of 2 December 2026 had already moved both protocols from Unresolved to Delta on 4 December 2026,
 09:02 UTC); and the tenth, REQ-2026-7b41114e (Concrete, submitted and checked 7 Dec 2026, checked_retained_unresolved: the 24h factory
-timelock is active; an instant upgrade or a drain is not established), a follow-up to REQ-2026-bcab1290.
+timelock is active; an instant upgrade or a drain is not established), a follow-up to REQ-2026-bcab1290. 9 Dec 2026: the eleventh,
+REQ-2026-401647eb (StableHodl, submitted and checked 9 Dec 2026, checked_record_updated: StableHodl stays Observed; its RPC-pinned
+record is read again at finalized Ethereum block 26,590,521, and an off-chain MPC signing arrangement cannot be shown on chain), is
+appended.
 
     python3 -m pytest tools/test_request_resolutions.py   (or: python3 tools/test_request_resolutions.py)
 """
@@ -39,14 +42,16 @@ STATUS = {"REQ-2026-d4da343e": ("checked_record_updated", "Checked 1 Dec 2026, r
           "REQ-2026-1912b1db": ("checked_already_recorded", "Checked 7 Dec 2026, already recorded as Delta (4 Dec 2026)"),
           "REQ-2026-d0e12473": ("checked_already_recorded", "Checked 7 Dec 2026, already recorded as Delta (4 Dec 2026)"),
           "REQ-2026-7b41114e": ("checked_retained_unresolved",
-                                "Checked 7 Dec 2026, unresolved (24h factory timelock active; instant upgrade or drain not established)")}
+                                "Checked 7 Dec 2026, unresolved (24h factory timelock active; instant upgrade or drain not established)"),
+          "REQ-2026-401647eb": ("checked_record_updated",
+                                "Checked 9 Dec 2026, Observed (record updated; off-chain MPC unverifiable on chain)")}
 DATES = {"REQ-2026-d4da343e": ("2026-11-30", "2026-12-01"), "REQ-2026-41721446": ("2026-11-30", "2026-12-01"),
          "REQ-2026-600f33ba": ("2026-12-02", "2026-12-03"), "REQ-2026-4f0c1346": ("2026-12-04", "2026-12-04"),
          "REQ-2026-2623f12b": ("2026-12-04", "2026-12-04"), "REQ-2026-bcab1290": ("2026-12-05", "2026-12-06"),
          "REQ-2026-f85f766a": ("2026-12-05", "2026-12-06"),
          # 7 Dec 2026: the two reports of 1 December 2026 are answered on the day Pacta first saw them, 7 December 2026
          "REQ-2026-1912b1db": ("2026-12-01", "2026-12-07"), "REQ-2026-d0e12473": ("2026-12-01", "2026-12-07"),
-         "REQ-2026-7b41114e": ("2026-12-07", "2026-12-07")}
+         "REQ-2026-7b41114e": ("2026-12-07", "2026-12-07"), "REQ-2026-401647eb": ("2026-12-09", "2026-12-09")}
 # 7 Dec 2026: words that would promise a later act, and words that would make a report the cause of a change Pacta's own re-read made
 PROMISE = re.compile(r"\b(?:will|shall|going to|plans?|planned|intends?|next|upcoming|schedul\w*|notif\w*|reach(?:es|ed)? out|"
                      r"follow(?:s|ed)? up|soon|later)\b", re.I)
@@ -86,7 +91,7 @@ class RequestResolutions(unittest.TestCase):
         self.assertEqual(set(self.d), TOP)
         self.assertEqual(self.d["schema"], "pacta.request_resolutions.v2")
         self.assertRegex(self.d["updated_at"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
-        self.assertEqual(len(self.d["items"]), 10)
+        self.assertEqual(len(self.d["items"]), 11)
         for it in self.d["items"]:
             self.assertEqual(list(it), ITEM, it.get("request_id"))
             self.assertRegex(it["request_id"], r"^REQ-\d{4}-[0-9a-f]{8}$")
@@ -105,7 +110,7 @@ class RequestResolutions(unittest.TestCase):
                          [("REQ-2026-d4da343e", "zama"), ("REQ-2026-41721446", "seamless-protocol-base"), ("REQ-2026-600f33ba", "3f"),
                           ("REQ-2026-4f0c1346", "3f"), ("REQ-2026-2623f12b", "3f"), ("REQ-2026-bcab1290", "concrete"),
                           ("REQ-2026-f85f766a", "lagoon"), ("REQ-2026-1912b1db", "hakka-finance"), ("REQ-2026-d0e12473", "odyssey-finance"),
-                          ("REQ-2026-7b41114e", "concrete")])
+                          ("REQ-2026-7b41114e", "concrete"), ("REQ-2026-401647eb", "stablehodl")])
 
     def test_the_repayer_reports_point_at_the_record(self):
         # 4 Dec 2026: both REPAYER Safe reports cite the same RPC-pinned record (Ethereum block 26,558,245); the second names the first
@@ -114,9 +119,9 @@ class RequestResolutions(unittest.TestCase):
             self.assertIn("26,558,245", it["action_taken"], it["request_id"])
         self.assertTrue(b["action_taken"].startswith("Resolved with REQ-2026-4f0c1346, sent 1 second earlier about the same Safe"))
         self.assertEqual(a["finding"], b["finding"])
-        self.assertIn("Ten reports came in from outside: two on 30 November 2026, two on 1 December 2026, one on 2 December 2026, ",
+        self.assertIn("Eleven reports came in from outside: two on 30 November 2026, two on 1 December 2026, one on 2 December 2026, ",
                       self.d["note"])
-        self.assertIn(", two on 5 December 2026 and one on 7 December 2026.", self.d["note"])
+        self.assertIn(", two on 5 December 2026, one on 7 December 2026 and one on 9 December 2026.", self.d["note"])
 
     def test_nothing_that_identifies_a_caller(self):
         for s in strings(self.d):
@@ -366,6 +371,75 @@ class RequestResolutions(unittest.TestCase):
             for old in ("2 are on-chain approvals (v = 1)", "6 executions routed through a DelegationManager contract",
                         "A newly registered implementation therefore waits out the 24h delay"):
                 self.assertNotIn(old, built, (rel, old))
+
+    def test_the_report_of_9_december(self):
+        # 9 Dec 2026: REQ-2026-401647eb (StableHodl): its RPC-pinned record stablehodl-control-plane is read again at finalized Ethereum
+        # block 26,590,521 (two RPC providers, 33 paired reads identical); StableHodl stays Observed, as chain state cannot show an
+        # off-chain MPC signing arrangement; the Delta count key is unchanged; no promise of a later act, no cause, no allegation
+        import html
+        it = next(i for i in self.d["items"] if i["request_id"] == "REQ-2026-401647eb")
+        self.assertEqual(self.d["items"][-1], it)
+        self.assertEqual((it["protocol_slug"], it["protocol_name"], it["chain"]), ("stablehodl", "StableHodl", "ethereum"))
+        for part in ("the Admin wallet 0x3669baBd47438aC32621cBD83f13E8d0c8052660", "the Master wallet 0x6a102C501a9eADe49e6224cec7834c89112CcEAD (2/3 signers)", "under the heading 'Multisig Wallets'",
+                     "the Admin wallet holds ADMIN_ROLE on stake_pool 0x109D3042a3c682F94107b3818e93b3aDE2A47544."):
+            self.assertIn(part, it["submitted_claim_summary"], part)
+        for part in ("docs.stablehodl.com/team/key-addresses, read on 9 December 2026", "the Admin Wallet 0x3669baBd47438aC32621cBD83f13E8d0c8052660", "no signer threshold stated",
+                     "the Master Wallet 0x6a102C501a9eADe49e6224cec7834c89112CcEAD ('2/3 signers.')", "off-chain Multi-Party Computation (MPC) wallets with multiple signatories",
+                     "At finalized Ethereum block 26,590,521 (block hash 0x75723f02dd16777d1b3f860e57e0e68583841d938b10cceba06cd45d395117d5, "
+                     "9 December 2026, 05:23:35 UTC; 33 paired reads on two RPC providers, all identical)",
+                     "What the report has right: both wallets have no runtime code (eth_getCode = 0x), so no multisig contract, signer list "
+                     "or threshold is on chain at either address", "the Admin wallet holds ADMIN_ROLE on stake_pool 0x109D3042a3c682F94107b3818e93b3aDE2A47544, a 170-byte EIP-1967 "
+                     "proxy (implementation 0xc34DF695167aA2F9571976fFD5e3E0E95A53E470, admin slot zero) upgraded through UUPS upgradeToAndCall.",
+                     "SUPER_ADMIN_ROLE (the role admin of ADMIN_ROLE) and MOD_ROLE, not DEFAULT_ADMIN_ROLE.",
+                     "ADMIN_ROLE gates upgradeToAndCall(address,bytes), with no timelock, and emergencyWithdraw(address,address,uint256)",
+                     "MOD_ROLE gates setMasterAddress(address) and setWhitelistToken(address,bool)",
+                     "stake_pool's masterAddress() is the Master wallet, which holds none of the four roles.",
+                     "What chain state does not show: whether an address with no code is one person's key or an off-chain multi-party (MPC) "
+                     "signer, so the documented multi-signatory arrangement can be neither confirmed nor ruled out from the chain."):
+            self.assertIn(part, it["finding"], part)
+        for part in ("StableHodl stays Observed", "stablehodl-control-plane is read again at finalized Ethereum block 26,590,521",
+                     "it does not compare the documentation with the chain", "chain state cannot show an off-chain MPC multi-signatory arrangement",
+                     "The Delta count key (58 Delta protocols, 63 open Delta records) is unchanged."):
+            self.assertIn(part, it["action_taken"], part)
+        allege = re.compile(r"\b(?:misus\w*|abus\w*|malicious|rug\w*|scam\w*|fraud\w*|exploit\w*|compromis\w*|steal\w*|theft|drain\w*|"
+                            r"unsafe|risky|insecure|dangerous|negligen\w*|deceptive|mislead\w*|false|lies|lied|guarantee\w*|promise\w*|"
+                            r"rating|rated|score[sd]?|grade[sd]?)\b", re.I)
+        for k in ("submitted_claim_summary", "finding", "action_taken", "status_label"):
+            self.assertIsNone(PROMISE.search(it[k]), k)
+            self.assertIsNone(CAUSE.search(it[k]), k)
+            self.assertIsNone(allege.search(it[k]), k)
+        with open(os.path.join(HERE, "..", "docs", "request", "resolutions.json"), encoding="utf-8") as f:
+            r = next(i for i in json.load(f)["items"] if i.get("requestId") == "REQ-2026-401647eb")
+        self.assertEqual((r["kind"], r["protocol"], r["slug"], r["chain"], r["page"], r["submittedDate"], r["checkedDate"], r["outcome"],
+                          r["outcomeLabel"], r["protocolStatus"]),
+                         ("report_from_outside", "StableHodl", "stablehodl", "ethereum", "https://pacta.wtf/protocols/stablehodl/", "2026-12-09",
+                          "2026-12-09", "checked_record_updated",
+                          "Checked 9 Dec 2026, Observed (record updated; off-chain MPC unverifiable on chain)", "Observed"))
+        # StableHodl's page says no less than /request/: the record read again (its on-chain observation and documented reference)
+        # and its controller text (the record's addresses of the two wallets are printed shortened there)
+        with open(os.path.join(HERE, "..", "docs", "protocols", "stablehodl", "index.html"), encoding="utf-8") as f:
+            page = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", f.read())))
+        for part in ("read again on 9 December 2026 at finalized Ethereum block #26,590,521 (two RPC providers; all 33 paired reads identical)",
+                     "170 bytes runtime code, an EIP-1967 proxy", "admin slot zero) upgraded through UUPS upgradeToAndCall",
+                     "holds SUPER_ADMIN_ROLE (role admin of ADMIN_ROLE), ADMIN_ROLE (role admin of MOD_ROLE) and MOD_ROLE, not DEFAULT_ADMIN_ROLE.",
+                     "stake_pool's masterAddress(), holds none of the four.",
+                     "upgradeToAndCall(address,bytes) and emergencyWithdraw(address,address,uint256) require ADMIN_ROLE",
+                     "one call from the Admin wallet upgrades stake_pool, with no queued step",
+                     "setMasterAddress(address) and setWhitelistToken(address,bool) require MOD_ROLE",
+                     "Both wallets have no runtime code (eth_getCode = 0x): no multisig contract, signer list or threshold is on chain at either "
+                     "address.", "https://docs.stablehodl.com/team/key-addresses, read on 9 December 2026) lists under the heading 'Multisig "
+                     "Wallets'", "('2/3 signers.')", "Multi-Party Computation (MPC) wallets", "0x3669baBd", "0x6a102C50", "0x109D3042a3c682F94107b3818e93b3aDE2A47544", "0xc34DF695167aA2F9571976fFD5e3E0E95A53E470"):
+            self.assertIn(part, page, part)
+        with open(os.path.join(HERE, "scorecard_corrections.json"), encoding="utf-8") as f:
+            ct = json.load(f)["labelOverrides"]["controllerText"]["stablehodl-control-plane"]
+        for part in ("read again at Ethereum block 26,590,521 (9 December 2026)", "holds SUPER_ADMIN_ROLE, ADMIN_ROLE and MOD_ROLE",
+                     "ADMIN_ROLE gates upgradeToAndCall (one call from the Admin wallet, with no queued step) and emergencyWithdraw",
+                     "MOD_ROLE gates setMasterAddress and setWhitelistToken", "holds none of them",
+                     "the documentation lists both wallets under 'Multisig Wallets' and describes off-chain MPC wallets with multiple "
+                     "signatories, which chain state cannot show"):
+            self.assertIn(part, ct, part)
+            self.assertIn(part, page, part)
+        self.assertIsNone(allege.search(ct))
 
     def test_request_page_table(self):
         import html
