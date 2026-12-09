@@ -1367,7 +1367,11 @@ class Scorecard87(unittest.TestCase):
     # same id, the same 43 keys in the same order, rpc_observed; DEC09_RPC). Against BASE that adds exactly: StableHodl's upgrade slice's
     # evidence and caption (DEC09_SLICES; its state and value stay), its page, its card (it prints the block) and its feed item's block,
     # hash and main post (DEC09_FEED_FIELDS; the item keeps its feedId and priority, and its rosette follows its scorecard like every item).
-    DEC09_SLICES = {"stablehodl:upgrade": {"evidence", "evidenceCaption"}}
+    # 9 Dec 2026, later: the slice's value moves too, through a scoped label override (labelOverrides.factorOverrides['stablehodl'],
+    # the wording only): it says what the record read again shows, so "not in the published records" is gone from it; its state stays
+    DEC09_SLICES = {"stablehodl:upgrade": {"evidence", "evidenceCaption", "value"}}
+    DEC09_UPGRADE = ("Upgradeable; one Admin-wallet call (ADMIN_ROLE), no queued step at block 26,590,521 (off-chain MPC unverifiable on "
+                     "chain)")
     DEC09_PAGES = {"stablehodl"}
     DEC09_CARDS = {"stablehodl"}
     DEC09_RPC = {"stablehodl-control-plane": {"block_hash", "block_number", "docs_url", "documented_reference", "onchain_observed"}}
@@ -1538,7 +1542,10 @@ class Scorecard87(unittest.TestCase):
             s, k = sid.rsplit(":", 1)
             f, b = self.N[(s, k)], self.B[(s, k)]
             self.assertEqual({x for x in set(f) | set(b) if f.get(x) != b.get(x)}, moved, sid)
-            self.assertEqual((f["state"], f["value"], f["evidenceRecordId"]), (b["state"], b["value"], "stablehodl-control-plane"), sid)
+            self.assertEqual((f["state"], f["evidenceRecordId"]), (b["state"], "stablehodl-control-plane"), sid)
+            self.assertEqual((b["value"], f["value"]), ("Upgradeable; the delay gating the upgrade path is not in the published records", self.DEC09_UPGRADE), sid)
+            self.assertNotIn("not in the published records", f["value"], sid)
+            self.assertEqual(CORR.data()["labelOverrides"]["factorOverrides"]["stablehodl"], {"upgrade": self.DEC09_UPGRADE})
             self.assertTrue(f["evidenceCaption"].endswith(" — Ethereum block #26,590,521"), f["evidenceCaption"])
         self.assertFalse(set(self.DEC04B_SLICES) & (set(self.EXP) | set(self.A40_SLICES) | set(self.REQ30_SLICES) | set(self.DEC02_SLICES)
                                                   | set(self.CTRL02_SLICES) | set(self.F3_SLICES) | set(self.DEC04_SLICES) | set(self.DEC04A_SLICES)))
@@ -1873,14 +1880,18 @@ class Scorecard87(unittest.TestCase):
                             repaired[(r["key"], k)] += 1
                             items.add(fid)
             elif fid == self.DEC09_FEED:
-                # DEC09: the item keeps its feedId, kind and priority; block, hash and main post follow the record read again (no
-                # rosette entry moves with it: its other rosette entries count with the x-feed repair below)
+                # DEC09: the item keeps its feedId, kind and priority; block, hash and main post follow the record read again; its
+                # upgrade rosette value follows the scorecard (state and cue stay); its other rosette entries count with the x-feed
+                # repair below
                 b = base_feed[fid]
                 self.assertEqual({k for k in set(it) | set(b) if k != "rosette" and it.get(k) != b.get(k)}, self.DEC09_FEED_FIELDS, fid)
                 self.assertEqual((it["pinnedBlock"], it["blockHash"], it["kind"], it["priority"]),
                                  (26590521, "0x75723f02dd16777d1b3f860e57e0e68583841d938b10cceba06cd45d395117d5", "rpc_observed", b["priority"]), fid)
                 self.assertEqual(it["mainPostText"], b["mainPostText"].replace("#26,466,974", "#26,590,521"), fid)
                 for r, rb in zip(it["rosette"], b["rosette"]):
+                    if r["key"] == "upgrade":
+                        self.assertEqual((r["state"], r["cue"], rb["value"], r["value"]), (rb["state"], rb["cue"], "Upgradeable; the delay gating the upgrade path is not in the published records", self.DEC09_UPGRADE), fid)
+                        continue
                     for k in ("state", "cue", "value"):
                         if r[k] != rb[k]:
                             repaired[(r["key"], k)] += 1

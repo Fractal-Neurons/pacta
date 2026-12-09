@@ -440,6 +440,29 @@ class RequestResolutions(unittest.TestCase):
             self.assertIn(part, ct, part)
             self.assertIn(part, page, part)
         self.assertIsNone(allege.search(ct))
+        # 9 Dec 2026, later: StableHodl's upgrade factor says what the record read again shows, the same on its page, in scorecards.json,
+        # on /scorecards/ and in its X feed rosette; "not in the published records" is gone from it
+        new = "Upgradeable; one Admin-wallet call (ADMIN_ROLE), no queued step at block 26,590,521 (off-chain MPC unverifiable on chain)"
+        upgrade_div = re.compile(r'<div data-factor="upgrade" data-state="n">(?:(?!</div>).)*?data-record-id="stablehodl-control-plane"(?:(?!</div>).)*</div>',
+                                 re.S)
+        for rel in (("protocols", "stablehodl", "index.html"), ("scorecards", "index.html")):
+            with open(os.path.join(HERE, "..", "docs", *rel), encoding="utf-8") as f:
+                divs = upgrade_div.findall(f.read())
+            self.assertEqual(len(divs), 1, rel)
+            self.assertIn(" · " + new + "<small", divs[0], rel)
+            self.assertNotIn("not in the published records", divs[0], rel)
+        for rel in (("chains", "ethereum", "index.html"), ("kinds", "yield-strategies", "index.html")):
+            with open(os.path.join(HERE, "..", "docs", *rel), encoding="utf-8") as f:
+                h = f.read()
+            row = h[h.index('<a href="../../protocols/stablehodl/">StableHodl</a>'):]
+            row = row[:row.index("</tr>")]
+            self.assertEqual(re.search(r'<td data-label="Upgradeability">(.*?)</td>', row).group(1), new, rel)
+        with open(os.path.join(HERE, "..", "docs", "api", "v1", "scorecards.json"), encoding="utf-8") as f:
+            up = next(x for x in next(c for c in json.load(f)["protocols"] if c["slug"] == "stablehodl")["factors"] if x["key"] == "upgrade")
+        self.assertEqual((up["state"], up["value"], up["evidenceRecordId"]), ("n", new, "stablehodl-control-plane"))
+        with open(os.path.join(HERE, "..", "docs", "api", "v1", "x-feed.json"), encoding="utf-8") as f:
+            ro = next(r for r in next(i for i in json.load(f)["items"] if i["slug"] == "stablehodl")["rosette"] if r["key"] == "upgrade")
+        self.assertEqual((ro["state"], ro["value"]), ("n", new))
 
     def test_request_page_table(self):
         import html

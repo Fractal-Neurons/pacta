@@ -1339,7 +1339,10 @@
     }
    },
    "yieldfi": {},
-   "yuzu-money": {}
+   "yuzu-money": {},
+   "stablehodl": {
+    "upgrade": "Upgradeable; one Admin-wallet call (ADMIN_ROLE), no queued step at block 26,590,521 (off-chain MPC unverifiable on chain)"
+   }
   },
   "controllerText": {
    "adi-bridge-control-plane": "Upgradeable EIP-1967 proxy (implementation = 0x9cb8142aEBBcdc60AF7c97Af897A67A8f3CA71C2), EIP-1967 admin slot = 0x0; verified implementation source gates grantRole/rescueERC20Token/rescueNativeToken/revokeRole/initialize via OpenZeppelin AccessControl (hasRole/onlyRole); role holders not enumerable read-only; owner()/admin() absent",

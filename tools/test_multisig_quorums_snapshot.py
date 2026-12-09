@@ -114,14 +114,18 @@ REQUEST_ROW_401647EB_SHA256 = "bb932e5f1bf9af70638746091c21dfcce87f034d80c901353
 _DEC09_DATE = lambda attr, n: (re.compile(rb'<time datetime="2026-12-09" ' + attr + rb'>2026-12-09</time>'),
                                lambda m: b'<time datetime="2026-12-04" ' + attr + b'>2026-12-04</time>', n)
 _DEC09_BLOCK = (re.compile(rb'Ethereum <span class="num">#26,590,521</span>'), lambda m: b'Ethereum <span class="num">#26,466,974</span>', 1)
-FROZEN_DEC09_BACK = {"chains/ethereum/index.html": [_DEC09_DATE(b"data-change-date", 1), _DEC09_BLOCK],
+# 9 Dec 2026, later: StableHodl's Upgradeability cell on the same two row pages says what the record read again shows (a scoped label
+# override); put back the same way
+_DEC09_UPGRADE = (re.compile(rb'<td data-label="Upgradeability">Upgradeable; one Admin-wallet call \(ADMIN_ROLE\), no queued step at block 26,590,521 \(off-chain MPC unverifiable on chain\)</td>'), lambda m: b'<td data-label="Upgradeability">Upgradeable; the delay gating the upgrade path is not in the published records</td>', 1)
+FROZEN_DEC09_BACK = {"chains/ethereum/index.html": [_DEC09_DATE(b"data-change-date", 1), _DEC09_BLOCK, _DEC09_UPGRADE],
                      "kinds/index.html": [_DEC09_DATE(b"data-change-date", 1)],
-                     "kinds/yield-strategies/index.html": [_DEC09_DATE(b"data-reading-date", 1), _DEC09_DATE(b"data-change-date", 1), _DEC09_BLOCK]}
-FROZEN_PAGES_DEC09_SHA256 = "1ef3e6d2b0f0184992973fe4b7d14953edf813c60356601d21d9e4b4ac40ddf9"
+                     "kinds/yield-strategies/index.html": [_DEC09_DATE(b"data-reading-date", 1), _DEC09_DATE(b"data-change-date", 1), _DEC09_BLOCK,
+                                                           _DEC09_UPGRADE]}
+FROZEN_PAGES_DEC09_SHA256 = "9da428e6d287b65ee24fd6aefa20727acccf27dc050c2d1944bd7b516184a2c0"
 # 9 Dec 2026: StableHodl's page and record JSON (Observed, so among the files of OBSERVED_RECORDS_SHA256): (sha256 at 46c92b32, as built).
 # With the earlier sha256 in their place, the 101 + 324 files are the ones pinned
 OBSERVED_DEC09 = {"protocols/stablehodl/index.html": ("a735787d8bf299b2ea5bfc6392081fa5e880fb2c58eb447e54a9175c28abddf5",
-                                                      "0a86aaa4e7a0ac1b4a7c94a4416eb7a4478851c5cee6a7292ab6620bee53a559"),
+                                                      "faebb8afe46494f04986847aef5908e508d648368d07d6a35331374d88354d50"),
                   "protocols/stablehodl.json": ("775911feeecb5cd808b8781799d19112226754d4ec5334d212ad924aa2cafc34",
                                                 "b05ecd0e027ac76c997c99fcc8b45c4ba9bd5f988b3280d2e782de0f5d0a6aa9")}
 # the record files at 46c92b32 (the same digest): the 101 Observed record pages + all 324 record JSON files; the 223 other record

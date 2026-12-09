@@ -23694,7 +23694,7 @@
      "key": "upgrade",
      "label": "Upgradeability",
      "state": "n",
-     "value": "Upgradeable; the delay gating the upgrade path is not in the published records"
+     "value": "Upgradeable; one Admin-wallet call (ADMIN_ROLE), no queued step at block 26,590,521 (off-chain MPC unverifiable on chain)"
     },
     {
      "evidence": null,
